@@ -8,6 +8,8 @@ History: see CHANGELOG.archive.md.
 
 ### Added
 
+- Publish the RS232 BREAKOUT (bouni) v01 board drawing, connector tour, mounting dimensions, and schematic.
+
 - VL53L1X distance sensor board page, listed on the extension boards page and the homepage, linked with the ultrasonic distance sensor page.
 
 ### Fixed

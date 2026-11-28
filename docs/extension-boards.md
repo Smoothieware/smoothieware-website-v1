@@ -345,7 +345,7 @@ Historical entries appear alongside related modern boards. A similar name does n
     <td><p class="extension-board-name"><a href="/extensions/bidirectional-level-shifting-board">Bidirectional level shifting board</a></p><p>A seven-channel digital level interface between a 3.3 V host domain and a separate peripheral domain.</p></td>
   </tr>
   <tr>
-    <td>DE-9 and screw terminals</td>
+    <td><a href="/extensions/rs232-breakout" aria-label="Open the RS232 BREAKOUT (bouni) guide"><img src="/images/extensions/rs232-breakout/v01/rs232-breakout-diagram.png" alt="" loading="lazy" decoding="async"></a></td>
     <td><p class="extension-board-name"><a href="/extensions/rs232-breakout">RS232 BREAKOUT (bouni)</a></p><p>Isolated three-wire serial link with a nine-pin D-sub and screw terminals.</p></td>
   </tr>
   <tr>

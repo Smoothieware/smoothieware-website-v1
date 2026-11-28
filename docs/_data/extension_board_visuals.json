@@ -1,4 +1,23 @@
 {
+  "rs232-breakout": [
+    {
+      "role": "rs232 breakout",
+      "version": "v01",
+      "cad_source_path": "extension-boards/src/rs232-breakout/attempt/versions/v01/rs232-breakout.kicad_pcb",
+      "cad_sha256": "14dfb24d1f9fe173527991b1264ab45685b420a031858d1bab0c0e983513e907",
+      "diagram": {
+        "url": "/images/extensions/rs232-breakout/v01/rs232-breakout-diagram.png",
+        "sha256": "4254af85815815682899d1973bb50c26da834398d930e3fd99aac54855417de3",
+        "source_path": "smoothie-diagrams/data/extension-board-renders/rs232-breakout/v01/rs232-breakout.svg",
+        "source_hash_matches": true,
+        "embedded_cad_sha256": "14dfb24d1f9fe173527991b1264ab45685b420a031858d1bab0c0e983513e907",
+        "caption": "v01 top-view drawing, screw terminal fitted.",
+        "archived_svg": "smoothie-diagrams/data/website-extension-svg/rs232-breakout/v01/rs232-breakout-diagram.svg",
+        "archived_svg_sha256": "0440b3ae4b3ce0012571d80ec388e953c0d70faa36628e6adbd635809f58f811"
+      },
+      "renders": []
+    }
+  ],
   "ac-ssr-board": [
     {
       "role": "ac ssr board",
