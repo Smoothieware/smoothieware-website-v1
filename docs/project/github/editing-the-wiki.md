@@ -85,8 +85,8 @@ To insert an image, do:
 
 ```html
 {::nomarkdown}
-<a href="/images/temporary/3d-printer-probe.jpg">
-  <img src="/images/temporary/3d-printer-probe.jpg" alt="Sample Image"/>
+<a href="https://assets.smoothieware.org/images/temporary/3d-printer-probe.jpg">
+  <img src="https://assets.smoothieware.org/images/temporary/3d-printer-probe.jpg" alt="Sample Image"/>
 </a>
 {:/nomarkdown}
 ```
@@ -96,8 +96,8 @@ A nicer way of integrating images is to do the following:
 ```html
 <div class='panel panel-default wrap_right' style='width:450px;padding:10px '>
   <div class='panel-heading'><h4 class='panel-title'>A laser power supply</h4></div>
-  <a href="/images/temporary/voltage-regulator-generic.jpg">
-    <img src="/images/temporary/voltage-regulator-generic.jpg" style="width: 400px; height: 400px;"/>
+  <a href="https://assets.smoothieware.org/images/temporary/voltage-regulator-generic.jpg">
+    <img src="https://assets.smoothieware.org/images/temporary/voltage-regulator-generic.jpg" style="width: 400px; height: 400px;"/>
   </a><br/>
   They use very high voltages and are dangerous
 </div>
@@ -1185,8 +1185,8 @@ For images, you can float them to the right or center them:
 
 ```html
 {::nomarkdown}
-<a href="/images/temporary/pick-place-machine-generic.jpg">
-  <img src="/images/temporary/pick-place-machine-generic.jpg" alt="Description" style="width: 200px; height: 150px; float: right; margin-left: 1rem;"/>
+<a href="https://assets.smoothieware.org/images/temporary/pick-place-machine-generic.jpg">
+  <img src="https://assets.smoothieware.org/images/temporary/pick-place-machine-generic.jpg" alt="Description" style="width: 200px; height: 150px; float: right; margin-left: 1rem;"/>
 </a>
 {:/nomarkdown}
 ```
@@ -1196,8 +1196,8 @@ For images, you can float them to the right or center them:
 ```html
 {::nomarkdown}
 <div style="text-align: center;">
-  <a href="/images/temporary/pick-place-machine-generic.jpg">
-    <img src="/images/temporary/pick-place-machine-generic.jpg" alt="Description" style="min-width: 640px; width: 100%; max-width: 800px;"/>
+  <a href="https://assets.smoothieware.org/images/temporary/pick-place-machine-generic.jpg">
+    <img src="https://assets.smoothieware.org/images/temporary/pick-place-machine-generic.jpg" alt="Description" style="min-width: 640px; width: 100%; max-width: 800px;"/>
   </a>
 </div>
 {:/nomarkdown}

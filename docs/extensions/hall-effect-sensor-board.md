@@ -20,7 +20,7 @@ permalink: /extensions/hall-effect-sensor-board
     </div>
   </div>
   <figure>
-    <img src="/images/extensions/hall-effect-sensor-board/hall-effect-sensor-board-diagram.webp" alt="Top view of the Hall sensor board: a ten-contact socket on the left and right edges and a small sensor near the bottom edge.">
+    <img src="https://assets.smoothieware.org/images/extensions/hall-effect-sensor-board/hall-effect-sensor-board-diagram.webp" alt="Top view of the Hall sensor board: a ten-contact socket on the left and right edges and a small sensor near the bottom edge.">
     <figcaption>Top view, drawn from the board&rsquo;s design files. This is a drawing, not a photograph.</figcaption>
   </figure>
 </div>
@@ -79,7 +79,7 @@ The numbers on the drawing match the list below it. The board is shown from the 
 <figure class="xb-tour">
   <div class="xb-tour-scroll" tabindex="0" role="region" aria-label="Annotated top view of the board">
     <div class="xb-tour-stage">
-      <img src="/images/extensions/hall-effect-sensor-board/hall-effect-sensor-board-diagram.webp" alt="Top view of the Hall sensor board with 8 numbered markers that are explained in the list below.">
+      <img src="https://assets.smoothieware.org/images/extensions/hall-effect-sensor-board/hall-effect-sensor-board-diagram.webp" alt="Top view of the Hall sensor board with 8 numbered markers that are explained in the list below.">
       <a class="xb-mk xb-pb xb-pl" href="#tour-1" style="left:10.8%;top:40.4%" aria-label="1: input socket a in (j1)">1<span class="xb-pop"><b>Input socket A IN (J1)</b> — The type A socket to the controller. As delivered the sensor is on contact 3.</span></a>
       <a class="xb-mk xb-pb xb-pr" href="#tour-2" style="left:89.2%;top:40.4%" aria-label="2: chain socket chain (j2)">2<span class="xb-pop"><b>Chain socket CHAIN (J2)</b> — Passes the other contacts to the next board.</span></a>
       <a class="xb-mk" href="#tour-3" style="left:50.0%;top:84.2%" aria-label="3: hall sensor (u1)">3<span class="xb-pop"><b>Hall sensor (U1)</b> — Bring the magnet to its top face, at the SENSOR marking.</span></a>
@@ -298,9 +298,9 @@ Still stuck? Read [how to ask for help](/help-guidelines) or see the general [tr
 <div class="xb-tablewrap"><table>
   <thead><tr><th>File</th><th>What it is</th></tr></thead>
   <tbody>
-    <tr><td><a href="/images/extensions/hall-effect-sensor-board/hall-effect-sensor-board-schematic.pdf">Schematic (PDF)</a></td><td>The circuit diagram</td></tr>
-    <tr><td><a href="/images/extensions/hall-effect-sensor-board/hall-effect-sensor-board-bom.csv">Parts list (CSV)</a></td><td>Every component with its value, footprint and part number where one is chosen</td></tr>
-    <tr><td><a href="/images/extensions/hall-effect-sensor-board/hall-effect-sensor-board-diagram.webp">Board drawing (WebP)</a></td><td>The top view used on this page</td></tr>
+    <tr><td><a href="https://assets.smoothieware.org/images/extensions/hall-effect-sensor-board/hall-effect-sensor-board-schematic.pdf">Schematic (PDF)</a></td><td>The circuit diagram</td></tr>
+    <tr><td><a href="https://assets.smoothieware.org/images/extensions/hall-effect-sensor-board/hall-effect-sensor-board-bom.csv">Parts list (CSV)</a></td><td>Every component with its value, footprint and part number where one is chosen</td></tr>
+    <tr><td><a href="https://assets.smoothieware.org/images/extensions/hall-effect-sensor-board/hall-effect-sensor-board-diagram.webp">Board drawing (WebP)</a></td><td>The top view used on this page</td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}
@@ -419,8 +419,8 @@ The first page of the manufacturer data sheet. Click the page to open the PDF.
 
 {::nomarkdown}
 <figure class="xb-fig">
-  <a href="/images/extensions/hall-effect-sensor-board/datasheets/ti-drv5055.pdf"><img src="/images/extensions/hall-effect-sensor-board/datasheets/ti-drv5055-page1.png" alt="First page of the DRV5055 ratiometric linear Hall effect sensor datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
-  <figcaption><a href="/images/extensions/hall-effect-sensor-board/datasheets/ti-drv5055.pdf">DRV5055 ratiometric linear Hall effect sensor</a> — Texas Instruments, 35 pages.</figcaption>
+  <a href="https://assets.smoothieware.org/datasheets/d04305a4ae7a603f/ti-drv5055.pdf"><img src="https://assets.smoothieware.org/images/extensions/hall-effect-sensor-board/datasheets/ti-drv5055-page1.png" alt="First page of the DRV5055 ratiometric linear Hall effect sensor datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
+  <figcaption><a href="https://assets.smoothieware.org/datasheets/d04305a4ae7a603f/ti-drv5055.pdf">DRV5055 ratiometric linear Hall effect sensor</a> — Texas Instruments, 35 pages.</figcaption>
 </figure>
 {:/nomarkdown}
 

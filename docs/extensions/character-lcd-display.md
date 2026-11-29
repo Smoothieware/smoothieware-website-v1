@@ -20,7 +20,7 @@ permalink: /extensions/character-lcd-display
     </div>
   </div>
   <figure>
-    <img src="/images/extensions/character-lcd-display/character-lcd-display-diagram.webp" alt="Top view of the character LCD board: the display module outline covering most of the board, with sockets on the left and right edges.">
+    <img src="https://assets.smoothieware.org/images/extensions/character-lcd-display/character-lcd-display-diagram.webp" alt="Top view of the character LCD board: the display module outline covering most of the board, with sockets on the left and right edges.">
     <figcaption>Top view, drawn from the board&rsquo;s design files. This is a drawing, not a photograph.</figcaption>
   </figure>
 </div>
@@ -79,7 +79,7 @@ The numbers on the drawing match the list below it. The board is shown from the 
 <figure class="xb-tour">
   <div class="xb-tour-scroll" tabindex="0" role="region" aria-label="Annotated top view of the board">
     <div class="xb-tour-stage">
-      <img src="/images/extensions/character-lcd-display/character-lcd-display-diagram.webp" alt="Top view of the character LCD board with 11 numbered markers that are explained in the list below.">
+      <img src="https://assets.smoothieware.org/images/extensions/character-lcd-display/character-lcd-display-diagram.webp" alt="Top view of the character LCD board with 11 numbered markers that are explained in the list below.">
       <a class="xb-mk xb-pb xb-pl" href="#tour-1" style="left:5.0%;top:27.8%" aria-label="1: input socket i in (j1)">1<span class="xb-pop"><b>Input socket I IN (J1)</b> — SDA on contact 8, SCL on 9, 5&nbsp;V on 2.</span></a>
       <a class="xb-mk xb-pb xb-pr" href="#tour-2" style="left:95.0%;top:27.8%" aria-label="2: chain socket chain (j2)">2<span class="xb-pop"><b>Chain socket CHAIN (J2)</b> — Continues the bus.</span></a>
       <a class="xb-mk xb-pb xb-pr" href="#tour-3" style="left:76.8%;top:8.3%" aria-label="3: qwiic connector (j3)">3<span class="xb-pop"><b>Qwiic connector (J3)</b> — The bus on a four-way 3.3&nbsp;V cable. Qwiic alone does not supply 5&nbsp;V to the display.</span></a>
@@ -328,9 +328,9 @@ Still stuck? Read [how to ask for help](/help-guidelines) or see the general [tr
 <div class="xb-tablewrap"><table>
   <thead><tr><th>File</th><th>What it is</th></tr></thead>
   <tbody>
-    <tr><td><a href="/images/extensions/character-lcd-display/character-lcd-display-schematic.pdf">Schematic (PDF)</a></td><td>The circuit diagram</td></tr>
-    <tr><td><a href="/images/extensions/character-lcd-display/character-lcd-display-bom.csv">Parts list (CSV)</a></td><td>Every component with its value, footprint and part number where one is chosen</td></tr>
-    <tr><td><a href="/images/extensions/character-lcd-display/character-lcd-display-diagram.webp">Board drawing (WebP)</a></td><td>The top view used on this page</td></tr>
+    <tr><td><a href="https://assets.smoothieware.org/images/extensions/character-lcd-display/character-lcd-display-schematic.pdf">Schematic (PDF)</a></td><td>The circuit diagram</td></tr>
+    <tr><td><a href="https://assets.smoothieware.org/images/extensions/character-lcd-display/character-lcd-display-bom.csv">Parts list (CSV)</a></td><td>Every component with its value, footprint and part number where one is chosen</td></tr>
+    <tr><td><a href="https://assets.smoothieware.org/images/extensions/character-lcd-display/character-lcd-display-diagram.webp">Board drawing (WebP)</a></td><td>The top view used on this page</td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}
@@ -447,20 +447,20 @@ The first page of each data sheet. Click a page to open the PDF.
 
 {::nomarkdown}
 <figure class="xb-fig">
-  <a href="/images/extensions/character-lcd-display/datasheets/gdm1602k.pdf"><img src="/images/extensions/character-lcd-display/datasheets/gdm1602k-page1.png" alt="First page of the GDM1602K character module datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
-  <figcaption><a href="/images/extensions/character-lcd-display/datasheets/gdm1602k.pdf">GDM1602K character module</a> — Xiamen Ocular, 1 pages.</figcaption>
+  <a href="https://assets.smoothieware.org/datasheets/bdab455106c8268a/gdm1602k.pdf"><img src="https://assets.smoothieware.org/images/extensions/character-lcd-display/datasheets/gdm1602k-page1.png" alt="First page of the GDM1602K character module datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
+  <figcaption><a href="https://assets.smoothieware.org/datasheets/bdab455106c8268a/gdm1602k.pdf">GDM1602K character module</a> — Xiamen Ocular, 1 pages.</figcaption>
 </figure>
 <figure class="xb-fig">
-  <a href="/images/extensions/character-lcd-display/datasheets/tc1602a.pdf"><img src="/images/extensions/character-lcd-display/datasheets/tc1602a-page1.png" alt="First page of the TC1602A character module datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
-  <figcaption><a href="/images/extensions/character-lcd-display/datasheets/tc1602a.pdf">TC1602A character module</a> — Tinsharp, 18 pages.</figcaption>
+  <a href="https://assets.smoothieware.org/datasheets/2d19486a93872de9/tc1602a.pdf"><img src="https://assets.smoothieware.org/images/extensions/character-lcd-display/datasheets/tc1602a-page1.png" alt="First page of the TC1602A character module datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
+  <figcaption><a href="https://assets.smoothieware.org/datasheets/2d19486a93872de9/tc1602a.pdf">TC1602A character module</a> — Tinsharp, 18 pages.</figcaption>
 </figure>
 <figure class="xb-fig">
-  <a href="/images/extensions/character-lcd-display/datasheets/pcf8574.pdf"><img src="/images/extensions/character-lcd-display/datasheets/pcf8574-page1.png" alt="First page of the PCF8574 remote 8-bit I/O expander datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
-  <figcaption><a href="/images/extensions/character-lcd-display/datasheets/pcf8574.pdf">PCF8574 remote 8-bit I/O expander</a> — Texas Instruments, 39 pages.</figcaption>
+  <a href="https://assets.smoothieware.org/datasheets/41b0c9fc6332f78f/pcf8574.pdf"><img src="https://assets.smoothieware.org/images/extensions/character-lcd-display/datasheets/pcf8574-page1.png" alt="First page of the PCF8574 remote 8-bit I/O expander datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
+  <figcaption><a href="https://assets.smoothieware.org/datasheets/41b0c9fc6332f78f/pcf8574.pdf">PCF8574 remote 8-bit I/O expander</a> — Texas Instruments, 39 pages.</figcaption>
 </figure>
 <figure class="xb-fig">
-  <a href="/images/extensions/character-lcd-display/datasheets/bss138.pdf"><img src="/images/extensions/character-lcd-display/datasheets/bss138-page1.png" alt="First page of the BSS138 N-channel MOSFET datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
-  <figcaption><a href="/images/extensions/character-lcd-display/datasheets/bss138.pdf">BSS138 N-channel MOSFET</a> — onsemi, 8 pages.</figcaption>
+  <a href="https://assets.smoothieware.org/datasheets/e12090e28c1734d0/bss138.pdf"><img src="https://assets.smoothieware.org/images/extensions/character-lcd-display/datasheets/bss138-page1.png" alt="First page of the BSS138 N-channel MOSFET datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
+  <figcaption><a href="https://assets.smoothieware.org/datasheets/e12090e28c1734d0/bss138.pdf">BSS138 N-channel MOSFET</a> — onsemi, 8 pages.</figcaption>
 </figure>
 {:/nomarkdown}
 

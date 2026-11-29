@@ -275,8 +275,8 @@ V2 uses several pin naming formats depending on the function:
 {::nomarkdown}
 <div class='panel panel-default wrap_right' style='width:420px;padding:10px;float:right;margin-left:1rem'>
   <div class='panel-heading'><h3 class='panel-title'>TMC2660 Motor Driver Circuit</h3></div>
-  <a href="/images/v2-schematic/parts/motor-driver-tmc2660.png">
-    <img src="/images/v2-schematic/parts/motor-driver-tmc2660.png" style="width: 400px; height: auto;"/>
+  <a href="https://assets.smoothieware.org/images/v2-schematic/parts/motor-driver-tmc2660.png">
+    <img src="https://assets.smoothieware.org/images/v2-schematic/parts/motor-driver-tmc2660.png" style="width: 400px; height: auto;"/>
   </a><br/>
   Each of the 4 drivers uses this identical circuit
 </div>
@@ -307,8 +307,8 @@ The V2 Prime has 4 onboard TMC2660 stepper drivers. All drivers share an SPI bus
 {::nomarkdown}
 <div class='panel panel-default wrap_right' style='width:420px;padding:10px;float:right;margin-left:1rem'>
   <div class='panel-heading'><h3 class='panel-title'>Thermistor Input Circuit</h3></div>
-  <a href="/images/v2-schematic/parts/inputs-full.png">
-    <img src="/images/v2-schematic/parts/inputs-full.png" style="width: 400px; height: auto;"/>
+  <a href="https://assets.smoothieware.org/images/v2-schematic/parts/inputs-full.png">
+    <img src="https://assets.smoothieware.org/images/v2-schematic/parts/inputs-full.png" style="width: 400px; height: auto;"/>
   </a><br/>
   4 buffered thermistor inputs via LMV324 op-amp
 </div>
@@ -345,8 +345,8 @@ V2 Prime has 4 buffered thermistor inputs via an LMV324 op-amp buffer, plus addi
 {::nomarkdown}
 <div class='panel panel-default wrap_right' style='width:420px;padding:10px;float:right;margin-left:1rem'>
   <div class='panel-heading'><h3 class='panel-title'>Endstop Input Circuit</h3></div>
-  <a href="/images/v2-schematic/parts/inputs-full.png">
-    <img src="/images/v2-schematic/parts/inputs-full.png" style="width: 400px; height: auto;"/>
+  <a href="https://assets.smoothieware.org/images/v2-schematic/parts/inputs-full.png">
+    <img src="https://assets.smoothieware.org/images/v2-schematic/parts/inputs-full.png" style="width: 400px; height: auto;"/>
   </a><br/>
   6 endstops with ESD protection and configurable pull resistors
 </div>
@@ -375,8 +375,8 @@ Each endstop has a 3-way solder jumper (JP1-JP6) to configure pull-up or pull-do
 {::nomarkdown}
 <div class='panel panel-default wrap_right' style='width:420px;padding:10px;float:right;margin-left:1rem'>
   <div class='panel-heading'><h3 class='panel-title'>Probe Input Circuit</h3></div>
-  <a href="/images/v2-schematic/parts/inputs-full.png">
-    <img src="/images/v2-schematic/parts/inputs-full.png" style="width: 400px; height: auto;"/>
+  <a href="https://assets.smoothieware.org/images/v2-schematic/parts/inputs-full.png">
+    <img src="https://assets.smoothieware.org/images/v2-schematic/parts/inputs-full.png" style="width: 400px; height: auto;"/>
   </a><br/>
   Probe input with comparator and JP7 voltage range selector
 </div>
@@ -404,8 +404,8 @@ Each endstop has a 3-way solder jumper (JP1-JP6) to configure pull-up or pull-do
 {::nomarkdown}
 <div class='panel panel-default wrap_right' style='width:420px;padding:10px;float:right;margin-left:1rem'>
   <div class='panel-heading'><h3 class='panel-title'>MOSFET Output Circuit</h3></div>
-  <a href="/images/v2-schematic/parts/mosfet-outputs.png">
-    <img src="/images/v2-schematic/parts/mosfet-outputs.png" style="width: 400px; height: auto;"/>
+  <a href="https://assets.smoothieware.org/images/v2-schematic/parts/mosfet-outputs.png">
+    <img src="https://assets.smoothieware.org/images/v2-schematic/parts/mosfet-outputs.png" style="width: 400px; height: auto;"/>
   </a><br/>
   Hotend and fan MOSFET outputs with gate driver
 </div>
@@ -469,8 +469,8 @@ V2 has multiple hardware timer channels available for PWM:
 {::nomarkdown}
 <div class='panel panel-default wrap_right' style='width:420px;padding:10px;float:right;margin-left:1rem'>
   <div class='panel-heading'><h3 class='panel-title'>USB Host + Device Circuit</h3></div>
-  <a href="/images/v2-schematic/parts/usb-host-device.png">
-    <img src="/images/v2-schematic/parts/usb-host-device.png" style="width: 400px; height: auto;"/>
+  <a href="https://assets.smoothieware.org/images/v2-schematic/parts/usb-host-device.png">
+    <img src="https://assets.smoothieware.org/images/v2-schematic/parts/usb-host-device.png" style="width: 400px; height: auto;"/>
   </a><br/>
   USB-B device connector with SD card interface
 </div>
@@ -503,8 +503,8 @@ V2 has multiple hardware timer channels available for PWM:
 {::nomarkdown}
 <div class='panel panel-default wrap_right' style='width:420px;padding:10px;float:right;margin-left:1rem'>
   <div class='panel-heading'><h4 class='panel-title'>Ethernet PHY Circuit</h4></div>
-  <a href="/images/v2-schematic/parts/ethernet-phy.png">
-    <img src="/images/v2-schematic/parts/ethernet-phy.png" style="width: 400px; height: auto;"/>
+  <a href="https://assets.smoothieware.org/images/v2-schematic/parts/ethernet-phy.png">
+    <img src="https://assets.smoothieware.org/images/v2-schematic/parts/ethernet-phy.png" style="width: 400px; height: auto;"/>
   </a><br/>
   LAN8720A PHY with RJ45 connector and magnetics
 </div>
@@ -569,8 +569,8 @@ V2 has multiple hardware timer channels available for PWM:
 {::nomarkdown}
 <div class='panel panel-default wrap_right' style='width:420px;padding:10px;float:right;margin-left:1rem'>
   <div class='panel-heading'><h4 class='panel-title'>QSPI Flash Circuit</h4></div>
-  <a href="/images/v2-schematic/parts/qspi-flash.png">
-    <img src="/images/v2-schematic/parts/qspi-flash.png" style="width: 400px; height: auto;"/>
+  <a href="https://assets.smoothieware.org/images/v2-schematic/parts/qspi-flash.png">
+    <img src="https://assets.smoothieware.org/images/v2-schematic/parts/qspi-flash.png" style="width: 400px; height: auto;"/>
   </a><br/>
   Quad-SPI flash for firmware storage
 </div>
@@ -590,8 +590,8 @@ V2 has multiple hardware timer channels available for PWM:
 {::nomarkdown}
 <div class='panel panel-default wrap_right' style='width:420px;padding:10px;float:right;margin-left:1rem'>
   <div class='panel-heading'><h3 class='panel-title'>SWD/JTAG Debug Interface</h3></div>
-  <a href="/images/v2-schematic/parts/swd-jtag.png">
-    <img src="/images/v2-schematic/parts/swd-jtag.png" style="width: 400px; height: auto;"/>
+  <a href="https://assets.smoothieware.org/images/v2-schematic/parts/swd-jtag.png">
+    <img src="https://assets.smoothieware.org/images/v2-schematic/parts/swd-jtag.png" style="width: 400px; height: auto;"/>
   </a><br/>
   Standard ARM debug connector with UART
 </div>
@@ -654,8 +654,8 @@ Board ID values:
 {::nomarkdown}
 <div class='panel panel-default wrap_right' style='width:420px;padding:10px;float:right;margin-left:1rem'>
   <div class='panel-heading'><h3 class='panel-title'>LED Indicator Circuit</h3></div>
-  <a href="/images/v2-schematic/parts/leds.png">
-    <img src="/images/v2-schematic/parts/leds.png" style="width: 400px; height: auto;"/>
+  <a href="https://assets.smoothieware.org/images/v2-schematic/parts/leds.png">
+    <img src="https://assets.smoothieware.org/images/v2-schematic/parts/leds.png" style="width: 400px; height: auto;"/>
   </a><br/>
   4 debug LEDs showing boot progress
 </div>
@@ -674,8 +674,8 @@ Board ID values:
 {::nomarkdown}
 <div class='panel panel-default wrap_right' style='width:420px;padding:10px;float:right;margin-left:1rem'>
   <div class='panel-heading'><h3 class='panel-title'>Expansion Headers Schematic</h3></div>
-  <a href="/images/v2-schematic/parts/expansion-headers.png">
-    <img src="/images/v2-schematic/parts/expansion-headers.png" style="width: 400px; height: auto;"/>
+  <a href="https://assets.smoothieware.org/images/v2-schematic/parts/expansion-headers.png">
+    <img src="https://assets.smoothieware.org/images/v2-schematic/parts/expansion-headers.png" style="width: 400px; height: auto;"/>
   </a><br/>
   9 Gadgeteer-style 10-pin expansion headers
 </div>
@@ -916,92 +916,92 @@ The following images are extracted from the V2 Prime (TMC2660 variant) KiCad sch
 {::nomarkdown}
 
 <figure class="schematic-figure">
-  <a href="/images/v2-schematic/schematic-page-01.png">
-    <img src="/images/v2-schematic/schematic-page-01.png" alt="Schematic Page 1">
+  <a href="https://assets.smoothieware.org/images/v2-schematic/schematic-page-01.png">
+    <img src="https://assets.smoothieware.org/images/v2-schematic/schematic-page-01.png" alt="Schematic Page 1">
   </a>
   <figcaption>Page 1: Main Sheet - MCU and Top-Level Connections</figcaption>
 </figure>
 
 <figure class="schematic-figure">
-  <a href="/images/v2-schematic/schematic-page-02.png">
-    <img src="/images/v2-schematic/schematic-page-02.png" alt="Schematic Page 2">
+  <a href="https://assets.smoothieware.org/images/v2-schematic/schematic-page-02.png">
+    <img src="https://assets.smoothieware.org/images/v2-schematic/schematic-page-02.png" alt="Schematic Page 2">
   </a>
   <figcaption>Page 2: Ethernet PHY (LAN8720A)</figcaption>
 </figure>
 
 <figure class="schematic-figure">
-  <a href="/images/v2-schematic/schematic-page-03.png">
-    <img src="/images/v2-schematic/schematic-page-03.png" alt="Schematic Page 3">
+  <a href="https://assets.smoothieware.org/images/v2-schematic/schematic-page-03.png">
+    <img src="https://assets.smoothieware.org/images/v2-schematic/schematic-page-03.png" alt="Schematic Page 3">
   </a>
   <figcaption>Page 3: MOSFET Outputs (Heaters, Fans, SSR)</figcaption>
 </figure>
 
 <figure class="schematic-figure">
-  <a href="/images/v2-schematic/schematic-page-04.png">
-    <img src="/images/v2-schematic/schematic-page-04.png" alt="Schematic Page 4">
+  <a href="https://assets.smoothieware.org/images/v2-schematic/schematic-page-04.png">
+    <img src="https://assets.smoothieware.org/images/v2-schematic/schematic-page-04.png" alt="Schematic Page 4">
   </a>
   <figcaption>Page 4: Inputs (Thermistors, Endstops, Probe)</figcaption>
 </figure>
 
 <figure class="schematic-figure">
-  <a href="/images/v2-schematic/schematic-page-05.png">
-    <img src="/images/v2-schematic/schematic-page-05.png" alt="Schematic Page 5">
+  <a href="https://assets.smoothieware.org/images/v2-schematic/schematic-page-05.png">
+    <img src="https://assets.smoothieware.org/images/v2-schematic/schematic-page-05.png" alt="Schematic Page 5">
   </a>
   <figcaption>Page 5: Expansion Headers (Gadgeteer GA-GI)</figcaption>
 </figure>
 
 <figure class="schematic-figure">
-  <a href="/images/v2-schematic/schematic-page-06.png">
-    <img src="/images/v2-schematic/schematic-page-06.png" alt="Schematic Page 6">
+  <a href="https://assets.smoothieware.org/images/v2-schematic/schematic-page-06.png">
+    <img src="https://assets.smoothieware.org/images/v2-schematic/schematic-page-06.png" alt="Schematic Page 6">
   </a>
   <figcaption>Page 6: Power Supply (5V, 3.3V regulators)</figcaption>
 </figure>
 
 <figure class="schematic-figure">
-  <a href="/images/v2-schematic/schematic-page-07.png">
-    <img src="/images/v2-schematic/schematic-page-07.png" alt="Schematic Page 7">
+  <a href="https://assets.smoothieware.org/images/v2-schematic/schematic-page-07.png">
+    <img src="https://assets.smoothieware.org/images/v2-schematic/schematic-page-07.png" alt="Schematic Page 7">
   </a>
   <figcaption>Page 7: Ideal Diode Circuit (5V Regulator)</figcaption>
 </figure>
 
 <figure class="schematic-figure">
-  <a href="/images/v2-schematic/schematic-page-08.png">
-    <img src="/images/v2-schematic/schematic-page-08.png" alt="Schematic Page 8">
+  <a href="https://assets.smoothieware.org/images/v2-schematic/schematic-page-08.png">
+    <img src="https://assets.smoothieware.org/images/v2-schematic/schematic-page-08.png" alt="Schematic Page 8">
   </a>
   <figcaption>Page 8: Ideal Diode Circuit (USB)</figcaption>
 </figure>
 
 <figure class="schematic-figure">
-  <a href="/images/v2-schematic/schematic-page-09.png">
-    <img src="/images/v2-schematic/schematic-page-09.png" alt="Schematic Page 9">
+  <a href="https://assets.smoothieware.org/images/v2-schematic/schematic-page-09.png">
+    <img src="https://assets.smoothieware.org/images/v2-schematic/schematic-page-09.png" alt="Schematic Page 9">
   </a>
   <figcaption>Page 9: Ideal Diode Circuit (External 5V)</figcaption>
 </figure>
 
 <figure class="schematic-figure">
-  <a href="/images/v2-schematic/schematic-page-10.png">
-    <img src="/images/v2-schematic/schematic-page-10.png" alt="Schematic Page 10">
+  <a href="https://assets.smoothieware.org/images/v2-schematic/schematic-page-10.png">
+    <img src="https://assets.smoothieware.org/images/v2-schematic/schematic-page-10.png" alt="Schematic Page 10">
   </a>
   <figcaption>Page 10: Motor Driver A (TMC2660)</figcaption>
 </figure>
 
 <figure class="schematic-figure">
-  <a href="/images/v2-schematic/schematic-page-11.png">
-    <img src="/images/v2-schematic/schematic-page-11.png" alt="Schematic Page 11">
+  <a href="https://assets.smoothieware.org/images/v2-schematic/schematic-page-11.png">
+    <img src="https://assets.smoothieware.org/images/v2-schematic/schematic-page-11.png" alt="Schematic Page 11">
   </a>
   <figcaption>Page 11: Motor Driver B (TMC2660)</figcaption>
 </figure>
 
 <figure class="schematic-figure">
-  <a href="/images/v2-schematic/schematic-page-12.png">
-    <img src="/images/v2-schematic/schematic-page-12.png" alt="Schematic Page 12">
+  <a href="https://assets.smoothieware.org/images/v2-schematic/schematic-page-12.png">
+    <img src="https://assets.smoothieware.org/images/v2-schematic/schematic-page-12.png" alt="Schematic Page 12">
   </a>
   <figcaption>Page 12: Motor Driver C (TMC2660)</figcaption>
 </figure>
 
 <figure class="schematic-figure">
-  <a href="/images/v2-schematic/schematic-page-13.png">
-    <img src="/images/v2-schematic/schematic-page-13.png" alt="Schematic Page 13">
+  <a href="https://assets.smoothieware.org/images/v2-schematic/schematic-page-13.png">
+    <img src="https://assets.smoothieware.org/images/v2-schematic/schematic-page-13.png" alt="Schematic Page 13">
   </a>
   <figcaption>Page 13: Motor Driver D (TMC2660)</figcaption>
 </figure>

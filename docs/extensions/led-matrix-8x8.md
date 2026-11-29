@@ -20,7 +20,7 @@ permalink: /extensions/led-matrix-8x8
     </div>
   </div>
   <figure>
-    <img src="/images/extensions/led-matrix-8x8/led-matrix-8x8-diagram.webp" alt="Top view of the LED matrix board: the 8x8 matrix in the upper area, driver and buffer chips below and a socket on the left and right edges.">
+    <img src="https://assets.smoothieware.org/images/extensions/led-matrix-8x8/led-matrix-8x8-diagram.webp" alt="Top view of the LED matrix board: the 8x8 matrix in the upper area, driver and buffer chips below and a socket on the left and right edges.">
     <figcaption>Top view, drawn from the board&rsquo;s design files. This is a drawing, not a photograph.</figcaption>
   </figure>
 </div>
@@ -79,7 +79,7 @@ The numbers on the drawing match the list below it. The board is shown from the 
 <figure class="xb-tour">
   <div class="xb-tour-scroll" tabindex="0" role="region" aria-label="Annotated top view of the board">
     <div class="xb-tour-stage">
-      <img src="/images/extensions/led-matrix-8x8/led-matrix-8x8-diagram.webp" alt="Top view of the LED matrix board with 10 numbered markers that are explained in the list below.">
+      <img src="https://assets.smoothieware.org/images/extensions/led-matrix-8x8/led-matrix-8x8-diagram.webp" alt="Top view of the LED matrix board with 10 numbered markers that are explained in the list below.">
       <a class="xb-mk xb-pb" href="#tour-1" style="left:50.0%;top:35.4%" aria-label="1: led matrix (ds1)">1<span class="xb-pop"><b>LED matrix (DS1)</b> — Fit with its pin 1 at the lower left.</span></a>
       <a class="xb-mk xb-pl" href="#tour-2" style="left:7.8%;top:72.0%" aria-label="2: input socket s in (j1)">2<span class="xb-pop"><b>Input socket S IN (J1)</b> — Load 6, data 7, clock 9, 5&nbsp;V on 2.</span></a>
       <a class="xb-mk xb-pr" href="#tour-3" style="left:92.2%;top:72.0%" aria-label="3: chain socket chain (j2)">3<span class="xb-pop"><b>Chain socket CHAIN (J2)</b> — Data and clock continue.</span></a>
@@ -301,9 +301,9 @@ Still stuck? Read [how to ask for help](/help-guidelines) or see the general [tr
 <div class="xb-tablewrap"><table>
   <thead><tr><th>File</th><th>What it is</th></tr></thead>
   <tbody>
-    <tr><td><a href="/images/extensions/led-matrix-8x8/led-matrix-8x8-schematic.pdf">Schematic (PDF)</a></td><td>The circuit diagram</td></tr>
-    <tr><td><a href="/images/extensions/led-matrix-8x8/led-matrix-8x8-bom.csv">Parts list (CSV)</a></td><td>Every component with its value, footprint and part number where one is chosen</td></tr>
-    <tr><td><a href="/images/extensions/led-matrix-8x8/led-matrix-8x8-diagram.webp">Board drawing (WebP)</a></td><td>The top view used on this page</td></tr>
+    <tr><td><a href="https://assets.smoothieware.org/images/extensions/led-matrix-8x8/led-matrix-8x8-schematic.pdf">Schematic (PDF)</a></td><td>The circuit diagram</td></tr>
+    <tr><td><a href="https://assets.smoothieware.org/images/extensions/led-matrix-8x8/led-matrix-8x8-bom.csv">Parts list (CSV)</a></td><td>Every component with its value, footprint and part number where one is chosen</td></tr>
+    <tr><td><a href="https://assets.smoothieware.org/images/extensions/led-matrix-8x8/led-matrix-8x8-diagram.webp">Board drawing (WebP)</a></td><td>The top view used on this page</td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}
@@ -419,20 +419,20 @@ The first page of each data sheet. Click a page to open the PDF. The matrix draw
 
 {::nomarkdown}
 <figure class="xb-fig">
-  <a href="/images/extensions/led-matrix-8x8/datasheets/max7219.pdf"><img src="/images/extensions/led-matrix-8x8/datasheets/max7219-page1.png" alt="First page of the MAX7219 serial display driver datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
-  <figcaption><a href="/images/extensions/led-matrix-8x8/datasheets/max7219.pdf">MAX7219 serial display driver</a> — Maxim, 16 pages.</figcaption>
+  <a href="https://assets.smoothieware.org/datasheets/45bc7387a2615bf8/max7219.pdf"><img src="https://assets.smoothieware.org/images/extensions/led-matrix-8x8/datasheets/max7219-page1.png" alt="First page of the MAX7219 serial display driver datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
+  <figcaption><a href="https://assets.smoothieware.org/datasheets/45bc7387a2615bf8/max7219.pdf">MAX7219 serial display driver</a> — Maxim, 16 pages.</figcaption>
 </figure>
 <figure class="xb-fig">
-  <a href="/images/extensions/led-matrix-8x8/datasheets/1088as.pdf"><img src="/images/extensions/led-matrix-8x8/datasheets/1088as-page1.png" alt="First page of the 1088AS matrix pin diagram datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
-  <figcaption><a href="/images/extensions/led-matrix-8x8/datasheets/1088as.pdf">1088AS matrix pin diagram</a> — reseller document, 1 pages.</figcaption>
+  <a href="https://assets.smoothieware.org/datasheets/d416bd8b8f1d0c1f/1088as.pdf"><img src="https://assets.smoothieware.org/images/extensions/led-matrix-8x8/datasheets/1088as-page1.png" alt="First page of the 1088AS matrix pin diagram datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
+  <figcaption><a href="https://assets.smoothieware.org/datasheets/d416bd8b8f1d0c1f/1088as.pdf">1088AS matrix pin diagram</a> — reseller document, 1 pages.</figcaption>
 </figure>
 <figure class="xb-fig">
-  <a href="/images/extensions/led-matrix-8x8/datasheets/1088-size.pdf"><img src="/images/extensions/led-matrix-8x8/datasheets/1088-size-page1.png" alt="First page of the 1088 matrix dimensions datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
-  <figcaption><a href="/images/extensions/led-matrix-8x8/datasheets/1088-size.pdf">1088 matrix dimensions</a> — reseller document, 2 pages.</figcaption>
+  <a href="https://assets.smoothieware.org/datasheets/c464b04cd142d0d4/1088-size.pdf"><img src="https://assets.smoothieware.org/images/extensions/led-matrix-8x8/datasheets/1088-size-page1.png" alt="First page of the 1088 matrix dimensions datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
+  <figcaption><a href="https://assets.smoothieware.org/datasheets/c464b04cd142d0d4/1088-size.pdf">1088 matrix dimensions</a> — reseller document, 2 pages.</figcaption>
 </figure>
 <figure class="xb-fig">
-  <a href="/images/extensions/led-matrix-8x8/datasheets/ahct125.pdf"><img src="/images/extensions/led-matrix-8x8/datasheets/ahct125-page1.png" alt="First page of the SN74AHCT125 quadruple buffer datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
-  <figcaption><a href="/images/extensions/led-matrix-8x8/datasheets/ahct125.pdf">SN74AHCT125 quadruple buffer</a> — Texas Instruments, 41 pages.</figcaption>
+  <a href="https://assets.smoothieware.org/datasheets/70f4346e34d9215e/ahct125.pdf"><img src="https://assets.smoothieware.org/images/extensions/led-matrix-8x8/datasheets/ahct125-page1.png" alt="First page of the SN74AHCT125 quadruple buffer datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
+  <figcaption><a href="https://assets.smoothieware.org/datasheets/70f4346e34d9215e/ahct125.pdf">SN74AHCT125 quadruple buffer</a> — Texas Instruments, 41 pages.</figcaption>
 </figure>
 {:/nomarkdown}
 

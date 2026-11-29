@@ -440,8 +440,8 @@ The first page of the sensor data sheet. Click the page to open the PDF.
 
 {::nomarkdown}
 <figure class="xb-fig">
-  <a href="/images/extensions/acs712-current-sensor/datasheets/acs712.pdf"><img src="/images/extensions/acs712-current-sensor/datasheets/acs712-page1.png" alt="First page of the ACS712 Hall-effect current sensor datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
-  <figcaption><a href="/images/extensions/acs712-current-sensor/datasheets/acs712.pdf">ACS712 Hall-effect current sensor</a> — Allegro MicroSystems, 16 pages.</figcaption>
+  <a href="https://assets.smoothieware.org/datasheets/21b345f7a98d3694/acs712.pdf"><img src="https://assets.smoothieware.org/images/extensions/acs712-current-sensor/datasheets/acs712-page1.png" alt="First page of the ACS712 Hall-effect current sensor datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
+  <figcaption><a href="https://assets.smoothieware.org/datasheets/21b345f7a98d3694/acs712.pdf">ACS712 Hall-effect current sensor</a> — Allegro MicroSystems, 16 pages.</figcaption>
 </figure>
 {:/nomarkdown}
 

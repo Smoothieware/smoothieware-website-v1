@@ -384,8 +384,8 @@ Note starting with Smoothieboard version 1.1, **you do not need to do this anymo
 
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
-  <a href="/images/temporary/mosfet-generic.jpg">
-    <img src="/images/temporary/mosfet-generic.jpg" alt="Prior to version 1.1 PCBs: Adding Diodes to a Smoothieboard" style="min-width: 640px; height: auto;"/>
+  <a href="https://assets.smoothieware.org/images/temporary/mosfet-generic.jpg">
+    <img src="https://assets.smoothieware.org/images/temporary/mosfet-generic.jpg" alt="Prior to version 1.1 PCBs: Adding Diodes to a Smoothieboard" style="min-width: 640px; height: auto;"/>
   </a>
   <p><em>Prior to version 1.1 PCBs: Adding Diodes to a Smoothieboard</em></p>
 </div>

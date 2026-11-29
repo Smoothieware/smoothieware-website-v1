@@ -20,7 +20,7 @@ permalink: /extensions/rotary-encoder-handwheel-interface
     </div>
   </div>
   <figure>
-    <img src="/images/extensions/rotary-encoder-handwheel-interface/rotary-encoder-handwheel-interface-diagram.webp" alt="Top view of the handwheel interface: an eight-way screw terminal, a receiver chip, rows of solder links and a socket on the left and right edges.">
+    <img src="https://assets.smoothieware.org/images/extensions/rotary-encoder-handwheel-interface/rotary-encoder-handwheel-interface-diagram.webp" alt="Top view of the handwheel interface: an eight-way screw terminal, a receiver chip, rows of solder links and a socket on the left and right edges.">
     <figcaption>Top view, drawn from the board&rsquo;s design files. This is a drawing, not a photograph.</figcaption>
   </figure>
 </div>
@@ -87,7 +87,7 @@ The numbers on the drawing match the list below it. The board is shown from the 
 <figure class="xb-tour">
   <div class="xb-tour-scroll" tabindex="0" role="region" aria-label="Annotated top view of the board">
     <div class="xb-tour-stage">
-      <img src="/images/extensions/rotary-encoder-handwheel-interface/rotary-encoder-handwheel-interface-diagram.webp" alt="Top view of the handwheel interface with 11 numbered markers that are explained in the list below.">
+      <img src="https://assets.smoothieware.org/images/extensions/rotary-encoder-handwheel-interface/rotary-encoder-handwheel-interface-diagram.webp" alt="Top view of the handwheel interface with 11 numbered markers that are explained in the list below.">
       <a class="xb-mk" href="#tour-1" style="left:33.0%;top:87.7%" aria-label="1: handwheel terminal (j3)">1<span class="xb-pop"><b>Handwheel terminal (J3)</b> — 5V, 0V, A+, A&minus;, B+, B&minus;, Z+, Z&minus;.</span></a>
       <a class="xb-mk xb-pb xb-pl" href="#tour-2" style="left:7.8%;top:43.9%" aria-label="2: input socket y in (j1)">2<span class="xb-pop"><b>Input socket Y IN (J1)</b> — A, B and Z on contacts 3, 4 and 5.</span></a>
       <a class="xb-mk xb-pb xb-pr" href="#tour-3" style="left:92.2%;top:43.9%" aria-label="3: chain socket chain (j2)">3<span class="xb-pop"><b>Chain socket CHAIN (J2)</b> — Contacts 6 to 9 pass through.</span></a>
@@ -374,9 +374,9 @@ Still stuck? Read [how to ask for help](/help-guidelines) or see the general [tr
 <div class="xb-tablewrap"><table>
   <thead><tr><th>File</th><th>What it is</th></tr></thead>
   <tbody>
-    <tr><td><a href="/images/extensions/rotary-encoder-handwheel-interface/rotary-encoder-handwheel-interface-schematic.pdf">Schematic (PDF)</a></td><td>The circuit diagram</td></tr>
-    <tr><td><a href="/images/extensions/rotary-encoder-handwheel-interface/rotary-encoder-handwheel-interface-bom.csv">Parts list (CSV)</a></td><td>Every component with its value, footprint and part number where one is chosen</td></tr>
-    <tr><td><a href="/images/extensions/rotary-encoder-handwheel-interface/rotary-encoder-handwheel-interface-diagram.webp">Board drawing (WebP)</a></td><td>The top view used on this page</td></tr>
+    <tr><td><a href="https://assets.smoothieware.org/images/extensions/rotary-encoder-handwheel-interface/rotary-encoder-handwheel-interface-schematic.pdf">Schematic (PDF)</a></td><td>The circuit diagram</td></tr>
+    <tr><td><a href="https://assets.smoothieware.org/images/extensions/rotary-encoder-handwheel-interface/rotary-encoder-handwheel-interface-bom.csv">Parts list (CSV)</a></td><td>Every component with its value, footprint and part number where one is chosen</td></tr>
+    <tr><td><a href="https://assets.smoothieware.org/images/extensions/rotary-encoder-handwheel-interface/rotary-encoder-handwheel-interface-diagram.webp">Board drawing (WebP)</a></td><td>The top view used on this page</td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}
@@ -502,8 +502,8 @@ The first page of the receiver data sheet. Click the page to open the PDF.
 
 {::nomarkdown}
 <figure class="xb-fig">
-  <a href="/images/extensions/rotary-encoder-handwheel-interface/datasheets/am26lv32e.pdf"><img src="/images/extensions/rotary-encoder-handwheel-interface/datasheets/am26lv32e-page1.png" alt="First page of the AM26LV32E quadruple differential line receiver datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
-  <figcaption><a href="/images/extensions/rotary-encoder-handwheel-interface/datasheets/am26lv32e.pdf">AM26LV32E quadruple differential line receiver</a> — Texas Instruments, 28 pages.</figcaption>
+  <a href="https://assets.smoothieware.org/datasheets/2e3c8f022c192972/am26lv32e.pdf"><img src="https://assets.smoothieware.org/images/extensions/rotary-encoder-handwheel-interface/datasheets/am26lv32e-page1.png" alt="First page of the AM26LV32E quadruple differential line receiver datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
+  <figcaption><a href="https://assets.smoothieware.org/datasheets/2e3c8f022c192972/am26lv32e.pdf">AM26LV32E quadruple differential line receiver</a> — Texas Instruments, 28 pages.</figcaption>
 </figure>
 {:/nomarkdown}
 

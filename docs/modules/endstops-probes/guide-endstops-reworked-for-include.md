@@ -1,6 +1,6 @@
 {::nomarkdown}
-<a href="/images/recovered/limit-switch.png">
-  <img src="/images/recovered/limit-switch.png" alt="A mechanical limit switch" style="width: 200px; height: 200px; float: right; margin-left: 1rem;"/>
+<a href="https://assets.smoothieware.org/images/recovered/limit-switch.png">
+  <img src="https://assets.smoothieware.org/images/recovered/limit-switch.png" alt="A mechanical limit switch" style="width: 200px; height: 200px; float: right; margin-left: 1rem;"/>
 </a>
 {:/nomarkdown}
 
@@ -11,8 +11,8 @@
 <!-- learning-diagram:25-guide-endstops -->
 {::nomarkdown}
 <figure id="learning-diagram-25-guide-endstops" style="clear: both; max-width: 960px; margin: 2rem auto; scroll-margin-top: 16vh;">
-  <a href="/images/learning-diagrams/25-guide-endstops.svg">
-    <img src="/images/learning-diagrams/25-guide-endstops.svg" alt="Place the endstop at the homing end: home_to_min uses the minimum endstop. home_to_max uses the maximum endstop." loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; border-radius: 0.1rem;"/>
+  <a href="https://assets.smoothieware.org/images/learning-diagrams/25-guide-endstops.svg">
+    <img src="https://assets.smoothieware.org/images/learning-diagrams/25-guide-endstops.svg" alt="Place the endstop at the homing end: home_to_min uses the minimum endstop. home_to_max uses the maximum endstop." loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; border-radius: 0.1rem;"/>
   </a>
   <figcaption style="margin-top: 0.6rem; font-size: 0.92rem; opacity: 0.82; text-align: center;">Place the endstop at the homing end <a href="#learning-diagram-25-guide-endstops" aria-label="Permanent link to Place the endstop at the homing end" style="margin-left: 0.35rem; text-decoration: none;">#</a></figcaption>
 </figure>
@@ -56,8 +56,8 @@ End-stops can also be used as limit switches which prevent the machine from atte
 
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
-  <a href="/images/recovered/limit-switch.png">
-    <img src="/images/recovered/limit-switch.png" alt="Six endstops" style="width: min(100%, 430px); height: auto;"/>
+  <a href="https://assets.smoothieware.org/images/recovered/limit-switch.png">
+    <img src="https://assets.smoothieware.org/images/recovered/limit-switch.png" alt="Six endstops" style="width: min(100%, 430px); height: auto;"/>
   </a>
   <p><em>There are 6 of them, two for each axis</em></p>
 </div>
@@ -90,8 +90,8 @@ Use **C** and **NC** for the usual wiring.
 
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
-  <a href="/images/recovered/end-stops.png">
-    <img src="/images/recovered/end-stops.png" alt="Endstop wiring diagram" style="display: block; width: min(100%, 720px); height: auto; margin: 0 auto;"/>
+  <a href="https://assets.smoothieware.org/images/recovered/end-stops.png">
+    <img src="https://assets.smoothieware.org/images/recovered/end-stops.png" alt="Endstop wiring diagram" style="display: block; width: min(100%, 720px); height: auto; margin: 0 auto;"/>
   </a>
   <p><em>You want to connect the <strong>Signal</strong> (green in the schematic) and <strong>Ground</strong> (blue in the schematic) pins for the end-stop on the Smoothieboard, to the <strong>C</strong> and <strong>NC</strong> connection points on the end-stop.</em></p>
 </div>

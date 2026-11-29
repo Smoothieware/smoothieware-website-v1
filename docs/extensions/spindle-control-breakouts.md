@@ -33,8 +33,8 @@ redirect_from:
 ## Boards {#boards}
 
 {::nomarkdown}
-<figure class="xb-fig"><a href="/extensions/analog-spindle-control-breakout"><img src="/images/extensions/analog-spindle-control-breakout/analog-spindle-control-breakout-diagram.webp" alt="Top view of the ANALOG SPINDLE CONTROL BREAKOUT (bouni) board" style="max-width:420px;width:100%"></a><figcaption>ANALOG SPINDLE CONTROL BREAKOUT (bouni), top view.</figcaption></figure>
-<figure class="xb-fig"><a href="/extensions/rs485-spindle-control-breakout"><img src="/images/extensions/rs485-spindle-control-breakout/rs485-spindle-control-breakout-diagram.webp" alt="Top view of the RS485/SPINDLE CONTROL BREAKOUT (bouni) board" style="max-width:420px;width:100%"></a><figcaption>RS485/SPINDLE CONTROL BREAKOUT (bouni), top view.</figcaption></figure>
+<figure class="xb-fig"><a href="/extensions/analog-spindle-control-breakout"><img src="https://assets.smoothieware.org/images/extensions/analog-spindle-control-breakout/analog-spindle-control-breakout-diagram.webp" alt="Top view of the ANALOG SPINDLE CONTROL BREAKOUT (bouni) board" style="max-width:420px;width:100%"></a><figcaption>ANALOG SPINDLE CONTROL BREAKOUT (bouni), top view.</figcaption></figure>
+<figure class="xb-fig"><a href="/extensions/rs485-spindle-control-breakout"><img src="https://assets.smoothieware.org/images/extensions/rs485-spindle-control-breakout/rs485-spindle-control-breakout-diagram.webp" alt="Top view of the RS485/SPINDLE CONTROL BREAKOUT (bouni) board" style="max-width:420px;width:100%"></a><figcaption>RS485/SPINDLE CONTROL BREAKOUT (bouni), top view.</figcaption></figure>
 <div class="xb-table-scroll" tabindex="0">
 <table>
   <thead><tr><th>Board</th><th>Drive input</th><th>Smoothieware support</th></tr></thead>

@@ -21,14 +21,14 @@ permalink: /extensions/parallel-port-breakout
     </div>
   </div>
   <figure>
-    <img src="/images/extensions/parallel-port-breakout/v22/parallel-port-breakout-diagram.webp" alt="Top view of the Parallel-port bench test jig.">
+    <img src="https://assets.smoothieware.org/images/extensions/parallel-port-breakout/v22/parallel-port-breakout-diagram.webp" alt="Top view of the Parallel-port bench test jig.">
     <figcaption>Top view, drawn from the board&rsquo;s design files. This is a drawing, not a photograph.</figcaption>
   </figure>
 </div>
 
 <div class="xb-stats">
   <div class="xb-stat"><b>12 out</b><span>5 back</span></div>
-  <div class="xb-stat"><b><a href="/images/extensions/parallel-port-breakout/datasheets/iso7760.pdf">ISO7760</a></b><span>digital isolators</span></div>
+  <div class="xb-stat"><b><a href="https://assets.smoothieware.org/datasheets/fc874e117ffefc48/iso7760.pdf">ISO7760</a></b><span>digital isolators</span></div>
   <div class="xb-stat"><b>2 supplies</b><span>host and field</span></div>
   <div class="xb-stat"><b>5.25 V</b><span>each, bench</span></div>
   <div class="xb-stat"><b>150 mA</b><span>source limit</span></div>
@@ -64,7 +64,7 @@ permalink: /extensions/parallel-port-breakout
   <tbody>
     <tr><td>Purpose</td><td>Bench test fixture</td></tr>
     <tr><td>Signals</td><td>J1 and J2 carry twelve outputs; J2 and J3 return five inputs</td></tr>
-    <tr><td>Isolators</td><td>Three <a href="/images/extensions/parallel-port-breakout/datasheets/iso7760.pdf">ISO7760</a> (capacitive, not optocouplers)</td></tr>
+    <tr><td>Isolators</td><td>Three <a href="https://assets.smoothieware.org/datasheets/fc874e117ffefc48/iso7760.pdf">ISO7760</a> (capacitive, not optocouplers)</td></tr>
     <tr><td>Supplies</td><td>J6 host and J5 field, each 5.25&nbsp;V from a source limited to 150&nbsp;mA</td></tr>
     <tr><td>Enables</td><td>J7 field and J8 host test links</td></tr>
     <tr><td>DB25</td><td>J4; contacts 18 to 25 are field ground</td></tr>
@@ -83,7 +83,7 @@ The numbers on the drawing match the list below it.
 <figure class="xb-tour">
   <div class="xb-tour-scroll" tabindex="0" role="region" aria-label="Annotated top view">
     <div class="xb-tour-stage">
-      <img src="/images/extensions/parallel-port-breakout/v22/parallel-port-breakout-diagram.webp" alt="Top view of the Parallel-port bench test jig with numbered markers explained in the list below.">
+      <img src="https://assets.smoothieware.org/images/extensions/parallel-port-breakout/v22/parallel-port-breakout-diagram.webp" alt="Top view of the Parallel-port bench test jig with numbered markers explained in the list below.">
       <a class="xb-mk xb-pb xb-pl" href="#tour-1" style="left:6.1%;top:26.7%" aria-label="1: Socket J1">1<span class="xb-pop"><b>Socket J1</b> — outputs DB25 2 to 8.</span></a>
       <a class="xb-mk xb-pl" href="#tour-2" style="left:6.1%;top:50.0%" aria-label="2: Socket J2">2<span class="xb-pop"><b>Socket J2</b> — outputs 9, 1, 14, 16, 17 and returns 10, 11.</span></a>
       <a class="xb-mk xb-pl" href="#tour-3" style="left:6.1%;top:73.2%" aria-label="3: Socket J3">3<span class="xb-pop"><b>Socket J3</b> — returns 12, 13, 15.</span></a>
@@ -149,7 +149,7 @@ Begin with an inspection with everything unpowered.
 {::nomarkdown}
 <figure class="xb-fig">
   <div class="xb-fig-scroll" tabindex="0" role="region" aria-label="Wiring">
-  <svg viewBox="0 0 1000 472" role="img" aria-labelledby="xb-parallel-port-breakout-wire"><title id="xb-parallel-port-breakout-wire">Wiring: J6 contact 2 to probe 1, probe 2 on TP1.</title><image href="/images/extensions/parallel-port-breakout/v22/parallel-port-breakout-diagram.webp" x="401" y="14" width="198" height="230"/><circle cx="435" cy="48" r="17" fill="none" stroke="#ffcc33" stroke-width="3"/><rect x="416" y="67" width="38" height="19" rx="9" fill="#ffcc33" stroke="#ffcc33" stroke-width="1.5"/><text x="435" y="81" text-anchor="middle" font-size="13" font-weight="700" fill="#111">J6</text><text x="130" y="292" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">J6 on this board</text><text x="870" y="292" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">Multimeter, unpowered</text><rect x="700" y="304" width="270" height="150" rx="8" fill="#1f2226" stroke="#e4e4e4" stroke-width="1.5"/><rect x="835" y="319" width="90" height="120" rx="8" fill="#e5b41f" stroke="#6e560a" stroke-width="1.5"/><rect x="846" y="331" width="68" height="34" rx="3" fill="#b9c8ad" stroke="#40463c" stroke-width="1.5"/><text x="880" y="355" text-anchor="middle" font-size="16" font-weight="700" fill="#14180f">V DC</text><circle cx="880" cy="389" r="17" fill="#303030" stroke="#0d0f12" stroke-width="1.5"/><path d="M880 389.0V375.0" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="862" cy="421" r="7" fill="#c0262c" stroke="#0d0f12" stroke-width="1.5"/><circle cx="898" cy="421" r="7" fill="#262626" stroke="#0d0f12" stroke-width="1.5"/><rect x="30" y="304" width="200" height="150" rx="8" fill="#2f2f2f" stroke="#a1a1a1" stroke-width="1.5"/><path d="M230 379.0H700" fill="none" stroke="#2f7fe0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="230" cy="379" r="5" fill="#2f7fe0" stroke="#fff" stroke-width="1.5"/><circle cx="700" cy="379" r="5" fill="#2f7fe0" stroke="#fff" stroke-width="1.5"/><text x="216" y="384" text-anchor="end" font-size="14" fill="#eaeaea">  2</text><text x="712" y="384" text-anchor="start" font-size="13" fill="#eaeaea">probe 1</text><rect x="340" y="368" width="220" height="22" rx="11" fill="#2f7fe0" stroke="#2f7fe0" stroke-width="1.5"/><text x="450" y="384" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">2: probe 1, probe 2 on TP1</text></svg>
+  <svg viewBox="0 0 1000 472" role="img" aria-labelledby="xb-parallel-port-breakout-wire"><title id="xb-parallel-port-breakout-wire">Wiring: J6 contact 2 to probe 1, probe 2 on TP1.</title><image href="https://assets.smoothieware.org/images/extensions/parallel-port-breakout/v22/parallel-port-breakout-diagram.webp" x="401" y="14" width="198" height="230"/><circle cx="435" cy="48" r="17" fill="none" stroke="#ffcc33" stroke-width="3"/><rect x="416" y="67" width="38" height="19" rx="9" fill="#ffcc33" stroke="#ffcc33" stroke-width="1.5"/><text x="435" y="81" text-anchor="middle" font-size="13" font-weight="700" fill="#111">J6</text><text x="130" y="292" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">J6 on this board</text><text x="870" y="292" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">Multimeter, unpowered</text><rect x="700" y="304" width="270" height="150" rx="8" fill="#1f2226" stroke="#e4e4e4" stroke-width="1.5"/><rect x="835" y="319" width="90" height="120" rx="8" fill="#e5b41f" stroke="#6e560a" stroke-width="1.5"/><rect x="846" y="331" width="68" height="34" rx="3" fill="#b9c8ad" stroke="#40463c" stroke-width="1.5"/><text x="880" y="355" text-anchor="middle" font-size="16" font-weight="700" fill="#14180f">V DC</text><circle cx="880" cy="389" r="17" fill="#303030" stroke="#0d0f12" stroke-width="1.5"/><path d="M880 389.0V375.0" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="862" cy="421" r="7" fill="#c0262c" stroke="#0d0f12" stroke-width="1.5"/><circle cx="898" cy="421" r="7" fill="#262626" stroke="#0d0f12" stroke-width="1.5"/><rect x="30" y="304" width="200" height="150" rx="8" fill="#2f2f2f" stroke="#a1a1a1" stroke-width="1.5"/><path d="M230 379.0H700" fill="none" stroke="#2f7fe0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="230" cy="379" r="5" fill="#2f7fe0" stroke="#fff" stroke-width="1.5"/><circle cx="700" cy="379" r="5" fill="#2f7fe0" stroke="#fff" stroke-width="1.5"/><text x="216" y="384" text-anchor="end" font-size="14" fill="#eaeaea">  2</text><text x="712" y="384" text-anchor="start" font-size="13" fill="#eaeaea">probe 1</text><rect x="340" y="368" width="220" height="22" rx="11" fill="#2f7fe0" stroke="#2f7fe0" stroke-width="1.5"/><text x="450" y="384" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">2: probe 1, probe 2 on TP1</text></svg>
   </div>
   <figcaption>Everything unpowered and both enable links removed: near zero ohms between J6 contact 2 and TP1 shows both are host ground. Equipment is drawn as a typical unit, not a specific model.</figcaption>
 </figure>
@@ -195,7 +195,7 @@ There is no machine configuration: the fixture is not connected to a controller.
 
 ## How it works {#how-it-works}
 
-Each <a href="/images/extensions/parallel-port-breakout/datasheets/iso7760.pdf">ISO7760</a> passes six signals across a capacitive barrier. Host and field sides have separate supplies and grounds; the enable links turn the isolator outputs on.
+Each <a href="https://assets.smoothieware.org/datasheets/fc874e117ffefc48/iso7760.pdf">ISO7760</a> passes six signals across a capacitive barrier. Host and field sides have separate supplies and grounds; the enable links turn the isolator outputs on.
 
 {::nomarkdown}
 <figure class="xb-fig">
@@ -227,9 +227,9 @@ Still stuck? Read [how to ask for help](/help-guidelines) or see the general [tr
 <div class="xb-tablewrap"><table>
   <thead><tr><th>File</th><th>What it is</th></tr></thead>
   <tbody>
-    <tr><td><a href="/images/extensions/parallel-port-breakout/v22/parallel-port-breakout-schematic.pdf">Schematic (PDF)</a></td><td>The complete circuit diagram</td></tr>
-    <tr><td><a href="/images/extensions/parallel-port-breakout/v22/parallel-port-breakout-bom.csv">Parts list (CSV)</a></td><td>Every component with its value and footprint</td></tr>
-    <tr><td><a href="/images/extensions/parallel-port-breakout/v22/parallel-port-breakout-diagram.webp">Board drawing (WebP)</a></td><td>The top view used on this page</td></tr>
+    <tr><td><a href="https://assets.smoothieware.org/images/extensions/parallel-port-breakout/v22/parallel-port-breakout-schematic.pdf">Schematic (PDF)</a></td><td>The complete circuit diagram</td></tr>
+    <tr><td><a href="https://assets.smoothieware.org/images/extensions/parallel-port-breakout/v22/parallel-port-breakout-bom.csv">Parts list (CSV)</a></td><td>Every component with its value and footprint</td></tr>
+    <tr><td><a href="https://assets.smoothieware.org/images/extensions/parallel-port-breakout/v22/parallel-port-breakout-diagram.webp">Board drawing (WebP)</a></td><td>The top view used on this page</td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}
@@ -315,8 +315,8 @@ The first page of each important chip&rsquo;s datasheet. Click a page to open th
 
 {::nomarkdown}
 <figure class="xb-fig">
-  <a href="/images/extensions/parallel-port-breakout/datasheets/iso7760.pdf"><img src="/images/extensions/parallel-port-breakout/datasheets/iso7760-page1.png" alt="First page of the ISO7760 datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
-  <figcaption><a href="/images/extensions/parallel-port-breakout/datasheets/iso7760.pdf">ISO7760 six-channel digital isolator</a> — Texas Instruments, 52 pages.</figcaption>
+  <a href="https://assets.smoothieware.org/datasheets/fc874e117ffefc48/iso7760.pdf"><img src="https://assets.smoothieware.org/images/extensions/parallel-port-breakout/datasheets/iso7760-page1.png" alt="First page of the ISO7760 datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
+  <figcaption><a href="https://assets.smoothieware.org/datasheets/fc874e117ffefc48/iso7760.pdf">ISO7760 six-channel digital isolator</a> — Texas Instruments, 52 pages.</figcaption>
 </figure>
 {:/nomarkdown}
 

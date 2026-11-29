@@ -48,8 +48,8 @@ redirect_from:
 | Host connector | Keyed ten-pin Gadgeteer ribbon connector, type U or K with hardware serial |
 | Flow control | Three-wire link, with hardware handshaking disabled |
 | Chaining | Same pin numbers on IN and CHAIN. Transmit and receive stop at this board by default. |
-| Transceiver | [Analog Devices ADM3251E](/images/extensions/rs232-breakout/datasheets/adm3251e.pdf) |
-| Logic translator | [Texas Instruments TXU0202](/images/extensions/usb-serial-breakout/datasheets/txu0202.pdf) |
+| Transceiver | [Analog Devices ADM3251E](https://assets.smoothieware.org/datasheets/8d2fc83259e1b52f/adm3251e.pdf) |
+| Logic translator | [Texas Instruments TXU0202](https://assets.smoothieware.org/datasheets/f8e3f51edcccf12c/txu0202.pdf) |
 
 See the [electrical specifications](#electrical) for the component limits and their conditions.
 
@@ -145,9 +145,9 @@ and connector gender alone cannot tell you which pin carries transmit.
 
 ## How it works {#how-it-works}
 
-The [TXU0202](/images/extensions/usb-serial-breakout/datasheets/txu0202.pdf)
+The [TXU0202](https://assets.smoothieware.org/datasheets/f8e3f51edcccf12c/txu0202.pdf)
 translates the controller's 3.3 V serial signals to and from 5 V logic. The
-[ADM3251E](/images/extensions/rs232-breakout/datasheets/adm3251e.pdf)
+[ADM3251E](https://assets.smoothieware.org/datasheets/8d2fc83259e1b52f/adm3251e.pdf)
 converts these signals to RS-232 and supplies isolated power to the drive
 side of the circuit.
 
@@ -195,11 +195,11 @@ range applies to the component and does not establish a board rating.
 
 {::nomarkdown}
 <figure class="xb-fig">
-  <a href="/images/extensions/rs232-breakout/datasheets/adm3251e.pdf"><img class="no-zoom" src="/images/extensions/rs232-breakout/datasheets/adm3251e-page1.png" alt="First page of the Analog Devices ADM3251E datasheet" loading="lazy"></a>
-  <figcaption><a href="/images/extensions/rs232-breakout/datasheets/adm3251e.pdf">ADM3251E isolated RS-232 line driver and receiver</a> · Analog Devices · Rev. E · 16-page PDF</figcaption>
+  <a href="https://assets.smoothieware.org/datasheets/8d2fc83259e1b52f/adm3251e.pdf"><img class="no-zoom" src="https://assets.smoothieware.org/images/extensions/rs232-breakout/datasheets/adm3251e-page1.png" alt="First page of the Analog Devices ADM3251E datasheet" loading="lazy"></a>
+  <figcaption><a href="https://assets.smoothieware.org/datasheets/8d2fc83259e1b52f/adm3251e.pdf">ADM3251E isolated RS-232 line driver and receiver</a> · Analog Devices · Rev. E · 16-page PDF</figcaption>
 </figure>
 <figure class="xb-fig">
-  <a href="/images/extensions/usb-serial-breakout/datasheets/txu0202.pdf"><img class="no-zoom" src="/images/extensions/usb-serial-breakout/datasheets/txu0202-page1.png" alt="First page of the Texas Instruments TXU0202 datasheet" loading="lazy"></a>
-  <figcaption><a href="/images/extensions/usb-serial-breakout/datasheets/txu0202.pdf">TXU0202 dual-bit fixed-direction voltage-level translator</a> · Texas Instruments · Rev. A · 41-page PDF</figcaption>
+  <a href="https://assets.smoothieware.org/datasheets/f8e3f51edcccf12c/txu0202.pdf"><img class="no-zoom" src="https://assets.smoothieware.org/images/extensions/usb-serial-breakout/datasheets/txu0202-page1.png" alt="First page of the Texas Instruments TXU0202 datasheet" loading="lazy"></a>
+  <figcaption><a href="https://assets.smoothieware.org/datasheets/f8e3f51edcccf12c/txu0202.pdf">TXU0202 dual-bit fixed-direction voltage-level translator</a> · Texas Instruments · Rev. A · 41-page PDF</figcaption>
 </figure>
 {:/nomarkdown}

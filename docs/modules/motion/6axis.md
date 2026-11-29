@@ -11,8 +11,8 @@ title: 6 Axis Configuration
 <!-- learning-diagram:37-six-axis -->
 {::nomarkdown}
 <figure id="learning-diagram-37-six-axis" style="clear: both; max-width: 960px; margin: 2rem auto; scroll-margin-top: 16vh;">
-  <a href="/images/learning-diagrams/37-six-axis.svg">
-    <img src="/images/learning-diagrams/37-six-axis.svg" alt="Six axes add A, B, and C rotation: The three rotary axes are separate from extruder axes." loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; border-radius: 0.1rem;"/>
+  <a href="https://assets.smoothieware.org/images/learning-diagrams/37-six-axis.svg">
+    <img src="https://assets.smoothieware.org/images/learning-diagrams/37-six-axis.svg" alt="Six axes add A, B, and C rotation: The three rotary axes are separate from extruder axes." loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; border-radius: 0.1rem;"/>
   </a>
   <figcaption style="margin-top: 0.6rem; font-size: 0.92rem; opacity: 0.82; text-align: center;">Six axes add A, B, and C rotation <a href="#learning-diagram-37-six-axis" aria-label="Permanent link to Six axes add A, B, and C rotation" style="margin-left: 0.35rem; text-decoration: none;">#</a></figcaption>
 </figure>

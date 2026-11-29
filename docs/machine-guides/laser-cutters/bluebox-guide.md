@@ -28,8 +28,8 @@ This is a step-by-step guide to connecting your board to the various components 
 
 This guide is a [community](/irc) effort, and this page is a Wiki. Please don't hesitate to [edit it](#_editpage) to fix mistakes and add information, any help is very welcome.
 
-<a href="/images/temporary/laser-cutter-generic.jpg">
-  <img src="/images/temporary/laser-cutter-generic.jpg" alt="Blue Box Laser Cutter" style="width: 100%; max-width: 400px;"/>
+<a href="https://assets.smoothieware.org/images/temporary/laser-cutter-generic.jpg">
+  <img src="https://assets.smoothieware.org/images/temporary/laser-cutter-generic.jpg" alt="Blue Box Laser Cutter" style="width: 100%; max-width: 400px;"/>
 </a>
 
 </div>
@@ -98,8 +98,8 @@ If your PSU is too different from the one in this guide to allow you to adapt th
 
 </div>
 <div class="col md-6">
-<a href="/images/temporary/voltage-regulator-generic.jpg">
-  <img src="/images/temporary/voltage-regulator-generic.jpg" alt="Power Supply Unit" style="width: 400px; height: 292px; float: right; margin-left: 1rem;"/>
+<a href="https://assets.smoothieware.org/images/temporary/voltage-regulator-generic.jpg">
+  <img src="https://assets.smoothieware.org/images/temporary/voltage-regulator-generic.jpg" alt="Power Supply Unit" style="width: 400px; height: 292px; float: right; margin-left: 1rem;"/>
 </a>
 </div>
 </div>
@@ -144,8 +144,8 @@ The controller board that comes with the blue box is very limited, and can only 
 
 </div>
 <div class="col md-6">
-<a href="/images/temporary/circuit-board-generic.jpg">
-  <img src="/images/temporary/circuit-board-generic.jpg" alt="Controller Board" style="min-width: 640px; display: block; margin: 2rem auto;"/>
+<a href="https://assets.smoothieware.org/images/temporary/circuit-board-generic.jpg">
+  <img src="https://assets.smoothieware.org/images/temporary/circuit-board-generic.jpg" alt="Controller Board" style="min-width: 640px; display: block; margin: 2rem auto;"/>
 </a>
 </div>
 </div>
@@ -196,8 +196,8 @@ The first thing you want to do, is find the wires for each stepper motor, and fo
 
 </div>
 <div class="col md-6">
-<a href="/images/temporary/stepper-motor-generic.jpg">
-  <img src="/images/temporary/stepper-motor-generic.jpg" alt="Stepper Motors" style="width: 300px; height: 300px; float: right; margin-left: 1rem;"/>
+<a href="https://assets.smoothieware.org/images/temporary/stepper-motor-generic.jpg">
+  <img src="https://assets.smoothieware.org/images/temporary/stepper-motor-generic.jpg" alt="Stepper Motors" style="width: 300px; height: 300px; float: right; margin-left: 1rem;"/>
 </a>
 </div>
 </div>

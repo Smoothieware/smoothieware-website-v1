@@ -10,16 +10,16 @@ permalink: /g28-cnc
 <!-- learning-diagram:13-g28-cnc-intermediate -->
 {::nomarkdown}
 <figure id="learning-diagram-13-g28-cnc-intermediate" style="clear: both; max-width: 960px; margin: 2rem auto; scroll-margin-top: 16vh;">
-  <a href="/images/learning-diagrams/13-g28-cnc-intermediate.svg">
-    <img src="/images/learning-diagrams/13-g28-cnc-intermediate.svg" alt="CNC G28 goes to the recorded origin: An axis value makes an intermediate move before the final machine position." loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; border-radius: 0.1rem;"/>
+  <a href="https://assets.smoothieware.org/images/learning-diagrams/13-g28-cnc-intermediate.svg">
+    <img src="https://assets.smoothieware.org/images/learning-diagrams/13-g28-cnc-intermediate.svg" alt="CNC G28 goes to the recorded origin: An axis value makes an intermediate move before the final machine position." loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; border-radius: 0.1rem;"/>
   </a>
   <figcaption style="margin-top: 0.6rem; font-size: 0.92rem; opacity: 0.82; text-align: center;">CNC G28 goes to the recorded origin <a href="#learning-diagram-13-g28-cnc-intermediate" aria-label="Permanent link to CNC G28 goes to the recorded origin" style="margin-left: 0.35rem; text-decoration: none;">#</a></figcaption>
 </figure>
 {:/nomarkdown}
 
 {::nomarkdown}
-<a href="/images/temporary/cnc-spindle-generic.jpg">
-  <img src="/images/temporary/cnc-spindle-generic.jpg" alt="Returning To Origin" style="width: 200px; height: 200px; float: right; margin-left: 1rem;"/>
+<a href="https://assets.smoothieware.org/images/temporary/cnc-spindle-generic.jpg">
+  <img src="https://assets.smoothieware.org/images/temporary/cnc-spindle-generic.jpg" alt="Returning To Origin" style="width: 200px; height: 200px; float: right; margin-left: 1rem;"/>
 </a>
 {:/nomarkdown}
 

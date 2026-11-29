@@ -330,7 +330,7 @@ These steps take you from an unconnected board to outputs you have checked with 
     <!-- PSU: drawing of a typical supply's signal block (smoothie-diagrams, data/external-equipment/co2-laser-power-supply-panel) -->
     <text x="890" y="222" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">CO2 laser supply</text>
     <text x="890" y="240" text-anchor="middle" font-size="11" fill="#b3b3b3">signal terminals of a typical unit</text>
-    <svg x="800" y="250" width="180" height="110.8" viewBox="84 8 52 32"><image href="/images/extensions/equipment/co2-laser-power-supply-panel.webp" width="170" height="46"/></svg>
+    <svg x="800" y="250" width="180" height="110.8" viewBox="84 8 52 32"><image href="https://assets.smoothieware.org/images/extensions/equipment/co2-laser-power-supply-panel.webp" width="170" height="46"/></svg>
     <g fill="none" stroke-width="4" stroke-linejoin="round">
       <path d="M655 362V306H745V425H928.7V314.7" stroke="#5fb3ff"/>
       <path d="M565 362V318H775V380H849.5V314.7" stroke="#c9a6ff"/>
@@ -483,7 +483,7 @@ The pin is checked fifty times a second. The board blocks the laser by itself an
   <svg viewBox="0 0 900 525" role="img" aria-labelledby="xb-lpa-psu-t" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif">
     <title id="xb-lpa-psu-t">The connector panel of a typical CO2 laser supply above the top edge of the adapter board. Four wires: board PWM to supply IN, board TTL to supply L, board WP to supply P, board G to supply G. Supply terminals H and 5V and the board's 5V screw stay empty.</title>
     <text x="25" y="20" font-size="14" font-weight="700" fill="#eaeaea">CO2 laser supply, connector panel</text><text x="345" y="20" font-size="13" fill="#b3b3b3">a typical unit, not a specific model</text>
-    <image href="/images/extensions/equipment/co2-laser-power-supply-panel.webp" x="25" y="30" width="850" height="230"/>
+    <image href="https://assets.smoothieware.org/images/extensions/equipment/co2-laser-power-supply-panel.webp" x="25" y="30" width="850" height="230"/>
     <svg x="88.85" y="380" width="626.3" height="115" viewBox="-0.95 0.1683 82 15.057"><image href="/images/extensions/laser-psu-adapter-board/laser-psu-adapter-diagram.webp" x="-0.95" y="0.1683" width="82" height="57.75"/></svg>
     <g fill="none" stroke-linejoin="round">
       <path d="M516.5 392V163.5" stroke="#c9a6ff" stroke-width="4"/>
@@ -809,17 +809,17 @@ These are circuit simulations, not measurements. The circuit was simulated with 
 </table></div>
 
 <figure class="xb-fig">
-  <img src="/images/extensions/laser-psu-adapter-board/simulation/01-loop-sense-and-overvoltage.png" alt="Three graphs. Left: the loop input voltage rises with loop resistance and stays under the 0.6 volt limit up to about 560 ohms. Middle: the loop input voltage stays between about minus 0.6 and 5.6 volts for any voltage from minus 60 to plus 60 volts on the loop wiring. Right: the power in the two loop resistors against voltage on the wiring.">
+  <img src="https://assets.smoothieware.org/images/extensions/laser-psu-adapter-board/simulation/01-loop-sense-and-overvoltage.png" alt="Three graphs. Left: the loop input voltage rises with loop resistance and stays under the 0.6 volt limit up to about 560 ohms. Middle: the loop input voltage stays between about minus 0.6 and 5.6 volts for any voltage from minus 60 to plus 60 volts on the loop wiring. Right: the power in the two loop resistors against voltage on the wiring.">
   <figcaption>Loop input: closed-loop margin, clamp against voltage on the loop wiring, and resistor stress.</figcaption>
 </figure>
 
 <figure class="xb-fig">
-  <img src="/images/extensions/laser-psu-adapter-board/simulation/02-debounce.png" alt="Two graphs. Left: the debounce capacitor voltage rises over about 60 to 170 milliseconds after a loop closes, crossing the gate's switching window. Right: the capacitor voltage falls within a fraction of a millisecond after a loop opens.">
+  <img src="https://assets.smoothieware.org/images/extensions/laser-psu-adapter-board/simulation/02-debounce.png" alt="Two graphs. Left: the debounce capacitor voltage rises over about 60 to 170 milliseconds after a loop closes, crossing the gate's switching window. Right: the capacitor voltage falls within a fraction of a millisecond after a loop opens.">
   <figcaption>Debounce: slow re-arming after a loop closes, immediate trip when it opens.</figcaption>
 </figure>
 
 <figure class="xb-fig">
-  <img src="/images/extensions/laser-psu-adapter-board/simulation/03-output-stage.png" alt="Two graphs. Left: the 20 kilohertz PWM output waveform for three cable and load cases. Right: the WP output low level against sunk current for three transistor corner cases, all below 0.8 volts.">
+  <img src="https://assets.smoothieware.org/images/extensions/laser-psu-adapter-board/simulation/03-output-stage.png" alt="Two graphs. Left: the 20 kilohertz PWM output waveform for three cable and load cases. Right: the WP output low level against sunk current for three transistor corner cases, all below 0.8 volts.">
   <figcaption>Outputs: PWM waveform into cable and load, and the WP output low level.</figcaption>
 </figure>
 {:/nomarkdown}

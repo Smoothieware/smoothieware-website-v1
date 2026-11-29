@@ -22,8 +22,8 @@ All Smoothiedrivers support at least this basic interface which is compatible wi
 
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
-  <a href="/images/recovered/smoothiedriver-gamma-no-connectors-small.jpg">
-    <img src="/images/recovered/smoothiedriver-gamma-no-connectors-small.jpg" alt="Smoothiedriver gamma board" style="min-width: 640px; width: 80%; height: auto;"/>
+  <a href="https://assets.smoothieware.org/images/recovered/smoothiedriver-gamma-no-connectors-small.jpg">
+    <img src="https://assets.smoothieware.org/images/recovered/smoothiedriver-gamma-no-connectors-small.jpg" alt="Smoothiedriver gamma board" style="min-width: 640px; width: 80%; height: auto;"/>
   </a>
 </div>
 {:/nomarkdown}
@@ -40,8 +40,8 @@ This image shows the board layout of the Smoothiedriver interface:
 
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
-  <a href="/images/recovered/smoothie-driver-port.png">
-    <img src="/images/recovered/smoothie-driver-port.png" alt="SmoothieDriver Port Layout" style="min-width: 640px; width: 80%; height: auto;"/>
+  <a href="https://assets.smoothieware.org/images/recovered/smoothie-driver-port.png">
+    <img src="https://assets.smoothieware.org/images/recovered/smoothie-driver-port.png" alt="SmoothieDriver Port Layout" style="min-width: 640px; width: 80%; height: auto;"/>
   </a>
 </div>
 {:/nomarkdown}

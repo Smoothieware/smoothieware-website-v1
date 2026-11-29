@@ -2,8 +2,8 @@
 <!-- learning-diagram:33-delta-calibration -->
 {::nomarkdown}
 <figure id="learning-diagram-33-delta-calibration" style="clear: both; max-width: 960px; margin: 2rem auto; scroll-margin-top: 16vh;">
-  <a href="/images/learning-diagrams/33-delta-calibration.svg">
-    <img src="/images/learning-diagrams/33-delta-calibration.svg" alt="Delta calibration probes seven points: Three tower points, three points between towers, and one center point." loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; border-radius: 0.1rem;"/>
+  <a href="https://assets.smoothieware.org/images/learning-diagrams/33-delta-calibration.svg">
+    <img src="https://assets.smoothieware.org/images/learning-diagrams/33-delta-calibration.svg" alt="Delta calibration probes seven points: Three tower points, three points between towers, and one center point." loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; border-radius: 0.1rem;"/>
   </a>
   <figcaption style="margin-top: 0.6rem; font-size: 0.92rem; opacity: 0.82; text-align: center;">Delta calibration probes seven points <a href="#learning-diagram-33-delta-calibration" aria-label="Permanent link to Delta calibration probes seven points" style="margin-left: 0.35rem; text-decoration: none;">#</a></figcaption>
 </figure>

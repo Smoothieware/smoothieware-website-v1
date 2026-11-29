@@ -10,8 +10,8 @@ permalink: /morgan-scara
 <!-- learning-diagram:40-morgan-scara -->
 {::nomarkdown}
 <figure id="learning-diagram-40-morgan-scara" style="clear: both; max-width: 960px; margin: 2rem auto; scroll-margin-top: 16vh;">
-  <a href="/images/learning-diagrams/40-morgan-scara.svg">
-    <img src="/images/learning-diagrams/40-morgan-scara.svg" alt="Morgan SCARA uses two rotary joints: The two arm lengths and joint angles place the tool in the XY plane." loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; border-radius: 0.1rem;"/>
+  <a href="https://assets.smoothieware.org/images/learning-diagrams/40-morgan-scara.svg">
+    <img src="https://assets.smoothieware.org/images/learning-diagrams/40-morgan-scara.svg" alt="Morgan SCARA uses two rotary joints: The two arm lengths and joint angles place the tool in the XY plane." loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; border-radius: 0.1rem;"/>
   </a>
   <figcaption style="margin-top: 0.6rem; font-size: 0.92rem; opacity: 0.82; text-align: center;">Morgan SCARA uses two rotary joints <a href="#learning-diagram-40-morgan-scara" aria-label="Permanent link to Morgan SCARA uses two rotary joints" style="margin-left: 0.35rem; text-decoration: none;">#</a></figcaption>
 </figure>

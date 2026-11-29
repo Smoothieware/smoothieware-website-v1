@@ -63,8 +63,8 @@ This table compares all Smoothieboard variants, including the different v1 model
 The successor to the v1 board in the version 2 line of Smoothieboards. This is the current flagship board with significantly more power and advanced features.
 
 {::nomarkdown}
-<a href="/images/v2-prime.png">
-  <img src="/images/v2-prime.png" alt="Smoothieboard v2 prime" style="width: 640px; height: auto; display: block; margin: 2rem auto;"/>
+<a href="https://assets.smoothieware.org/images/v2-prime.png">
+  <img src="https://assets.smoothieware.org/images/v2-prime.png" alt="Smoothieboard v2 prime" style="width: 640px; height: auto; display: block; margin: 2rem auto;"/>
 </a>
 {:/nomarkdown}
 
@@ -104,8 +104,8 @@ The successor to the v1 board in the version 2 line of Smoothieboards. This is t
 {:/nomarkdown}
 
 {::nomarkdown}
-<a href="/images/v2-mini.png">
-  <img src="/images/v2-mini.png" alt="Smoothieboard v2 mini" style="width: 640px; height: auto; display: block; margin: 2rem auto;"/>
+<a href="https://assets.smoothieware.org/images/v2-mini.png">
+  <img src="https://assets.smoothieware.org/images/v2-mini.png" alt="Smoothieboard v2 mini" style="width: 640px; height: auto; display: block; margin: 2rem auto;"/>
 </a>
 {:/nomarkdown}
 
@@ -131,8 +131,8 @@ It's essentially just enough to run a 3D printer with no heated bed, a small las
 - No connectors pre-installed (DIY soldering required)
 
 {::nomarkdown}
-<a href="/images/recovered/smoothieboard-v2-mini.png">
-  <img src="/images/recovered/smoothieboard-v2-mini.png" alt="Smoothieboard v2-mini render" style="width: 640px; height: auto; display: block; margin: 2rem auto;"/>
+<a href="https://assets.smoothieware.org/images/recovered/smoothieboard-v2-mini.png">
+  <img src="https://assets.smoothieware.org/images/recovered/smoothieboard-v2-mini.png" alt="Smoothieboard v2-mini render" style="width: 640px; height: auto; display: block; margin: 2rem auto;"/>
 </a>
 {:/nomarkdown}
 

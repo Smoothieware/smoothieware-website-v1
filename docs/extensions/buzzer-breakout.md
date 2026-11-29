@@ -23,7 +23,7 @@ redirect_from:
     </div>
   </div>
   <figure>
-    <img src="/images/extensions/buzzer-breakout/v14/buzzer-breakout-diagram.webp" alt="Top view of the Buzzer breakout.">
+    <img src="https://assets.smoothieware.org/images/extensions/buzzer-breakout/v14/buzzer-breakout-diagram.webp" alt="Top view of the Buzzer breakout.">
     <figcaption>Top view, drawn from the board&rsquo;s design files. This is a drawing, not a photograph.</figcaption>
   </figure>
 </div>
@@ -65,8 +65,8 @@ redirect_from:
   
   <tbody>
     <tr><td>Purpose</td><td>Audible signal</td></tr>
-    <tr><td>Buzzer</td><td><a href="/images/extensions/buzzer-breakout/datasheets/cmi-1295-0585t.pdf">CMI-1295-0585T</a>, internally driven, 5&nbsp;V, up to 30&nbsp;mA</td></tr>
-    <tr><td>Driver</td><td><a href="/images/extensions/buzzer-breakout/datasheets/dmn2056u.pdf">DMN2056U</a> MOSFET; high on contact 3 sounds the buzzer</td></tr>
+    <tr><td>Buzzer</td><td><a href="https://assets.smoothieware.org/datasheets/ed9749a4a7e37208/cmi-1295-0585t.pdf">CMI-1295-0585T</a>, internally driven, 5&nbsp;V, up to 30&nbsp;mA</td></tr>
+    <tr><td>Driver</td><td><a href="https://assets.smoothieware.org/datasheets/4bf71d7780cec6eb/dmn2056u.pdf">DMN2056U</a> MOSFET; high on contact 3 sounds the buzzer</td></tr>
     <tr><td>Inputs</td><td>J1 socket contact 3, or J3 signal</td></tr>
     <tr><td>Chain</td><td>J2; JP2 forwards contact 3 (bridged)</td></tr>
     <tr><td>Supply select</td><td>JP1 pads 1&ndash;2: socket 5&nbsp;V (as delivered); 2&ndash;3: header 5&nbsp;V</td></tr>
@@ -85,7 +85,7 @@ The numbers on the drawing match the list below it.
 <figure class="xb-tour">
   <div class="xb-tour-scroll" tabindex="0" role="region" aria-label="Annotated top view">
     <div class="xb-tour-stage">
-      <img src="/images/extensions/buzzer-breakout/v14/buzzer-breakout-diagram.webp" alt="Top view of the Buzzer breakout with numbered markers explained in the list below.">
+      <img src="https://assets.smoothieware.org/images/extensions/buzzer-breakout/v14/buzzer-breakout-diagram.webp" alt="Top view of the Buzzer breakout with numbered markers explained in the list below.">
       <a class="xb-mk xb-pb xb-pl" href="#tour-1" style="left:22.4%;top:17.5%" aria-label="1: Input socket (J1)">1<span class="xb-pop"><b>Input socket (J1)</b> — from the controller.</span></a>
       <a class="xb-mk xb-pb xb-pr" href="#tour-2" style="left:77.4%;top:17.5%" aria-label="2: Chain socket (J2)">2<span class="xb-pop"><b>Chain socket (J2)</b> — to the next module.</span></a>
       <a class="xb-mk" href="#tour-3" style="left:72.9%;top:83.3%" aria-label="3: Header input (J3)">3<span class="xb-pop"><b>Header input (J3)</b> — ground, 5&nbsp;V, signal.</span></a>
@@ -156,7 +156,7 @@ This example uses PB1 on Smoothieboard V2 Prime GF/J37 (the 2590 version; check 
 {::nomarkdown}
 <figure class="xb-fig">
   <div class="xb-fig-scroll" tabindex="0" role="region" aria-label="Wiring">
-  <svg viewBox="0 0 1000 472" role="img" aria-labelledby="xb-buzzer-breakout-wire"><title id="xb-buzzer-breakout-wire">Wiring: controller contact 2 to J1 contact 2; controller contact 3 to J1 contact 3; controller contact 10 to J1 contact 10.</title><image href="/images/extensions/buzzer-breakout/v14/buzzer-breakout-diagram.webp" x="384" y="14" width="231" height="230"/><circle cx="436" cy="54" r="17" fill="none" stroke="#ffcc33" stroke-width="3"/><rect x="417" y="73" width="38" height="19" rx="9" fill="#ffcc33" stroke="#ffcc33" stroke-width="1.5"/><text x="436" y="87" text-anchor="middle" font-size="13" font-weight="700" fill="#111">J1</text><text x="130" y="292" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">Prime header GF/J37</text><text x="870" y="292" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">J1 on this board</text><rect x="30" y="304" width="200" height="150" rx="8" fill="#1f2226" stroke="#e4e4e4" stroke-width="1.5"/><text x="130" y="375" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">Smoothieboard</text><text x="130" y="395" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">V2 Prime</text><rect x="770" y="304" width="200" height="150" rx="8" fill="#2f2f2f" stroke="#a1a1a1" stroke-width="1.5"/><path d="M230 349.0H770" fill="none" stroke="#e8820c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="230" cy="349" r="5" fill="#e8820c" stroke="#fff" stroke-width="1.5"/><circle cx="770" cy="349" r="5" fill="#e8820c" stroke="#fff" stroke-width="1.5"/><text x="216" y="354" text-anchor="end" font-size="14" font-weight="700" fill="#eaeaea">2</text><text x="784" y="354" text-anchor="start" font-size="14" fill="#eaeaea">2  5 V</text><rect x="400" y="338" width="200" height="22" rx="11" fill="#e8820c" stroke="#e8820c" stroke-width="1.5"/><text x="500" y="354" text-anchor="middle" font-size="13" font-weight="700" fill="#111">2 to 2: 5 V</text><path d="M230 379.0H770" fill="none" stroke="#2f7fe0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="230" cy="379" r="5" fill="#2f7fe0" stroke="#fff" stroke-width="1.5"/><circle cx="770" cy="379" r="5" fill="#2f7fe0" stroke="#fff" stroke-width="1.5"/><text x="216" y="384" text-anchor="end" font-size="14" font-weight="700" fill="#eaeaea">3</text><text x="784" y="384" text-anchor="start" font-size="14" fill="#eaeaea">3  Control</text><rect x="400" y="368" width="200" height="22" rx="11" fill="#2f7fe0" stroke="#2f7fe0" stroke-width="1.5"/><text x="500" y="384" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">3 to 3: Control</text><path d="M230 409.0H770" fill="none" stroke="#939393" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="230" cy="409" r="5" fill="#939393" stroke="#fff" stroke-width="1.5"/><circle cx="770" cy="409" r="5" fill="#939393" stroke="#fff" stroke-width="1.5"/><text x="216" y="414" text-anchor="end" font-size="14" font-weight="700" fill="#eaeaea">10</text><text x="784" y="414" text-anchor="start" font-size="14" fill="#eaeaea">10  GND</text><rect x="400" y="398" width="200" height="22" rx="11" fill="#939393" stroke="#939393" stroke-width="1.5"/><text x="500" y="414" text-anchor="middle" font-size="13" font-weight="700" fill="#111">10 to 10: GND</text></svg>
+  <svg viewBox="0 0 1000 472" role="img" aria-labelledby="xb-buzzer-breakout-wire"><title id="xb-buzzer-breakout-wire">Wiring: controller contact 2 to J1 contact 2; controller contact 3 to J1 contact 3; controller contact 10 to J1 contact 10.</title><image href="https://assets.smoothieware.org/images/extensions/buzzer-breakout/v14/buzzer-breakout-diagram.webp" x="384" y="14" width="231" height="230"/><circle cx="436" cy="54" r="17" fill="none" stroke="#ffcc33" stroke-width="3"/><rect x="417" y="73" width="38" height="19" rx="9" fill="#ffcc33" stroke="#ffcc33" stroke-width="1.5"/><text x="436" y="87" text-anchor="middle" font-size="13" font-weight="700" fill="#111">J1</text><text x="130" y="292" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">Prime header GF/J37</text><text x="870" y="292" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">J1 on this board</text><rect x="30" y="304" width="200" height="150" rx="8" fill="#1f2226" stroke="#e4e4e4" stroke-width="1.5"/><text x="130" y="375" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">Smoothieboard</text><text x="130" y="395" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">V2 Prime</text><rect x="770" y="304" width="200" height="150" rx="8" fill="#2f2f2f" stroke="#a1a1a1" stroke-width="1.5"/><path d="M230 349.0H770" fill="none" stroke="#e8820c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="230" cy="349" r="5" fill="#e8820c" stroke="#fff" stroke-width="1.5"/><circle cx="770" cy="349" r="5" fill="#e8820c" stroke="#fff" stroke-width="1.5"/><text x="216" y="354" text-anchor="end" font-size="14" font-weight="700" fill="#eaeaea">2</text><text x="784" y="354" text-anchor="start" font-size="14" fill="#eaeaea">2  5 V</text><rect x="400" y="338" width="200" height="22" rx="11" fill="#e8820c" stroke="#e8820c" stroke-width="1.5"/><text x="500" y="354" text-anchor="middle" font-size="13" font-weight="700" fill="#111">2 to 2: 5 V</text><path d="M230 379.0H770" fill="none" stroke="#2f7fe0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="230" cy="379" r="5" fill="#2f7fe0" stroke="#fff" stroke-width="1.5"/><circle cx="770" cy="379" r="5" fill="#2f7fe0" stroke="#fff" stroke-width="1.5"/><text x="216" y="384" text-anchor="end" font-size="14" font-weight="700" fill="#eaeaea">3</text><text x="784" y="384" text-anchor="start" font-size="14" fill="#eaeaea">3  Control</text><rect x="400" y="368" width="200" height="22" rx="11" fill="#2f7fe0" stroke="#2f7fe0" stroke-width="1.5"/><text x="500" y="384" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">3 to 3: Control</text><path d="M230 409.0H770" fill="none" stroke="#939393" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="230" cy="409" r="5" fill="#939393" stroke="#fff" stroke-width="1.5"/><circle cx="770" cy="409" r="5" fill="#939393" stroke="#fff" stroke-width="1.5"/><text x="216" y="414" text-anchor="end" font-size="14" font-weight="700" fill="#eaeaea">10</text><text x="784" y="414" text-anchor="start" font-size="14" fill="#eaeaea">10  GND</text><rect x="400" y="398" width="200" height="22" rx="11" fill="#939393" stroke="#939393" stroke-width="1.5"/><text x="500" y="414" text-anchor="middle" font-size="13" font-weight="700" fill="#111">10 to 10: GND</text></svg>
   </div>
   <figcaption>Wiring for this procedure. Yellow rings mark the connectors used. Make and change connections with the power off.</figcaption>
 </figure>
@@ -245,9 +245,9 @@ Still stuck? Read [how to ask for help](/help-guidelines) or see the general [tr
 <div class="xb-tablewrap"><table>
   <thead><tr><th>File</th><th>What it is</th></tr></thead>
   <tbody>
-    <tr><td><a href="/images/extensions/buzzer-breakout/v14/buzzer-breakout-schematic.pdf">Schematic (PDF)</a></td><td>The complete circuit diagram</td></tr>
-    <tr><td><a href="/images/extensions/buzzer-breakout/v14/buzzer-breakout-bom.csv">Parts list (CSV)</a></td><td>Every component with its value and footprint</td></tr>
-    <tr><td><a href="/images/extensions/buzzer-breakout/v14/buzzer-breakout-diagram.webp">Board drawing (WebP)</a></td><td>The top view used on this page</td></tr>
+    <tr><td><a href="https://assets.smoothieware.org/images/extensions/buzzer-breakout/v14/buzzer-breakout-schematic.pdf">Schematic (PDF)</a></td><td>The complete circuit diagram</td></tr>
+    <tr><td><a href="https://assets.smoothieware.org/images/extensions/buzzer-breakout/v14/buzzer-breakout-bom.csv">Parts list (CSV)</a></td><td>Every component with its value and footprint</td></tr>
+    <tr><td><a href="https://assets.smoothieware.org/images/extensions/buzzer-breakout/v14/buzzer-breakout-diagram.webp">Board drawing (WebP)</a></td><td>The top view used on this page</td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}
@@ -312,12 +312,12 @@ The first page of each important chip&rsquo;s datasheet. Click a page to open th
 
 {::nomarkdown}
 <figure class="xb-fig">
-  <a href="/images/extensions/buzzer-breakout/datasheets/cmi-1295-0585t.pdf"><img src="/images/extensions/buzzer-breakout/datasheets/cmi-1295-0585t-page1.png" alt="First page of the CMI-1295-0585T datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
-  <figcaption><a href="/images/extensions/buzzer-breakout/datasheets/cmi-1295-0585t.pdf">CMI-1295-0585T magnetic buzzer datasheet</a> — Same Sky, 4 pages.</figcaption>
+  <a href="https://assets.smoothieware.org/datasheets/ed9749a4a7e37208/cmi-1295-0585t.pdf"><img src="https://assets.smoothieware.org/images/extensions/buzzer-breakout/datasheets/cmi-1295-0585t-page1.png" alt="First page of the CMI-1295-0585T datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
+  <figcaption><a href="https://assets.smoothieware.org/datasheets/ed9749a4a7e37208/cmi-1295-0585t.pdf">CMI-1295-0585T magnetic buzzer datasheet</a> — Same Sky, 4 pages.</figcaption>
 </figure>
 <figure class="xb-fig">
-  <a href="/images/extensions/buzzer-breakout/datasheets/dmn2056u.pdf"><img src="/images/extensions/buzzer-breakout/datasheets/dmn2056u-page1.png" alt="First page of the DMN2056U datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
-  <figcaption><a href="/images/extensions/buzzer-breakout/datasheets/dmn2056u.pdf">DMN2056U N-channel MOSFET datasheet</a> — Diodes Incorporated, 8 pages.</figcaption>
+  <a href="https://assets.smoothieware.org/datasheets/4bf71d7780cec6eb/dmn2056u.pdf"><img src="https://assets.smoothieware.org/images/extensions/buzzer-breakout/datasheets/dmn2056u-page1.png" alt="First page of the DMN2056U datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
+  <figcaption><a href="https://assets.smoothieware.org/datasheets/4bf71d7780cec6eb/dmn2056u.pdf">DMN2056U N-channel MOSFET datasheet</a> — Diodes Incorporated, 8 pages.</figcaption>
 </figure>
 {:/nomarkdown}
 

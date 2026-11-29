@@ -104,14 +104,14 @@ If you are using a recent version of Smoothieware, you may find up to two "Smoot
 Here is an example of what you might see on recent firmware:
 
 {::nomarkdown}
-<a href="/images/windows-drivers/cp.jpg">
-  <img src="/images/windows-drivers/cp.jpg" alt="Control Panel" style="width: 640px; height: auto; display: block; margin: 2rem auto;"/>
+<a href="https://assets.smoothieware.org/images/windows-drivers/cp.jpg">
+  <img src="https://assets.smoothieware.org/images/windows-drivers/cp.jpg" alt="Control Panel" style="width: 640px; height: auto; display: block; margin: 2rem auto;"/>
 </a>
 {:/nomarkdown}
 
 {::nomarkdown}
-<a href="/images/windows-drivers/dm.jpg">
-  <img src="/images/windows-drivers/dm.jpg" alt="Device Manager" style="width: 640px; height: auto; display: block; margin: 2rem auto;"/>
+<a href="https://assets.smoothieware.org/images/windows-drivers/dm.jpg">
+  <img src="https://assets.smoothieware.org/images/windows-drivers/dm.jpg" alt="Device Manager" style="width: 640px; height: auto; display: block; margin: 2rem auto;"/>
 </a>
 {:/nomarkdown}
 
@@ -120,8 +120,8 @@ Here is an example of what you might see on recent firmware:
 Right-click the first one and select "Update Driver Software"
 
 {::nomarkdown}
-<a href="/images/windows-drivers/uds.jpg">
-  <img src="/images/windows-drivers/uds.jpg" alt="Update Driver Software" style="width: 640px; height: auto; display: block; margin: 2rem auto;"/>
+<a href="https://assets.smoothieware.org/images/windows-drivers/uds.jpg">
+  <img src="https://assets.smoothieware.org/images/windows-drivers/uds.jpg" alt="Update Driver Software" style="width: 640px; height: auto; display: block; margin: 2rem auto;"/>
 </a>
 {:/nomarkdown}
 
@@ -130,8 +130,8 @@ Right-click the first one and select "Update Driver Software"
 Find where you unzipped the driver to
 
 {::nomarkdown}
-<a href="/images/windows-drivers/findthedriver.jpg">
-  <img src="/images/windows-drivers/findthedriver.jpg" alt="Find the Driver" style="width: 640px; height: auto; display: block; margin: 2rem auto;"/>
+<a href="https://assets.smoothieware.org/images/windows-drivers/findthedriver.jpg">
+  <img src="https://assets.smoothieware.org/images/windows-drivers/findthedriver.jpg" alt="Find the Driver" style="width: 640px; height: auto; display: block; margin: 2rem auto;"/>
 </a>
 {:/nomarkdown}
 
@@ -146,8 +146,8 @@ The port numbering can be changed through the advanced port properties, but you 
 Also, note that "smoothie DFU" is still unrecognized. This is fine. You can ignore that.
 
 {::nomarkdown}
-<a href="/images/windows-drivers/done.jpg">
-  <img src="/images/windows-drivers/done.jpg" alt="Driver Installed" style="width: 640px; height: auto; display: block; margin: 2rem auto;"/>
+<a href="https://assets.smoothieware.org/images/windows-drivers/done.jpg">
+  <img src="https://assets.smoothieware.org/images/windows-drivers/done.jpg" alt="Driver Installed" style="width: 640px; height: auto; display: block; margin: 2rem auto;"/>
 </a>
 {:/nomarkdown}
 

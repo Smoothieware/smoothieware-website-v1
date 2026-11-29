@@ -12,7 +12,7 @@ permalink: /extensions/three-channel-a5984-stepper-driver
   <div>
     <p class="xb-eyebrow">Extension board · Motors</p>
     <h1 id="three-channel-a5984-stepper-driver">Three-channel A5984 stepper driver board</h1>
-    <p class="xb-lead">Three bipolar stepper motor drivers on one 90&nbsp;mm square board, for example for the X, Y and Z axes. Each channel is an <a href="/images/extensions/three-channel-a5984-stepper-driver/datasheets/a5984.pdf">A5984</a> driver with its own current trimmer, controlled by STEP and DIR from a single ten-way cable. Motor power of 8 to 36&nbsp;V comes in on a screw terminal.</p>
+    <p class="xb-lead">Three bipolar stepper motor drivers on one 90&nbsp;mm square board, for example for the X, Y and Z axes. Each channel is an <a href="https://assets.smoothieware.org/datasheets/44929977cf852327/a5984.pdf">A5984</a> driver with its own current trimmer, controlled by STEP and DIR from a single ten-way cable. Motor power of 8 to 36&nbsp;V comes in on a screw terminal.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
       <a class="xb-btn" href="#pinout">Pinout</a>
@@ -20,7 +20,7 @@ permalink: /extensions/three-channel-a5984-stepper-driver
     </div>
   </div>
   <figure>
-    <img src="/images/extensions/three-channel-a5984-stepper-driver/three-channel-a5984-stepper-driver-diagram.webp" alt="Top view of the Three-channel A5984 stepper driver board: two ten-pin connectors and a green power terminal on the left, three driver channels in a column with their capacitors, chips, trimmers and four-pin motor headers.">
+    <img src="https://assets.smoothieware.org/images/extensions/three-channel-a5984-stepper-driver/three-channel-a5984-stepper-driver-diagram.webp" alt="Top view of the Three-channel A5984 stepper driver board: two ten-pin connectors and a green power terminal on the left, three driver channels in a column with their capacitors, chips, trimmers and four-pin motor headers.">
     <figcaption>Top view, drawn from the board&rsquo;s design files. This is a drawing, not a photograph.</figcaption>
   </figure>
 </div>
@@ -72,7 +72,7 @@ permalink: /extensions/three-channel-a5984-stepper-driver
 <div class="xb-tablewrap"><table class="xb-spec">
   <tbody>
     <tr><td>Purpose</td><td>Drive three bipolar stepper motors from STEP and DIR signals</td></tr>
-    <tr><td>Drivers</td><td>Three <a href="/images/extensions/three-channel-a5984-stepper-driver/datasheets/a5984.pdf">A5984</a>GLP, each with two 0.1&nbsp;&Omega; sense resistors</td></tr>
+    <tr><td>Drivers</td><td>Three <a href="https://assets.smoothieware.org/datasheets/44929977cf852327/a5984.pdf">A5984</a>GLP, each with two 0.1&nbsp;&Omega; sense resistors</td></tr>
     <tr><td>Motor power</td><td>8 to 36&nbsp;V DC on a two-way screw terminal, common to the three channels</td></tr>
     <tr><td>Motor current</td><td>One trimmer per channel. Peak current = VREF / 0.8&nbsp;&Omega;, 0 to 1.65&nbsp;A nominal (calculated)</td></tr>
     <tr><td>Microstepping</td><td>Full step to 1/32, set per channel with three 0&nbsp;&Omega; positions</td></tr>
@@ -97,7 +97,7 @@ The numbers on the drawing match the list below it. The board is shown from the 
 <figure class="xb-tour">
   <div class="xb-tour-scroll" tabindex="0" role="region" aria-label="Annotated top view of the board">
     <div class="xb-tour-stage">
-      <img src="/images/extensions/three-channel-a5984-stepper-driver/three-channel-a5984-stepper-driver-diagram.webp" alt="Top view of the Three-channel A5984 stepper driver board with thirteen numbered markers that are explained in the list below.">
+      <img src="https://assets.smoothieware.org/images/extensions/three-channel-a5984-stepper-driver/three-channel-a5984-stepper-driver-diagram.webp" alt="Top view of the Three-channel A5984 stepper driver board with thirteen numbered markers that are explained in the list below.">
       <a class="xb-mk xb-pb xb-pl" href="#tour-1" style="left:20.6%;top:30.9%" aria-label="1: input connector (input y)">1<span class="xb-pop"><b>Input connector (INPUT Y)</b> — a 2×5, 1.27 mm Gadgeteer Y connector that brings STEP and DIR for all three motors, the shared enable line, 3.3 V and ground from the controller.</span></a>
       <a class="xb-mk xb-pl" href="#tour-2" style="left:21.1%;top:65.7%" aria-label="2: chain connector (chain y)">2<span class="xb-pop"><b>Chain connector (CHAIN Y)</b> — a second connector wired contact for contact to the input. It passes all seven control signals on.</span></a>
       <a class="xb-mk xb-pb xb-pl" href="#tour-3" style="left:8.6%;top:49.7%" aria-label="3: motor power terminal">3<span class="xb-pop"><b>Motor power terminal</b> — a two-way screw terminal for 8 to 36 V DC. Plus is the upper screw, minus the lower one. There is no reverse-polarity protection.</span></a>
@@ -120,7 +120,7 @@ The numbers on the drawing match the list below it. The board is shown from the 
     <li id="tour-4"><span class="xb-n">4</span><div><b>Motor X header</b> — four pins for one bipolar motor: coil 1 on 1B and 1A, coil 2 on 2A and 2B.</div></li>
     <li id="tour-5"><span class="xb-n">5</span><div><b>Motor Y header</b> — the same four pins for the second motor.</div></li>
     <li id="tour-6"><span class="xb-n">6</span><div><b>Motor Z header</b> — the same four pins for the third motor.</div></li>
-    <li id="tour-7"><span class="xb-n">7</span><div><b>Driver chips</b> — three Allegro <a href="/images/extensions/three-channel-a5984-stepper-driver/datasheets/a5984.pdf">A5984</a> stepper drivers, one per motor, X at the top. Each has an exposed pad soldered to the board on its underside.</div></li>
+    <li id="tour-7"><span class="xb-n">7</span><div><b>Driver chips</b> — three Allegro <a href="https://assets.smoothieware.org/datasheets/44929977cf852327/a5984.pdf">A5984</a> stepper drivers, one per motor, X at the top. Each has an exposed pad soldered to the board on its underside.</div></li>
     <li id="tour-8"><span class="xb-n">8</span><div><b>Current trimmers</b> — one trimmer below each driver sets that motor’s current. The single pad on the side facing its driver chip is the wiper, where you measure VREF.</div></li>
     <li id="tour-9"><span class="xb-n">9</span><div><b>Microstep positions</b> — three 0603 positions above each driver, from left to right MS3, MS2 and MS1. A fitted link makes that input high.</div></li>
     <li id="tour-10"><span class="xb-n">10</span><div><b>Sense resistors</b> — two 0.1 Ω resistors per driver that measure the coil current.</div></li>
@@ -257,7 +257,7 @@ Each driver limits its peak coil current to VREF&nbsp;/&nbsp;(8&nbsp;×&nbsp;0.1
 </table></div>
 {:/nomarkdown}
 
-Motor ratings are usually given as current per phase. Start at about 70&nbsp;% of that figure, never above it, and check how warm the motor and the board get. The <a href="/images/extensions/three-channel-a5984-stepper-driver/datasheets/a5984.pdf">A5984</a> accuracy is ±5&nbsp;% at the larger microstep levels.
+Motor ratings are usually given as current per phase. Start at about 70&nbsp;% of that figure, never above it, and check how warm the motor and the board get. The <a href="https://assets.smoothieware.org/datasheets/44929977cf852327/a5984.pdf">A5984</a> accuracy is ±5&nbsp;% at the larger microstep levels.
 
 ## Configuration {#configuration}
 
@@ -372,7 +372,7 @@ A higher supply voltage helps a motor keep torque at speed, and does not raise t
 </figure>
 {:/nomarkdown}
 
-Each rising edge on STEP advances the <a href="/images/extensions/three-channel-a5984-stepper-driver/datasheets/a5984.pdf">A5984</a> by one microstep; its internal translator works out the two coil currents, so the controller only sends pulses and a direction level.
+Each rising edge on STEP advances the <a href="https://assets.smoothieware.org/datasheets/44929977cf852327/a5984.pdf">A5984</a> by one microstep; its internal translator works out the two coil currents, so the controller only sends pulses and a direction level.
 
 The driver switches each coil on until the voltage on its sense resistor reaches the level set by VREF, then lets the current decay for a short off time and repeats. This is current chopping. On this board a 0&nbsp;&Omega; link ties each ROSC pin to ground, which selects the chip&rsquo;s adaptive decay mode with a 16&nbsp;µs off time.
 
@@ -446,9 +446,9 @@ Still stuck? Read [how to ask for help](/help-guidelines) or see the general [tr
 <div class="xb-tablewrap"><table>
   <thead><tr><th>File</th><th>What it is</th></tr></thead>
   <tbody>
-    <tr><td><a href="/images/extensions/three-channel-a5984-stepper-driver/three-channel-a5984-stepper-driver-schematic.pdf">Schematic (PDF)</a></td><td>The circuit diagram</td></tr>
-    <tr><td><a href="/images/extensions/three-channel-a5984-stepper-driver/three-channel-a5984-stepper-driver-bom.csv">Parts list (CSV)</a></td><td>Every component with its value, footprint and part number where one is chosen</td></tr>
-    <tr><td><a href="/images/extensions/three-channel-a5984-stepper-driver/three-channel-a5984-stepper-driver-diagram.webp">Board drawing (WebP)</a></td><td>The top view used on this page</td></tr>
+    <tr><td><a href="https://assets.smoothieware.org/images/extensions/three-channel-a5984-stepper-driver/three-channel-a5984-stepper-driver-schematic.pdf">Schematic (PDF)</a></td><td>The circuit diagram</td></tr>
+    <tr><td><a href="https://assets.smoothieware.org/images/extensions/three-channel-a5984-stepper-driver/three-channel-a5984-stepper-driver-bom.csv">Parts list (CSV)</a></td><td>Every component with its value, footprint and part number where one is chosen</td></tr>
+    <tr><td><a href="https://assets.smoothieware.org/images/extensions/three-channel-a5984-stepper-driver/three-channel-a5984-stepper-driver-diagram.webp">Board drawing (WebP)</a></td><td>The top view used on this page</td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}
@@ -593,8 +593,8 @@ The first page of the driver chip&rsquo;s datasheet. Click the page to open the 
 
 {::nomarkdown}
 <figure class="xb-fig">
-  <a href="/images/extensions/three-channel-a5984-stepper-driver/datasheets/a5984.pdf"><img src="/images/extensions/three-channel-a5984-stepper-driver/datasheets/a5984-page1.png" alt="First page of the A5984 datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
-  <figcaption><a href="/images/extensions/three-channel-a5984-stepper-driver/datasheets/a5984.pdf">A5984 DMOS microstepping driver with translator and overcurrent protection</a> — Allegro MicroSystems, 28 pages.</figcaption>
+  <a href="https://assets.smoothieware.org/datasheets/44929977cf852327/a5984.pdf"><img src="https://assets.smoothieware.org/images/extensions/three-channel-a5984-stepper-driver/datasheets/a5984-page1.png" alt="First page of the A5984 datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
+  <figcaption><a href="https://assets.smoothieware.org/datasheets/44929977cf852327/a5984.pdf">A5984 DMOS microstepping driver with translator and overcurrent protection</a> — Allegro MicroSystems, 28 pages.</figcaption>
 </figure>
 {:/nomarkdown}
 

@@ -10,8 +10,8 @@ permalink: /hbot
 <!-- learning-diagram:36-hbot-racking -->
 {::nomarkdown}
 <figure id="learning-diagram-36-hbot-racking" style="clear: both; max-width: 960px; margin: 2rem auto; scroll-margin-top: 16vh;">
-  <a href="/images/learning-diagrams/36-hbot-racking.svg">
-    <img src="/images/learning-diagrams/36-hbot-racking.svg" alt="H-Bot uses both motors for X and Y: Unequal belt forces twist the gantry and cause racking." loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; border-radius: 0.1rem;"/>
+  <a href="https://assets.smoothieware.org/images/learning-diagrams/36-hbot-racking.svg">
+    <img src="https://assets.smoothieware.org/images/learning-diagrams/36-hbot-racking.svg" alt="H-Bot uses both motors for X and Y: Unequal belt forces twist the gantry and cause racking." loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; border-radius: 0.1rem;"/>
   </a>
   <figcaption style="margin-top: 0.6rem; font-size: 0.92rem; opacity: 0.82; text-align: center;">H-Bot uses both motors for X and Y <a href="#learning-diagram-36-hbot-racking" aria-label="Permanent link to H-Bot uses both motors for X and Y" style="margin-left: 0.35rem; text-decoration: none;">#</a></figcaption>
 </figure>

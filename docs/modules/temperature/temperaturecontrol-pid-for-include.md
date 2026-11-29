@@ -2,8 +2,8 @@
 <!-- learning-diagram:43-pid-control -->
 {::nomarkdown}
 <figure id="learning-diagram-43-pid-control" style="clear: both; max-width: 960px; margin: 2rem auto; scroll-margin-top: 16vh;">
-  <a href="/images/learning-diagrams/43-pid-control.svg">
-    <img src="/images/learning-diagrams/43-pid-control.svg" alt="PID corrects temperature error three ways: P uses present error, I uses accumulated error, and D uses its rate of change." loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; border-radius: 0.1rem;"/>
+  <a href="https://assets.smoothieware.org/images/learning-diagrams/43-pid-control.svg">
+    <img src="https://assets.smoothieware.org/images/learning-diagrams/43-pid-control.svg" alt="PID corrects temperature error three ways: P uses present error, I uses accumulated error, and D uses its rate of change." loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; border-radius: 0.1rem;"/>
   </a>
   <figcaption style="margin-top: 0.6rem; font-size: 0.92rem; opacity: 0.82; text-align: center;">PID corrects temperature error three ways <a href="#learning-diagram-43-pid-control" aria-label="Permanent link to PID corrects temperature error three ways" style="margin-left: 0.35rem; text-decoration: none;">#</a></figcaption>
 </figure>
@@ -11,8 +11,8 @@
 ## Temperature Control PID
 
 {::nomarkdown}
-<a href="/images/temporary/joystick-generic.jpg">
-  <img src="/images/temporary/joystick-generic.jpg" alt="TemperatureControl" style="width: 430px; float: right; margin-left: 1rem;"/>
+<a href="https://assets.smoothieware.org/images/temporary/joystick-generic.jpg">
+  <img src="https://assets.smoothieware.org/images/temporary/joystick-generic.jpg" alt="TemperatureControl" style="width: 430px; float: right; margin-left: 1rem;"/>
 </a>
 {:/nomarkdown}
 

@@ -2,8 +2,8 @@
 <!-- learning-diagram:32-delta-grid -->
 {::nomarkdown}
 <figure id="learning-diagram-32-delta-grid" style="clear: both; max-width: 960px; margin: 2rem auto; scroll-margin-top: 16vh;">
-  <a href="/images/learning-diagrams/32-delta-grid.svg">
-    <img src="/images/learning-diagrams/32-delta-grid.svg" alt="Delta grid probes the reachable circular bed: Points outside the configured radius are skipped." loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; border-radius: 0.1rem;"/>
+  <a href="https://assets.smoothieware.org/images/learning-diagrams/32-delta-grid.svg">
+    <img src="https://assets.smoothieware.org/images/learning-diagrams/32-delta-grid.svg" alt="Delta grid probes the reachable circular bed: Points outside the configured radius are skipped." loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; border-radius: 0.1rem;"/>
   </a>
   <figcaption style="margin-top: 0.6rem; font-size: 0.92rem; opacity: 0.82; text-align: center;">Delta grid probes the reachable circular bed <a href="#learning-diagram-32-delta-grid" aria-label="Permanent link to Delta grid probes the reachable circular bed" style="margin-left: 0.35rem; text-decoration: none;">#</a></figcaption>
 </figure>

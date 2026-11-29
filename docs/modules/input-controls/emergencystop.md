@@ -43,8 +43,8 @@ Instead, you should rely on an external circuit that cuts the power for the step
 
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
-  <a href="/images/temporary/emergency-stop-generic.jpg">
-    <img src="/images/temporary/emergency-stop-generic.jpg" alt="Emergency Stop Wiring 1" style="min-width: 640px; height: auto;"/>
+  <a href="https://assets.smoothieware.org/images/temporary/emergency-stop-generic.jpg">
+    <img src="https://assets.smoothieware.org/images/temporary/emergency-stop-generic.jpg" alt="Emergency Stop Wiring 1" style="min-width: 640px; height: auto;"/>
   </a>
 </div>
 {:/nomarkdown}
@@ -55,8 +55,8 @@ So it's a better idea to use a contactor/relay that switches the VBB and the Eme
 
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
-  <a href="/images/temporary/emergency-stop-generic.jpg">
-    <img src="/images/temporary/emergency-stop-generic.jpg" alt="Emergency Stop Wiring 2" style="min-width: 640px; height: auto;"/>
+  <a href="https://assets.smoothieware.org/images/temporary/emergency-stop-generic.jpg">
+    <img src="https://assets.smoothieware.org/images/temporary/emergency-stop-generic.jpg" alt="Emergency Stop Wiring 2" style="min-width: 640px; height: auto;"/>
   </a>
 </div>
 {:/nomarkdown}
@@ -97,8 +97,8 @@ We assume all stepper drivers are external ones.
 
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
-  <a href="/images/temporary/emergency-stop-generic.jpg">
-    <img src="/images/temporary/emergency-stop-generic.jpg" alt="Emergency Stop Wiring 4" style="min-width: 640px; height: auto;"/>
+  <a href="https://assets.smoothieware.org/images/temporary/emergency-stop-generic.jpg">
+    <img src="https://assets.smoothieware.org/images/temporary/emergency-stop-generic.jpg" alt="Emergency Stop Wiring 4" style="min-width: 640px; height: auto;"/>
   </a>
 </div>
 {:/nomarkdown}

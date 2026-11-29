@@ -2,15 +2,15 @@
 <!-- learning-diagram:49-laser-control -->
 {::nomarkdown}
 <figure id="learning-diagram-49-laser-control" style="clear: both; max-width: 960px; margin: 2rem auto; scroll-margin-top: 16vh;">
-  <a href="/images/learning-diagrams/49-laser-control.svg">
-    <img src="/images/learning-diagrams/49-laser-control.svg" alt="Laser power follows the active G1 move: Smoothie coordinates the PWM power signal with the tool path." loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; border-radius: 0.1rem;"/>
+  <a href="https://assets.smoothieware.org/images/learning-diagrams/49-laser-control.svg">
+    <img src="https://assets.smoothieware.org/images/learning-diagrams/49-laser-control.svg" alt="Laser power follows the active G1 move: Smoothie coordinates the PWM power signal with the tool path." loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; border-radius: 0.1rem;"/>
   </a>
   <figcaption style="margin-top: 0.6rem; font-size: 0.92rem; opacity: 0.82; text-align: center;">Laser power follows the active G1 move <a href="#learning-diagram-49-laser-control" aria-label="Permanent link to Laser power follows the active G1 move" style="margin-left: 0.35rem; text-decoration: none;">#</a></figcaption>
 </figure>
 {:/nomarkdown}
 {::nomarkdown}
-<a href="/images/temporary/laser-cutter-generic.jpg">
-  <img src="/images/temporary/laser-cutter-generic.jpg" alt="High Voltage Warning" style="width: 300px; height: 427px; float: right; margin-left: 1rem;"/>
+<a href="https://assets.smoothieware.org/images/temporary/laser-cutter-generic.jpg">
+  <img src="https://assets.smoothieware.org/images/temporary/laser-cutter-generic.jpg" alt="High Voltage Warning" style="width: 300px; height: 427px; float: right; margin-left: 1rem;"/>
 </a>
 {:/nomarkdown}
 
@@ -179,8 +179,8 @@ Here you could in theory replace the jumper by a potentiometer, allowing you to 
 The wiring looks like this:
 
 {::nomarkdown}
-<a href="/images/temporary/voltage-regulator-generic.jpg">
-  <img src="/images/temporary/voltage-regulator-generic.jpg" alt="Laser Power Supply Wiring" style="width: 100%; max-width: 800px; display: block; margin: 2rem auto;"/>
+<a href="https://assets.smoothieware.org/images/temporary/voltage-regulator-generic.jpg">
+  <img src="https://assets.smoothieware.org/images/temporary/voltage-regulator-generic.jpg" alt="Laser Power Supply Wiring" style="width: 100%; max-width: 800px; display: block; margin: 2rem auto;"/>
 </a>
 {:/nomarkdown}
 

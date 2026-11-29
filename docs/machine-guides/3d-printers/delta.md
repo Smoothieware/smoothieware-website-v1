@@ -269,8 +269,8 @@ And it needs to know this, so that when you tell it to go to Z 0 (the bed), it k
 
 {::nomarkdown}
 <div style="text-align: center; margin: 20px 0;">
-  <a href="/images/temporary/delta-printer-generic.jpg">
-    <img src="/images/temporary/delta-printer-generic.jpg" alt="Delta machine coordinates" style="max-width: 500px; height: auto;"/>
+  <a href="https://assets.smoothieware.org/images/temporary/delta-printer-generic.jpg">
+    <img src="https://assets.smoothieware.org/images/temporary/delta-printer-generic.jpg" alt="Delta machine coordinates" style="max-width: 500px; height: auto;"/>
   </a>
   <p><em>Understanding delta printer coordinates - it's basically a cylinder and you position things around its center</em></p>
 </div>

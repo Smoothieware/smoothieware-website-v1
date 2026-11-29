@@ -16,8 +16,8 @@ permalink: /g28-reprap
 <!-- learning-diagram:14-g28-reprap-homing -->
 {::nomarkdown}
 <figure id="learning-diagram-14-g28-reprap-homing" style="clear: both; max-width: 960px; margin: 2rem auto; scroll-margin-top: 16vh;">
-  <a href="/images/learning-diagrams/14-g28-reprap-homing.svg">
-    <img src="/images/learning-diagrams/14-g28-reprap-homing.svg" alt="Reprap G28 seeks the endstops: Each axis stops at its endstop and uses that point as its origin." loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; border-radius: 0.1rem;"/>
+  <a href="https://assets.smoothieware.org/images/learning-diagrams/14-g28-reprap-homing.svg">
+    <img src="https://assets.smoothieware.org/images/learning-diagrams/14-g28-reprap-homing.svg" alt="Reprap G28 seeks the endstops: Each axis stops at its endstop and uses that point as its origin." loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; border-radius: 0.1rem;"/>
   </a>
   <figcaption style="margin-top: 0.6rem; font-size: 0.92rem; opacity: 0.82; text-align: center;">Reprap G28 seeks the endstops <a href="#learning-diagram-14-g28-reprap-homing" aria-label="Permanent link to Reprap G28 seeks the endstops" style="margin-left: 0.35rem; text-decoration: none;">#</a></figcaption>
 </figure>

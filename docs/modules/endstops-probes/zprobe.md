@@ -10,8 +10,8 @@ permalink: /zprobe
 <!-- learning-diagram:26-zprobe-role-choice -->
 {::nomarkdown}
 <figure id="learning-diagram-26-zprobe-role-choice" style="clear: both; max-width: 960px; margin: 2rem auto; scroll-margin-top: 16vh;">
-  <a href="/images/learning-diagrams/26-zprobe-role-choice.svg">
-    <img src="/images/learning-diagrams/26-zprobe-role-choice.svg" alt="Configure the sensor as a probe or an endstop: Use G30 with a probe. Use G28 with an endstop." loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; border-radius: 0.1rem;"/>
+  <a href="https://assets.smoothieware.org/images/learning-diagrams/26-zprobe-role-choice.svg">
+    <img src="https://assets.smoothieware.org/images/learning-diagrams/26-zprobe-role-choice.svg" alt="Configure the sensor as a probe or an endstop: Use G30 with a probe. Use G28 with an endstop." loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; border-radius: 0.1rem;"/>
   </a>
   <figcaption style="margin-top: 0.6rem; font-size: 0.92rem; opacity: 0.82; text-align: center;">Configure the sensor as a probe or an endstop <a href="#learning-diagram-26-zprobe-role-choice" aria-label="Permanent link to Configure the sensor as a probe or an endstop" style="margin-left: 0.35rem; text-decoration: none;">#</a></figcaption>
 </figure>

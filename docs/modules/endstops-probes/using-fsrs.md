@@ -10,8 +10,8 @@ permalink: /using-fsrs
 <!-- learning-diagram:29-fsr-stack -->
 {::nomarkdown}
 <figure id="learning-diagram-29-fsr-stack" style="clear: both; max-width: 960px; margin: 2rem auto; scroll-margin-top: 16vh;">
-  <a href="/images/learning-diagrams/29-fsr-stack.svg">
-    <img src="/images/learning-diagrams/29-fsr-stack.svg" alt="An FSR controller turns bed force into a switch input: Smoothieware receives the controller output as a probe signal." loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; border-radius: 0.1rem;"/>
+  <a href="https://assets.smoothieware.org/images/learning-diagrams/29-fsr-stack.svg">
+    <img src="https://assets.smoothieware.org/images/learning-diagrams/29-fsr-stack.svg" alt="An FSR controller turns bed force into a switch input: Smoothieware receives the controller output as a probe signal." loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; border-radius: 0.1rem;"/>
   </a>
   <figcaption style="margin-top: 0.6rem; font-size: 0.92rem; opacity: 0.82; text-align: center;">An FSR controller turns bed force into a switch input <a href="#learning-diagram-29-fsr-stack" aria-label="Permanent link to An FSR controller turns bed force into a switch input" style="margin-left: 0.35rem; text-decoration: none;">#</a></figcaption>
 </figure>

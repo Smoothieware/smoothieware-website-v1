@@ -2,8 +2,8 @@
 <!-- learning-diagram:48-extruder-options -->
 {::nomarkdown}
 <figure id="learning-diagram-48-extruder-options" style="clear: both; max-width: 960px; margin: 2rem auto; scroll-margin-top: 16vh;">
-  <a href="/images/learning-diagrams/48-extruder-options.svg">
-    <img src="/images/learning-diagrams/48-extruder-options.svg" alt="Extruder settings control one material path: Steps per millimeter, speed, temperature, and retraction affect different parts of the feed." loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; border-radius: 0.1rem;"/>
+  <a href="https://assets.smoothieware.org/images/learning-diagrams/48-extruder-options.svg">
+    <img src="https://assets.smoothieware.org/images/learning-diagrams/48-extruder-options.svg" alt="Extruder settings control one material path: Steps per millimeter, speed, temperature, and retraction affect different parts of the feed." loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; border-radius: 0.1rem;"/>
   </a>
   <figcaption style="margin-top: 0.6rem; font-size: 0.92rem; opacity: 0.82; text-align: center;">Extruder settings control one material path <a href="#learning-diagram-48-extruder-options" aria-label="Permanent link to Extruder settings control one material path" style="margin-left: 0.35rem; text-decoration: none;">#</a></figcaption>
 </figure>

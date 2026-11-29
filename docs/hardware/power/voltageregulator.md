@@ -37,15 +37,15 @@ This can be purchased from electronics suppliers like Digikey, Mouser, or simila
 This is how it looks when soldered on:
 
 {::nomarkdown}
-<a href="/images/temporary/voltage-regulator-generic.jpg">
-  <img src="/images/temporary/voltage-regulator-generic.jpg" alt="Voltage regulator location" style="min-width: 400px; width: 50%; display: block; margin: 1rem auto;"/>
+<a href="https://assets.smoothieware.org/images/temporary/voltage-regulator-generic.jpg">
+  <img src="https://assets.smoothieware.org/images/temporary/voltage-regulator-generic.jpg" alt="Voltage regulator location" style="min-width: 400px; width: 50%; display: block; margin: 1rem auto;"/>
 </a>
 <p style="text-align: center; font-style: italic;">Red circle marks where it is located</p>
 {:/nomarkdown}
 
 {::nomarkdown}
-<a href="/images/temporary/voltage-regulator-generic.jpg">
-  <img src="/images/temporary/voltage-regulator-generic.jpg" alt="Voltage regulator closeup" style="min-width: 400px; width: 50%; display: block; margin: 1rem auto;"/>
+<a href="https://assets.smoothieware.org/images/temporary/voltage-regulator-generic.jpg">
+  <img src="https://assets.smoothieware.org/images/temporary/voltage-regulator-generic.jpg" alt="Voltage regulator closeup" style="min-width: 400px; width: 50%; display: block; margin: 1rem auto;"/>
 </a>
 <p style="text-align: center; font-style: italic;">Note the orientation</p>
 {:/nomarkdown}

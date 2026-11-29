@@ -6,16 +6,16 @@
 <!-- learning-diagram:50-spindle-module -->
 {::nomarkdown}
 <figure id="learning-diagram-50-spindle-module" style="clear: both; max-width: 960px; margin: 2rem auto; scroll-margin-top: 16vh;">
-  <a href="/images/learning-diagrams/50-spindle-module.svg">
-    <img src="/images/learning-diagrams/50-spindle-module.svg" alt="The spindle command becomes a configured output: Smoothie can drive a VFD, PWM output, or digital control signal." loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; border-radius: 0.1rem;"/>
+  <a href="https://assets.smoothieware.org/images/learning-diagrams/50-spindle-module.svg">
+    <img src="https://assets.smoothieware.org/images/learning-diagrams/50-spindle-module.svg" alt="The spindle command becomes a configured output: Smoothie can drive a VFD, PWM output, or digital control signal." loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; border-radius: 0.1rem;"/>
   </a>
   <figcaption style="margin-top: 0.6rem; font-size: 0.92rem; opacity: 0.82; text-align: center;">The spindle command becomes a configured output <a href="#learning-diagram-50-spindle-module" aria-label="Permanent link to The spindle command becomes a configured output" style="margin-left: 0.35rem; text-decoration: none;">#</a></figcaption>
 </figure>
 {:/nomarkdown}
 
 {::nomarkdown}
-<a href="/images/temporary/cnc-spindle-generic.jpg">
-  <img src="/images/temporary/cnc-spindle-generic.jpg" alt="A spindle motor" style="width: 350px; height: auto; float: right; margin-left: 1rem;"/>
+<a href="https://assets.smoothieware.org/images/temporary/cnc-spindle-generic.jpg">
+  <img src="https://assets.smoothieware.org/images/temporary/cnc-spindle-generic.jpg" alt="A spindle motor" style="width: 350px; height: auto; float: right; margin-left: 1rem;"/>
 </a>
 {:/nomarkdown}
 

@@ -12,7 +12,7 @@ permalink: /extensions/serial-to-wifi-board
   <div>
     <p class="xb-eyebrow">Extension board · Wireless</p>
     <h1 id="serial-to-wifi-board">Serial to Wi-Fi board</h1>
-    <p class="xb-lead">An <a href="/images/extensions/serial-to-wifi-board/datasheets/esp32c3mini.pdf">ESP32-C3</a> Wi-Fi module wired to a controller serial port, with its own regulator, programming header, reset button, status light and chain socket.</p>
+    <p class="xb-lead">An <a href="https://assets.smoothieware.org/datasheets/b53790a43866afb4/esp32c3mini.pdf">ESP32-C3</a> Wi-Fi module wired to a controller serial port, with its own regulator, programming header, reset button, status light and chain socket.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
       <a class="xb-btn" href="#pinout">Pinout</a>
@@ -20,13 +20,13 @@ permalink: /extensions/serial-to-wifi-board
     </div>
   </div>
   <figure>
-    <img src="/images/extensions/serial-to-wifi-board/v16/serial-to-wifi-board-diagram.webp" alt="Top view of the Serial to Wi-Fi board.">
+    <img src="https://assets.smoothieware.org/images/extensions/serial-to-wifi-board/v16/serial-to-wifi-board-diagram.webp" alt="Top view of the Serial to Wi-Fi board.">
     <figcaption>Top view, drawn from the board&rsquo;s design files. This is a drawing, not a photograph.</figcaption>
   </figure>
 </div>
 
 <div class="xb-stats">
-  <div class="xb-stat"><b><a href="/images/extensions/serial-to-wifi-board/datasheets/esp32c3mini.pdf">ESP32-C3</a></b><span>Wi-Fi module</span></div>
+  <div class="xb-stat"><b><a href="https://assets.smoothieware.org/datasheets/b53790a43866afb4/esp32c3mini.pdf">ESP32-C3</a></b><span>Wi-Fi module</span></div>
   <div class="xb-stat"><b>3.3 V</b><span>logic</span></div>
   <div class="xb-stat"><b>5 V max</b><span>supply</span></div>
   <div class="xb-stat"><b>1 light</b><span>status</span></div>
@@ -62,11 +62,11 @@ permalink: /extensions/serial-to-wifi-board
   
   <tbody>
     <tr><td>Purpose</td><td>Serial to Wi-Fi bridge</td></tr>
-    <tr><td>Module</td><td><a href="/images/extensions/serial-to-wifi-board/datasheets/esp32c3mini.pdf">ESP32-C3-MINI-1-N4X</a></td></tr>
+    <tr><td>Module</td><td><a href="https://assets.smoothieware.org/datasheets/b53790a43866afb4/esp32c3mini.pdf">ESP32-C3-MINI-1-N4X</a></td></tr>
     <tr><td>Bridge UART</td><td>J1 contact 4 to GPIO6 (receive), GPIO5 to contact 5 (transmit)</td></tr>
     <tr><td>Reset input</td><td>J1 contact 3: high holds the module off</td></tr>
     <tr><td>Status output</td><td>J1 contact 6, from GPIO4, set by the firmware</td></tr>
-    <tr><td>Supply</td><td>Host 5&nbsp;V through JP4, or 5&nbsp;V on the programming header; <a href="/images/extensions/serial-to-wifi-board/datasheets/tlv62569.pdf">TLV62569</a> regulator</td></tr>
+    <tr><td>Supply</td><td>Host 5&nbsp;V through JP4, or 5&nbsp;V on the programming header; <a href="https://assets.smoothieware.org/datasheets/1ba6f55dfe678d06/tlv62569.pdf">TLV62569</a> regulator</td></tr>
     <tr><td>Programming</td><td>J3: ground, boot, 5&nbsp;V, receive, transmit, enable</td></tr>
     <tr><td>Size</td><td>34 &times; 38&nbsp;mm, two M3 holes</td></tr>
   </tbody>
@@ -83,7 +83,7 @@ The numbers on the drawing match the list below it.
 <figure class="xb-tour">
   <div class="xb-tour-scroll" tabindex="0" role="region" aria-label="Annotated top view">
     <div class="xb-tour-stage">
-      <img src="/images/extensions/serial-to-wifi-board/v16/serial-to-wifi-board-diagram.webp" alt="Top view of the Serial to Wi-Fi board with numbered markers explained in the list below.">
+      <img src="https://assets.smoothieware.org/images/extensions/serial-to-wifi-board/v16/serial-to-wifi-board-diagram.webp" alt="Top view of the Serial to Wi-Fi board with numbered markers explained in the list below.">
       <a class="xb-mk xb-pb" href="#tour-1" style="left:49.9%;top:24.6%" aria-label="1: Wi-Fi module (U1)">1<span class="xb-pop"><b>Wi-Fi module (U1)</b> — keep the antenna area clear.</span></a>
       <a class="xb-mk" href="#tour-2" style="left:29.4%;top:79.3%" aria-label="2: Host socket (J1)">2<span class="xb-pop"><b>Host socket (J1)</b> — supply, serial, reset and status.</span></a>
       <a class="xb-mk" href="#tour-3" style="left:70.5%;top:79.3%" aria-label="3: Chain socket (J2)">3<span class="xb-pop"><b>Chain socket (J2)</b> — rails and contacts 7 to 9.</span></a>
@@ -163,7 +163,7 @@ The numbers on the drawing match the list below it.
 <div class="xb-cards">
   <div class="xb-card"><b>This board</b><span>Plus four leads to the controller.</span></div>
   <div class="xb-card"><b>A 3.3 V serial adapter</b><span>For loading firmware.</span></div>
-  <div class="xb-card"><b>Bridge firmware</b><span><a href="/images/extensions/serial-to-wifi-board/datasheets/esp32c3mini.pdf">ESP32-C3</a>, using GPIO6 and GPIO5, and a network client.</span></div>
+  <div class="xb-card"><b>Bridge firmware</b><span><a href="https://assets.smoothieware.org/datasheets/b53790a43866afb4/esp32c3mini.pdf">ESP32-C3</a>, using GPIO6 and GPIO5, and a network client.</span></div>
 </div>
 {:/nomarkdown}
 
@@ -174,7 +174,7 @@ Load the module first, then wire it to Smoothieboard V2 Prime GB/J33.
 {::nomarkdown}
 <figure class="xb-fig">
   <div class="xb-fig-scroll" tabindex="0" role="region" aria-label="Wiring">
-  <svg viewBox="0 0 1000 472" role="img" aria-labelledby="xb-serial-to-wifi-board-wire"><title id="xb-serial-to-wifi-board-wire">Wiring: controller contact 4 to J1 contact 4; controller contact 5 to J1 contact 5; controller contact 2 to J1 contact 2; controller contact 10 to J1 contact 10.</title><image href="/images/extensions/serial-to-wifi-board/v16/serial-to-wifi-board-diagram.webp" x="420" y="14" width="161" height="230"/><circle cx="467" cy="196" r="17" fill="none" stroke="#ffcc33" stroke-width="3"/><rect x="448" y="215" width="38" height="19" rx="9" fill="#ffcc33" stroke="#ffcc33" stroke-width="1.5"/><text x="467" y="229" text-anchor="middle" font-size="13" font-weight="700" fill="#111">J1</text><text x="130" y="292" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">Prime header GB/J33</text><text x="870" y="292" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">J1 on this board</text><rect x="30" y="304" width="200" height="150" rx="8" fill="#1f2226" stroke="#e4e4e4" stroke-width="1.5"/><text x="130" y="375" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">Smoothieboard</text><text x="130" y="395" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">V2 Prime</text><rect x="770" y="304" width="200" height="150" rx="8" fill="#2f2f2f" stroke="#a1a1a1" stroke-width="1.5"/><path d="M230 334.0H770" fill="none" stroke="#2f7fe0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="230" cy="334" r="5" fill="#2f7fe0" stroke="#fff" stroke-width="1.5"/><circle cx="770" cy="334" r="5" fill="#2f7fe0" stroke="#fff" stroke-width="1.5"/><text x="216" y="339" text-anchor="end" font-size="14" font-weight="700" fill="#eaeaea">4</text><text x="784" y="339" text-anchor="start" font-size="14" fill="#eaeaea">4  RX input: from…</text><rect x="400" y="323" width="200" height="22" rx="11" fill="#2f7fe0" stroke="#2f7fe0" stroke-width="1.5"/><text x="500" y="339" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">4 to 4: RX input: from…</text><path d="M230 364.0H770" fill="none" stroke="#2f7fe0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="230" cy="364" r="5" fill="#2f7fe0" stroke="#fff" stroke-width="1.5"/><circle cx="770" cy="364" r="5" fill="#2f7fe0" stroke="#fff" stroke-width="1.5"/><text x="216" y="369" text-anchor="end" font-size="14" font-weight="700" fill="#eaeaea">5</text><text x="784" y="369" text-anchor="start" font-size="14" fill="#eaeaea">5  TX output: to…</text><rect x="400" y="353" width="200" height="22" rx="11" fill="#2f7fe0" stroke="#2f7fe0" stroke-width="1.5"/><text x="500" y="369" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">5 to 5: TX output: to…</text><path d="M230 394.0H770" fill="none" stroke="#e8820c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="230" cy="394" r="5" fill="#e8820c" stroke="#fff" stroke-width="1.5"/><circle cx="770" cy="394" r="5" fill="#e8820c" stroke="#fff" stroke-width="1.5"/><text x="216" y="399" text-anchor="end" font-size="14" font-weight="700" fill="#eaeaea">2</text><text x="784" y="399" text-anchor="start" font-size="14" fill="#eaeaea">2  5 V supply…</text><rect x="400" y="383" width="200" height="22" rx="11" fill="#e8820c" stroke="#e8820c" stroke-width="1.5"/><text x="500" y="399" text-anchor="middle" font-size="13" font-weight="700" fill="#111">2 to 2: 5 V supply…</text><path d="M230 424.0H770" fill="none" stroke="#939393" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="230" cy="424" r="5" fill="#939393" stroke="#fff" stroke-width="1.5"/><circle cx="770" cy="424" r="5" fill="#939393" stroke="#fff" stroke-width="1.5"/><text x="216" y="429" text-anchor="end" font-size="14" font-weight="700" fill="#eaeaea">10</text><text x="784" y="429" text-anchor="start" font-size="14" fill="#eaeaea">10  GND</text><rect x="400" y="413" width="200" height="22" rx="11" fill="#939393" stroke="#939393" stroke-width="1.5"/><text x="500" y="429" text-anchor="middle" font-size="13" font-weight="700" fill="#111">10 to 10: GND</text></svg>
+  <svg viewBox="0 0 1000 472" role="img" aria-labelledby="xb-serial-to-wifi-board-wire"><title id="xb-serial-to-wifi-board-wire">Wiring: controller contact 4 to J1 contact 4; controller contact 5 to J1 contact 5; controller contact 2 to J1 contact 2; controller contact 10 to J1 contact 10.</title><image href="https://assets.smoothieware.org/images/extensions/serial-to-wifi-board/v16/serial-to-wifi-board-diagram.webp" x="420" y="14" width="161" height="230"/><circle cx="467" cy="196" r="17" fill="none" stroke="#ffcc33" stroke-width="3"/><rect x="448" y="215" width="38" height="19" rx="9" fill="#ffcc33" stroke="#ffcc33" stroke-width="1.5"/><text x="467" y="229" text-anchor="middle" font-size="13" font-weight="700" fill="#111">J1</text><text x="130" y="292" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">Prime header GB/J33</text><text x="870" y="292" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">J1 on this board</text><rect x="30" y="304" width="200" height="150" rx="8" fill="#1f2226" stroke="#e4e4e4" stroke-width="1.5"/><text x="130" y="375" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">Smoothieboard</text><text x="130" y="395" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">V2 Prime</text><rect x="770" y="304" width="200" height="150" rx="8" fill="#2f2f2f" stroke="#a1a1a1" stroke-width="1.5"/><path d="M230 334.0H770" fill="none" stroke="#2f7fe0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="230" cy="334" r="5" fill="#2f7fe0" stroke="#fff" stroke-width="1.5"/><circle cx="770" cy="334" r="5" fill="#2f7fe0" stroke="#fff" stroke-width="1.5"/><text x="216" y="339" text-anchor="end" font-size="14" font-weight="700" fill="#eaeaea">4</text><text x="784" y="339" text-anchor="start" font-size="14" fill="#eaeaea">4  RX input: from…</text><rect x="400" y="323" width="200" height="22" rx="11" fill="#2f7fe0" stroke="#2f7fe0" stroke-width="1.5"/><text x="500" y="339" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">4 to 4: RX input: from…</text><path d="M230 364.0H770" fill="none" stroke="#2f7fe0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="230" cy="364" r="5" fill="#2f7fe0" stroke="#fff" stroke-width="1.5"/><circle cx="770" cy="364" r="5" fill="#2f7fe0" stroke="#fff" stroke-width="1.5"/><text x="216" y="369" text-anchor="end" font-size="14" font-weight="700" fill="#eaeaea">5</text><text x="784" y="369" text-anchor="start" font-size="14" fill="#eaeaea">5  TX output: to…</text><rect x="400" y="353" width="200" height="22" rx="11" fill="#2f7fe0" stroke="#2f7fe0" stroke-width="1.5"/><text x="500" y="369" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">5 to 5: TX output: to…</text><path d="M230 394.0H770" fill="none" stroke="#e8820c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="230" cy="394" r="5" fill="#e8820c" stroke="#fff" stroke-width="1.5"/><circle cx="770" cy="394" r="5" fill="#e8820c" stroke="#fff" stroke-width="1.5"/><text x="216" y="399" text-anchor="end" font-size="14" font-weight="700" fill="#eaeaea">2</text><text x="784" y="399" text-anchor="start" font-size="14" fill="#eaeaea">2  5 V supply…</text><rect x="400" y="383" width="200" height="22" rx="11" fill="#e8820c" stroke="#e8820c" stroke-width="1.5"/><text x="500" y="399" text-anchor="middle" font-size="13" font-weight="700" fill="#111">2 to 2: 5 V supply…</text><path d="M230 424.0H770" fill="none" stroke="#939393" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="230" cy="424" r="5" fill="#939393" stroke="#fff" stroke-width="1.5"/><circle cx="770" cy="424" r="5" fill="#939393" stroke="#fff" stroke-width="1.5"/><text x="216" y="429" text-anchor="end" font-size="14" font-weight="700" fill="#eaeaea">10</text><text x="784" y="429" text-anchor="start" font-size="14" fill="#eaeaea">10  GND</text><rect x="400" y="413" width="200" height="22" rx="11" fill="#939393" stroke="#939393" stroke-width="1.5"/><text x="500" y="429" text-anchor="middle" font-size="13" font-weight="700" fill="#111">10 to 10: GND</text></svg>
   </div>
   <figcaption>Load the module firmware through J3 first. Leave JP4 bridged and J3 unused afterwards.</figcaption>
 </figure>
@@ -265,9 +265,9 @@ Still stuck? Read [how to ask for help](/help-guidelines) or see the general [tr
 <div class="xb-tablewrap"><table>
   <thead><tr><th>File</th><th>What it is</th></tr></thead>
   <tbody>
-    <tr><td><a href="/images/extensions/serial-to-wifi-board/v16/serial-to-wifi-board-schematic.pdf">Schematic (PDF)</a></td><td>The complete circuit diagram</td></tr>
-    <tr><td><a href="/images/extensions/serial-to-wifi-board/v16/serial-to-wifi-board-bom.csv">Parts list (CSV)</a></td><td>Every component with its value and footprint</td></tr>
-    <tr><td><a href="/images/extensions/serial-to-wifi-board/v16/serial-to-wifi-board-diagram.webp">Board drawing (WebP)</a></td><td>The top view used on this page</td></tr>
+    <tr><td><a href="https://assets.smoothieware.org/images/extensions/serial-to-wifi-board/v16/serial-to-wifi-board-schematic.pdf">Schematic (PDF)</a></td><td>The complete circuit diagram</td></tr>
+    <tr><td><a href="https://assets.smoothieware.org/images/extensions/serial-to-wifi-board/v16/serial-to-wifi-board-bom.csv">Parts list (CSV)</a></td><td>Every component with its value and footprint</td></tr>
+    <tr><td><a href="https://assets.smoothieware.org/images/extensions/serial-to-wifi-board/v16/serial-to-wifi-board-diagram.webp">Board drawing (WebP)</a></td><td>The top view used on this page</td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}
@@ -332,16 +332,16 @@ The first page of each important chip&rsquo;s datasheet. Click a page to open th
 
 {::nomarkdown}
 <figure class="xb-fig">
-  <a href="/images/extensions/serial-to-wifi-board/datasheets/esp32c3mini.pdf"><img src="/images/extensions/serial-to-wifi-board/datasheets/esp32c3mini-page1.png" alt="First page of the ESP32-C3-MINI-1 datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
-  <figcaption><a href="/images/extensions/serial-to-wifi-board/datasheets/esp32c3mini.pdf">ESP32-C3-MINI-1 module datasheet</a> — Espressif, 48 pages.</figcaption>
+  <a href="https://assets.smoothieware.org/datasheets/b53790a43866afb4/esp32c3mini.pdf"><img src="https://assets.smoothieware.org/images/extensions/serial-to-wifi-board/datasheets/esp32c3mini-page1.png" alt="First page of the ESP32-C3-MINI-1 datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
+  <figcaption><a href="https://assets.smoothieware.org/datasheets/b53790a43866afb4/esp32c3mini.pdf">ESP32-C3-MINI-1 module datasheet</a> — Espressif, 48 pages.</figcaption>
 </figure>
 <figure class="xb-fig">
-  <a href="/images/extensions/serial-to-wifi-board/datasheets/tlv62569.pdf"><img src="/images/extensions/serial-to-wifi-board/datasheets/tlv62569-page1.png" alt="First page of the TLV62569 datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
-  <figcaption><a href="/images/extensions/serial-to-wifi-board/datasheets/tlv62569.pdf">TLV62569 2 A step-down converter</a> — Texas Instruments, 30 pages.</figcaption>
+  <a href="https://assets.smoothieware.org/datasheets/1ba6f55dfe678d06/tlv62569.pdf"><img src="https://assets.smoothieware.org/images/extensions/serial-to-wifi-board/datasheets/tlv62569-page1.png" alt="First page of the TLV62569 datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
+  <figcaption><a href="https://assets.smoothieware.org/datasheets/1ba6f55dfe678d06/tlv62569.pdf">TLV62569 2 A step-down converter</a> — Texas Instruments, 30 pages.</figcaption>
 </figure>
 <figure class="xb-fig">
-  <a href="/images/extensions/serial-to-wifi-board/datasheets/tpd4e1u06.pdf"><img src="/images/extensions/serial-to-wifi-board/datasheets/tpd4e1u06-page1.png" alt="First page of the TPD4E1U06 datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
-  <figcaption><a href="/images/extensions/serial-to-wifi-board/datasheets/tpd4e1u06.pdf">TPD4E1U06 quad-channel ESD protection device</a> — Texas Instruments, 27 pages.</figcaption>
+  <a href="https://assets.smoothieware.org/datasheets/660abb5e6cedbf35/tpd4e1u06.pdf"><img src="https://assets.smoothieware.org/images/extensions/serial-to-wifi-board/datasheets/tpd4e1u06-page1.png" alt="First page of the TPD4E1U06 datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
+  <figcaption><a href="https://assets.smoothieware.org/datasheets/660abb5e6cedbf35/tpd4e1u06.pdf">TPD4E1U06 quad-channel ESD protection device</a> — Texas Instruments, 27 pages.</figcaption>
 </figure>
 {:/nomarkdown}
 

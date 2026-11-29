@@ -20,7 +20,7 @@ permalink: /extensions/infrared-remote-emitter
     </div>
   </div>
   <figure>
-    <img src="/images/extensions/infrared-remote-emitter/infrared-remote-emitter-diagram.webp" alt="Top view of the infrared emitter board: a ten-contact socket on the left and right edges and two round infrared LEDs near the bottom edge.">
+    <img src="https://assets.smoothieware.org/images/extensions/infrared-remote-emitter/infrared-remote-emitter-diagram.webp" alt="Top view of the infrared emitter board: a ten-contact socket on the left and right edges and two round infrared LEDs near the bottom edge.">
     <figcaption>Top view, drawn from the board&rsquo;s design files. This is a drawing, not a photograph.</figcaption>
   </figure>
 </div>
@@ -83,7 +83,7 @@ The numbers on the drawing match the list below it. The board is shown from the 
 <figure class="xb-tour">
   <div class="xb-tour-scroll" tabindex="0" role="region" aria-label="Annotated top view of the board">
     <div class="xb-tour-stage">
-      <img src="/images/extensions/infrared-remote-emitter/infrared-remote-emitter-diagram.webp" alt="Top view of the infrared emitter board with 11 numbered markers that are explained in the list below.">
+      <img src="https://assets.smoothieware.org/images/extensions/infrared-remote-emitter/infrared-remote-emitter-diagram.webp" alt="Top view of the infrared emitter board with 11 numbered markers that are explained in the list below.">
       <a class="xb-mk xb-pb xb-pl" href="#tour-1" style="left:10.8%;top:44.2%" aria-label="1: input socket p in (j1)">1<span class="xb-pop"><b>Input socket P IN (J1)</b> — PWM on contact 7, 5&nbsp;V on contact 2.</span></a>
       <a class="xb-mk xb-pb xb-pr" href="#tour-2" style="left:89.2%;top:44.2%" aria-label="2: chain socket chain (j2)">2<span class="xb-pop"><b>Chain socket CHAIN (J2)</b> — Passes the unused contacts on.</span></a>
       <a class="xb-mk" href="#tour-3" style="left:33.7%;top:86.5%" aria-label="3: infrared leds (d1, d2)">3<span class="xb-pop"><b>Infrared LEDs (D1, D2)</b> — Upright as drawn; the leads may be bent to aim them.</span></a>
@@ -318,9 +318,9 @@ Still stuck? Read [how to ask for help](/help-guidelines) or see the general [tr
 <div class="xb-tablewrap"><table>
   <thead><tr><th>File</th><th>What it is</th></tr></thead>
   <tbody>
-    <tr><td><a href="/images/extensions/infrared-remote-emitter/infrared-remote-emitter-schematic.pdf">Schematic (PDF)</a></td><td>The circuit diagram</td></tr>
-    <tr><td><a href="/images/extensions/infrared-remote-emitter/infrared-remote-emitter-bom.csv">Parts list (CSV)</a></td><td>Every component with its value, footprint and part number where one is chosen</td></tr>
-    <tr><td><a href="/images/extensions/infrared-remote-emitter/infrared-remote-emitter-diagram.webp">Board drawing (WebP)</a></td><td>The top view used on this page</td></tr>
+    <tr><td><a href="https://assets.smoothieware.org/images/extensions/infrared-remote-emitter/infrared-remote-emitter-schematic.pdf">Schematic (PDF)</a></td><td>The circuit diagram</td></tr>
+    <tr><td><a href="https://assets.smoothieware.org/images/extensions/infrared-remote-emitter/infrared-remote-emitter-bom.csv">Parts list (CSV)</a></td><td>Every component with its value, footprint and part number where one is chosen</td></tr>
+    <tr><td><a href="https://assets.smoothieware.org/images/extensions/infrared-remote-emitter/infrared-remote-emitter-diagram.webp">Board drawing (WebP)</a></td><td>The top view used on this page</td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}
@@ -442,12 +442,12 @@ The first page of each manufacturer data sheet. Click a page to open the PDF.
 
 {::nomarkdown}
 <figure class="xb-fig">
-  <a href="/images/extensions/infrared-remote-emitter/datasheets/tsal6200.pdf"><img src="/images/extensions/infrared-remote-emitter/datasheets/tsal6200-page1.png" alt="First page of the TSAL6200 infrared emitting diode datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
-  <figcaption><a href="/images/extensions/infrared-remote-emitter/datasheets/tsal6200.pdf">TSAL6200 infrared emitting diode</a> — Vishay, 5 pages.</figcaption>
+  <a href="https://assets.smoothieware.org/datasheets/a891a00a4cfd187f/tsal6200.pdf"><img src="https://assets.smoothieware.org/images/extensions/infrared-remote-emitter/datasheets/tsal6200-page1.png" alt="First page of the TSAL6200 infrared emitting diode datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
+  <figcaption><a href="https://assets.smoothieware.org/datasheets/a891a00a4cfd187f/tsal6200.pdf">TSAL6200 infrared emitting diode</a> — Vishay, 5 pages.</figcaption>
 </figure>
 <figure class="xb-fig">
-  <a href="/images/extensions/infrared-remote-emitter/datasheets/ao3400a.pdf"><img src="/images/extensions/infrared-remote-emitter/datasheets/ao3400a-page1.png" alt="First page of the AO3400A N-channel MOSFET datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
-  <figcaption><a href="/images/extensions/infrared-remote-emitter/datasheets/ao3400a.pdf">AO3400A N-channel MOSFET</a> — Alpha and Omega Semiconductor, 5 pages.</figcaption>
+  <a href="https://assets.smoothieware.org/datasheets/9c60d0b6c1ddc760/ao3400a.pdf"><img src="https://assets.smoothieware.org/images/extensions/infrared-remote-emitter/datasheets/ao3400a-page1.png" alt="First page of the AO3400A N-channel MOSFET datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
+  <figcaption><a href="https://assets.smoothieware.org/datasheets/9c60d0b6c1ddc760/ao3400a.pdf">AO3400A N-channel MOSFET</a> — Alpha and Omega Semiconductor, 5 pages.</figcaption>
 </figure>
 {:/nomarkdown}
 

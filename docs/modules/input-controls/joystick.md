@@ -8,8 +8,8 @@ permalink: /joystick
 {:/nomarkdown}
 
 {::nomarkdown}
-<a href="/images/temporary/joystick-generic.jpg">
-  <img src="/images/temporary/joystick-generic.jpg" alt="Joystick Module" style="width: 200px; height: 200px; float: right; margin-left: 1rem;"/>
+<a href="https://assets.smoothieware.org/images/temporary/joystick-generic.jpg">
+  <img src="https://assets.smoothieware.org/images/temporary/joystick-generic.jpg" alt="Joystick Module" style="width: 200px; height: 200px; float: right; margin-left: 1rem;"/>
 </a>
 {:/nomarkdown}
 
@@ -37,9 +37,9 @@ Some possible uses for the Joystick module:
 
 {::nomarkdown}
 <div style="text-align: center;">
-  <a href="/images/temporary/joystick-generic.jpg"><img src="/images/temporary/joystick-generic.jpg" alt="Joystick" style="width: 150px; display: inline-block; margin: 0.5rem;"/></a>
-  <a href="/images/temporary/circuit-board-generic.jpg"><img src="/images/temporary/circuit-board-generic.jpg" alt="Sparkfun Joystick" style="width: 150px; display: inline-block; margin: 0.5rem;"/></a>
-  <a href="/images/temporary/joystick-generic.jpg"><img src="/images/temporary/joystick-generic.jpg" alt="Sparkfun Slider" style="width: 150px; display: inline-block; margin: 0.5rem;"/></a>
+  <a href="https://assets.smoothieware.org/images/temporary/joystick-generic.jpg"><img src="https://assets.smoothieware.org/images/temporary/joystick-generic.jpg" alt="Joystick" style="width: 150px; display: inline-block; margin: 0.5rem;"/></a>
+  <a href="https://assets.smoothieware.org/images/temporary/circuit-board-generic.jpg"><img src="https://assets.smoothieware.org/images/temporary/circuit-board-generic.jpg" alt="Sparkfun Joystick" style="width: 150px; display: inline-block; margin: 0.5rem;"/></a>
+  <a href="https://assets.smoothieware.org/images/temporary/joystick-generic.jpg"><img src="https://assets.smoothieware.org/images/temporary/joystick-generic.jpg" alt="Sparkfun Slider" style="width: 150px; display: inline-block; margin: 0.5rem;"/></a>
 </div>
 {:/nomarkdown}
 
@@ -55,8 +55,8 @@ If you have a potentiometer, you will need to connect one side to 3.3 V, the oth
 
 {::nomarkdown}
 <div style="text-align: center;">
-  <a href="/images/temporary/circuit-board-generic.jpg">
-    <img src="/images/temporary/circuit-board-generic.jpg" alt="Potentiometer Schematic" style="width: 400px;"/>
+  <a href="https://assets.smoothieware.org/images/temporary/circuit-board-generic.jpg">
+    <img src="https://assets.smoothieware.org/images/temporary/circuit-board-generic.jpg" alt="Potentiometer Schematic" style="width: 400px;"/>
   </a>
 </div>
 {:/nomarkdown}
@@ -115,14 +115,14 @@ For a joystick, you will need to connect each wiper (the left/right and up/down)
 See [Pinout](pinout) for a diagram of the Smoothieboard with the pins labeled.
 
 {::nomarkdown}
-<a href="/images/temporary/terminal-connector.jpg">
-  <img src="/images/temporary/terminal-connector.jpg" alt="" style="width: 100px;"/>
+<a href="https://assets.smoothieware.org/images/temporary/terminal-connector.jpg">
+  <img src="https://assets.smoothieware.org/images/temporary/terminal-connector.jpg" alt="" style="width: 100px;"/>
 </a>
 {:/nomarkdown}
 <!-- LED
 {::nomarkdown}
-<a href="/images/temporary/terminal-connector.jpg">
-  <img src="/images/temporary/terminal-connector.jpg" alt="Joystick Connections" style="width: 400px;"/>
+<a href="https://assets.smoothieware.org/images/temporary/terminal-connector.jpg">
+  <img src="https://assets.smoothieware.org/images/temporary/terminal-connector.jpg" alt="Joystick Connections" style="width: 400px;"/>
 </a>
 {:/nomarkdown}
 -->
@@ -140,13 +140,13 @@ The configuration file, at its most basic level, must tell the SmoothieBoard how
 The way the Joystick module performs this conversion is to first measure the voltage coming in. The module then subtracts off an offset, called <setting v1="joystick.{name}.zero_offset"></setting>. The module then scales the voltage reading so that the <setting v1="joystick.{name}.zero_offset"></setting> voltage becomes 0, and the <setting v1="joystick.{name}.endpoint"></setting> voltage becomes 1 or -1 (depends on if <setting v1="joystick.{name}.endpoint"></setting> is greater or less than <setting v1="joystick.{name}.zero_offset"></setting>). Any values which end up outside the -1 to 1 range are fixed to be at +/- 1.
 
 <div align="center">
-<a href="/images/temporary/voltage-regulator-generic.jpg">
-  <img src="/images/temporary/voltage-regulator-generic.jpg" alt="Joystick Mapping"/>
+<a href="https://assets.smoothieware.org/images/temporary/voltage-regulator-generic.jpg">
+  <img src="https://assets.smoothieware.org/images/temporary/voltage-regulator-generic.jpg" alt="Joystick Mapping"/>
 </a>
 <!-- LED
 {::nomarkdown}
-<a href="/images/temporary/voltage-regulator-generic.jpg">
-  <img src="/images/temporary/voltage-regulator-generic.jpg" alt="Joystick Mapping Diagram" style="width: 1000px;"/>
+<a href="https://assets.smoothieware.org/images/temporary/voltage-regulator-generic.jpg">
+  <img src="https://assets.smoothieware.org/images/temporary/voltage-regulator-generic.jpg" alt="Joystick Mapping Diagram" style="width: 1000px;"/>
 </a>
 {:/nomarkdown}
 -->

@@ -8,8 +8,8 @@ permalink: /unboxing-fr
 {:/nomarkdown}
 
 {::nomarkdown}
-<a href="/images/recovered/usb-cable.png">
-  <img src="/images/recovered/usb-cable.png" alt="Connecteurs USB" style="width: 320px; height: auto; float: right; margin-left: 1rem;"/>
+<a href="https://assets.smoothieware.org/images/recovered/usb-cable.png">
+  <img src="https://assets.smoothieware.org/images/recovered/usb-cable.png" alt="Connecteurs USB" style="width: 320px; height: auto; float: right; margin-left: 1rem;"/>
 </a>
 {:/nomarkdown}
 
@@ -136,8 +136,8 @@ Si vous le connaissez déjà, essayez de vous connecter dès à présent et vous
 ## Connexion réseau
 
 {::nomarkdown}
-<a href="/images/recovered/network.switches.jpg">
-  <img src="/images/recovered/network.switches.jpg" alt="Réseau - J'espère que vous avez moins de câbles..." style="width: 320px; height: auto; float: right; margin-left: 1rem;"/>
+<a href="https://assets.smoothieware.org/images/recovered/network.switches.jpg">
+  <img src="https://assets.smoothieware.org/images/recovered/network.switches.jpg" alt="Réseau - J'espère que vous avez moins de câbles..." style="width: 320px; height: auto; float: right; margin-left: 1rem;"/>
 </a>
 {:/nomarkdown}
 

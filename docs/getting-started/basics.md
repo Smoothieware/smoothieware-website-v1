@@ -255,8 +255,8 @@ Smoothie handles acceleration planning automatically - you just set the limits i
 <!-- learning-diagram:39-steps-per-millimeter -->
 {::nomarkdown}
 <figure id="learning-diagram-39-steps-per-millimeter" style="clear: both; max-width: 960px; margin: 2rem auto; scroll-margin-top: 16vh;">
-  <a href="/images/learning-diagrams/39-steps-per-millimeter.svg">
-    <img src="/images/learning-diagrams/39-steps-per-millimeter.svg" alt="Steps per millimeter converts motor rotation to travel: Motor steps and microsteps are divided by the distance moved per revolution." loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; border-radius: 0.1rem;"/>
+  <a href="https://assets.smoothieware.org/images/learning-diagrams/39-steps-per-millimeter.svg">
+    <img src="https://assets.smoothieware.org/images/learning-diagrams/39-steps-per-millimeter.svg" alt="Steps per millimeter converts motor rotation to travel: Motor steps and microsteps are divided by the distance moved per revolution." loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; border-radius: 0.1rem;"/>
   </a>
   <figcaption style="margin-top: 0.6rem; font-size: 0.92rem; opacity: 0.82; text-align: center;">Steps per millimeter converts motor rotation to travel <a href="#learning-diagram-39-steps-per-millimeter" aria-label="Permanent link to Steps per millimeter converts motor rotation to travel" style="margin-left: 0.35rem; text-decoration: none;">#</a></figcaption>
 </figure>

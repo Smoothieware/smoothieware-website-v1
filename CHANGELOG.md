@@ -17,6 +17,8 @@ History: see CHANGELOG.archive.md.
 
 ### Changed
 
+- Serve extension-board media, datasheets, downloads, and other large documentation assets from assets.smoothieware.org.
+
 - Rename 22 extension-board guides and retain redirects from their previous addresses. Expand the RS232 BREAKOUT (bouni) wiring and reference guide.
 
 - The "Migrating to Smoothie" illustration is now a photo of birds flying at sunset.

@@ -14,28 +14,28 @@ permalink: /software
     <sl-card class="software-card">
       <sl-carousel slot="image" autoplay autoplay-interval="10000" loop pagination mouse-dragging style="--aspect-ratio: 16/9;">
         <sl-carousel-item>
-          <img src="/images/software-screenshots/smoopi-8-of-8.png" alt="Smoopi Screenshot 8" style="width: 100%; height: 100%; object-fit: contain;">
+          <img src="https://assets.smoothieware.org/images/software-screenshots/smoopi-8-of-8.png" alt="Smoopi Screenshot 8" style="width: 100%; height: 100%; object-fit: contain;">
         </sl-carousel-item>
         <sl-carousel-item>
-          <img src="/images/software-screenshots/smoopi-1-of-8.png" alt="Smoopi Screenshot 1" style="width: 100%; height: 100%; object-fit: contain;">
+          <img src="https://assets.smoothieware.org/images/software-screenshots/smoopi-1-of-8.png" alt="Smoopi Screenshot 1" style="width: 100%; height: 100%; object-fit: contain;">
         </sl-carousel-item>
         <sl-carousel-item>
-          <img src="/images/software-screenshots/smoopi-2-of-8.png" alt="Smoopi Screenshot 2" style="width: 100%; height: 100%; object-fit: contain;">
+          <img src="https://assets.smoothieware.org/images/software-screenshots/smoopi-2-of-8.png" alt="Smoopi Screenshot 2" style="width: 100%; height: 100%; object-fit: contain;">
         </sl-carousel-item>
         <sl-carousel-item>
-          <img src="/images/software-screenshots/smoopi-3-of-8.png" alt="Smoopi Screenshot 3" style="width: 100%; height: 100%; object-fit: contain;">
+          <img src="https://assets.smoothieware.org/images/software-screenshots/smoopi-3-of-8.png" alt="Smoopi Screenshot 3" style="width: 100%; height: 100%; object-fit: contain;">
         </sl-carousel-item>
         <sl-carousel-item>
-          <img src="/images/software-screenshots/smoopi-4-of-8.png" alt="Smoopi Screenshot 4" style="width: 100%; height: 100%; object-fit: contain;">
+          <img src="https://assets.smoothieware.org/images/software-screenshots/smoopi-4-of-8.png" alt="Smoopi Screenshot 4" style="width: 100%; height: 100%; object-fit: contain;">
         </sl-carousel-item>
         <sl-carousel-item>
-          <img src="/images/software-screenshots/smoopi-5-of-8.png" alt="Smoopi Screenshot 5" style="width: 100%; height: 100%; object-fit: contain;">
+          <img src="https://assets.smoothieware.org/images/software-screenshots/smoopi-5-of-8.png" alt="Smoopi Screenshot 5" style="width: 100%; height: 100%; object-fit: contain;">
         </sl-carousel-item>
         <sl-carousel-item>
-          <img src="/images/software-screenshots/smoopi-6-of-8.png" alt="Smoopi Screenshot 6" style="width: 100%; height: 100%; object-fit: contain;">
+          <img src="https://assets.smoothieware.org/images/software-screenshots/smoopi-6-of-8.png" alt="Smoopi Screenshot 6" style="width: 100%; height: 100%; object-fit: contain;">
         </sl-carousel-item>
         <sl-carousel-item>
-          <img src="/images/software-screenshots/smoopi-7-of-8.png" alt="Smoopi Screenshot 7" style="width: 100%; height: 100%; object-fit: contain;">
+          <img src="https://assets.smoothieware.org/images/software-screenshots/smoopi-7-of-8.png" alt="Smoopi Screenshot 7" style="width: 100%; height: 100%; object-fit: contain;">
         </sl-carousel-item>
       </sl-carousel>
 
@@ -76,7 +76,7 @@ permalink: /software
     </sl-card>
 
     <sl-card class="software-card">
-      <img slot="image" src="/images/software-screenshots/cura-3-of-3.png" alt="Cura Screenshot" style="width: 100%; height: auto; object-fit: cover;">
+      <img slot="image" src="https://assets.smoothieware.org/images/software-screenshots/cura-3-of-3.png" alt="Cura Screenshot" style="width: 100%; height: auto; object-fit: cover;">
 
       <div class="card-header">
         <h3 class="software-title">Cura</h3>
@@ -116,7 +116,7 @@ permalink: /software
     </sl-card>
 
     <sl-card class="software-card">
-      <img slot="image" src="/images/software-screenshots/prusaslicer.png" alt="PrusaSlicer Screenshot" style="width: 100%; height: auto; object-fit: cover;">
+      <img slot="image" src="https://assets.smoothieware.org/images/software-screenshots/prusaslicer.png" alt="PrusaSlicer Screenshot" style="width: 100%; height: auto; object-fit: cover;">
 
       <div class="card-header">
         <h3 class="software-title">PrusaSlicer</h3>
@@ -154,34 +154,34 @@ permalink: /software
     <sl-card class="software-card">
       <sl-carousel slot="image" autoplay autoplay-interval="10000" loop pagination mouse-dragging style="--aspect-ratio: 16/9;">
         <sl-carousel-item>
-          <img src="/images/software-screenshots/octoprint-10-of-10.png" alt="OctoPrint Screenshot 10" style="width: 100%; height: 100%; object-fit: contain;">
+          <img src="https://assets.smoothieware.org/images/software-screenshots/octoprint-10-of-10.png" alt="OctoPrint Screenshot 10" style="width: 100%; height: 100%; object-fit: contain;">
         </sl-carousel-item>
         <sl-carousel-item>
-          <img src="/images/software-screenshots/octoprint-1-of-10.png" alt="OctoPrint Screenshot 1" style="width: 100%; height: 100%; object-fit: contain;">
+          <img src="https://assets.smoothieware.org/images/software-screenshots/octoprint-1-of-10.png" alt="OctoPrint Screenshot 1" style="width: 100%; height: 100%; object-fit: contain;">
         </sl-carousel-item>
         <sl-carousel-item>
-          <img src="/images/software-screenshots/octoprint-2-of-10.png" alt="OctoPrint Screenshot 2" style="width: 100%; height: 100%; object-fit: contain;">
+          <img src="https://assets.smoothieware.org/images/software-screenshots/octoprint-2-of-10.png" alt="OctoPrint Screenshot 2" style="width: 100%; height: 100%; object-fit: contain;">
         </sl-carousel-item>
         <sl-carousel-item>
-          <img src="/images/software-screenshots/octoprint-3-of-10.png" alt="OctoPrint Screenshot 3" style="width: 100%; height: 100%; object-fit: contain;">
+          <img src="https://assets.smoothieware.org/images/software-screenshots/octoprint-3-of-10.png" alt="OctoPrint Screenshot 3" style="width: 100%; height: 100%; object-fit: contain;">
         </sl-carousel-item>
         <sl-carousel-item>
-          <img src="/images/software-screenshots/octoprint-4-of-10.png" alt="OctoPrint Screenshot 4" style="width: 100%; height: 100%; object-fit: contain;">
+          <img src="https://assets.smoothieware.org/images/software-screenshots/octoprint-4-of-10.png" alt="OctoPrint Screenshot 4" style="width: 100%; height: 100%; object-fit: contain;">
         </sl-carousel-item>
         <sl-carousel-item>
-          <img src="/images/software-screenshots/octoprint-5-of-10.png" alt="OctoPrint Screenshot 5" style="width: 100%; height: 100%; object-fit: contain;">
+          <img src="https://assets.smoothieware.org/images/software-screenshots/octoprint-5-of-10.png" alt="OctoPrint Screenshot 5" style="width: 100%; height: 100%; object-fit: contain;">
         </sl-carousel-item>
         <sl-carousel-item>
-          <img src="/images/software-screenshots/octoprint-6-of-10.png" alt="OctoPrint Screenshot 6" style="width: 100%; height: 100%; object-fit: contain;">
+          <img src="https://assets.smoothieware.org/images/software-screenshots/octoprint-6-of-10.png" alt="OctoPrint Screenshot 6" style="width: 100%; height: 100%; object-fit: contain;">
         </sl-carousel-item>
         <sl-carousel-item>
-          <img src="/images/software-screenshots/octoprint-7-of-10.png" alt="OctoPrint Screenshot 7" style="width: 100%; height: 100%; object-fit: contain;">
+          <img src="https://assets.smoothieware.org/images/software-screenshots/octoprint-7-of-10.png" alt="OctoPrint Screenshot 7" style="width: 100%; height: 100%; object-fit: contain;">
         </sl-carousel-item>
         <sl-carousel-item>
-          <img src="/images/software-screenshots/octoprint-8-of-10.png" alt="OctoPrint Screenshot 8" style="width: 100%; height: 100%; object-fit: contain;">
+          <img src="https://assets.smoothieware.org/images/software-screenshots/octoprint-8-of-10.png" alt="OctoPrint Screenshot 8" style="width: 100%; height: 100%; object-fit: contain;">
         </sl-carousel-item>
         <sl-carousel-item>
-          <img src="/images/software-screenshots/octoprint-9-of-10.png" alt="OctoPrint Screenshot 9" style="width: 100%; height: 100%; object-fit: contain;">
+          <img src="https://assets.smoothieware.org/images/software-screenshots/octoprint-9-of-10.png" alt="OctoPrint Screenshot 9" style="width: 100%; height: 100%; object-fit: contain;">
         </sl-carousel-item>
       </sl-carousel>
 
@@ -221,7 +221,7 @@ permalink: /software
     </sl-card>
 
     <sl-card class="software-card">
-      <img slot="image" src="/images/software-screenshots/pronterface.png" alt="Pronterface Screenshot" style="width: 100%; height: auto; object-fit: cover;">
+      <img slot="image" src="https://assets.smoothieware.org/images/software-screenshots/pronterface.png" alt="Pronterface Screenshot" style="width: 100%; height: auto; object-fit: cover;">
 
       <div class="card-header">
         <h3 class="software-title">Pronterface</h3>
@@ -259,7 +259,7 @@ permalink: /software
     </sl-card>
 
     <sl-card class="software-card">
-      <img slot="image" src="/images/software-screenshots/mattercontrol.png" alt="MatterControl Screenshot" style="width: 100%; height: auto; object-fit: cover;">
+      <img slot="image" src="https://assets.smoothieware.org/images/software-screenshots/mattercontrol.png" alt="MatterControl Screenshot" style="width: 100%; height: auto; object-fit: cover;">
 
       <div class="card-header">
         <h3 class="software-title">MatterControl</h3>
@@ -300,7 +300,7 @@ permalink: /software
     </sl-card>
 
     <sl-card class="software-card">
-      <img slot="image" src="/images/software-screenshots/slic3r.png" alt="Slic3r Screenshot" style="width: 100%; height: auto; object-fit: cover;">
+      <img slot="image" src="https://assets.smoothieware.org/images/software-screenshots/slic3r.png" alt="Slic3r Screenshot" style="width: 100%; height: auto; object-fit: cover;">
 
       <div class="card-header">
         <h3 class="software-title">Slic3r</h3>
@@ -336,7 +336,7 @@ permalink: /software
     </sl-card>
 
     <sl-card class="software-card">
-      <img slot="image" src="/images/software-screenshots/superslicer.png" alt="SuperSlicer Screenshot" style="width: 100%; height: auto; object-fit: cover;">
+      <img slot="image" src="https://assets.smoothieware.org/images/software-screenshots/superslicer.png" alt="SuperSlicer Screenshot" style="width: 100%; height: auto; object-fit: cover;">
 
       <div class="card-header">
         <h3 class="software-title">SuperSlicer</h3>
@@ -372,7 +372,7 @@ permalink: /software
     </sl-card>
 
     <sl-card class="software-card">
-      <img slot="image" src="/images/software-screenshots/ideamaker.png" alt="IdeaMaker Screenshot" style="width: 100%; height: auto; object-fit: cover;">
+      <img slot="image" src="https://assets.smoothieware.org/images/software-screenshots/ideamaker.png" alt="IdeaMaker Screenshot" style="width: 100%; height: auto; object-fit: cover;">
 
       <div class="card-header">
         <h3 class="software-title">IdeaMaker</h3>
@@ -408,7 +408,7 @@ permalink: /software
     </sl-card>
 
     <sl-card class="software-card">
-      <img slot="image" src="/images/software-screenshots/fabrica.png" alt="Fabrica Screenshot" style="width: 100%; height: auto; object-fit: cover;">
+      <img slot="image" src="https://assets.smoothieware.org/images/software-screenshots/fabrica.png" alt="Fabrica Screenshot" style="width: 100%; height: auto; object-fit: cover;">
 
       <div class="card-header">
         <h3 class="software-title">Fabrica</h3>
@@ -447,7 +447,7 @@ permalink: /software
     </sl-card>
 
     <sl-card class="software-card">
-      <img slot="image" src="/images/software-screenshots/simplify3d.png" alt="Simplify3D Screenshot" style="width: 100%; height: auto; object-fit: cover;">
+      <img slot="image" src="https://assets.smoothieware.org/images/software-screenshots/simplify3d.png" alt="Simplify3D Screenshot" style="width: 100%; height: auto; object-fit: cover;">
 
       <div class="card-header">
         <h3 class="software-title">Simplify3D</h3>
@@ -481,7 +481,7 @@ permalink: /software
     </sl-card>
 
     <sl-card class="software-card">
-      <img slot="image" src="/images/software-screenshots/3delta-printer-control.png" alt="3Delta Printer Control Screenshot" style="width: 100%; height: auto; object-fit: cover;">
+      <img slot="image" src="https://assets.smoothieware.org/images/software-screenshots/3delta-printer-control.png" alt="3Delta Printer Control Screenshot" style="width: 100%; height: auto; object-fit: cover;">
 
       <div class="card-header">
         <h3 class="software-title">3Delta Printer Control</h3>
@@ -521,7 +521,7 @@ permalink: /software
     </sl-card>
 
     <sl-card class="software-card">
-      <img slot="image" src="/images/software-screenshots/prusa-control.png" alt="Prusa Control Screenshot" style="width: 100%; height: auto; object-fit: cover;">
+      <img slot="image" src="https://assets.smoothieware.org/images/software-screenshots/prusa-control.png" alt="Prusa Control Screenshot" style="width: 100%; height: auto; object-fit: cover;">
 
       <div class="card-header">
         <h3 class="software-title">Prusa Control</h3>
@@ -557,7 +557,7 @@ permalink: /software
     </sl-card>
 
     <sl-card class="software-card">
-      <img slot="image" src="/images/software-screenshots/octopi.png" alt="OctoPi Screenshot" style="width: 100%; height: auto; object-fit: cover;">
+      <img slot="image" src="https://assets.smoothieware.org/images/software-screenshots/octopi.png" alt="OctoPi Screenshot" style="width: 100%; height: auto; object-fit: cover;">
 
       <div class="card-header">
         <h3 class="software-title">OctoPi</h3>
@@ -607,10 +607,10 @@ permalink: /software
     <sl-card class="software-card">
       <sl-carousel slot="image" autoplay autoplay-interval="10000" loop pagination mouse-dragging style="--aspect-ratio: 16/9;">
         <sl-carousel-item>
-          <img src="/images/software-screenshots/repetier-host-2-of-2.png" alt="Repetier-Host Screenshot 2" style="width: 100%; height: 100%; object-fit: contain;">
+          <img src="https://assets.smoothieware.org/images/software-screenshots/repetier-host-2-of-2.png" alt="Repetier-Host Screenshot 2" style="width: 100%; height: 100%; object-fit: contain;">
         </sl-carousel-item>
         <sl-carousel-item>
-          <img src="/images/software-screenshots/repetier-host-1-of-2.png" alt="Repetier-Host Screenshot 1" style="width: 100%; height: 100%; object-fit: contain;">
+          <img src="https://assets.smoothieware.org/images/software-screenshots/repetier-host-1-of-2.png" alt="Repetier-Host Screenshot 1" style="width: 100%; height: 100%; object-fit: contain;">
         </sl-carousel-item>
       </sl-carousel>
 
@@ -652,7 +652,7 @@ permalink: /software
     </sl-card>
 
     <sl-card class="software-card">
-      <img slot="image" src="/images/software-screenshots/repetier-server.png" alt="Repetier Server Screenshot" style="width: 100%; height: auto; object-fit: cover;">
+      <img slot="image" src="https://assets.smoothieware.org/images/software-screenshots/repetier-server.png" alt="Repetier Server Screenshot" style="width: 100%; height: auto; object-fit: cover;">
 
       <div class="card-header">
         <h3 class="software-title">Repetier Server</h3>
@@ -693,7 +693,7 @@ permalink: /software
     </sl-card>
 
     <sl-card class="software-card">
-      <img slot="image" src="/images/software-screenshots/chilipeppr.png" alt="ChiliPeppr Screenshot" style="width: 100%; height: auto; object-fit: cover;">
+      <img slot="image" src="https://assets.smoothieware.org/images/software-screenshots/chilipeppr.png" alt="ChiliPeppr Screenshot" style="width: 100%; height: auto; object-fit: cover;">
 
       <div class="card-header">
         <h3 class="software-title">ChiliPeppr</h3>
@@ -734,7 +734,7 @@ permalink: /software
     </sl-card>
 
     <sl-card class="software-card">
-      <img slot="image" src="/images/software-screenshots/duet-web-control.png" alt="Duet Web Control (DWC) Screenshot" style="width: 100%; height: auto; object-fit: cover;">
+      <img slot="image" src="https://assets.smoothieware.org/images/software-screenshots/duet-web-control.png" alt="Duet Web Control (DWC) Screenshot" style="width: 100%; height: auto; object-fit: cover;">
 
       <div class="card-header">
         <h3 class="software-title">Duet Web Control (DWC)</h3>
@@ -777,19 +777,19 @@ permalink: /software
     <sl-card class="software-card">
       <sl-carousel slot="image" autoplay autoplay-interval="10000" loop pagination mouse-dragging style="--aspect-ratio: 16/9;">
         <sl-carousel-item>
-          <img src="/images/software-screenshots/cncjs-5-of-5.png" alt="CNCjs Screenshot 5" style="width: 100%; height: 100%; object-fit: contain;">
+          <img src="https://assets.smoothieware.org/images/software-screenshots/cncjs-5-of-5.png" alt="CNCjs Screenshot 5" style="width: 100%; height: 100%; object-fit: contain;">
         </sl-carousel-item>
         <sl-carousel-item>
-          <img src="/images/software-screenshots/cncjs-1-of-5.png" alt="CNCjs Screenshot 1" style="width: 100%; height: 100%; object-fit: contain;">
+          <img src="https://assets.smoothieware.org/images/software-screenshots/cncjs-1-of-5.png" alt="CNCjs Screenshot 1" style="width: 100%; height: 100%; object-fit: contain;">
         </sl-carousel-item>
         <sl-carousel-item>
-          <img src="/images/software-screenshots/cncjs-2-of-5.png" alt="CNCjs Screenshot 2" style="width: 100%; height: 100%; object-fit: contain;">
+          <img src="https://assets.smoothieware.org/images/software-screenshots/cncjs-2-of-5.png" alt="CNCjs Screenshot 2" style="width: 100%; height: 100%; object-fit: contain;">
         </sl-carousel-item>
         <sl-carousel-item>
-          <img src="/images/software-screenshots/cncjs-3-of-5.png" alt="CNCjs Screenshot 3" style="width: 100%; height: 100%; object-fit: contain;">
+          <img src="https://assets.smoothieware.org/images/software-screenshots/cncjs-3-of-5.png" alt="CNCjs Screenshot 3" style="width: 100%; height: 100%; object-fit: contain;">
         </sl-carousel-item>
         <sl-carousel-item>
-          <img src="/images/software-screenshots/cncjs-4-of-5.png" alt="CNCjs Screenshot 4" style="width: 100%; height: 100%; object-fit: contain;">
+          <img src="https://assets.smoothieware.org/images/software-screenshots/cncjs-4-of-5.png" alt="CNCjs Screenshot 4" style="width: 100%; height: 100%; object-fit: contain;">
         </sl-carousel-item>
       </sl-carousel>
 
@@ -834,25 +834,25 @@ permalink: /software
     <sl-card class="software-card">
       <sl-carousel slot="image" autoplay autoplay-interval="10000" loop pagination mouse-dragging style="--aspect-ratio: 16/9;">
         <sl-carousel-item>
-          <img src="/images/software-screenshots/ugs-platform-7-of-7.png" alt="Universal G-Code Sender (UGS) Screenshot 7" style="width: 100%; height: 100%; object-fit: contain;">
+          <img src="https://assets.smoothieware.org/images/software-screenshots/ugs-platform-7-of-7.png" alt="Universal G-Code Sender (UGS) Screenshot 7" style="width: 100%; height: 100%; object-fit: contain;">
         </sl-carousel-item>
         <sl-carousel-item>
-          <img src="/images/software-screenshots/ugs-platform-1-of-7.png" alt="Universal G-Code Sender (UGS) Screenshot 1" style="width: 100%; height: 100%; object-fit: contain;">
+          <img src="https://assets.smoothieware.org/images/software-screenshots/ugs-platform-1-of-7.png" alt="Universal G-Code Sender (UGS) Screenshot 1" style="width: 100%; height: 100%; object-fit: contain;">
         </sl-carousel-item>
         <sl-carousel-item>
-          <img src="/images/software-screenshots/ugs-platform-2-of-7.png" alt="Universal G-Code Sender (UGS) Screenshot 2" style="width: 100%; height: 100%; object-fit: contain;">
+          <img src="https://assets.smoothieware.org/images/software-screenshots/ugs-platform-2-of-7.png" alt="Universal G-Code Sender (UGS) Screenshot 2" style="width: 100%; height: 100%; object-fit: contain;">
         </sl-carousel-item>
         <sl-carousel-item>
-          <img src="/images/software-screenshots/ugs-platform-3-of-7.png" alt="Universal G-Code Sender (UGS) Screenshot 3" style="width: 100%; height: 100%; object-fit: contain;">
+          <img src="https://assets.smoothieware.org/images/software-screenshots/ugs-platform-3-of-7.png" alt="Universal G-Code Sender (UGS) Screenshot 3" style="width: 100%; height: 100%; object-fit: contain;">
         </sl-carousel-item>
         <sl-carousel-item>
-          <img src="/images/software-screenshots/ugs-platform-4-of-7.png" alt="Universal G-Code Sender (UGS) Screenshot 4" style="width: 100%; height: 100%; object-fit: contain;">
+          <img src="https://assets.smoothieware.org/images/software-screenshots/ugs-platform-4-of-7.png" alt="Universal G-Code Sender (UGS) Screenshot 4" style="width: 100%; height: 100%; object-fit: contain;">
         </sl-carousel-item>
         <sl-carousel-item>
-          <img src="/images/software-screenshots/ugs-platform-5-of-7.png" alt="Universal G-Code Sender (UGS) Screenshot 5" style="width: 100%; height: 100%; object-fit: contain;">
+          <img src="https://assets.smoothieware.org/images/software-screenshots/ugs-platform-5-of-7.png" alt="Universal G-Code Sender (UGS) Screenshot 5" style="width: 100%; height: 100%; object-fit: contain;">
         </sl-carousel-item>
         <sl-carousel-item>
-          <img src="/images/software-screenshots/ugs-platform-6-of-7.png" alt="Universal G-Code Sender (UGS) Screenshot 6" style="width: 100%; height: 100%; object-fit: contain;">
+          <img src="https://assets.smoothieware.org/images/software-screenshots/ugs-platform-6-of-7.png" alt="Universal G-Code Sender (UGS) Screenshot 6" style="width: 100%; height: 100%; object-fit: contain;">
         </sl-carousel-item>
       </sl-carousel>
 
@@ -902,7 +902,7 @@ permalink: /software
   <div class="software-grid">
 
     <sl-card class="software-card">
-      <img slot="image" src="/images/software-screenshots/bCNC.png" alt="bCNC Screenshot" style="width: 100%; height: auto; object-fit: cover;">
+      <img slot="image" src="https://assets.smoothieware.org/images/software-screenshots/bCNC.png" alt="bCNC Screenshot" style="width: 100%; height: auto; object-fit: cover;">
 
       <div class="card-header">
         <h3 class="software-title">bCNC</h3>
@@ -943,10 +943,10 @@ permalink: /software
     <sl-card class="software-card">
       <sl-carousel slot="image" autoplay autoplay-interval="10000" loop pagination mouse-dragging style="--aspect-ratio: 16/9;">
         <sl-carousel-item>
-          <img src="/images/software-screenshots/candle.png" alt="Candle Screenshot " style="width: 100%; height: 100%; object-fit: contain;">
+          <img src="https://assets.smoothieware.org/images/software-screenshots/candle.png" alt="Candle Screenshot " style="width: 100%; height: 100%; object-fit: contain;">
         </sl-carousel-item>
         <sl-carousel-item>
-          <img src="/images/software-screenshots/Candle.png" alt="Candle Screenshot " style="width: 100%; height: 100%; object-fit: contain;">
+          <img src="https://assets.smoothieware.org/images/software-screenshots/Candle.png" alt="Candle Screenshot " style="width: 100%; height: 100%; object-fit: contain;">
         </sl-carousel-item>
       </sl-carousel>
 
@@ -987,7 +987,7 @@ permalink: /software
     </sl-card>
 
     <sl-card class="software-card">
-      <img slot="image" src="/images/software-screenshots/openscam.png" alt="OpenSCAM Screenshot" style="width: 100%; height: auto; object-fit: cover;">
+      <img slot="image" src="https://assets.smoothieware.org/images/software-screenshots/openscam.png" alt="OpenSCAM Screenshot" style="width: 100%; height: auto; object-fit: cover;">
 
       <div class="card-header">
         <h3 class="software-title">OpenSCAM</h3>
@@ -1021,7 +1021,7 @@ permalink: /software
     </sl-card>
 
     <sl-card class="software-card">
-      <img slot="image" src="/images/software-screenshots/PyCAM.png" alt="PyCAM Screenshot" style="width: 100%; height: auto; object-fit: cover;">
+      <img slot="image" src="https://assets.smoothieware.org/images/software-screenshots/PyCAM.png" alt="PyCAM Screenshot" style="width: 100%; height: auto; object-fit: cover;">
 
       <div class="card-header">
         <h3 class="software-title">PyCAM</h3>
@@ -1057,7 +1057,7 @@ permalink: /software
     </sl-card>
 
     <sl-card class="software-card">
-      <img slot="image" src="/images/software-screenshots/CamBam.png" alt="CamBam Screenshot" style="width: 100%; height: auto; object-fit: cover;">
+      <img slot="image" src="https://assets.smoothieware.org/images/software-screenshots/CamBam.png" alt="CamBam Screenshot" style="width: 100%; height: auto; object-fit: cover;">
 
       <div class="card-header">
         <h3 class="software-title">CamBam</h3>
@@ -1091,7 +1091,7 @@ permalink: /software
     </sl-card>
 
     <sl-card class="software-card">
-      <img slot="image" src="/images/software-screenshots/flatcam.png" alt="FlatCAM Screenshot" style="width: 100%; height: auto; object-fit: cover;">
+      <img slot="image" src="https://assets.smoothieware.org/images/software-screenshots/flatcam.png" alt="FlatCAM Screenshot" style="width: 100%; height: auto; object-fit: cover;">
 
       <div class="card-header">
         <h3 class="software-title">FlatCAM</h3>
@@ -1127,7 +1127,7 @@ permalink: /software
     </sl-card>
 
     <sl-card class="software-card">
-      <img slot="image" src="/images/software-screenshots/jscut.png" alt="jscut Screenshot" style="width: 100%; height: auto; object-fit: cover;">
+      <img slot="image" src="https://assets.smoothieware.org/images/software-screenshots/jscut.png" alt="jscut Screenshot" style="width: 100%; height: auto; object-fit: cover;">
 
       <div class="card-header">
         <h3 class="software-title">jscut</h3>
@@ -1163,7 +1163,7 @@ permalink: /software
     </sl-card>
 
     <sl-card class="software-card">
-      <img slot="image" src="/images/software-screenshots/path.io-pathio.png" alt="Pathio Screenshot" style="width: 100%; height: auto; object-fit: cover;">
+      <img slot="image" src="https://assets.smoothieware.org/images/software-screenshots/path.io-pathio.png" alt="Pathio Screenshot" style="width: 100%; height: auto; object-fit: cover;">
 
       <div class="card-header">
         <h3 class="software-title">Pathio</h3>
@@ -1199,7 +1199,7 @@ permalink: /software
     </sl-card>
 
     <sl-card class="software-card">
-      <img slot="image" src="/images/software-screenshots/Tux-Plot.png" alt="Tux Plot Screenshot" style="width: 100%; height: auto; object-fit: cover;">
+      <img slot="image" src="https://assets.smoothieware.org/images/software-screenshots/Tux-Plot.png" alt="Tux Plot Screenshot" style="width: 100%; height: auto; object-fit: cover;">
 
       <div class="card-header">
         <h3 class="software-title">Tux Plot</h3>
@@ -1238,7 +1238,7 @@ permalink: /software
   <div class="software-grid">
 
     <sl-card class="software-card">
-      <img slot="image" src="/images/software-screenshots/lightburn-1-of-2.png" alt="LightBurn Screenshot" style="width: 100%; height: auto; object-fit: cover;">
+      <img slot="image" src="https://assets.smoothieware.org/images/software-screenshots/lightburn-1-of-2.png" alt="LightBurn Screenshot" style="width: 100%; height: auto; object-fit: cover;">
 
       <div class="card-header">
         <h3 class="software-title">LightBurn</h3>
@@ -1281,19 +1281,19 @@ permalink: /software
     <sl-card class="software-card">
       <sl-carousel slot="image" autoplay autoplay-interval="10000" loop pagination mouse-dragging style="--aspect-ratio: 16/9;">
         <sl-carousel-item>
-          <img src="/images/software-screenshots/lasergrbl-5-of-5.png" alt="LaserGRBL Screenshot 5" style="width: 100%; height: 100%; object-fit: contain;">
+          <img src="https://assets.smoothieware.org/images/software-screenshots/lasergrbl-5-of-5.png" alt="LaserGRBL Screenshot 5" style="width: 100%; height: 100%; object-fit: contain;">
         </sl-carousel-item>
         <sl-carousel-item>
-          <img src="/images/software-screenshots/lasergrbl-1-of-5.png" alt="LaserGRBL Screenshot 1" style="width: 100%; height: 100%; object-fit: contain;">
+          <img src="https://assets.smoothieware.org/images/software-screenshots/lasergrbl-1-of-5.png" alt="LaserGRBL Screenshot 1" style="width: 100%; height: 100%; object-fit: contain;">
         </sl-carousel-item>
         <sl-carousel-item>
-          <img src="/images/software-screenshots/lasergrbl-2-of-5.png" alt="LaserGRBL Screenshot 2" style="width: 100%; height: 100%; object-fit: contain;">
+          <img src="https://assets.smoothieware.org/images/software-screenshots/lasergrbl-2-of-5.png" alt="LaserGRBL Screenshot 2" style="width: 100%; height: 100%; object-fit: contain;">
         </sl-carousel-item>
         <sl-carousel-item>
-          <img src="/images/software-screenshots/lasergrbl-3-of-5.png" alt="LaserGRBL Screenshot 3" style="width: 100%; height: 100%; object-fit: contain;">
+          <img src="https://assets.smoothieware.org/images/software-screenshots/lasergrbl-3-of-5.png" alt="LaserGRBL Screenshot 3" style="width: 100%; height: 100%; object-fit: contain;">
         </sl-carousel-item>
         <sl-carousel-item>
-          <img src="/images/software-screenshots/lasergrbl-4-of-5.png" alt="LaserGRBL Screenshot 4" style="width: 100%; height: 100%; object-fit: contain;">
+          <img src="https://assets.smoothieware.org/images/software-screenshots/lasergrbl-4-of-5.png" alt="LaserGRBL Screenshot 4" style="width: 100%; height: 100%; object-fit: contain;">
         </sl-carousel-item>
       </sl-carousel>
 
@@ -1336,7 +1336,7 @@ permalink: /software
     </sl-card>
 
     <sl-card class="software-card">
-      <img slot="image" src="/images/software-screenshots/laserweb.png" alt="LaserWeb Screenshot" style="width: 100%; height: auto; object-fit: cover;">
+      <img slot="image" src="https://assets.smoothieware.org/images/software-screenshots/laserweb.png" alt="LaserWeb Screenshot" style="width: 100%; height: auto; object-fit: cover;">
 
       <div class="card-header">
         <h3 class="software-title">LaserWeb</h3>
@@ -1375,7 +1375,7 @@ permalink: /software
     </sl-card>
 
     <sl-card class="software-card">
-      <img slot="image" src="/images/software-screenshots/visicut.png" alt="VisiCut Screenshot" style="width: 100%; height: auto; object-fit: cover;">
+      <img slot="image" src="https://assets.smoothieware.org/images/software-screenshots/visicut.png" alt="VisiCut Screenshot" style="width: 100%; height: auto; object-fit: cover;">
 
       <div class="card-header">
         <h3 class="software-title">VisiCut</h3>
@@ -1414,7 +1414,7 @@ permalink: /software
     </sl-card>
 
     <sl-card class="software-card">
-      <img slot="image" src="/images/software-screenshots/rayforge.png" alt="Rayforge Screenshot" style="width: 100%; height: auto; object-fit: cover;">
+      <img slot="image" src="https://assets.smoothieware.org/images/software-screenshots/rayforge.png" alt="Rayforge Screenshot" style="width: 100%; height: auto; object-fit: cover;">
 
       <div class="card-header">
         <h3 class="software-title">Rayforge</h3>
@@ -1450,7 +1450,7 @@ permalink: /software
     </sl-card>
 
     <sl-card class="software-card">
-      <img slot="image" src="/images/software-screenshots/polygonia.png" alt="Polygonia Screenshot" style="width: 100%; height: auto; object-fit: cover;">
+      <img slot="image" src="https://assets.smoothieware.org/images/software-screenshots/polygonia.png" alt="Polygonia Screenshot" style="width: 100%; height: auto; object-fit: cover;">
 
       <div class="card-header">
         <h3 class="software-title">Polygonia</h3>
@@ -1493,22 +1493,22 @@ permalink: /software
     <sl-card class="software-card">
       <sl-carousel slot="image" autoplay autoplay-interval="10000" loop pagination mouse-dragging style="--aspect-ratio: 16/9;">
         <sl-carousel-item>
-          <img src="/images/software-screenshots/fusion-6-of-6.png" alt="Fusion 360 Screenshot 6" style="width: 100%; height: 100%; object-fit: contain;">
+          <img src="https://assets.smoothieware.org/images/software-screenshots/fusion-6-of-6.png" alt="Fusion 360 Screenshot 6" style="width: 100%; height: 100%; object-fit: contain;">
         </sl-carousel-item>
         <sl-carousel-item>
-          <img src="/images/software-screenshots/fusion-1-of-6.png" alt="Fusion 360 Screenshot 1" style="width: 100%; height: 100%; object-fit: contain;">
+          <img src="https://assets.smoothieware.org/images/software-screenshots/fusion-1-of-6.png" alt="Fusion 360 Screenshot 1" style="width: 100%; height: 100%; object-fit: contain;">
         </sl-carousel-item>
         <sl-carousel-item>
-          <img src="/images/software-screenshots/fusion-2-of-6.png" alt="Fusion 360 Screenshot 2" style="width: 100%; height: 100%; object-fit: contain;">
+          <img src="https://assets.smoothieware.org/images/software-screenshots/fusion-2-of-6.png" alt="Fusion 360 Screenshot 2" style="width: 100%; height: 100%; object-fit: contain;">
         </sl-carousel-item>
         <sl-carousel-item>
-          <img src="/images/software-screenshots/fusion-3-of-6.png" alt="Fusion 360 Screenshot 3" style="width: 100%; height: 100%; object-fit: contain;">
+          <img src="https://assets.smoothieware.org/images/software-screenshots/fusion-3-of-6.png" alt="Fusion 360 Screenshot 3" style="width: 100%; height: 100%; object-fit: contain;">
         </sl-carousel-item>
         <sl-carousel-item>
-          <img src="/images/software-screenshots/fusion-4-of-6.png" alt="Fusion 360 Screenshot 4" style="width: 100%; height: 100%; object-fit: contain;">
+          <img src="https://assets.smoothieware.org/images/software-screenshots/fusion-4-of-6.png" alt="Fusion 360 Screenshot 4" style="width: 100%; height: 100%; object-fit: contain;">
         </sl-carousel-item>
         <sl-carousel-item>
-          <img src="/images/software-screenshots/fusion-5-of-6.png" alt="Fusion 360 Screenshot 5" style="width: 100%; height: 100%; object-fit: contain;">
+          <img src="https://assets.smoothieware.org/images/software-screenshots/fusion-5-of-6.png" alt="Fusion 360 Screenshot 5" style="width: 100%; height: 100%; object-fit: contain;">
         </sl-carousel-item>
       </sl-carousel>
 
@@ -1548,10 +1548,10 @@ permalink: /software
     <sl-card class="software-card">
       <sl-carousel slot="image" autoplay autoplay-interval="10000" loop pagination mouse-dragging style="--aspect-ratio: 16/9;">
         <sl-carousel-item>
-          <img src="/images/software-screenshots/mastercam.png" alt="Mastercam Screenshot 1" style="width: 100%; height: 100%; object-fit: contain;">
+          <img src="https://assets.smoothieware.org/images/software-screenshots/mastercam.png" alt="Mastercam Screenshot 1" style="width: 100%; height: 100%; object-fit: contain;">
         </sl-carousel-item>
         <sl-carousel-item>
-          <img src="/images/software-screenshots/mastercam-2.png" alt="Mastercam Screenshot 2" style="width: 100%; height: 100%; object-fit: contain;">
+          <img src="https://assets.smoothieware.org/images/software-screenshots/mastercam-2.png" alt="Mastercam Screenshot 2" style="width: 100%; height: 100%; object-fit: contain;">
         </sl-carousel-item>
       </sl-carousel>
 
@@ -1589,7 +1589,7 @@ permalink: /software
     </sl-card>
 
     <sl-card class="software-card">
-      <img slot="image" src="/images/software-screenshots/kiri-moto.png" alt="Kiri:Moto by Grid.Space Screenshot" style="width: 100%; height: auto; object-fit: cover;">
+      <img slot="image" src="https://assets.smoothieware.org/images/software-screenshots/kiri-moto.png" alt="Kiri:Moto by Grid.Space Screenshot" style="width: 100%; height: auto; object-fit: cover;">
 
       <div class="card-header">
         <h3 class="software-title">Kiri:Moto by Grid.Space</h3>
@@ -1621,7 +1621,7 @@ permalink: /software
     </sl-card>
 
     <sl-card class="software-card">
-      <img slot="image" src="/images/software-screenshots/vcarve-v-carve.png" alt="V-carve Screenshot" style="width: 100%; height: auto; object-fit: cover;">
+      <img slot="image" src="https://assets.smoothieware.org/images/software-screenshots/vcarve-v-carve.png" alt="V-carve Screenshot" style="width: 100%; height: auto; object-fit: cover;">
 
       <div class="card-header">
         <h3 class="software-title">V-carve</h3>
@@ -1653,7 +1653,7 @@ permalink: /software
     </sl-card>
 
     <sl-card class="software-card">
-      <img slot="image" src="/images/software-screenshots/estlcam.png" alt="EstlCAM Screenshot" style="width: 100%; height: auto; object-fit: cover;">
+      <img slot="image" src="https://assets.smoothieware.org/images/software-screenshots/estlcam.png" alt="EstlCAM Screenshot" style="width: 100%; height: auto; object-fit: cover;">
 
       <div class="card-header">
         <h3 class="software-title">EstlCAM</h3>
@@ -1689,7 +1689,7 @@ permalink: /software
     </sl-card>
 
     <sl-card class="software-card">
-      <img slot="image" src="/images/software-screenshots/vectric-aspire.png" alt="Vectric Aspire Screenshot" style="width: 100%; height: auto; object-fit: cover;">
+      <img slot="image" src="https://assets.smoothieware.org/images/software-screenshots/vectric-aspire.png" alt="Vectric Aspire Screenshot" style="width: 100%; height: auto; object-fit: cover;">
 
       <div class="card-header">
         <h3 class="software-title">Vectric Aspire</h3>
@@ -1725,7 +1725,7 @@ permalink: /software
     </sl-card>
 
     <sl-card class="software-card">
-      <img slot="image" src="/images/software-screenshots/camotics.png" alt="Camotics Screenshot" style="width: 100%; height: auto; object-fit: cover;">
+      <img slot="image" src="https://assets.smoothieware.org/images/software-screenshots/camotics.png" alt="Camotics Screenshot" style="width: 100%; height: auto; object-fit: cover;">
 
       <div class="card-header">
         <h3 class="software-title">Camotics</h3>
@@ -1761,7 +1761,7 @@ permalink: /software
     </sl-card>
 
     <sl-card class="software-card">
-      <img slot="image" src="/images/software-screenshots/sheetcam.png" alt="SheetCam Screenshot" style="width: 100%; height: auto; object-fit: cover;">
+      <img slot="image" src="https://assets.smoothieware.org/images/software-screenshots/sheetcam.png" alt="SheetCam Screenshot" style="width: 100%; height: auto; object-fit: cover;">
 
       <div class="card-header">
         <h3 class="software-title">SheetCam</h3>
@@ -1797,7 +1797,7 @@ permalink: /software
     </sl-card>
 
     <sl-card class="software-card">
-      <img slot="image" src="/images/software-screenshots/freecad-path.png" alt="FreeCAD Path Screenshot" style="width: 100%; height: auto; object-fit: cover;">
+      <img slot="image" src="https://assets.smoothieware.org/images/software-screenshots/freecad-path.png" alt="FreeCAD Path Screenshot" style="width: 100%; height: auto; object-fit: cover;">
 
       <div class="card-header">
         <h3 class="software-title">FreeCAD Path</h3>
@@ -1833,7 +1833,7 @@ permalink: /software
     </sl-card>
 
     <sl-card class="software-card">
-      <img slot="image" src="/images/software-screenshots/solidcam.png" alt="SolidCAM Screenshot" style="width: 100%; height: auto; object-fit: cover;">
+      <img slot="image" src="https://assets.smoothieware.org/images/software-screenshots/solidcam.png" alt="SolidCAM Screenshot" style="width: 100%; height: auto; object-fit: cover;">
 
       <div class="card-header">
         <h3 class="software-title">SolidCAM</h3>
@@ -1872,7 +1872,7 @@ permalink: /software
   <div class="software-grid">
 
     <sl-card class="software-card">
-      <img slot="image" src="/images/software-screenshots/openscad.png" alt="OpenSCAD Screenshot" style="width: 100%; height: auto; object-fit: cover;">
+      <img slot="image" src="https://assets.smoothieware.org/images/software-screenshots/openscad.png" alt="OpenSCAD Screenshot" style="width: 100%; height: auto; object-fit: cover;">
 
       <div class="card-header">
         <h3 class="software-title">OpenSCAD</h3>
@@ -1908,7 +1908,7 @@ permalink: /software
     </sl-card>
 
     <sl-card class="software-card">
-      <img slot="image" src="/images/software-screenshots/inkscape.png" alt="Inkscape Screenshot" style="width: 100%; height: auto; object-fit: cover;">
+      <img slot="image" src="https://assets.smoothieware.org/images/software-screenshots/inkscape.png" alt="Inkscape Screenshot" style="width: 100%; height: auto; object-fit: cover;">
 
       <div class="card-header">
         <h3 class="software-title">Inkscape</h3>
@@ -1944,7 +1944,7 @@ permalink: /software
     </sl-card>
 
     <sl-card class="software-card">
-      <img slot="image" src="/images/software-screenshots/inkscape-gcode.png" alt="GCode Plugin for Inkscape Screenshot" style="width: 100%; height: auto; object-fit: cover;">
+      <img slot="image" src="https://assets.smoothieware.org/images/software-screenshots/inkscape-gcode.png" alt="GCode Plugin for Inkscape Screenshot" style="width: 100%; height: auto; object-fit: cover;">
 
       <div class="card-header">
         <h3 class="software-title">GCode Plugin for Inkscape</h3>
@@ -1985,7 +1985,7 @@ permalink: /software
   <div class="software-grid">
 
     <sl-card class="software-card">
-      <img slot="image" src="/images/software-screenshots/smoothieweb.png" alt="SmoothieWeb Screenshot" style="width: 100%; height: auto; object-fit: cover;">
+      <img slot="image" src="https://assets.smoothieware.org/images/software-screenshots/smoothieweb.png" alt="SmoothieWeb Screenshot" style="width: 100%; height: auto; object-fit: cover;">
 
       <div class="card-header">
         <h3 class="software-title">SmoothieWeb</h3>
@@ -2021,7 +2021,7 @@ permalink: /software
     </sl-card>
 
     <sl-card class="software-card">
-      <img slot="image" src="/images/software-screenshots/webif.png" alt="Webif Screenshot" style="width: 100%; height: auto; object-fit: cover;">
+      <img slot="image" src="https://assets.smoothieware.org/images/software-screenshots/webif.png" alt="Webif Screenshot" style="width: 100%; height: auto; object-fit: cover;">
 
       <div class="card-header">
         <h3 class="software-title">Webif</h3>
@@ -2064,7 +2064,7 @@ permalink: /software
   <div class="software-grid">
 
     <sl-card class="software-card">
-      <img slot="image" src="/images/software-screenshots/touch-dro.png" alt="TouchDRO Screenshot" style="width: 100%; height: auto; object-fit: cover;">
+      <img slot="image" src="https://assets.smoothieware.org/images/software-screenshots/touch-dro.png" alt="TouchDRO Screenshot" style="width: 100%; height: auto; object-fit: cover;">
 
       <div class="card-header">
         <h3 class="software-title">TouchDRO</h3>
@@ -2100,7 +2100,7 @@ permalink: /software
     </sl-card>
 
     <sl-card class="software-card">
-      <img slot="image" src="/images/software-screenshots/cnc-droid.png" alt="CNC Droid Screenshot" style="width: 100%; height: auto; object-fit: cover;">
+      <img slot="image" src="https://assets.smoothieware.org/images/software-screenshots/cnc-droid.png" alt="CNC Droid Screenshot" style="width: 100%; height: auto; object-fit: cover;">
 
       <div class="card-header">
         <h3 class="software-title">CNC Droid</h3>
@@ -2136,7 +2136,7 @@ permalink: /software
     </sl-card>
 
     <sl-card class="software-card">
-      <img slot="image" src="/images/software-screenshots/grbl-cnc-controller-android.png" alt="GRBL Controller Screenshot" style="width: 100%; height: auto; object-fit: cover;">
+      <img slot="image" src="https://assets.smoothieware.org/images/software-screenshots/grbl-cnc-controller-android.png" alt="GRBL Controller Screenshot" style="width: 100%; height: auto; object-fit: cover;">
 
       <div class="card-header">
         <h3 class="software-title">GRBL Controller</h3>
@@ -2172,7 +2172,7 @@ permalink: /software
   <div class="software-grid">
 
     <sl-card class="software-card">
-      <img slot="image" src="/images/software-screenshots/openpnp.png" alt="OpenPnP Screenshot" style="width: 100%; height: auto; object-fit: cover;">
+      <img slot="image" src="https://assets.smoothieware.org/images/software-screenshots/openpnp.png" alt="OpenPnP Screenshot" style="width: 100%; height: auto; object-fit: cover;">
 
       <div class="card-header">
         <h3 class="software-title">OpenPnP</h3>
@@ -2208,7 +2208,7 @@ permalink: /software
     </sl-card>
 
     <sl-card class="software-card">
-      <img slot="image" src="/images/software-screenshots/pic-engrave.png" alt="PicEngrave Screenshot" style="width: 100%; height: auto; object-fit: cover;">
+      <img slot="image" src="https://assets.smoothieware.org/images/software-screenshots/pic-engrave.png" alt="PicEngrave Screenshot" style="width: 100%; height: auto; object-fit: cover;">
 
       <div class="card-header">
         <h3 class="software-title">PicEngrave</h3>
@@ -2244,7 +2244,7 @@ permalink: /software
     </sl-card>
 
     <sl-card class="software-card">
-      <img slot="image" src="/images/software-screenshots/raster-2-gcode.png" alt="Raster2Gcode Screenshot" style="width: 100%; height: auto; object-fit: cover;">
+      <img slot="image" src="https://assets.smoothieware.org/images/software-screenshots/raster-2-gcode.png" alt="Raster2Gcode Screenshot" style="width: 100%; height: auto; object-fit: cover;">
 
       <div class="card-header">
         <h3 class="software-title">Raster2Gcode</h3>
@@ -2280,7 +2280,7 @@ permalink: /software
     </sl-card>
 
     <sl-card class="software-card">
-      <img slot="image" src="/images/software-screenshots/punto.png" alt="Punto Screenshot" style="width: 100%; height: auto; object-fit: cover;">
+      <img slot="image" src="https://assets.smoothieware.org/images/software-screenshots/punto.png" alt="Punto Screenshot" style="width: 100%; height: auto; object-fit: cover;">
 
       <div class="card-header">
         <h3 class="software-title">Punto</h3>
@@ -2312,7 +2312,7 @@ permalink: /software
     </sl-card>
 
     <sl-card class="software-card">
-      <img slot="image" src="/images/software-screenshots/wilcom-embroidery.png" alt="Wilcom Embroidery Software Screenshot" style="width: 100%; height: auto; object-fit: cover;">
+      <img slot="image" src="https://assets.smoothieware.org/images/software-screenshots/wilcom-embroidery.png" alt="Wilcom Embroidery Software Screenshot" style="width: 100%; height: auto; object-fit: cover;">
 
       <div class="card-header">
         <h3 class="software-title">Wilcom Embroidery Software</h3>
@@ -2351,7 +2351,7 @@ permalink: /software
   <div class="software-grid">
 
     <sl-card class="software-card">
-      <img slot="image" src="/images/software-screenshots/gcc.png" alt="GCC (GNU Compiler Collection) Screenshot" style="width: 100%; height: auto; object-fit: cover;">
+      <img slot="image" src="https://assets.smoothieware.org/images/software-screenshots/gcc.png" alt="GCC (GNU Compiler Collection) Screenshot" style="width: 100%; height: auto; object-fit: cover;">
 
       <div class="card-header">
         <h3 class="software-title">GCC (GNU Compiler Collection)</h3>
@@ -2421,7 +2421,7 @@ permalink: /software
     </sl-card>
 
     <sl-card class="software-card">
-      <img slot="image" src="/images/software-screenshots/dfu-util.png" alt="dfu-util Screenshot" style="width: 100%; height: auto; object-fit: cover;">
+      <img slot="image" src="https://assets.smoothieware.org/images/software-screenshots/dfu-util.png" alt="dfu-util Screenshot" style="width: 100%; height: auto; object-fit: cover;">
 
       <div class="card-header">
         <h3 class="software-title">dfu-util</h3>
@@ -2457,7 +2457,7 @@ permalink: /software
     </sl-card>
 
     <sl-card class="software-card">
-      <img slot="image" src="/images/software-screenshots/zadig.png" alt="Zadig Screenshot" style="width: 100%; height: auto; object-fit: cover;">
+      <img slot="image" src="https://assets.smoothieware.org/images/software-screenshots/zadig.png" alt="Zadig Screenshot" style="width: 100%; height: auto; object-fit: cover;">
 
       <div class="card-header">
         <h3 class="software-title">Zadig</h3>
@@ -2500,7 +2500,7 @@ permalink: /software
   <div class="software-grid">
 
     <sl-card class="software-card">
-      <img slot="image" src="/images/software-screenshots/fast-streamer.png" alt="Fast Streamer Screenshot" style="width: 100%; height: auto; object-fit: cover;">
+      <img slot="image" src="https://assets.smoothieware.org/images/software-screenshots/fast-streamer.png" alt="Fast Streamer Screenshot" style="width: 100%; height: auto; object-fit: cover;">
 
       <div class="card-header">
         <h3 class="software-title">Fast Streamer</h3>
@@ -2534,7 +2534,7 @@ permalink: /software
     </sl-card>
 
     <sl-card class="software-card">
-      <img slot="image" src="/images/software-screenshots/simplify3D-gcode-cleanup-tool.png" alt="SimplifyS3D G-code Cleanup Tool Screenshot" style="width: 100%; height: auto; object-fit: cover;">
+      <img slot="image" src="https://assets.smoothieware.org/images/software-screenshots/simplify3D-gcode-cleanup-tool.png" alt="SimplifyS3D G-code Cleanup Tool Screenshot" style="width: 100%; height: auto; object-fit: cover;">
 
       <div class="card-header">
         <h3 class="software-title">SimplifyS3D G-code Cleanup Tool</h3>
@@ -2561,22 +2561,22 @@ permalink: /software
     <sl-card class="software-card">
       <sl-carousel slot="image" autoplay autoplay-interval="10000" loop pagination mouse-dragging style="--aspect-ratio: 16/9;">
         <sl-carousel-item>
-          <img src="/images/software-screenshots/fusion-6-of-6.png" alt="Fusion360 Post-Processor for ATC Screenshot 6" style="width: 100%; height: 100%; object-fit: contain;">
+          <img src="https://assets.smoothieware.org/images/software-screenshots/fusion-6-of-6.png" alt="Fusion360 Post-Processor for ATC Screenshot 6" style="width: 100%; height: 100%; object-fit: contain;">
         </sl-carousel-item>
         <sl-carousel-item>
-          <img src="/images/software-screenshots/fusion-1-of-6.png" alt="Fusion360 Post-Processor for ATC Screenshot 1" style="width: 100%; height: 100%; object-fit: contain;">
+          <img src="https://assets.smoothieware.org/images/software-screenshots/fusion-1-of-6.png" alt="Fusion360 Post-Processor for ATC Screenshot 1" style="width: 100%; height: 100%; object-fit: contain;">
         </sl-carousel-item>
         <sl-carousel-item>
-          <img src="/images/software-screenshots/fusion-2-of-6.png" alt="Fusion360 Post-Processor for ATC Screenshot 2" style="width: 100%; height: 100%; object-fit: contain;">
+          <img src="https://assets.smoothieware.org/images/software-screenshots/fusion-2-of-6.png" alt="Fusion360 Post-Processor for ATC Screenshot 2" style="width: 100%; height: 100%; object-fit: contain;">
         </sl-carousel-item>
         <sl-carousel-item>
-          <img src="/images/software-screenshots/fusion-3-of-6.png" alt="Fusion360 Post-Processor for ATC Screenshot 3" style="width: 100%; height: 100%; object-fit: contain;">
+          <img src="https://assets.smoothieware.org/images/software-screenshots/fusion-3-of-6.png" alt="Fusion360 Post-Processor for ATC Screenshot 3" style="width: 100%; height: 100%; object-fit: contain;">
         </sl-carousel-item>
         <sl-carousel-item>
-          <img src="/images/software-screenshots/fusion-4-of-6.png" alt="Fusion360 Post-Processor for ATC Screenshot 4" style="width: 100%; height: 100%; object-fit: contain;">
+          <img src="https://assets.smoothieware.org/images/software-screenshots/fusion-4-of-6.png" alt="Fusion360 Post-Processor for ATC Screenshot 4" style="width: 100%; height: 100%; object-fit: contain;">
         </sl-carousel-item>
         <sl-carousel-item>
-          <img src="/images/software-screenshots/fusion-5-of-6.png" alt="Fusion360 Post-Processor for ATC Screenshot 5" style="width: 100%; height: 100%; object-fit: contain;">
+          <img src="https://assets.smoothieware.org/images/software-screenshots/fusion-5-of-6.png" alt="Fusion360 Post-Processor for ATC Screenshot 5" style="width: 100%; height: 100%; object-fit: contain;">
         </sl-carousel-item>
       </sl-carousel>
 
@@ -2616,16 +2616,16 @@ permalink: /software
     <sl-card class="software-card">
       <sl-carousel slot="image" autoplay autoplay-interval="10000" loop pagination mouse-dragging style="--aspect-ratio: 16/9;">
         <sl-carousel-item>
-          <img src="/images/software-screenshots/universal-gcode-sender-4-of-4.png" alt="UGS_Fusion Plugin Screenshot 4" style="width: 100%; height: 100%; object-fit: contain;">
+          <img src="https://assets.smoothieware.org/images/software-screenshots/universal-gcode-sender-4-of-4.png" alt="UGS_Fusion Plugin Screenshot 4" style="width: 100%; height: 100%; object-fit: contain;">
         </sl-carousel-item>
         <sl-carousel-item>
-          <img src="/images/software-screenshots/universal-gcode-sender-1-of-4.png" alt="UGS_Fusion Plugin Screenshot 1" style="width: 100%; height: 100%; object-fit: contain;">
+          <img src="https://assets.smoothieware.org/images/software-screenshots/universal-gcode-sender-1-of-4.png" alt="UGS_Fusion Plugin Screenshot 1" style="width: 100%; height: 100%; object-fit: contain;">
         </sl-carousel-item>
         <sl-carousel-item>
-          <img src="/images/software-screenshots/universal-gcode-sender-2-of-4.png" alt="UGS_Fusion Plugin Screenshot 2" style="width: 100%; height: 100%; object-fit: contain;">
+          <img src="https://assets.smoothieware.org/images/software-screenshots/universal-gcode-sender-2-of-4.png" alt="UGS_Fusion Plugin Screenshot 2" style="width: 100%; height: 100%; object-fit: contain;">
         </sl-carousel-item>
         <sl-carousel-item>
-          <img src="/images/software-screenshots/universal-gcode-sender-3-of-4.png" alt="UGS_Fusion Plugin Screenshot 3" style="width: 100%; height: 100%; object-fit: contain;">
+          <img src="https://assets.smoothieware.org/images/software-screenshots/universal-gcode-sender-3-of-4.png" alt="UGS_Fusion Plugin Screenshot 3" style="width: 100%; height: 100%; object-fit: contain;">
         </sl-carousel-item>
       </sl-carousel>
 

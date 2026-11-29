@@ -26,7 +26,7 @@ title: Menu Icons Reference
   <a href="/images/twitter.png"><img src="/images/twitter.png" alt="Twitter" style="width: 24px; height: auto;"/></a>
   <a href="/images/facebook.png"><img src="/images/facebook.png" alt="Facebook" style="width: 24px;"/></a>
   <a href="/images/facebook_1_.png"><img src="/images/facebook_1_.png" alt="Facebook Alt" style="width: 24px;"/></a>
-  <a href="/images/reddit.png"><img src="/images/reddit.png" alt="Reddit" style="width: 24px;"/></a>
+  <a href="https://assets.smoothieware.org/images/reddit.png"><img src="https://assets.smoothieware.org/images/reddit.png" alt="Reddit" style="width: 24px;"/></a>
   <a href="/images/reddit_1_.png"><img src="/images/reddit_1_.png" alt="Reddit Alt" style="width: 24px;"/></a>
   <a href="/images/slack.png"><img src="/images/slack.png" alt="Slack" style="width: 24px;"/></a>
   <a href="/images/linkedin.png"><img src="/images/linkedin.png" alt="LinkedIn" style="width: 24px;"/></a>

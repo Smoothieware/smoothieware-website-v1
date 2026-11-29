@@ -461,8 +461,8 @@ The first page of the expander data sheet. Click the page to open the PDF.
 
 {::nomarkdown}
 <figure class="xb-fig">
-  <a href="/images/extensions/spi-io-expander/datasheets/mcp23s17.pdf"><img src="/images/extensions/spi-io-expander/datasheets/mcp23s17-page1.png" alt="First page of the MCP23017 / MCP23S17 16-bit I/O expander datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
-  <figcaption><a href="/images/extensions/spi-io-expander/datasheets/mcp23s17.pdf">MCP23017 / MCP23S17 16-bit I/O expander</a> — Microchip, 40 pages.</figcaption>
+  <a href="https://assets.smoothieware.org/datasheets/63cb5f2bec44434c/mcp23s17.pdf"><img src="https://assets.smoothieware.org/images/extensions/spi-io-expander/datasheets/mcp23s17-page1.png" alt="First page of the MCP23017 / MCP23S17 16-bit I/O expander datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
+  <figcaption><a href="https://assets.smoothieware.org/datasheets/63cb5f2bec44434c/mcp23s17.pdf">MCP23017 / MCP23S17 16-bit I/O expander</a> — Microchip, 40 pages.</figcaption>
 </figure>
 {:/nomarkdown}
 

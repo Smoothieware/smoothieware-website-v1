@@ -143,8 +143,8 @@ If not, we explain it all later in this guide.
 ## Connecting via the network
 
 {::nomarkdown}
-<a href="/images/network-cables.png">
-  <img src="/images/network-cables.png" alt="Network - Hope you have fewer cables than this" style="width: 320px; height: auto; float: right; margin-left: 1rem;"/>
+<a href="https://assets.smoothieware.org/images/network-cables.png">
+  <img src="https://assets.smoothieware.org/images/network-cables.png" alt="Network - Hope you have fewer cables than this" style="width: 320px; height: auto; float: right; margin-left: 1rem;"/>
 </a>
 {:/nomarkdown}
 
@@ -188,8 +188,8 @@ You can find all the information you need about using the network interface here
 ## Updating your firmware
 
 {::nomarkdown}
-<a href="/images/firmware-upgrade.png">
-  <img src="/images/firmware-upgrade.png" alt="Updating the firmware" style="width: 320px; height: auto; float: right; margin-left: 1rem;"/>
+<a href="https://assets.smoothieware.org/images/firmware-upgrade.png">
+  <img src="https://assets.smoothieware.org/images/firmware-upgrade.png" alt="Updating the firmware" style="width: 320px; height: auto; float: right; margin-left: 1rem;"/>
 </a>
 {:/nomarkdown}
 

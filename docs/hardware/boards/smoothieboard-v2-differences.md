@@ -17,8 +17,8 @@ This comprehensive guide documents all the differences between Smoothieboard V2 
 {:/nomarkdown}
 
 {::nomarkdown}
-<a href="/images/v2-prime.png">
-  <img src="/images/v2-prime.png" alt="Smoothieboard V2 Prime" style="float: right; margin-left: 1rem; max-width: 300px"/>
+<a href="https://assets.smoothieware.org/images/v2-prime.png">
+  <img src="https://assets.smoothieware.org/images/v2-prime.png" alt="Smoothieboard V2 Prime" style="float: right; margin-left: 1rem; max-width: 300px"/>
 </a>
 {:/nomarkdown}
 

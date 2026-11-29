@@ -20,8 +20,8 @@ This page shows detailed views of the Smoothieboard printed circuit board (PCB) 
 
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
-  <a href="/images/temporary/circuit-board-generic.jpg">
-    <img src="/images/temporary/circuit-board-generic.jpg" alt="Smoothieboard PCB Top View" style="min-width: 640px; width: 80%; height: auto;"/>
+  <a href="https://assets.smoothieware.org/images/temporary/circuit-board-generic.jpg">
+    <img src="https://assets.smoothieware.org/images/temporary/circuit-board-generic.jpg" alt="Smoothieboard PCB Top View" style="min-width: 640px; width: 80%; height: auto;"/>
   </a>
   <p><em>Smoothieboard PCB - Top View</em></p>
 </div>
@@ -29,8 +29,8 @@ This page shows detailed views of the Smoothieboard printed circuit board (PCB) 
 
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
-  <a href="/images/temporary/circuit-board-generic.jpg">
-    <img src="/images/temporary/circuit-board-generic.jpg" alt="Smoothieboard PCB Bottom View" style="min-width: 640px; width: 80%; height: auto;"/>
+  <a href="https://assets.smoothieware.org/images/temporary/circuit-board-generic.jpg">
+    <img src="https://assets.smoothieware.org/images/temporary/circuit-board-generic.jpg" alt="Smoothieboard PCB Bottom View" style="min-width: 640px; width: 80%; height: auto;"/>
   </a>
   <p><em>Smoothieboard PCB - Bottom View</em></p>
 </div>
@@ -38,8 +38,8 @@ This page shows detailed views of the Smoothieboard printed circuit board (PCB) 
 
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
-  <a href="/images/temporary/circuit-board-generic.jpg">
-    <img src="/images/temporary/circuit-board-generic.jpg" alt="Smoothieboard PCB Detailed View" style="min-width: 640px; width: 80%; height: auto;"/>
+  <a href="https://assets.smoothieware.org/images/temporary/circuit-board-generic.jpg">
+    <img src="https://assets.smoothieware.org/images/temporary/circuit-board-generic.jpg" alt="Smoothieboard PCB Detailed View" style="min-width: 640px; width: 80%; height: auto;"/>
   </a>
   <p><em>Smoothieboard PCB - Detailed Component View</em></p>
 </div>
@@ -47,8 +47,8 @@ This page shows detailed views of the Smoothieboard printed circuit board (PCB) 
 
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
-  <a href="/images/temporary/circuit-board-generic.jpg">
-    <img src="/images/temporary/circuit-board-generic.jpg" alt="Smoothieboard PCB Layer View" style="min-width: 640px; width: 80%; height: auto;"/>
+  <a href="https://assets.smoothieware.org/images/temporary/circuit-board-generic.jpg">
+    <img src="https://assets.smoothieware.org/images/temporary/circuit-board-generic.jpg" alt="Smoothieboard PCB Layer View" style="min-width: 640px; width: 80%; height: auto;"/>
   </a>
   <p><em>Smoothieboard PCB - Internal Layer View</em></p>
 </div>

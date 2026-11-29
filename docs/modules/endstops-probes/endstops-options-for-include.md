@@ -2,8 +2,8 @@
 <!-- learning-diagram:24-endstops-signal -->
 {::nomarkdown}
 <figure id="learning-diagram-24-endstops-signal" style="clear: both; max-width: 960px; margin: 2rem auto; scroll-margin-top: 16vh;">
-  <a href="/images/learning-diagrams/24-endstops-signal.svg">
-    <img src="/images/learning-diagrams/24-endstops-signal.svg" alt="An endstop gives the machine a known limit: The carriage touches a switch. Smoothie reads the input and stops the move." loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; border-radius: 0.1rem;"/>
+  <a href="https://assets.smoothieware.org/images/learning-diagrams/24-endstops-signal.svg">
+    <img src="https://assets.smoothieware.org/images/learning-diagrams/24-endstops-signal.svg" alt="An endstop gives the machine a known limit: The carriage touches a switch. Smoothie reads the input and stops the move." loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; border-radius: 0.1rem;"/>
   </a>
   <figcaption style="margin-top: 0.6rem; font-size: 0.92rem; opacity: 0.82; text-align: center;">An endstop gives the machine a known limit <a href="#learning-diagram-24-endstops-signal" aria-label="Permanent link to An endstop gives the machine a known limit" style="margin-left: 0.35rem; text-decoration: none;">#</a></figcaption>
 </figure>

@@ -11,8 +11,8 @@ redirect_from:
 {:/nomarkdown}
 
 {::nomarkdown}
-<a href="/images/temporary/pick-place-machine-generic.jpg">
-  <img src="/images/temporary/pick-place-machine-generic.jpg" alt="Pick and place icon" style="width: 100px; height: 100px; float: right; margin-left: 1rem;"/>
+<a href="https://assets.smoothieware.org/images/temporary/pick-place-machine-generic.jpg">
+  <img src="https://assets.smoothieware.org/images/temporary/pick-place-machine-generic.jpg" alt="Pick and place icon" style="width: 100px; height: 100px; float: right; margin-left: 1rem;"/>
 </a>
 {:/nomarkdown}
 

@@ -23,7 +23,7 @@ redirect_from:
     </div>
   </div>
   <figure>
-    <img src="/images/extensions/wireless-expansion-extender/v19/wireless-expansion-extender-diagram.webp" alt="Top view of the Wireless expansion extender.">
+    <img src="https://assets.smoothieware.org/images/extensions/wireless-expansion-extender/v19/wireless-expansion-extender-diagram.webp" alt="Top view of the Wireless expansion extender.">
     <figcaption>Top view, drawn from the board&rsquo;s design files. This is a drawing, not a photograph.</figcaption>
   </figure>
 </div>
@@ -69,7 +69,7 @@ redirect_from:
     <tr><td>Channels</td><td>J1 contacts 3 to 9 are channels 1 to 7</td></tr>
     <tr><td>Direction links</td><td>DIR1 to DIR7 (JP3 to JP9): open for input, bridged for output; the two ends must be complementary</td></tr>
     <tr><td>Safe level</td><td>JP2 selects low or high</td></tr>
-    <tr><td>Supply</td><td>Host 3.3&nbsp;V, or 5&nbsp;V on J2 through a <a href="/images/extensions/wireless-expansion-extender/datasheets/tps709.pdf">TPS70933</a> and link JP1</td></tr>
+    <tr><td>Supply</td><td>Host 3.3&nbsp;V, or 5&nbsp;V on J2 through a <a href="https://assets.smoothieware.org/datasheets/8ac3e060d3902feb/tps709.pdf">TPS70933</a> and link JP1</td></tr>
     <tr><td>Programming</td><td>J3, SWD</td></tr>
     <tr><td>Size</td><td>32 &times; 36&nbsp;mm, two M3 holes</td></tr>
   </tbody>
@@ -86,7 +86,7 @@ The numbers on the drawing match the list below it.
 <figure class="xb-tour">
   <div class="xb-tour-scroll" tabindex="0" role="region" aria-label="Annotated top view">
     <div class="xb-tour-stage">
-      <img src="/images/extensions/wireless-expansion-extender/v19/wireless-expansion-extender-diagram.webp" alt="Top view of the Wireless expansion extender with numbered markers explained in the list below.">
+      <img src="https://assets.smoothieware.org/images/extensions/wireless-expansion-extender/v19/wireless-expansion-extender-diagram.webp" alt="Top view of the Wireless expansion extender with numbered markers explained in the list below.">
       <a class="xb-mk" href="#tour-1" style="left:41.1%;top:84.3%" aria-label="1: Host socket (J1)">1<span class="xb-pop"><b>Host socket (J1)</b> — the seven channels and supply.</span></a>
       <a class="xb-mk xb-pb" href="#tour-2" style="left:41.1%;top:22.0%" aria-label="2: Radio module (U1)">2<span class="xb-pop"><b>Radio module (U1)</b> — keep the antenna area clear.</span></a>
       <a class="xb-mk xb-pr" href="#tour-3" style="left:89.3%;top:82.7%" aria-label="3: Pair button (SW1)">3<span class="xb-pop"><b>Pair button (SW1)</b> — handled by your firmware.</span></a>
@@ -187,7 +187,7 @@ Configure both boards before connecting either to a machine.
 {::nomarkdown}
 <figure class="xb-fig">
   <div class="xb-fig-scroll" tabindex="0" role="region" aria-label="Wiring">
-  <svg viewBox="0 0 1000 472" role="img" aria-labelledby="xb-wireless-expansion-extender-wire"><title id="xb-wireless-expansion-extender-wire">Wiring: J2 contact 1 to 5 V in; J2 contact 2 to ground.</title><image href="/images/extensions/wireless-expansion-extender/v19/wireless-expansion-extender-diagram.webp" x="399" y="14" width="203" height="230"/><circle cx="421" cy="142" r="17" fill="none" stroke="#ffcc33" stroke-width="3"/><rect x="402" y="161" width="38" height="19" rx="9" fill="#ffcc33" stroke="#ffcc33" stroke-width="1.5"/><text x="421" y="175" text-anchor="middle" font-size="13" font-weight="700" fill="#111">J2</text><text x="130" y="292" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">J2 on this board</text><text x="870" y="292" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">External 5 V supply</text><rect x="700" y="304" width="270" height="150" rx="8" fill="#1f2226" stroke="#e4e4e4" stroke-width="1.5"/><rect x="810" y="334" width="140" height="90" rx="8" fill="#d3d3d3" stroke="#3f3f3f" stroke-width="1.5"/><rect x="824" y="345" width="112" height="34" rx="3" fill="#141414" stroke="#141414" stroke-width="1.5"/><text x="880" y="369" text-anchor="middle" font-size="18" fill="#5df07a">00.0 V</text><circle cx="840" cy="401" r="11" fill="#303030" stroke="#0d0f12" stroke-width="1.5"/><circle cx="894" cy="401" r="8" fill="#c0262c" stroke="#0d0f12" stroke-width="1.5"/><circle cx="924" cy="401" r="8" fill="#262626" stroke="#0d0f12" stroke-width="1.5"/><rect x="30" y="304" width="200" height="150" rx="8" fill="#2f2f2f" stroke="#a1a1a1" stroke-width="1.5"/><path d="M230 364.0H700" fill="none" stroke="#e8820c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="230" cy="364" r="5" fill="#e8820c" stroke="#fff" stroke-width="1.5"/><circle cx="700" cy="364" r="5" fill="#e8820c" stroke="#fff" stroke-width="1.5"/><text x="216" y="369" text-anchor="end" font-size="14" fill="#eaeaea">5 V in  1</text><text x="712" y="369" text-anchor="start" font-size="13" fill="#eaeaea">5 V in</text><rect x="340" y="353" width="220" height="22" rx="11" fill="#e8820c" stroke="#e8820c" stroke-width="1.5"/><text x="450" y="369" text-anchor="middle" font-size="13" font-weight="700" fill="#111">1: 5 V in</text><path d="M230 394.0H700" fill="none" stroke="#939393" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="230" cy="394" r="5" fill="#939393" stroke="#fff" stroke-width="1.5"/><circle cx="700" cy="394" r="5" fill="#939393" stroke="#fff" stroke-width="1.5"/><text x="216" y="399" text-anchor="end" font-size="14" fill="#eaeaea">GND  2</text><text x="712" y="399" text-anchor="start" font-size="13" fill="#eaeaea">ground</text><rect x="340" y="383" width="220" height="22" rx="11" fill="#939393" stroke="#939393" stroke-width="1.5"/><text x="450" y="399" text-anchor="middle" font-size="13" font-weight="700" fill="#111">2: ground</text></svg>
+  <svg viewBox="0 0 1000 472" role="img" aria-labelledby="xb-wireless-expansion-extender-wire"><title id="xb-wireless-expansion-extender-wire">Wiring: J2 contact 1 to 5 V in; J2 contact 2 to ground.</title><image href="https://assets.smoothieware.org/images/extensions/wireless-expansion-extender/v19/wireless-expansion-extender-diagram.webp" x="399" y="14" width="203" height="230"/><circle cx="421" cy="142" r="17" fill="none" stroke="#ffcc33" stroke-width="3"/><rect x="402" y="161" width="38" height="19" rx="9" fill="#ffcc33" stroke="#ffcc33" stroke-width="1.5"/><text x="421" y="175" text-anchor="middle" font-size="13" font-weight="700" fill="#111">J2</text><text x="130" y="292" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">J2 on this board</text><text x="870" y="292" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">External 5 V supply</text><rect x="700" y="304" width="270" height="150" rx="8" fill="#1f2226" stroke="#e4e4e4" stroke-width="1.5"/><rect x="810" y="334" width="140" height="90" rx="8" fill="#d3d3d3" stroke="#3f3f3f" stroke-width="1.5"/><rect x="824" y="345" width="112" height="34" rx="3" fill="#141414" stroke="#141414" stroke-width="1.5"/><text x="880" y="369" text-anchor="middle" font-size="18" fill="#5df07a">00.0 V</text><circle cx="840" cy="401" r="11" fill="#303030" stroke="#0d0f12" stroke-width="1.5"/><circle cx="894" cy="401" r="8" fill="#c0262c" stroke="#0d0f12" stroke-width="1.5"/><circle cx="924" cy="401" r="8" fill="#262626" stroke="#0d0f12" stroke-width="1.5"/><rect x="30" y="304" width="200" height="150" rx="8" fill="#2f2f2f" stroke="#a1a1a1" stroke-width="1.5"/><path d="M230 364.0H700" fill="none" stroke="#e8820c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="230" cy="364" r="5" fill="#e8820c" stroke="#fff" stroke-width="1.5"/><circle cx="700" cy="364" r="5" fill="#e8820c" stroke="#fff" stroke-width="1.5"/><text x="216" y="369" text-anchor="end" font-size="14" fill="#eaeaea">5 V in  1</text><text x="712" y="369" text-anchor="start" font-size="13" fill="#eaeaea">5 V in</text><rect x="340" y="353" width="220" height="22" rx="11" fill="#e8820c" stroke="#e8820c" stroke-width="1.5"/><text x="450" y="369" text-anchor="middle" font-size="13" font-weight="700" fill="#111">1: 5 V in</text><path d="M230 394.0H700" fill="none" stroke="#939393" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="230" cy="394" r="5" fill="#939393" stroke="#fff" stroke-width="1.5"/><circle cx="700" cy="394" r="5" fill="#939393" stroke="#fff" stroke-width="1.5"/><text x="216" y="399" text-anchor="end" font-size="14" fill="#eaeaea">GND  2</text><text x="712" y="399" text-anchor="start" font-size="13" fill="#eaeaea">ground</text><rect x="340" y="383" width="220" height="22" rx="11" fill="#939393" stroke="#939393" stroke-width="1.5"/><text x="450" y="399" text-anchor="middle" font-size="13" font-weight="700" fill="#111">2: ground</text></svg>
   </div>
   <figcaption>Only for external power: bridge JP1 and keep the host from powering 3.3 V. With host power, leave J2 empty and JP1 and JP10 open. Equipment is drawn as a typical unit, not a specific model.</figcaption>
 </figure>
@@ -265,9 +265,9 @@ Still stuck? Read [how to ask for help](/help-guidelines) or see the general [tr
 <div class="xb-tablewrap"><table>
   <thead><tr><th>File</th><th>What it is</th></tr></thead>
   <tbody>
-    <tr><td><a href="/images/extensions/wireless-expansion-extender/v19/wireless-expansion-extender-schematic.pdf">Schematic (PDF)</a></td><td>The complete circuit diagram</td></tr>
-    <tr><td><a href="/images/extensions/wireless-expansion-extender/v19/wireless-expansion-extender-bom.csv">Parts list (CSV)</a></td><td>Every component with its value and footprint</td></tr>
-    <tr><td><a href="/images/extensions/wireless-expansion-extender/v19/wireless-expansion-extender-diagram.webp">Board drawing (WebP)</a></td><td>The top view used on this page</td></tr>
+    <tr><td><a href="https://assets.smoothieware.org/images/extensions/wireless-expansion-extender/v19/wireless-expansion-extender-schematic.pdf">Schematic (PDF)</a></td><td>The complete circuit diagram</td></tr>
+    <tr><td><a href="https://assets.smoothieware.org/images/extensions/wireless-expansion-extender/v19/wireless-expansion-extender-bom.csv">Parts list (CSV)</a></td><td>Every component with its value and footprint</td></tr>
+    <tr><td><a href="https://assets.smoothieware.org/images/extensions/wireless-expansion-extender/v19/wireless-expansion-extender-diagram.webp">Board drawing (WebP)</a></td><td>The top view used on this page</td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}
@@ -332,8 +332,8 @@ The first page of each important chip&rsquo;s datasheet. Click a page to open th
 
 {::nomarkdown}
 <figure class="xb-fig">
-  <a href="/images/extensions/wireless-expansion-extender/datasheets/tps709.pdf"><img src="/images/extensions/wireless-expansion-extender/datasheets/tps709-page1.png" alt="First page of the TPS70933 datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
-  <figcaption><a href="/images/extensions/wireless-expansion-extender/datasheets/tps709.pdf">TPS709 150 mA low-dropout regulator</a> — Texas Instruments, 43 pages.</figcaption>
+  <a href="https://assets.smoothieware.org/datasheets/8ac3e060d3902feb/tps709.pdf"><img src="https://assets.smoothieware.org/images/extensions/wireless-expansion-extender/datasheets/tps709-page1.png" alt="First page of the TPS70933 datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
+  <figcaption><a href="https://assets.smoothieware.org/datasheets/8ac3e060d3902feb/tps709.pdf">TPS709 150 mA low-dropout regulator</a> — Texas Instruments, 43 pages.</figcaption>
 </figure>
 {:/nomarkdown}
 

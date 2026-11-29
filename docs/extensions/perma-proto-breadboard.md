@@ -23,7 +23,7 @@ redirect_from:
     </div>
   </div>
   <figure>
-    <img src="/images/extensions/perma-proto-breadboard/perma-proto-breadboard-diagram.webp" alt="Top view of the perma-proto board: two fields of gold holes joined by gold copper links, four power rails, the host connector in the middle and the chain connector with its wiring holes at the left">
+    <img src="https://assets.smoothieware.org/images/extensions/perma-proto-breadboard/perma-proto-breadboard-diagram.webp" alt="Top view of the perma-proto board: two fields of gold holes joined by gold copper links, four power rails, the host connector in the middle and the chain connector with its wiring holes at the left">
     <figcaption>Top view, drawn from the board&rsquo;s design files. This is a drawing, not a photograph.</figcaption>
   </figure>
 </div>
@@ -91,7 +91,7 @@ The numbers on the drawing match the list below it.
 <figure class="xb-tour">
   <div class="xb-tour-scroll" tabindex="0" role="region" aria-label="Annotated top view">
     <div class="xb-tour-stage">
-      <img src="/images/extensions/perma-proto-breadboard/perma-proto-breadboard-diagram.webp" alt="Top view of the perma-proto board with numbered markers">
+      <img src="https://assets.smoothieware.org/images/extensions/perma-proto-breadboard/perma-proto-breadboard-diagram.webp" alt="Top view of the perma-proto board with numbered markers">
       <a class="xb-mk xb-pb" href="#tour-1" style="left:60.2%;top:49.6%" aria-label="1: Host connector J1">1<span class="xb-pop"><b>Host connector J1</b> — Ten pins to the controller. Check the notch before plugging in.</span></a>
       <a class="xb-mk xb-pb xb-pl" href="#tour-2" style="left:10.5%;top:40.9%" aria-label="2: Chain connector J2">2<span class="xb-pop"><b>Chain connector J2</b> — A second connector, left of the prototype area, linked only to the wiring holes below it.</span></a>
       <a class="xb-mk xb-pl" href="#tour-3" style="left:10.5%;top:58.1%" aria-label="3: Chain wiring holes J3">3<span class="xb-pop"><b>Chain wiring holes J3</b> — Solder wires here to choose what the chain connector carries; each hole is labelled with its pin.</span></a>
@@ -170,7 +170,7 @@ Start with the simplest circuit, one button between a signal and ground, to prov
 
 {::nomarkdown}
 <figure class="xb-fig">
-  <a href="/images/extensions/perma-proto-breadboard/projects/button.webp"><img src="/images/extensions/perma-proto-breadboard/projects/button.webp" alt="Perma-proto board with a push button connected through a two-pin screw terminal to column 14 and ground" style="display:block;width:100%;height:auto;margin:0 auto"></a>
+  <a href="https://assets.smoothieware.org/images/extensions/perma-proto-breadboard/projects/button.webp"><img src="https://assets.smoothieware.org/images/extensions/perma-proto-breadboard/projects/button.webp" alt="Perma-proto board with a push button connected through a two-pin screw terminal to column 14 and ground" style="display:block;width:100%;height:auto;margin:0 auto"></a>
   <figcaption>One normally-open button on screw terminal CN1: yellow is GPIO 1 (column 14, pin PB1), black is ground. Select the drawing to open it full size.</figcaption>
 </figure>
 {:/nomarkdown}
@@ -277,7 +277,7 @@ Touch a bare metal plate and an LED turns on; touch it again and it turns off. Y
 
 {::nomarkdown}
 <figure class="xb-fig">
-  <a href="/images/extensions/perma-proto-breadboard/projects/touch.webp"><img src="/images/extensions/perma-proto-breadboard/projects/touch.webp" alt="Perma-proto board populated with three transistors, resistors, a diode, a capacitor and an LED, with a screw terminal wired to a metal touch plate" style="display:block;width:100%;height:auto;margin:0 auto"></a>
+  <a href="https://assets.smoothieware.org/images/extensions/perma-proto-breadboard/projects/touch.webp"><img src="https://assets.smoothieware.org/images/extensions/perma-proto-breadboard/projects/touch.webp" alt="Perma-proto board populated with three transistors, resistors, a diode, a capacitor and an LED, with a screw terminal wired to a metal touch plate" style="display:block;width:100%;height:auto;margin:0 auto"></a>
   <figcaption>The touch switch. Yellow carries the signal to GPIO 1 (pin PB1); LED1 is driven by GPIO 3 (pin PA4). Select the drawing to open it full size.</figcaption>
 </figure>
 {:/nomarkdown}
@@ -345,13 +345,13 @@ lamp.input_off_command = M43
 
 ### Project 2: 555 solenoid tapper {#project-tapper}
 
-While a Gadgeteer signal is on, a solenoid taps about seven times a second without any further commands: shake a hopper, knock a sticking part loose or ring a small bell. The <a href="/images/extensions/perma-proto-breadboard/datasheets/tlc555.pdf">TLC555</a> runs as a repeating timer whose reset pin is the controller signal. Calculated timing: about 76 ms on and 69 ms off (the first pulse after switching on is longer).
+While a Gadgeteer signal is on, a solenoid taps about seven times a second without any further commands: shake a hopper, knock a sticking part loose or ring a small bell. The <a href="https://assets.smoothieware.org/datasheets/18595d6adcc30d45/tlc555.pdf">TLC555</a> runs as a repeating timer whose reset pin is the controller signal. Calculated timing: about 76 ms on and 69 ms off (the first pulse after switching on is longer).
 
 The TLC555 straddles the gap in the middle of the board: pins 1 to 4 sit in row G and pins 5 to 8 in row F, columns 21 to 24, with the notch towards the connectors. No track needs cutting and every wire goes on top.
 
 {::nomarkdown}
 <figure class="xb-fig">
-  <a href="/images/extensions/perma-proto-breadboard/projects/tapper.webp"><img src="/images/extensions/perma-proto-breadboard/projects/tapper.webp" alt="Perma-proto board populated with a TLC555 timer, a MOSFET, a flyback diode, passives and two screw terminals for a solenoid and its supply" style="display:block;width:100%;height:auto;margin:0 auto"></a>
+  <a href="https://assets.smoothieware.org/images/extensions/perma-proto-breadboard/projects/tapper.webp"><img src="https://assets.smoothieware.org/images/extensions/perma-proto-breadboard/projects/tapper.webp" alt="Perma-proto board populated with a TLC555 timer, a MOSFET, a flyback diode, passives and two screw terminals for a solenoid and its supply" style="display:block;width:100%;height:auto;margin:0 auto"></a>
   <figcaption>The tapper. Yellow brings the on/off signal from GPIO 2 (pin PJ4). The solenoid has its own supply. Select the drawing to open it full size.</figcaption>
 </figure>
 {:/nomarkdown}
@@ -362,7 +362,7 @@ The TLC555 straddles the gap in the middle of the board: pins 1 to 4 sit in row 
   <tbody>
     <tr><td>CN1</td><td>2-pin screw terminal, 2.54 mm pitch</td><td>pins in A3 and A5, wire entry towards the top edge</td><td>detachable solenoid connection</td></tr>
     <tr><td>CN2</td><td>2-pin screw terminal, 2.54 mm pitch</td><td>pins in A7 and A9, wire entry towards the top edge</td><td>detachable coil supply connection</td></tr>
-    <tr><td>U1</td><td><a href="/images/extensions/perma-proto-breadboard/datasheets/tlc555.pdf">TLC555</a> DIP-8 chip</td><td>pins 8, 7, 6, 5 in F21–F24; pins 1, 2, 3, 4 in G21–G24</td><td>timer in a repeating (astable) circuit</td></tr>
+    <tr><td>U1</td><td><a href="https://assets.smoothieware.org/datasheets/18595d6adcc30d45/tlc555.pdf">TLC555</a> DIP-8 chip</td><td>pins 8, 7, 6, 5 in F21–F24; pins 1, 2, 3, 4 in G21–G24</td><td>timer in a repeating (astable) circuit</td></tr>
     <tr><td>C3</td><td>100 nF ceramic capacitor</td><td>+5 V rail 20 to upper ground rail 20</td><td>supply decoupling</td></tr>
     <tr><td>R1</td><td>10 kΩ resistor, 1/4 W</td><td>+5 V rail 26 to B26</td><td>timing</td></tr>
     <tr><td>R2</td><td>100 kΩ resistor, 1/4 W</td><td>D26 to H26</td><td>timing</td></tr>
@@ -371,7 +371,7 @@ The TLC555 straddles the gap in the middle of the board: pins 1 to 4 sit in row 
     <tr><td>R5</td><td>100 kΩ resistor, 1/4 W</td><td>C15 to upper ground rail 15</td><td>keeps the timer stopped when the input is not driven</td></tr>
     <tr><td>R3</td><td>100 Ω resistor, 1/4 W</td><td>K2 to K8</td><td>gate series resistor</td></tr>
     <tr><td>R4</td><td>100 kΩ resistor, 1/4 W</td><td>L2 to lower ground rail 2</td><td>keeps the transistor off</td></tr>
-    <tr><td>Q1</td><td><a href="/images/extensions/perma-proto-breadboard/datasheets/irlz44n.pdf">IRLZ44N</a> logic-level N-channel MOSFET, TO-220</td><td>G in I2, D in I3, S in I4</td><td>switches the coil</td></tr>
+    <tr><td>Q1</td><td><a href="https://assets.smoothieware.org/datasheets/b4f1361a4486b8ec/irlz44n.pdf">IRLZ44N</a> logic-level N-channel MOSFET, TO-220</td><td>G in I2, D in I3, S in I4</td><td>switches the coil</td></tr>
     <tr><td>D1</td><td>1N4007 diode (band = cathode)</td><td>band end in D5, other end in D3</td><td>absorbs the coil&rsquo;s voltage spike</td></tr>
   </tbody>
 </table></div>
@@ -423,13 +423,13 @@ tapper.halt_set_to = false
 
 ### Project 3: a stepper motor as a handwheel {#project-wheel}
 
-Turn the shaft of a spare 4-wire stepper motor by hand and an axis moves, like the wheel on an MPG pendant. A turning stepper is a small generator: its two coils produce two alternating voltages a quarter cycle apart. The <a href="/images/extensions/perma-proto-breadboard/datasheets/lm393.pdf">LM393</a> turns each into a clean 0 / 3.3 V square wave, giving the A and B signals of an incremental encoder. R5 and R6 add about 70 mV of calculated hysteresis so that noise does not produce counts.
+Turn the shaft of a spare 4-wire stepper motor by hand and an axis moves, like the wheel on an MPG pendant. A turning stepper is a small generator: its two coils produce two alternating voltages a quarter cycle apart. The <a href="https://assets.smoothieware.org/datasheets/a1f63934820e27c1/lm393.pdf">LM393</a> turns each into a clean 0 / 3.3 V square wave, giving the A and B signals of an incremental encoder. R5 and R6 add about 70 mV of calculated hysteresis so that noise does not produce counts.
 
 The LM393 straddles the gap in the middle of the board: pins 1 to 4 sit in row G and pins 5 to 8 in row F, columns 21 to 24, with the notch towards the connectors. No track needs cutting and every wire goes on top.
 
 {::nomarkdown}
 <figure class="xb-fig">
-  <a href="/images/extensions/perma-proto-breadboard/projects/wheel.webp"><img src="/images/extensions/perma-proto-breadboard/projects/wheel.webp" alt="Perma-proto board populated with an LM393 comparator, four diodes, passives and a four-pin screw terminal wired to a stepper motor" style="display:block;width:100%;height:auto;margin:0 auto;max-width:640px"></a>
+  <a href="https://assets.smoothieware.org/images/extensions/perma-proto-breadboard/projects/wheel.webp"><img src="https://assets.smoothieware.org/images/extensions/perma-proto-breadboard/projects/wheel.webp" alt="Perma-proto board populated with an LM393 comparator, four diodes, passives and a four-pin screw terminal wired to a stepper motor" style="display:block;width:100%;height:auto;margin:0 auto;max-width:640px"></a>
   <figcaption>The handwheel interface. Encoder A goes to GPIO 5 (pin PJ3) and B to GPIO 7 (pin PJ2). Select the drawing to open it full size.</figcaption>
 </figure>
 {:/nomarkdown}
@@ -439,7 +439,7 @@ The LM393 straddles the gap in the middle of the board: pins 1 to 4 sit in row G
   <thead><tr><th>Part</th><th>What</th><th>Holes</th><th>Job</th></tr></thead>
   <tbody>
     <tr><td>CN1</td><td>4-pin screw terminal, 2.54 mm pitch</td><td>pins in B2, B4, B6 and B8, wire entry towards the top edge</td><td>detachable motor connection</td></tr>
-    <tr><td>U1</td><td><a href="/images/extensions/perma-proto-breadboard/datasheets/lm393.pdf">LM393</a> DIP-8 chip</td><td>pins 8, 7, 6, 5 in F21–F24; pins 1, 2, 3, 4 in G21–G24</td><td>two comparators, one per coil</td></tr>
+    <tr><td>U1</td><td><a href="https://assets.smoothieware.org/datasheets/a1f63934820e27c1/lm393.pdf">LM393</a> DIP-8 chip</td><td>pins 8, 7, 6, 5 in F21–F24; pins 1, 2, 3, 4 in G21–G24</td><td>two comparators, one per coil</td></tr>
     <tr><td>C2</td><td>100 nF ceramic capacitor</td><td>+5 V rail 20 to upper ground rail 20</td><td>supply decoupling</td></tr>
     <tr><td>R1</td><td>10 kΩ resistor, 1/4 W</td><td>+5 V rail 27 to B27</td><td>half of the 2.5 V reference</td></tr>
     <tr><td>R2</td><td>10 kΩ resistor, 1/4 W</td><td>C27 to C30</td><td>half of the 2.5 V reference</td></tr>
@@ -521,8 +521,8 @@ This circuit takes a STEP and a DIR signal from two Gadgeteer pins and passes th
 
 #### How it works {#delay-how}
 
-- **STEP** pulses are only a few microseconds long, shorter than most of these delays. A resistor and capacitor alone would swallow them, so the <a href="/images/extensions/perma-proto-breadboard/datasheets/cd74hc123.pdf">CD74HC123</a> does it with two one-shot timers. The first starts when STEP rises and runs for the delay (R1 with C1). When it ends, it starts the second, which sends out a new pulse about 3.2 µs long (R2 with C2).
-- **DIR** stays at one level for much longer than the delay, so a resistor slowly charging a capacitor is enough. The <a href="/images/extensions/perma-proto-breadboard/datasheets/sn74hc14.pdf">SN74HC14</a> inverter switches only when that voltage crosses its threshold. Two such stages in a row (R3 with C3, R4 with C4) invert the signal twice, and each edge passes one charging and one discharging stage, so turning on and turning off are delayed by the same calculated time.
+- **STEP** pulses are only a few microseconds long, shorter than most of these delays. A resistor and capacitor alone would swallow them, so the <a href="https://assets.smoothieware.org/datasheets/062aa4848f2f6eae/cd74hc123.pdf">CD74HC123</a> does it with two one-shot timers. The first starts when STEP rises and runs for the delay (R1 with C1). When it ends, it starts the second, which sends out a new pulse about 3.2 µs long (R2 with C2).
+- **DIR** stays at one level for much longer than the delay, so a resistor slowly charging a capacitor is enough. The <a href="https://assets.smoothieware.org/datasheets/24911ae018ad9bf6/sn74hc14.pdf">SN74HC14</a> inverter switches only when that voltage crosses its threshold. Two such stages in a row (R3 with C3, R4 with C4) invert the signal twice, and each edge passes one charging and one discharging stage, so turning on and turning off are delayed by the same calculated time.
 - **SW1** connects each screw of CN1 either to the controller pin or to the delayed signal.
 
 {::nomarkdown}
@@ -569,13 +569,13 @@ Version A uses one fixed capacitor per position. Version B adds a screwdriver-ad
 </table></div>
 {:/nomarkdown}
 
-All delays are calculated from typical datasheet figures at 3.3 V, with 5 pF assumed for the board and chip input where it matters; none has been measured. Chips differ: the DIR delay of a particular <a href="/images/extensions/perma-proto-breadboard/datasheets/sn74hc14.pdf">SN74HC14</a> can be roughly half to one and a half times the figure shown, because its switching thresholds vary. The STEP delay varies less, but the formula used here underestimates it for small capacitors, most at 1 µs. If the delay matters, build version B and set it with an oscilloscope; if the trimmer cannot reach it, change the fixed capacitor beside it by one step.
+All delays are calculated from typical datasheet figures at 3.3 V, with 5 pF assumed for the board and chip input where it matters; none has been measured. Chips differ: the DIR delay of a particular <a href="https://assets.smoothieware.org/datasheets/24911ae018ad9bf6/sn74hc14.pdf">SN74HC14</a> can be roughly half to one and a half times the figure shown, because its switching thresholds vary. The STEP delay varies less, but the formula used here underestimates it for small capacitors, most at 1 µs. If the delay matters, build version B and set it with an oscilloscope; if the trimmer cannot reach it, change the fixed capacitor beside it by one step.
 
 #### Version A: fixed capacitors {#delay-fixed}
 
 {::nomarkdown}
 <figure class="xb-fig">
-  <a href="/images/extensions/perma-proto-breadboard/projects/delay-fixed.webp"><img src="/images/extensions/perma-proto-breadboard/projects/delay-fixed.webp" alt="Perma-proto board with a 74HC123, a 74HC14, a four-position DIP switch, fixed capacitors, resistors and a three-pin screw terminal wired to a stepper driver" style="display:block;width:100%;height:auto;margin:0 auto"></a>
+  <a href="https://assets.smoothieware.org/images/extensions/perma-proto-breadboard/projects/delay-fixed.webp"><img src="https://assets.smoothieware.org/images/extensions/perma-proto-breadboard/projects/delay-fixed.webp" alt="Perma-proto board with a 74HC123, a 74HC14, a four-position DIP switch, fixed capacitors, resistors and a three-pin screw terminal wired to a stepper driver" style="display:block;width:100%;height:auto;margin:0 auto"></a>
   <figcaption>Version A. Green brings STEP from GPIO 1 (pin PB1); yellow brings DIR from GPIO 2 (pin PJ4). Select the drawing to open it full size.</figcaption>
 </figure>
 {:/nomarkdown}
@@ -584,7 +584,7 @@ All delays are calculated from typical datasheet figures at 3.3 V, with 5 pF ass
 
 {::nomarkdown}
 <figure class="xb-fig">
-  <a href="/images/extensions/perma-proto-breadboard/projects/delay-trim.webp"><img src="/images/extensions/perma-proto-breadboard/projects/delay-trim.webp" alt="The same delay circuit with three screwdriver trimmer capacitors VC1, VC2 and VC3 added" style="display:block;width:100%;height:auto;margin:0 auto"></a>
+  <a href="https://assets.smoothieware.org/images/extensions/perma-proto-breadboard/projects/delay-trim.webp"><img src="https://assets.smoothieware.org/images/extensions/perma-proto-breadboard/projects/delay-trim.webp" alt="The same delay circuit with three screwdriver trimmer capacitors VC1, VC2 and VC3 added" style="display:block;width:100%;height:auto;margin:0 auto"></a>
   <figcaption>Version B adds VC1 (STEP), VC2 and VC3 (DIR) and one wire from A20 to A23. Select the drawing to open it full size.</figcaption>
 </figure>
 {:/nomarkdown}
@@ -597,8 +597,8 @@ Both chips straddle the middle gap with the notch towards the connectors. No tra
 <div class="xb-tablewrap"><table>
   <thead><tr><th>Part</th><th>A: fixed capacitors</th><th>B: trimmers</th><th>Holes</th><th>Job</th></tr></thead>
   <tbody>
-    <tr><td>U1</td><td><a href="/images/extensions/perma-proto-breadboard/datasheets/cd74hc123.pdf">CD74HC123</a> DIP-16 dual one-shot timer</td><td>same</td><td>pins 16 to 9 in F21–F28; pins 1 to 8 in G21–G28</td><td>delays STEP and rebuilds the pulse</td></tr>
-    <tr><td>U2</td><td><a href="/images/extensions/perma-proto-breadboard/datasheets/sn74hc14.pdf">SN74HC14</a> DIP-14 Schmitt-trigger inverters</td><td>same</td><td>pins 14 to 8 in F1–F7; pins 1 to 7 in G1–G7</td><td>delays DIR</td></tr>
+    <tr><td>U1</td><td><a href="https://assets.smoothieware.org/datasheets/062aa4848f2f6eae/cd74hc123.pdf">CD74HC123</a> DIP-16 dual one-shot timer</td><td>same</td><td>pins 16 to 9 in F21–F28; pins 1 to 8 in G21–G28</td><td>delays STEP and rebuilds the pulse</td></tr>
+    <tr><td>U2</td><td><a href="https://assets.smoothieware.org/datasheets/24911ae018ad9bf6/sn74hc14.pdf">SN74HC14</a> DIP-14 Schmitt-trigger inverters</td><td>same</td><td>pins 14 to 8 in F1–F7; pins 1 to 7 in G1–G7</td><td>delays DIR</td></tr>
     <tr><td>SW1</td><td>4-position DIP switch</td><td>same</td><td>positions 1 to 4 across the gap: F9/G9, F10/G10, F11/G11, F12/G12, ON towards the top edge</td><td>picks delayed or direct for each signal</td></tr>
     <tr><td>CN1</td><td>3-pin screw terminal, 5.08 mm pitch</td><td>same</td><td>pins in B9 (STEP), B11 (DIR), B13 (GND), wire entry towards the top edge</td><td>lead to the stepper driver</td></tr>
     <tr><td>R1</td><td>10 kΩ</td><td>100 kΩ</td><td>D22 to D26</td><td>sets the STEP delay with C1</td></tr>
@@ -708,16 +708,16 @@ Still stuck? Read [how to ask for help](/help-guidelines) or see the general [tr
 <div class="xb-tablewrap"><table>
   <thead><tr><th>File</th><th>What it is</th></tr></thead>
   <tbody>
-    <tr><td><a href="/images/extensions/perma-proto-breadboard/v17/perma-proto-breadboard-schematic.pdf">Schematic (PDF)</a></td><td>The complete circuit diagram</td></tr>
-    <tr><td><a href="/images/extensions/perma-proto-breadboard/v17/perma-proto-breadboard-bom.csv">Parts list (CSV)</a></td><td>Every component with its value and footprint</td></tr>
-    <tr><td><a href="/images/extensions/perma-proto-breadboard/perma-proto-breadboard-diagram.webp">Board drawing (WebP)</a></td><td>The top view used on this page</td></tr>
-    <tr><td><a href="/assets/downloads/extensions/perma-proto-breadboard/perma-cad-study.zip">CAD files (ZIP)</a></td><td>KiCad 9 board, schematic, footprints and licence texts (CERN-OHL-S-2.0)</td></tr>
-    <tr><td><a href="/images/extensions/perma-proto-breadboard/projects/button.webp">Button drawing (WebP)</a></td><td>Populated board, full size</td></tr>
-    <tr><td><a href="/images/extensions/perma-proto-breadboard/projects/touch.webp">Touch switch drawing (WebP)</a></td><td>Populated board, full size</td></tr>
-    <tr><td><a href="/images/extensions/perma-proto-breadboard/projects/tapper.webp">Tapper drawing (WebP)</a></td><td>Populated board, full size</td></tr>
-    <tr><td><a href="/images/extensions/perma-proto-breadboard/projects/wheel.webp">Handwheel drawing (WebP)</a></td><td>Populated board, full size</td></tr>
-    <tr><td><a href="/images/extensions/perma-proto-breadboard/projects/delay-fixed.webp">Delay drawing, fixed capacitors (WebP)</a></td><td>Populated board, full size</td></tr>
-    <tr><td><a href="/images/extensions/perma-proto-breadboard/projects/delay-trim.webp">Delay drawing, trimmers (WebP)</a></td><td>Populated board, full size</td></tr>
+    <tr><td><a href="https://assets.smoothieware.org/images/extensions/perma-proto-breadboard/v17/perma-proto-breadboard-schematic.pdf">Schematic (PDF)</a></td><td>The complete circuit diagram</td></tr>
+    <tr><td><a href="https://assets.smoothieware.org/images/extensions/perma-proto-breadboard/v17/perma-proto-breadboard-bom.csv">Parts list (CSV)</a></td><td>Every component with its value and footprint</td></tr>
+    <tr><td><a href="https://assets.smoothieware.org/images/extensions/perma-proto-breadboard/perma-proto-breadboard-diagram.webp">Board drawing (WebP)</a></td><td>The top view used on this page</td></tr>
+    <tr><td><a href="https://assets.smoothieware.org/assets/downloads/extensions/perma-proto-breadboard/perma-cad-study.zip">CAD files (ZIP)</a></td><td>KiCad 9 board, schematic, footprints and licence texts (CERN-OHL-S-2.0)</td></tr>
+    <tr><td><a href="https://assets.smoothieware.org/images/extensions/perma-proto-breadboard/projects/button.webp">Button drawing (WebP)</a></td><td>Populated board, full size</td></tr>
+    <tr><td><a href="https://assets.smoothieware.org/images/extensions/perma-proto-breadboard/projects/touch.webp">Touch switch drawing (WebP)</a></td><td>Populated board, full size</td></tr>
+    <tr><td><a href="https://assets.smoothieware.org/images/extensions/perma-proto-breadboard/projects/tapper.webp">Tapper drawing (WebP)</a></td><td>Populated board, full size</td></tr>
+    <tr><td><a href="https://assets.smoothieware.org/images/extensions/perma-proto-breadboard/projects/wheel.webp">Handwheel drawing (WebP)</a></td><td>Populated board, full size</td></tr>
+    <tr><td><a href="https://assets.smoothieware.org/images/extensions/perma-proto-breadboard/projects/delay-fixed.webp">Delay drawing, fixed capacitors (WebP)</a></td><td>Populated board, full size</td></tr>
+    <tr><td><a href="https://assets.smoothieware.org/images/extensions/perma-proto-breadboard/projects/delay-trim.webp">Delay drawing, trimmers (WebP)</a></td><td>Populated board, full size</td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}
@@ -795,24 +795,24 @@ The first page of each important chip&rsquo;s datasheet. Click a page to open th
 
 {::nomarkdown}
 <figure class="xb-fig">
-  <a href="/images/extensions/perma-proto-breadboard/datasheets/tlc555.pdf"><img src="/images/extensions/perma-proto-breadboard/datasheets/tlc555-page1.png" alt="First page of the TLC555 datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
-  <figcaption><a href="/images/extensions/perma-proto-breadboard/datasheets/tlc555.pdf">TLC555 LinCMOS Timer</a> — Texas Instruments, 47 pages.</figcaption>
+  <a href="https://assets.smoothieware.org/datasheets/18595d6adcc30d45/tlc555.pdf"><img src="https://assets.smoothieware.org/images/extensions/perma-proto-breadboard/datasheets/tlc555-page1.png" alt="First page of the TLC555 datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
+  <figcaption><a href="https://assets.smoothieware.org/datasheets/18595d6adcc30d45/tlc555.pdf">TLC555 LinCMOS Timer</a> — Texas Instruments, 47 pages.</figcaption>
 </figure>
 <figure class="xb-fig">
-  <a href="/images/extensions/perma-proto-breadboard/datasheets/lm393.pdf"><img src="/images/extensions/perma-proto-breadboard/datasheets/lm393-page1.png" alt="First page of the LM393 datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
-  <figcaption><a href="/images/extensions/perma-proto-breadboard/datasheets/lm393.pdf">LM393B, LM2903B, LM193, LM293, LM393 and LM2903 Dual Comparators</a> — Texas Instruments, 56 pages.</figcaption>
+  <a href="https://assets.smoothieware.org/datasheets/a1f63934820e27c1/lm393.pdf"><img src="https://assets.smoothieware.org/images/extensions/perma-proto-breadboard/datasheets/lm393-page1.png" alt="First page of the LM393 datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
+  <figcaption><a href="https://assets.smoothieware.org/datasheets/a1f63934820e27c1/lm393.pdf">LM393B, LM2903B, LM193, LM293, LM393 and LM2903 Dual Comparators</a> — Texas Instruments, 56 pages.</figcaption>
 </figure>
 <figure class="xb-fig">
-  <a href="/images/extensions/perma-proto-breadboard/datasheets/irlz44n.pdf"><img src="/images/extensions/perma-proto-breadboard/datasheets/irlz44n-page1.png" alt="First page of the IRLZ44N datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
-  <figcaption><a href="/images/extensions/perma-proto-breadboard/datasheets/irlz44n.pdf">IRLZ44NPbF HEXFET Power MOSFET</a> — Infineon (International Rectifier), 10 pages.</figcaption>
+  <a href="https://assets.smoothieware.org/datasheets/b4f1361a4486b8ec/irlz44n.pdf"><img src="https://assets.smoothieware.org/images/extensions/perma-proto-breadboard/datasheets/irlz44n-page1.png" alt="First page of the IRLZ44N datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
+  <figcaption><a href="https://assets.smoothieware.org/datasheets/b4f1361a4486b8ec/irlz44n.pdf">IRLZ44NPbF HEXFET Power MOSFET</a> — Infineon (International Rectifier), 10 pages.</figcaption>
 </figure>
 <figure class="xb-fig">
-  <a href="/images/extensions/perma-proto-breadboard/datasheets/cd74hc123.pdf"><img src="/images/extensions/perma-proto-breadboard/datasheets/cd74hc123-page1.png" alt="First page of the CD74HC123 datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
-  <figcaption><a href="/images/extensions/perma-proto-breadboard/datasheets/cd74hc123.pdf">CD54/74HC123 Dual Retriggerable Monostable Multivibrators with Reset</a> — Texas Instruments, 24 pages.</figcaption>
+  <a href="https://assets.smoothieware.org/datasheets/062aa4848f2f6eae/cd74hc123.pdf"><img src="https://assets.smoothieware.org/images/extensions/perma-proto-breadboard/datasheets/cd74hc123-page1.png" alt="First page of the CD74HC123 datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
+  <figcaption><a href="https://assets.smoothieware.org/datasheets/062aa4848f2f6eae/cd74hc123.pdf">CD54/74HC123 Dual Retriggerable Monostable Multivibrators with Reset</a> — Texas Instruments, 24 pages.</figcaption>
 </figure>
 <figure class="xb-fig">
-  <a href="/images/extensions/perma-proto-breadboard/datasheets/sn74hc14.pdf"><img src="/images/extensions/perma-proto-breadboard/datasheets/sn74hc14-page1.png" alt="First page of the SN74HC14 datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
-  <figcaption><a href="/images/extensions/perma-proto-breadboard/datasheets/sn74hc14.pdf">SNx4HC14 Hex Inverters with Schmitt-Trigger Inputs</a> — Texas Instruments, 38 pages.</figcaption>
+  <a href="https://assets.smoothieware.org/datasheets/24911ae018ad9bf6/sn74hc14.pdf"><img src="https://assets.smoothieware.org/images/extensions/perma-proto-breadboard/datasheets/sn74hc14-page1.png" alt="First page of the SN74HC14 datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
+  <figcaption><a href="https://assets.smoothieware.org/datasheets/24911ae018ad9bf6/sn74hc14.pdf">SNx4HC14 Hex Inverters with Schmitt-Trigger Inputs</a> — Texas Instruments, 38 pages.</figcaption>
 </figure>
 {:/nomarkdown}
 

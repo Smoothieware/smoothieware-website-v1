@@ -35,8 +35,8 @@ Click on any schematic image to view full size.
 ### Main Sheet (Page 1)
 
 {::nomarkdown}
-<a href="/images/v2-schematic/schematic-page-01.png">
-  <img src="/images/v2-schematic/schematic-page-01.png" alt="V2 Prime Main Schematic" style="max-width: 100%; border: 1px solid #444; margin: 1rem 0;"/>
+<a href="https://assets.smoothieware.org/images/v2-schematic/schematic-page-01.png">
+  <img src="https://assets.smoothieware.org/images/v2-schematic/schematic-page-01.png" alt="V2 Prime Main Schematic" style="max-width: 100%; border: 1px solid #444; margin: 1rem 0;"/>
 </a>
 {:/nomarkdown}
 
@@ -45,8 +45,8 @@ The main sheet contains the STM32H745 microcontroller and top-level connections 
 ### Ethernet (Page 2)
 
 {::nomarkdown}
-<a href="/images/v2-schematic/schematic-page-02.png">
-  <img src="/images/v2-schematic/schematic-page-02.png" alt="Ethernet Schematic" style="max-width: 100%; border: 1px solid #444; margin: 1rem 0;"/>
+<a href="https://assets.smoothieware.org/images/v2-schematic/schematic-page-02.png">
+  <img src="https://assets.smoothieware.org/images/v2-schematic/schematic-page-02.png" alt="Ethernet Schematic" style="max-width: 100%; border: 1px solid #444; margin: 1rem 0;"/>
 </a>
 {:/nomarkdown}
 
@@ -55,8 +55,8 @@ Ethernet PHY and RJ45 connector with auto-MDIX support.
 ### MOSFETs (Page 3)
 
 {::nomarkdown}
-<a href="/images/v2-schematic/schematic-page-03.png">
-  <img src="/images/v2-schematic/schematic-page-03.png" alt="MOSFET Outputs Schematic" style="max-width: 100%; border: 1px solid #444; margin: 1rem 0;"/>
+<a href="https://assets.smoothieware.org/images/v2-schematic/schematic-page-03.png">
+  <img src="https://assets.smoothieware.org/images/v2-schematic/schematic-page-03.png" alt="MOSFET Outputs Schematic" style="max-width: 100%; border: 1px solid #444; margin: 1rem 0;"/>
 </a>
 {:/nomarkdown}
 
@@ -65,8 +65,8 @@ All MOSFET outputs: bed, hotends, fans, and SSR outputs.
 ### Inputs (Page 4)
 
 {::nomarkdown}
-<a href="/images/v2-schematic/schematic-page-04.png">
-  <img src="/images/v2-schematic/schematic-page-04.png" alt="Inputs Schematic" style="max-width: 100%; border: 1px solid #444; margin: 1rem 0;"/>
+<a href="https://assets.smoothieware.org/images/v2-schematic/schematic-page-04.png">
+  <img src="https://assets.smoothieware.org/images/v2-schematic/schematic-page-04.png" alt="Inputs Schematic" style="max-width: 100%; border: 1px solid #444; margin: 1rem 0;"/>
 </a>
 {:/nomarkdown}
 
@@ -75,8 +75,8 @@ Thermistor inputs, endstops, and probe input with protection circuitry.
 ### Expansion Headers (Page 5)
 
 {::nomarkdown}
-<a href="/images/v2-schematic/schematic-page-05.png">
-  <img src="/images/v2-schematic/schematic-page-05.png" alt="Expansion Headers Schematic" style="max-width: 100%; border: 1px solid #444; margin: 1rem 0;"/>
+<a href="https://assets.smoothieware.org/images/v2-schematic/schematic-page-05.png">
+  <img src="https://assets.smoothieware.org/images/v2-schematic/schematic-page-05.png" alt="Expansion Headers Schematic" style="max-width: 100%; border: 1px solid #444; margin: 1rem 0;"/>
 </a>
 {:/nomarkdown}
 
@@ -85,8 +85,8 @@ Gadgeteer expansion headers GA through GI.
 ### Power Supply (Page 6)
 
 {::nomarkdown}
-<a href="/images/v2-schematic/schematic-page-06.png">
-  <img src="/images/v2-schematic/schematic-page-06.png" alt="Power Supply Schematic" style="max-width: 100%; border: 1px solid #444; margin: 1rem 0;"/>
+<a href="https://assets.smoothieware.org/images/v2-schematic/schematic-page-06.png">
+  <img src="https://assets.smoothieware.org/images/v2-schematic/schematic-page-06.png" alt="Power Supply Schematic" style="max-width: 100%; border: 1px solid #444; margin: 1rem 0;"/>
 </a>
 {:/nomarkdown}
 
@@ -95,14 +95,14 @@ Main power system: DC-DC converters, voltage regulators, and current limiters.
 ### Ideal Diode Circuits (Pages 7-9)
 
 {::nomarkdown}
-<a href="/images/v2-schematic/schematic-page-07.png">
-  <img src="/images/v2-schematic/schematic-page-07.png" alt="Ideal Diode Schematic 1" style="max-width: 32%; border: 1px solid #444; display: inline-block;"/>
+<a href="https://assets.smoothieware.org/images/v2-schematic/schematic-page-07.png">
+  <img src="https://assets.smoothieware.org/images/v2-schematic/schematic-page-07.png" alt="Ideal Diode Schematic 1" style="max-width: 32%; border: 1px solid #444; display: inline-block;"/>
 </a>
-<a href="/images/v2-schematic/schematic-page-08.png">
-  <img src="/images/v2-schematic/schematic-page-08.png" alt="Ideal Diode Schematic 2" style="max-width: 32%; border: 1px solid #444; display: inline-block;"/>
+<a href="https://assets.smoothieware.org/images/v2-schematic/schematic-page-08.png">
+  <img src="https://assets.smoothieware.org/images/v2-schematic/schematic-page-08.png" alt="Ideal Diode Schematic 2" style="max-width: 32%; border: 1px solid #444; display: inline-block;"/>
 </a>
-<a href="/images/v2-schematic/schematic-page-09.png">
-  <img src="/images/v2-schematic/schematic-page-09.png" alt="Ideal Diode Schematic 3" style="max-width: 32%; border: 1px solid #444; display: inline-block;"/>
+<a href="https://assets.smoothieware.org/images/v2-schematic/schematic-page-09.png">
+  <img src="https://assets.smoothieware.org/images/v2-schematic/schematic-page-09.png" alt="Ideal Diode Schematic 3" style="max-width: 32%; border: 1px solid #444; display: inline-block;"/>
 </a>
 {:/nomarkdown}
 
@@ -111,17 +111,17 @@ Three identical ideal diode circuits for automatic power source selection.
 ### Motor Drivers (Pages 10-13)
 
 {::nomarkdown}
-<a href="/images/v2-schematic/schematic-page-10.png">
-  <img src="/images/v2-schematic/schematic-page-10.png" alt="Motor Driver A Schematic" style="max-width: 24%; border: 1px solid #444; display: inline-block;"/>
+<a href="https://assets.smoothieware.org/images/v2-schematic/schematic-page-10.png">
+  <img src="https://assets.smoothieware.org/images/v2-schematic/schematic-page-10.png" alt="Motor Driver A Schematic" style="max-width: 24%; border: 1px solid #444; display: inline-block;"/>
 </a>
-<a href="/images/v2-schematic/schematic-page-11.png">
-  <img src="/images/v2-schematic/schematic-page-11.png" alt="Motor Driver B Schematic" style="max-width: 24%; border: 1px solid #444; display: inline-block;"/>
+<a href="https://assets.smoothieware.org/images/v2-schematic/schematic-page-11.png">
+  <img src="https://assets.smoothieware.org/images/v2-schematic/schematic-page-11.png" alt="Motor Driver B Schematic" style="max-width: 24%; border: 1px solid #444; display: inline-block;"/>
 </a>
-<a href="/images/v2-schematic/schematic-page-12.png">
-  <img src="/images/v2-schematic/schematic-page-12.png" alt="Motor Driver C Schematic" style="max-width: 24%; border: 1px solid #444; display: inline-block;"/>
+<a href="https://assets.smoothieware.org/images/v2-schematic/schematic-page-12.png">
+  <img src="https://assets.smoothieware.org/images/v2-schematic/schematic-page-12.png" alt="Motor Driver C Schematic" style="max-width: 24%; border: 1px solid #444; display: inline-block;"/>
 </a>
-<a href="/images/v2-schematic/schematic-page-13.png">
-  <img src="/images/v2-schematic/schematic-page-13.png" alt="Motor Driver D Schematic" style="max-width: 24%; border: 1px solid #444; display: inline-block;"/>
+<a href="https://assets.smoothieware.org/images/v2-schematic/schematic-page-13.png">
+  <img src="https://assets.smoothieware.org/images/v2-schematic/schematic-page-13.png" alt="Motor Driver D Schematic" style="max-width: 24%; border: 1px solid #444; display: inline-block;"/>
 </a>
 {:/nomarkdown}
 
@@ -150,8 +150,8 @@ Four identical TMC2660 stepper motor driver circuits (Alpha, Beta, Gamma, Delta)
 {::nomarkdown}
 <div class='panel panel-default wrap_right' style='width:420px;padding:10px;float:right;margin-left:1rem'>
   <div class='panel-heading'><h3 class='panel-title'>STM32H745 MCU</h3></div>
-  <a href="/images/v2-schematic/parts/mcu-stm32h745.png">
-    <img src="/images/v2-schematic/parts/mcu-stm32h745.png" style="width: 400px; height: auto;"/>
+  <a href="https://assets.smoothieware.org/images/v2-schematic/parts/mcu-stm32h745.png">
+    <img src="https://assets.smoothieware.org/images/v2-schematic/parts/mcu-stm32h745.png" style="width: 400px; height: auto;"/>
   </a><br/>
   Full STM32H745XIHx BGA265 pinout
 </div>
@@ -221,8 +221,8 @@ For the complete pin assignment table, see [STM32H7 Pin Usage](/stm32h7-pin-usag
 {::nomarkdown}
 <div class='panel panel-default wrap_right' style='width:420px;padding:10px;float:right;margin-left:1rem'>
   <div class='panel-heading'><h4 class='panel-title'>SWD/JTAG Connector</h4></div>
-  <a href="/images/v2-schematic/parts/swd-jtag.png">
-    <img src="/images/v2-schematic/parts/swd-jtag.png" style="width: 400px; height: auto;"/>
+  <a href="https://assets.smoothieware.org/images/v2-schematic/parts/swd-jtag.png">
+    <img src="https://assets.smoothieware.org/images/v2-schematic/parts/swd-jtag.png" style="width: 400px; height: auto;"/>
   </a><br/>
   Standard ARM debug connector (J41)
 </div>
@@ -240,8 +240,8 @@ For the complete pin assignment table, see [STM32H7 Pin Usage](/stm32h7-pin-usag
 {::nomarkdown}
 <div class='panel panel-default wrap_right' style='width:420px;padding:10px;float:right;margin-left:1rem'>
   <div class='panel-heading'><h4 class='panel-title'>Debug UART (J30)</h4></div>
-  <a href="/images/v2-schematic/parts/debug-uart.png">
-    <img src="/images/v2-schematic/parts/debug-uart.png" style="width: 400px; height: auto;"/>
+  <a href="https://assets.smoothieware.org/images/v2-schematic/parts/debug-uart.png">
+    <img src="https://assets.smoothieware.org/images/v2-schematic/parts/debug-uart.png" style="width: 400px; height: auto;"/>
   </a><br/>
   3-pin serial debug header
 </div>
@@ -260,8 +260,8 @@ Baud rate: 115200 8N1
 {::nomarkdown}
 <div class='panel panel-default wrap_right' style='width:420px;padding:10px;float:right;margin-left:1rem'>
   <div class='panel-heading'><h4 class='panel-title'>QSPI Flash (AT25SF081)</h4></div>
-  <a href="/images/v2-schematic/parts/qspi-flash.png">
-    <img src="/images/v2-schematic/parts/qspi-flash.png" style="width: 400px; height: auto;"/>
+  <a href="https://assets.smoothieware.org/images/v2-schematic/parts/qspi-flash.png">
+    <img src="https://assets.smoothieware.org/images/v2-schematic/parts/qspi-flash.png" style="width: 400px; height: auto;"/>
   </a><br/>
   8Mbit Quad-SPI flash for firmware storage
 </div>
@@ -281,8 +281,8 @@ Baud rate: 115200 8N1
 {::nomarkdown}
 <div class='panel panel-default wrap_right' style='width:420px;padding:10px;float:right;margin-left:1rem'>
   <div class='panel-heading'><h4 class='panel-title'>MicroSD + Board Detection</h4></div>
-  <a href="/images/v2-schematic/parts/microsd-board-detect.png">
-    <img src="/images/v2-schematic/parts/microsd-board-detect.png" style="width: 400px; height: auto;"/>
+  <a href="https://assets.smoothieware.org/images/v2-schematic/parts/microsd-board-detect.png">
+    <img src="https://assets.smoothieware.org/images/v2-schematic/parts/microsd-board-detect.png" style="width: 400px; height: auto;"/>
   </a><br/>
   SDIO interface and 4-bit board ID detection
 </div>
@@ -297,8 +297,8 @@ Baud rate: 115200 8N1
 {::nomarkdown}
 <div class='panel panel-default wrap_right' style='width:420px;padding:10px;float:right;margin-left:1rem'>
   <div class='panel-heading'><h3 class='panel-title'>5V DC-DC Converter (TPS5430)</h3></div>
-  <a href="/images/v2-schematic/parts/power-5v-dcdc.png">
-    <img src="/images/v2-schematic/parts/power-5v-dcdc.png" style="width: 400px; height: auto;"/>
+  <a href="https://assets.smoothieware.org/images/v2-schematic/parts/power-5v-dcdc.png">
+    <img src="https://assets.smoothieware.org/images/v2-schematic/parts/power-5v-dcdc.png" style="width: 400px; height: auto;"/>
   </a><br/>
   VMOT to 5V @ 3A buck converter
 </div>
@@ -346,8 +346,8 @@ External 5V ────────────► MT9700 Current Limit ──�
 {::nomarkdown}
 <div class='panel panel-default wrap_right' style='width:420px;padding:10px;float:right;margin-left:1rem'>
   <div class='panel-heading'><h4 class='panel-title'>3.3V DC-DC (MT3410L)</h4></div>
-  <a href="/images/v2-schematic/parts/power-3v3-dcdc-limiter.png">
-    <img src="/images/v2-schematic/parts/power-3v3-dcdc-limiter.png" style="width: 400px; height: auto;"/>
+  <a href="https://assets.smoothieware.org/images/v2-schematic/parts/power-3v3-dcdc-limiter.png">
+    <img src="https://assets.smoothieware.org/images/v2-schematic/parts/power-3v3-dcdc-limiter.png" style="width: 400px; height: auto;"/>
   </a><br/>
   5V to 3.3V @ 1.2A buck converter
 </div>
@@ -372,8 +372,8 @@ External 5V ────────────► MT9700 Current Limit ──�
 {::nomarkdown}
 <div class='panel panel-default wrap_right' style='width:420px;padding:10px;float:right;margin-left:1rem'>
   <div class='panel-heading'><h4 class='panel-title'>Ideal Diode Circuit</h4></div>
-  <a href="/images/v2-schematic/parts/ideal-diode.png">
-    <img src="/images/v2-schematic/parts/ideal-diode.png" style="width: 400px; height: auto;"/>
+  <a href="https://assets.smoothieware.org/images/v2-schematic/parts/ideal-diode.png">
+    <img src="https://assets.smoothieware.org/images/v2-schematic/parts/ideal-diode.png" style="width: 400px; height: auto;"/>
   </a><br/>
   MOSFET-based power source selection
 </div>
@@ -391,8 +391,8 @@ Uses SQ3493EV dual N-channel MOSFETs with MBT3906DW1 transistor control.
 {::nomarkdown}
 <div class='panel panel-default wrap_right' style='width:420px;padding:10px;float:right;margin-left:1rem'>
   <div class='panel-heading'><h4 class='panel-title'>VMOT Undervoltage Detect</h4></div>
-  <a href="/images/v2-schematic/parts/power-vmot-uvlo.png">
-    <img src="/images/v2-schematic/parts/power-vmot-uvlo.png" style="width: 400px; height: auto;"/>
+  <a href="https://assets.smoothieware.org/images/v2-schematic/parts/power-vmot-uvlo.png">
+    <img src="https://assets.smoothieware.org/images/v2-schematic/parts/power-vmot-uvlo.png" style="width: 400px; height: auto;"/>
   </a><br/>
   BD4722G voltage detector for motor power monitoring
 </div>
@@ -405,8 +405,8 @@ The UVLO circuit (U25 BD4722G) monitors VMOT and signals the MCU when voltage dr
 {::nomarkdown}
 <div class='panel panel-default wrap_right' style='width:420px;padding:10px;float:right;margin-left:1rem'>
   <div class='panel-heading'><h4 class='panel-title'>External 5V + USB Current Limiting</h4></div>
-  <a href="/images/v2-schematic/parts/power-ext-5v-usb.png">
-    <img src="/images/v2-schematic/parts/power-ext-5v-usb.png" style="width: 400px; height: auto;"/>
+  <a href="https://assets.smoothieware.org/images/v2-schematic/parts/power-ext-5v-usb.png">
+    <img src="https://assets.smoothieware.org/images/v2-schematic/parts/power-ext-5v-usb.png" style="width: 400px; height: auto;"/>
   </a><br/>
   MT9700 current limiters protect external inputs
 </div>
@@ -421,8 +421,8 @@ Both USB 5V and external 5V inputs are protected by MT9700 current limiting swit
 {::nomarkdown}
 <div class='panel panel-default wrap_right' style='width:420px;padding:10px;float:right;margin-left:1rem'>
   <div class='panel-heading'><h4 class='panel-title'>RTC Backup Battery</h4></div>
-  <a href="/images/v2-schematic/parts/power-rtc-backup.png">
-    <img src="/images/v2-schematic/parts/power-rtc-backup.png" style="width: 400px; height: auto;"/>
+  <a href="https://assets.smoothieware.org/images/v2-schematic/parts/power-rtc-backup.png">
+    <img src="https://assets.smoothieware.org/images/v2-schematic/parts/power-rtc-backup.png" style="width: 400px; height: auto;"/>
   </a><br/>
   CR2032 battery holder for RTC timekeeping
 </div>
@@ -445,8 +445,8 @@ A CR2032 coin cell (B5817WS holder) maintains RTC time when main power is off.
 {::nomarkdown}
 <div class='panel panel-default' style='width:100%;padding:10px;margin:1rem 0'>
   <div class='panel-heading'><h4 class='panel-title'>Full Power System Schematic</h4></div>
-  <a href="/images/v2-schematic/parts/power-full.png">
-    <img src="/images/v2-schematic/parts/power-full.png" style="width: 100%; height: auto;"/>
+  <a href="https://assets.smoothieware.org/images/v2-schematic/parts/power-full.png">
+    <img src="https://assets.smoothieware.org/images/v2-schematic/parts/power-full.png" style="width: 100%; height: auto;"/>
   </a><br/>
   Complete power supply schematic showing all regulators, current limiters, and power distribution
 </div>
@@ -457,8 +457,8 @@ A CR2032 coin cell (B5817WS holder) maintains RTC time when main power is off.
 {::nomarkdown}
 <div class='panel panel-default wrap_right' style='width:420px;padding:10px;float:right;margin-left:1rem'>
   <div class='panel-heading'><h3 class='panel-title'>Motor Driver Blocks (Main Sheet)</h3></div>
-  <a href="/images/v2-schematic/parts/motor-drivers-sheet.png">
-    <img src="/images/v2-schematic/parts/motor-drivers-sheet.png" style="width: 400px; height: auto;"/>
+  <a href="https://assets.smoothieware.org/images/v2-schematic/parts/motor-drivers-sheet.png">
+    <img src="https://assets.smoothieware.org/images/v2-schematic/parts/motor-drivers-sheet.png" style="width: 400px; height: auto;"/>
   </a><br/>
   Hierarchical block showing drivers A/B with shared SPI bus
 </div>
@@ -467,8 +467,8 @@ A CR2032 coin cell (B5817WS holder) maintains RTC time when main power is off.
 {::nomarkdown}
 <div class='panel panel-default wrap_right' style='width:420px;padding:10px;float:right;margin-left:1rem'>
   <div class='panel-heading'><h3 class='panel-title'>Motor Driver Blocks C/D</h3></div>
-  <a href="/images/v2-schematic/parts/motor-drivers-sheet-2.png">
-    <img src="/images/v2-schematic/parts/motor-drivers-sheet-2.png" style="width: 400px; height: auto;"/>
+  <a href="https://assets.smoothieware.org/images/v2-schematic/parts/motor-drivers-sheet-2.png">
+    <img src="https://assets.smoothieware.org/images/v2-schematic/parts/motor-drivers-sheet-2.png" style="width: 400px; height: auto;"/>
   </a><br/>
   Hierarchical block showing drivers C/D (Gamma/Delta)
 </div>
@@ -477,8 +477,8 @@ A CR2032 coin cell (B5817WS holder) maintains RTC time when main power is off.
 {::nomarkdown}
 <div class='panel panel-default wrap_right' style='width:420px;padding:10px;float:right;margin-left:1rem'>
   <div class='panel-heading'><h3 class='panel-title'>TMC2660 Driver Circuit</h3></div>
-  <a href="/images/v2-schematic/parts/motor-driver-tmc2660.png">
-    <img src="/images/v2-schematic/parts/motor-driver-tmc2660.png" style="width: 400px; height: auto;"/>
+  <a href="https://assets.smoothieware.org/images/v2-schematic/parts/motor-driver-tmc2660.png">
+    <img src="https://assets.smoothieware.org/images/v2-schematic/parts/motor-driver-tmc2660.png" style="width: 400px; height: auto;"/>
   </a><br/>
   Each of the 4 motor drivers uses this circuit
 </div>
@@ -537,8 +537,8 @@ A CR2032 coin cell (B5817WS holder) maintains RTC time when main power is off.
 {::nomarkdown}
 <div class='panel panel-default wrap_right' style='width:420px;padding:10px;float:right;margin-left:1rem'>
   <div class='panel-heading'><h3 class='panel-title'>MOSFETs Block (Main Sheet)</h3></div>
-  <a href="/images/v2-schematic/parts/mosfets-sheet.png">
-    <img src="/images/v2-schematic/parts/mosfets-sheet.png" style="width: 400px; height: auto;"/>
+  <a href="https://assets.smoothieware.org/images/v2-schematic/parts/mosfets-sheet.png">
+    <img src="https://assets.smoothieware.org/images/v2-schematic/parts/mosfets-sheet.png" style="width: 400px; height: auto;"/>
   </a><br/>
   Hierarchical block showing all MOSFET output signals
 </div>
@@ -547,8 +547,8 @@ A CR2032 coin cell (B5817WS holder) maintains RTC time when main power is off.
 {::nomarkdown}
 <div class='panel panel-default wrap_right' style='width:420px;padding:10px;float:right;margin-left:1rem'>
   <div class='panel-heading'><h3 class='panel-title'>MOSFET Gate Driver (74HCT541)</h3></div>
-  <a href="/images/v2-schematic/parts/mosfet-buffer-ssr.png">
-    <img src="/images/v2-schematic/parts/mosfet-buffer-ssr.png" style="width: 400px; height: auto;"/>
+  <a href="https://assets.smoothieware.org/images/v2-schematic/parts/mosfet-buffer-ssr.png">
+    <img src="https://assets.smoothieware.org/images/v2-schematic/parts/mosfet-buffer-ssr.png" style="width: 400px; height: auto;"/>
   </a><br/>
   Buffer IC with master output enable control
 </div>
@@ -572,8 +572,8 @@ A CR2032 coin cell (B5817WS holder) maintains RTC time when main power is off.
 {::nomarkdown}
 <div class='panel panel-default wrap_right' style='width:420px;padding:10px;float:right;margin-left:1rem'>
   <div class='panel-heading'><h4 class='panel-title'>Safety Cutoff Circuit</h4></div>
-  <a href="/images/v2-schematic/parts/mosfet-outputs.png">
-    <img src="/images/v2-schematic/parts/mosfet-outputs.png" style="width: 400px; height: auto;"/>
+  <a href="https://assets.smoothieware.org/images/v2-schematic/parts/mosfet-outputs.png">
+    <img src="https://assets.smoothieware.org/images/v2-schematic/parts/mosfet-outputs.png" style="width: 400px; height: auto;"/>
   </a><br/>
   High-side PFET cutoff for hotends and fans
 </div>
@@ -601,8 +601,8 @@ A CR2032 coin cell (B5817WS holder) maintains RTC time when main power is off.
 {::nomarkdown}
 <div class='panel panel-default' style='width:100%;padding:10px;margin:1rem 0'>
   <div class='panel-heading'><h4 class='panel-title'>Full MOSFET Output Schematic</h4></div>
-  <a href="/images/v2-schematic/parts/mosfets-full.png">
-    <img src="/images/v2-schematic/parts/mosfets-full.png" style="width: 100%; height: auto;"/>
+  <a href="https://assets.smoothieware.org/images/v2-schematic/parts/mosfets-full.png">
+    <img src="https://assets.smoothieware.org/images/v2-schematic/parts/mosfets-full.png" style="width: 100%; height: auto;"/>
   </a><br/>
   Complete MOSFET output schematic showing bed, hotends, fans, SSR outputs, and safety cutoff
 </div>
@@ -613,8 +613,8 @@ A CR2032 coin cell (B5817WS holder) maintains RTC time when main power is off.
 {::nomarkdown}
 <div class='panel panel-default wrap_right' style='width:420px;padding:10px;float:right;margin-left:1rem'>
   <div class='panel-heading'><h3 class='panel-title'>Inputs Block (Main Sheet)</h3></div>
-  <a href="/images/v2-schematic/parts/inputs-sheet.png">
-    <img src="/images/v2-schematic/parts/inputs-sheet.png" style="width: 400px; height: auto;"/>
+  <a href="https://assets.smoothieware.org/images/v2-schematic/parts/inputs-sheet.png">
+    <img src="https://assets.smoothieware.org/images/v2-schematic/parts/inputs-sheet.png" style="width: 400px; height: auto;"/>
   </a><br/>
   Hierarchical block showing all input signals
 </div>
@@ -625,8 +625,8 @@ A CR2032 coin cell (B5817WS holder) maintains RTC time when main power is off.
 {::nomarkdown}
 <div class='panel panel-default wrap_right' style='width:420px;padding:10px;float:right;margin-left:1rem'>
   <div class='panel-heading'><h4 class='panel-title'>Thermistor Buffer Circuit</h4></div>
-  <a href="/images/v2-schematic/parts/inputs-full.png">
-    <img src="/images/v2-schematic/parts/inputs-full.png" style="width: 400px; height: auto;"/>
+  <a href="https://assets.smoothieware.org/images/v2-schematic/parts/inputs-full.png">
+    <img src="https://assets.smoothieware.org/images/v2-schematic/parts/inputs-full.png" style="width: 400px; height: auto;"/>
   </a><br/>
   4 buffered thermistor inputs via LMV324 op-amp
 </div>
@@ -653,8 +653,8 @@ A CR2032 coin cell (B5817WS holder) maintains RTC time when main power is off.
 {::nomarkdown}
 <div class='panel panel-default wrap_right' style='width:420px;padding:10px;float:right;margin-left:1rem'>
   <div class='panel-heading'><h4 class='panel-title'>Endstop Input Circuit</h4></div>
-  <a href="/images/v2-schematic/parts/inputs-full.png">
-    <img src="/images/v2-schematic/parts/inputs-full.png" style="width: 400px; height: auto;"/>
+  <a href="https://assets.smoothieware.org/images/v2-schematic/parts/inputs-full.png">
+    <img src="https://assets.smoothieware.org/images/v2-schematic/parts/inputs-full.png" style="width: 400px; height: auto;"/>
   </a><br/>
   6 endstops with ESD protection and pull configuration
 </div>
@@ -676,8 +676,8 @@ All endstops are buffered and ESD protected.
 {::nomarkdown}
 <div class='panel panel-default wrap_right' style='width:420px;padding:10px;float:right;margin-left:1rem'>
   <div class='panel-heading'><h4 class='panel-title'>Probe Input Circuit</h4></div>
-  <a href="/images/v2-schematic/parts/inputs-full.png">
-    <img src="/images/v2-schematic/parts/inputs-full.png" style="width: 400px; height: auto;"/>
+  <a href="https://assets.smoothieware.org/images/v2-schematic/parts/inputs-full.png">
+    <img src="https://assets.smoothieware.org/images/v2-schematic/parts/inputs-full.png" style="width: 400px; height: auto;"/>
   </a><br/>
   Comparator-based probe input with JP7 voltage range selector
 </div>
@@ -707,8 +707,8 @@ All endstops are buffered and ESD protected.
 {::nomarkdown}
 <div class='panel panel-default wrap_right' style='width:420px;padding:10px;float:right;margin-left:1rem'>
   <div class='panel-heading'><h3 class='panel-title'>Expansion Headers Schematic</h3></div>
-  <a href="/images/v2-schematic/parts/expansion-headers.png">
-    <img src="/images/v2-schematic/parts/expansion-headers.png" style="width: 400px; height: auto;"/>
+  <a href="https://assets.smoothieware.org/images/v2-schematic/parts/expansion-headers.png">
+    <img src="https://assets.smoothieware.org/images/v2-schematic/parts/expansion-headers.png" style="width: 400px; height: auto;"/>
   </a><br/>
   9 Gadgeteer-style 10-pin expansion headers
 </div>
@@ -742,8 +742,8 @@ All endstops are buffered and ESD protected.
 {::nomarkdown}
 <div class='panel panel-default wrap_right' style='width:420px;padding:10px;float:right;margin-left:1rem'>
   <div class='panel-heading'><h4 class='panel-title'>Expansion Headers MCU Side</h4></div>
-  <a href="/images/v2-schematic/parts/expansion-headers-mcu.png">
-    <img src="/images/v2-schematic/parts/expansion-headers-mcu.png" style="width: 400px; height: auto;"/>
+  <a href="https://assets.smoothieware.org/images/v2-schematic/parts/expansion-headers-mcu.png">
+    <img src="https://assets.smoothieware.org/images/v2-schematic/parts/expansion-headers-mcu.png" style="width: 400px; height: auto;"/>
   </a><br/>
   MCU pin assignments for all expansion headers
 </div>
@@ -760,8 +760,8 @@ The expansion headers connect to dedicated GPIO banks on the MCU, with some head
 {::nomarkdown}
 <div class='panel panel-default wrap_right' style='width:420px;padding:10px;float:right;margin-left:1rem'>
   <div class='panel-heading'><h3 class='panel-title'>USB Host + Device Circuit</h3></div>
-  <a href="/images/v2-schematic/parts/usb-host-device.png">
-    <img src="/images/v2-schematic/parts/usb-host-device.png" style="width: 400px; height: auto;"/>
+  <a href="https://assets.smoothieware.org/images/v2-schematic/parts/usb-host-device.png">
+    <img src="https://assets.smoothieware.org/images/v2-schematic/parts/usb-host-device.png" style="width: 400px; height: auto;"/>
   </a><br/>
   USB-B device and SD card interface
 </div>
@@ -787,8 +787,8 @@ The expansion headers connect to dedicated GPIO banks on the MCU, with some head
 {::nomarkdown}
 <div class='panel panel-default wrap_right' style='width:420px;padding:10px;float:right;margin-left:1rem'>
   <div class='panel-heading'><h3 class='panel-title'>Ethernet Block (Main Sheet)</h3></div>
-  <a href="/images/v2-schematic/parts/ethernet-sheet.png">
-    <img src="/images/v2-schematic/parts/ethernet-sheet.png" style="width: 400px; height: auto;"/>
+  <a href="https://assets.smoothieware.org/images/v2-schematic/parts/ethernet-sheet.png">
+    <img src="https://assets.smoothieware.org/images/v2-schematic/parts/ethernet-sheet.png" style="width: 400px; height: auto;"/>
   </a><br/>
   Hierarchical block showing Ethernet signals
 </div>
@@ -797,8 +797,8 @@ The expansion headers connect to dedicated GPIO banks on the MCU, with some head
 {::nomarkdown}
 <div class='panel panel-default wrap_right' style='width:420px;padding:10px;float:right;margin-left:1rem'>
   <div class='panel-heading'><h3 class='panel-title'>Ethernet PHY (LAN8720A)</h3></div>
-  <a href="/images/v2-schematic/parts/ethernet-phy.png">
-    <img src="/images/v2-schematic/parts/ethernet-phy.png" style="width: 400px; height: auto;"/>
+  <a href="https://assets.smoothieware.org/images/v2-schematic/parts/ethernet-phy.png">
+    <img src="https://assets.smoothieware.org/images/v2-schematic/parts/ethernet-phy.png" style="width: 400px; height: auto;"/>
   </a><br/>
   Complete Ethernet interface with integrated magnetics RJ45
 </div>
@@ -850,8 +850,8 @@ The board automatically detects its type via 4 board ID pins:
 {::nomarkdown}
 <div class='panel panel-default wrap_right' style='width:420px;padding:10px;float:right;margin-left:1rem'>
   <div class='panel-heading'><h3 class='panel-title'>Debug LED Circuit</h3></div>
-  <a href="/images/v2-schematic/parts/leds.png">
-    <img src="/images/v2-schematic/parts/leds.png" style="width: 400px; height: auto;"/>
+  <a href="https://assets.smoothieware.org/images/v2-schematic/parts/leds.png">
+    <img src="https://assets.smoothieware.org/images/v2-schematic/parts/leds.png" style="width: 400px; height: auto;"/>
   </a><br/>
   4 debug LEDs showing boot progress
 </div>
@@ -888,8 +888,8 @@ The board automatically detects its type via 4 board ID pins:
 {::nomarkdown}
 <div class='panel panel-default wrap_right' style='width:420px;padding:10px;float:right;margin-left:1rem'>
   <div class='panel-heading'><h3 class='panel-title'>PCB Mounting Holes</h3></div>
-  <a href="/images/v2-schematic/parts/mounting-holes.png">
-    <img src="/images/v2-schematic/parts/mounting-holes.png" style="width: 400px; height: auto;"/>
+  <a href="https://assets.smoothieware.org/images/v2-schematic/parts/mounting-holes.png">
+    <img src="https://assets.smoothieware.org/images/v2-schematic/parts/mounting-holes.png" style="width: 400px; height: auto;"/>
   </a><br/>
   4 mounting holes (H1-H4) with grounding pads
 </div>

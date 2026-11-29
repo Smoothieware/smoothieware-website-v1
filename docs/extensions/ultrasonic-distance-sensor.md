@@ -20,7 +20,7 @@ permalink: /extensions/ultrasonic-distance-sensor
     </div>
   </div>
   <figure>
-    <img src="/images/extensions/ultrasonic-distance-sensor/ultrasonic-distance-sensor-diagram.webp" alt="Top view of the ultrasonic sensor board: a ten-contact socket on the left and right edges and a four-way module socket near the bottom edge.">
+    <img src="https://assets.smoothieware.org/images/extensions/ultrasonic-distance-sensor/ultrasonic-distance-sensor-diagram.webp" alt="Top view of the ultrasonic sensor board: a ten-contact socket on the left and right edges and a four-way module socket near the bottom edge.">
     <figcaption>Top view, drawn from the board&rsquo;s design files. This is a drawing, not a photograph.</figcaption>
   </figure>
 </div>
@@ -83,7 +83,7 @@ The numbers on the drawing match the list below it. The board is shown from the 
 <figure class="xb-tour">
   <div class="xb-tour-scroll" tabindex="0" role="region" aria-label="Annotated top view of the board">
     <div class="xb-tour-stage">
-      <img src="/images/extensions/ultrasonic-distance-sensor/ultrasonic-distance-sensor-diagram.webp" alt="Top view of the ultrasonic sensor board with 11 numbered markers that are explained in the list below.">
+      <img src="https://assets.smoothieware.org/images/extensions/ultrasonic-distance-sensor/ultrasonic-distance-sensor-diagram.webp" alt="Top view of the ultrasonic sensor board with 11 numbered markers that are explained in the list below.">
       <a class="xb-mk xb-pb xb-pl" href="#tour-1" style="left:9.0%;top:40.4%" aria-label="1: input socket x in (j1)">1<span class="xb-pop"><b>Input socket X IN (J1)</b> — Trigger on contact 3, echo on contact 4.</span></a>
       <a class="xb-mk xb-pb xb-pr" href="#tour-2" style="left:91.0%;top:40.4%" aria-label="2: chain socket chain (j2)">2<span class="xb-pop"><b>Chain socket CHAIN (J2)</b> — Passes the unused contacts on.</span></a>
       <a class="xb-mk" href="#tour-3" style="left:43.5%;top:69.2%" aria-label="3: module socket (j3)">3<span class="xb-pop"><b>Module socket (J3)</b> — The module plugs in here, matching the printed order 5V, TRIG, ECHO, GND.</span></a>
@@ -318,9 +318,9 @@ Still stuck? Read [how to ask for help](/help-guidelines) or see the general [tr
 <div class="xb-tablewrap"><table>
   <thead><tr><th>File</th><th>What it is</th></tr></thead>
   <tbody>
-    <tr><td><a href="/images/extensions/ultrasonic-distance-sensor/ultrasonic-distance-sensor-schematic.pdf">Schematic (PDF)</a></td><td>The circuit diagram</td></tr>
-    <tr><td><a href="/images/extensions/ultrasonic-distance-sensor/ultrasonic-distance-sensor-bom.csv">Parts list (CSV)</a></td><td>Every component with its value, footprint and part number where one is chosen</td></tr>
-    <tr><td><a href="/images/extensions/ultrasonic-distance-sensor/ultrasonic-distance-sensor-diagram.webp">Board drawing (WebP)</a></td><td>The top view used on this page</td></tr>
+    <tr><td><a href="https://assets.smoothieware.org/images/extensions/ultrasonic-distance-sensor/ultrasonic-distance-sensor-schematic.pdf">Schematic (PDF)</a></td><td>The circuit diagram</td></tr>
+    <tr><td><a href="https://assets.smoothieware.org/images/extensions/ultrasonic-distance-sensor/ultrasonic-distance-sensor-bom.csv">Parts list (CSV)</a></td><td>Every component with its value, footprint and part number where one is chosen</td></tr>
+    <tr><td><a href="https://assets.smoothieware.org/images/extensions/ultrasonic-distance-sensor/ultrasonic-distance-sensor-diagram.webp">Board drawing (WebP)</a></td><td>The top view used on this page</td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}
@@ -440,8 +440,8 @@ The first page of the module data sheet. Click the page to open the PDF. It is a
 
 {::nomarkdown}
 <figure class="xb-fig">
-  <a href="/images/extensions/ultrasonic-distance-sensor/datasheets/hc-sr04.pdf"><img src="/images/extensions/ultrasonic-distance-sensor/datasheets/hc-sr04-page1.png" alt="First page of the HC-SR04 ultrasonic ranging module datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
-  <figcaption><a href="/images/extensions/ultrasonic-distance-sensor/datasheets/hc-sr04.pdf">HC-SR04 ultrasonic ranging module</a> — ElecFreaks, 3 pages.</figcaption>
+  <a href="https://assets.smoothieware.org/datasheets/4ebdc3e1f70d84a1/hc-sr04.pdf"><img src="https://assets.smoothieware.org/images/extensions/ultrasonic-distance-sensor/datasheets/hc-sr04-page1.png" alt="First page of the HC-SR04 ultrasonic ranging module datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
+  <figcaption><a href="https://assets.smoothieware.org/datasheets/4ebdc3e1f70d84a1/hc-sr04.pdf">HC-SR04 ultrasonic ranging module</a> — ElecFreaks, 3 pages.</figcaption>
 </figure>
 {:/nomarkdown}
 
