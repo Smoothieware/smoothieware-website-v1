@@ -20,7 +20,7 @@ permalink: /extensions/laser-psu-adapter-board
     </div>
   </div>
   <figure>
-    <img src="/images/extensions/laser-psu-adapter-board/laser-psu-adapter-diagram.webp" alt="Top view of the laser PSU adapter board: two four-way screw terminals along the top edge for the four protection loops, a six-pin PSU screw terminal at the top right, a ribbon-cable connector at the bottom and a white six-pin PSU header at the bottom right.">
+    <img src="/images/extensions/laser-psu-adapter-board/laser-psu-adapter-board-assembly-diagram.png" alt="Top view of the laser PSU adapter board: two four-way screw terminals along the lower edge for the four protection loops, a six-pin PSU screw terminal at the top right, a ribbon-cable connector at the bottom and a white six-pin PSU header at the bottom right.">
     <figcaption>Top view, drawn from the board's design files. The connector shapes are stylized.</figcaption>
   </figure>
 </div>
@@ -31,7 +31,7 @@ permalink: /extensions/laser-psu-adapter-board
   <div class="xb-stat"><b>Hardware</b><span>gating: an open loop blocks all three outputs with no firmware involved</span></div>
   <div class="xb-stat"><b>5</b><span>status signals back to the controller, and five LEDs</span></div>
   <div class="xb-stat"><b>5 V</b><span>output levels, from 3.3&nbsp;V controller signals</span></div>
-  <div class="xb-stat"><b>80 × 55.75</b><span>millimetres, four M3 mounting holes</span></div>
+  <div class="xb-stat"><b>70 × 50</b><span>millimetres, four M3 mounting holes</span></div>
 </div>
 
 <nav class="xb-nav" aria-label="On this page">
@@ -56,6 +56,11 @@ permalink: /extensions/laser-psu-adapter-board
   <strong>A CO2 laser can blind and burn in an instant, and its power supply produces lethal high voltage.</strong> This board is not a certified safety device and must not be the only thing protecting people. Keep the laser's own key switch, emergency stop and enclosure in place, wear eye protection rated for your laser, and never work on the supply's wiring while it is plugged in.
 </sl-alert>
 
+<sl-alert variant="warning" open>
+  <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
+  This design has not been physically qualified. Do not connect it to a laser or replace an existing interlock until its wiring, power-loss behavior and stopping response have been independently verified for your supply and machine.
+</sl-alert>
+
 ## Tech specs {#specs}
 
 {::nomarkdown}
@@ -74,7 +79,7 @@ permalink: /extensions/laser-psu-adapter-board
     <tr><td>Power</td><td>3.3&nbsp;V and 5&nbsp;V from the controller through the ribbon cable. The output stage can instead take its 5&nbsp;V from the laser supply.</td></tr>
     <tr><td>Loop input protection</td><td>Each loop input carries protection parts intended to survive an accidental connection of up to 48&nbsp;V DC in either polarity (simulation found no part over its rating). The inputs are for switch contacts only: never connect a voltage to them on purpose.</td></tr>
     <tr><td>Isolation</td><td>None. Controller ground, loop ground and laser supply ground are the same net.</td></tr>
-    <tr><td>Size</td><td>80 × 55.75&nbsp;mm, four M3 mounting holes, two cable-tie holes</td></tr>
+    <tr><td>Size</td><td>70 × 50&nbsp;mm, four M3 mounting holes and two pairs of cable-tie holes</td></tr>
     <tr><td>Works with</td><td><a href="/smoothieboard-v2-prime">Smoothieboard V2 Prime</a> and Smoothieware V2 firmware, using the standard <a href="/laser">laser module</a> with a chain or harness that routes a supported PWM output to adapter pin 3</td></tr>
     <tr><td>Licence</td><td>Open hardware, CERN-OHL-S-2.0</td></tr>
   </tbody>
@@ -85,29 +90,29 @@ Every figure with its limits and its basis is in the [electrical specifications]
 
 ## Board tour {#tour}
 
-The numbers on the drawing match the list below it. The board is shown from the component side, with the loop terminals at the top.
+The numbers on the drawing match the list below it. The board is shown from the component side, with the loop terminals along the lower edge.
 
 {::nomarkdown}
 <figure class="xb-tour">
   <div class="xb-tour-scroll" tabindex="0" role="region" aria-label="Annotated top view of the board">
     <div class="xb-tour-stage">
-      <img src="/images/extensions/laser-psu-adapter-board/laser-psu-adapter-diagram.webp" alt="Top view of the laser PSU adapter board with twelve numbered markers that are explained in the list below.">
-      <a class="xb-mk xb-pb" href="#tour-1" style="left:29%;top:11%" aria-label="1: loop terminals">1<span class="xb-pop"><b>Loop terminals</b> — eight screws, a pair per loop, marked <b>S1</b> to <b>S4</b> and <b>G</b>. Each safety switch goes between an S and the G beside it. <i>Loop 1 is at the right end, loop 4 at the left.</i></span></a>
-      <a class="xb-mk xb-pb" href="#tour-2" style="left:37.3%;top:42.6%" aria-label="2: bypass links">2<span class="xb-pop"><b>Bypass links BYP1 to BYP4</b> — solder pads, delivered open. Bridging one makes that loop permanently healthy. <i>Bridge only the loops you do not use.</i></span></a>
-      <a class="xb-mk" href="#tour-3" style="left:49%;top:62%" aria-label="3: loop open lights">3<span class="xb-pop"><b>Loop open lights</b> — four red LEDs. One lights while its loop is open, which tells you which switch stopped the laser.</span></a>
-      <a class="xb-mk xb-pb" href="#tour-4" style="left:59%;top:49%" aria-label="4: permit light">4<span class="xb-pop"><b>PERMIT light</b> — green, lit while all four loops are closed and firing is permitted. <i>A dark LED does not prove the laser is safe.</i></span></a>
-      <a class="xb-mk" href="#tour-5" style="left:24%;top:74%" aria-label="5: loop logic">5<span class="xb-pop"><b>Loop logic</b> — three chips that clean up the four switch signals and decide PERMIT: yes only if every loop is closed.</span></a>
-      <a class="xb-mk xb-pb xb-pr" href="#tour-6" style="left:78%;top:49%" aria-label="6: output gates">6<span class="xb-pop"><b>Output gates</b> — two chips that pass the controller's PWM and fire signals only while PERMIT is yes, and convert them to 5&nbsp;V.</span></a>
-      <a class="xb-mk" href="#tour-7" style="left:67%;top:71.5%" aria-label="7: PWM polarity link">7<span class="xb-pop"><b>PWM POL</b> — solder link under this label that sets the polarity of the PWM output. Delivered active high.</span></a>
-      <a class="xb-mk" href="#tour-8" style="left:62%;top:79%" aria-label="8: TTL polarity link">8<span class="xb-pop"><b>TTL POL</b> — solder link beside this label that sets the polarity of the fire output. Delivered active low.</span></a>
-      <a class="xb-mk" href="#tour-9" style="left:59.3%;top:85%" aria-label="9: 5 volt source link">9<span class="xb-pop"><b>SRC5V</b> — solder link below this label that chooses where the output stage gets its 5&nbsp;V: the controller (delivered) or the laser supply. <i>See options.</i></span></a>
-      <a class="xb-mk" href="#tour-10" style="left:36%;top:88%" aria-label="10: Y IN connector">10<span class="xb-pop"><b>Y IN</b> — the ribbon-cable connector to your Smoothieboard. <i>See the pinout.</i></span></a>
-      <a class="xb-mk" href="#tour-11" style="left:73%;top:88%" aria-label="11: laser supply header">11<span class="xb-pop"><b>Laser supply connectors</b> — the six-pin header and the six-way screw terminal have the same pinout. Use either connector.</span></a>
-      <a class="xb-mk xb-pb xb-pr" href="#tour-11" style="left:77%;top:12%" aria-label="12: laser supply screw terminal">12<span class="xb-pop"><b>Laser supply connectors</b> — the six-pin header and the six-way screw terminal have the same pinout. Use either connector.</span></a>
+      <img src="/images/extensions/laser-psu-adapter-board/laser-psu-adapter-board-assembly-diagram.png" alt="Top view of the laser PSU adapter board with twelve numbered markers that are explained in the list below.">
+      <a class="xb-mk xb-pb" href="#tour-1" style="left:51.39%;top:87.50%" aria-label="1: loop terminals">1<span class="xb-pop"><b>Loop terminals</b> — eight screws, a pair per loop, marked <b>S1</b> to <b>S4</b> and <b>G</b>. Each safety switch goes between an S and the G beside it. <i>The left block carries loops 3 and 4, and the right block carries loops 1 and 2.</i></span></a>
+      <a class="xb-mk xb-pb" href="#tour-2" style="left:55.56%;top:62.50%" aria-label="2: bypass links">2<span class="xb-pop"><b>Bypass links BYP1 to BYP4</b> — solder pads, delivered open. Bridging one makes that loop permanently healthy. <i>Bridge only the loops you do not use.</i></span></a>
+      <a class="xb-mk" href="#tour-3" style="left:20.83%;top:46.15%" aria-label="3: loop open lights">3<span class="xb-pop"><b>Loop open lights</b> — four red LEDs. One lights while its loop is open, which tells you which switch stopped the laser.</span></a>
+      <a class="xb-mk xb-pb" href="#tour-4" style="left:65.28%;top:46.15%" aria-label="4: permit light">4<span class="xb-pop"><b>PERMIT light</b> — green, lit while all four loops are closed and firing is permitted. <i>A dark LED does not prove the laser is safe.</i></span></a>
+      <a class="xb-mk" href="#tour-5" style="left:34.03%;top:29.81%" aria-label="5: loop logic">5<span class="xb-pop"><b>Loop logic</b> — three chips that clean up the four switch signals and decide PERMIT: yes only if every loop is closed.</span></a>
+      <a class="xb-mk xb-pb xb-pr" href="#tour-6" style="left:86.81%;top:49.04%" aria-label="6: output gates">6<span class="xb-pop"><b>Output gates</b> — two chips that pass the controller's PWM and fire signals only while PERMIT is yes, and convert them to 5&nbsp;V.</span></a>
+      <a class="xb-mk" href="#tour-7" style="left:75.00%;top:19.23%" aria-label="7: PWM polarity link">7<span class="xb-pop"><b>PWM POL</b> — solder link under this label that sets the polarity of the PWM output. Delivered active high.</span></a>
+      <a class="xb-mk" href="#tour-8" style="left:75.00%;top:7.69%" aria-label="8: TTL polarity link">8<span class="xb-pop"><b>TTL POL</b> — solder link beside this label that sets the polarity of the fire output. Delivered active low.</span></a>
+      <a class="xb-mk" href="#tour-9" style="left:65.28%;top:24.04%" aria-label="9: 5 volt source link">9<span class="xb-pop"><b>SRC5V</b> — solder link below this label that chooses where the output stage gets its 5&nbsp;V: the controller (delivered) or the laser supply. <i>See options.</i></span></a>
+      <a class="xb-mk" href="#tour-10" style="left:6.94%;top:33.17%" aria-label="10: Y IN connector">10<span class="xb-pop"><b>Y IN</b> — the ribbon-cable connector to your Smoothieboard. <i>See the pinout.</i></span></a>
+      <a class="xb-mk" href="#tour-11" style="left:58.82%;top:29.81%" aria-label="11: laser supply header">11<span class="xb-pop"><b>Laser supply connectors</b> — the six-pin header and the six-way screw terminal have the same pinout. Use either connector.</span></a>
+      <a class="xb-mk xb-pb xb-pr" href="#tour-11" style="left:67.36%;top:12.50%" aria-label="12: laser supply screw terminal">12<span class="xb-pop"><b>Laser supply connectors</b> — the six-pin header and the six-way screw terminal have the same pinout. Use either connector.</span></a>
     </div>
   </div>
   <ol class="xb-tour-list">
-    <li id="tour-1"><span class="xb-n">1</span><div><b>Loop terminals</b> — eight screws, a pair per loop, marked <b>S1</b> to <b>S4</b> and <b>G</b>. Each safety switch goes between an S and the G beside it. <small>Loop 1 is at the right end, loop 4 at the left.</small></div></li>
+    <li id="tour-1"><span class="xb-n">1</span><div><b>Loop terminals</b> — eight screws, a pair per loop, marked <b>S1</b> to <b>S4</b> and <b>G</b>. Each safety switch goes between an S and the G beside it. <small>The left block carries loops 3 and 4, and the right block carries loops 1 and 2.</small></div></li>
     <li id="tour-2"><span class="xb-n">2</span><div><b>Bypass links BYP1 to BYP4</b> — solder pads, delivered open. Bridging one makes that loop permanently healthy. <small>Bridge only the loops you do not use.</small></div></li>
     <li id="tour-3"><span class="xb-n">3</span><div><b>Loop open lights</b> — four red LEDs. One lights while its loop is open, which tells you which switch stopped the laser.</div></li>
     <li id="tour-4"><span class="xb-n">4</span><div><b>PERMIT light</b> — green, lit while all four loops are closed and firing is permitted. <small>A dark LED does not prove the laser is safe.</small></div></li>
@@ -119,11 +124,13 @@ The numbers on the drawing match the list below it. The board is shown from the 
     <li id="tour-10"><span class="xb-n">10</span><div><b>Y IN</b> — the ribbon-cable connector to your Smoothieboard. <small>See the <a href="#pinout">pinout</a>.</small></div></li>
     <li id="tour-11"><span class="xb-n">11</span><div><b>Laser supply connectors</b> — the six-pin header and the six-way screw terminal have the same pinout. Use either connector.</div></li>
   </ol>
-  <figcaption>Point at a number, or tap it, to read what the part is; the same text is in the list. On a small screen, scroll the drawing sideways. The drawing omits the four M3 mounting holes. Marker 11 points to the keyed header and marker 12 to the screw terminal. The two holes along the right side are for a cable tie. Test pads and four of the LED links are on the underside.</figcaption>
+  <figcaption>Point at a number, or tap it, to read what the part is; the same text is in the list. On a small screen, scroll the drawing sideways. Markers 2 and 7–9 show the positions of solder links on the underside. Marker 11 points to the keyed header and marker 12 to the screw terminal. The two pairs of holes on the right take cable ties. Test pads and four of the LED links are on the underside.</figcaption>
 </figure>
 {:/nomarkdown}
 
 ## Pinout {#pinout}
+
+Use this pinout with the layout pictured in the board tour and supplied in the downloads. Identify the connectors by their printed labels and verify their pin numbering before wiring.
 
 ### Y IN: control connector
 
@@ -148,48 +155,22 @@ For a Prime G_C connection, use a chain or harness that brings host pin 7 (its f
   </tbody>
 </table></div>
 
-<figure class="xb-fig">
-  <div class="xb-fig-scroll" tabindex="0" role="region" aria-label="Y IN connector pin positions">
-  <svg viewBox="0 0 1000 250" role="img" aria-labelledby="xb-yin-t">
-    <title id="xb-yin-t">Y IN seen from above: pin 1 at the top right. Odd pins 9, 7, 5, 3, 1 from left to right in the row towards the middle of the board; even pins 10, 8, 6, 4, 2 in the row towards the board edge.</title>
-    <rect x="345" y="85" width="310" height="80" rx="6" fill="#0d0f12" stroke="#606060" stroke-width="2"/>
-    <g fill="#e0b84a" stroke="#6b5310">
-      <rect x="372" y="98" width="16" height="16"/><rect x="432" y="98" width="16" height="16"/><rect x="492" y="98" width="16" height="16"/><rect x="552" y="98" width="16" height="16"/><rect x="612" y="98" width="16" height="16"/>
-      <rect x="372" y="136" width="16" height="16"/><rect x="432" y="136" width="16" height="16"/><rect x="492" y="136" width="16" height="16"/><rect x="552" y="136" width="16" height="16"/><rect x="612" y="136" width="16" height="16"/>
-    </g>
-    <circle cx="640" cy="92" r="4" fill="#fff"/>
-    <g stroke-width="2" fill="none">
-      <path d="M380 98V62" stroke="#c9a6ff"/><path d="M440 98V62" stroke="#c9a6ff"/><path d="M500 98V62" stroke="#c9a6ff"/><path d="M560 98V62" stroke="#5fb3ff"/><path d="M620 98V62" stroke="#ff5d5d"/>
-      <path d="M380 152V188" stroke="#939393"/><path d="M440 152V188" stroke="#c9a6ff"/><path d="M500 152V188" stroke="#c9a6ff"/><path d="M560 152V188" stroke="#5fb3ff"/><path d="M620 152V188" stroke="#ff9f43"/>
-    </g>
-    <g font-size="12" font-weight="700" text-anchor="middle">
-      <rect x="352" y="36" width="56" height="26" rx="13" fill="#c9a6ff"/><text x="380" y="53" fill="#151515">FAULT 4</text>
-      <rect x="412" y="36" width="56" height="26" rx="13" fill="#c9a6ff"/><text x="440" y="53" fill="#151515">PERMIT</text>
-      <rect x="472" y="36" width="56" height="26" rx="13" fill="#c9a6ff"/><text x="500" y="53" fill="#151515">FAULT 1</text>
-      <rect x="532" y="36" width="56" height="26" rx="13" fill="#5fb3ff"/><text x="560" y="53" fill="#171717">PWM</text>
-      <rect x="592" y="36" width="56" height="26" rx="13" fill="#ff5d5d"/><text x="620" y="53" fill="#1c0606">3.3 V</text>
-      <rect x="352" y="188" width="56" height="26" rx="13" fill="#0d0f12" stroke="#939393"/><text x="380" y="205" fill="#fff">GND</text>
-      <rect x="412" y="188" width="56" height="26" rx="13" fill="#c9a6ff"/><text x="440" y="205" fill="#151515">FAULT 3</text>
-      <rect x="472" y="188" width="56" height="26" rx="13" fill="#c9a6ff"/><text x="500" y="205" fill="#151515">FAULT 2</text>
-      <rect x="532" y="188" width="56" height="26" rx="13" fill="#5fb3ff"/><text x="560" y="205" fill="#171717">TTL</text>
-      <rect x="592" y="188" width="56" height="26" rx="13" fill="#ff9f43"/><text x="620" y="205" fill="#201004">5 V</text>
-    </g>
-    <g font-size="12" fill="#b3b3b3" text-anchor="middle">
-      <text x="380" y="28">9</text><text x="440" y="28">7</text><text x="500" y="28">5</text><text x="560" y="28">3</text><text x="620" y="28">1</text>
-      <text x="380" y="232">10</text><text x="440" y="232">8</text><text x="500" y="232">6</text><text x="560" y="232">4</text><text x="620" y="232">2</text>
-    </g>
-    <g font-size="14" fill="#b3b3b3">
-      <text x="325" y="112" text-anchor="end">Row towards the middle of the board</text>
-      <text x="325" y="150" text-anchor="end">Row towards the board edge</text>
-      <text x="675" y="98">Pin 1, top right,</text>
-      <text x="675" y="118">marked by a dot</text>
-      <text x="675" y="150">Y IN, seen from above</text>
-    </g>
-  </svg>
-  </div>
-  <figcaption>Pin positions of Y IN with the board held as in the tour above. The drawing is enlarged; the real pins are 1.27&nbsp;mm apart.</figcaption>
-</figure>
+<p>Both ribbon sockets run along the left edge. On each, the top row is pins 1 and 2 from left to right. Confirm the pin-one mark and polarity at both ends before applying power.</p>
 {:/nomarkdown}
+
+### Y CHAIN and rear selectors
+
+With the default rear links, Y IN pins 5–9 report the four local faults and permit state in the order shown above. Use the alternate bridge only for a line that should pass to the next board. With power disconnected, cut the existing bridge and verify isolation before closing the alternate bridge. Each selector takes one setting.
+
+| Y IN pin | Rear selector | Default local signal | Alternate Y CHAIN pin |
+| --- | --- | --- | --- |
+| 5 | SJ8 | FAULT 1 | 3 |
+| 6 | SJ9 | FAULT 2 | 4 |
+| 7 | SJ10 | PERMIT | 5 |
+| 8 | SJ11 | FAULT 3 | 6 |
+| 9 | SJ12 | FAULT 4 | 7 |
+
+Y CHAIN pin 10 is common ground. Pins 1, 2, 8 and 9 are open in this revision. A downstream board needs a separate approved supply. Retain SJ10 in its local position when the host uses PERMIT for a firmware halt. The on-board interlock still uses all four loops.
 
 ### Loop terminals
 
@@ -197,10 +178,10 @@ Each loop has two screws: **S** (the switch input) and the **G** beside it (grou
 
 {::nomarkdown}
 <div class="xb-tablewrap"><table>
-  <thead><tr><th>Screws, left to right</th><th>G</th><th>S4</th><th>G</th><th>S3</th><th>G</th><th>S2</th><th>G</th><th>S1</th></tr></thead>
+  <thead><tr><th>Screws, left to right</th><th>S3</th><th>G</th><th>S4</th><th>G</th><th>S1</th><th>G</th><th>S2</th><th>G</th></tr></thead>
   <tbody>
-    <tr><td>Belongs to</td><td colspan="2">Loop 4</td><td colspan="2">Loop 3</td><td colspan="2">Loop 2</td><td colspan="2">Loop 1</td></tr>
-    <tr><td>Terminal block</td><td colspan="4">Left block</td><td colspan="4">Middle block</td></tr>
+    <tr><td>Belongs to</td><td colspan="2">Loop 3</td><td colspan="2">Loop 4</td><td colspan="2">Loop 1</td><td colspan="2">Loop 2</td></tr>
+    <tr><td>Terminal block</td><td colspan="4">Left block (J4)</td><td colspan="4">Right block (J3)</td></tr>
   </tbody>
 </table></div>
 
@@ -218,7 +199,7 @@ All four G screws are the same ground as the controller. Use switches whose cont
 
 ### Laser supply connectors
 
-Use either the 5.00 mm screw terminal on the top right or the 2.54 mm keyed header on the bottom right. Both follow the example supply’s order from left to right: **H, L, P, G, IN, 5V**. H is unconnected on the adapter. Leave the supply’s H terminal empty.
+Use either the 5.00 mm screw terminal J5 along the top edge or the 2.54 mm keyed header J2 just below it. Both follow the example supply’s order from left to right: **H, L, P, G, IN, 5V**. H is unconnected on the adapter. Leave the supply’s H terminal empty.
 
 {::nomarkdown}
 <div class="xb-tablewrap"><table>
@@ -237,29 +218,7 @@ Use either the 5.00 mm screw terminal on the top right or the 2.54 mm keyed head
 Terminal names differ between laser supplies. The last column shows the labels most CO2 supplies use; check the manual of yours before you connect anything. Pin 1 is at the right-hand end of both connectors when viewed as in the top drawing.
 
 {::nomarkdown}
-<figure class="xb-fig">
-  <div class="xb-fig-scroll" tabindex="0" role="region" aria-label="Loop terminals and laser supply connector">
-  <svg viewBox="0 0 1000 300" role="img" aria-labelledby="xb-lpa-terms-t">
-    <title id="xb-lpa-terms-t">Left: the two loop terminal blocks, screws from left to right G, S4, G, S3 and G, S2, G, S1. Right: the matching six-position laser supply connectors, from left to right H (unconnected), L, P, G, IN, 5V.</title>
-    <text x="250" y="34" text-anchor="middle" font-size="15" font-weight="700" fill="#eaeaea">Loop terminals, top edge</text>
-    <text x="741" y="34" text-anchor="middle" font-size="15" font-weight="700" fill="#eaeaea">PSU connectors, same pin order</text>
-    <path d="M510 16V200" stroke="#414141" stroke-width="2" stroke-dasharray="6 6"/>
-    <rect x="26" y="62" width="216" height="56" rx="5" fill="#35c26b" stroke="#145a30"/><circle cx="56" cy="90" r="11" fill="#0d0f12"/><path d="M56 118V140" stroke="#939393" stroke-width="2"/><g font-size="13" font-weight="700"><rect x="34.0" y="140" width="44" height="26" rx="13" fill="#0d0f12" stroke="#939393"/><text x="56" y="158" fill="#fff" text-anchor="middle">G</text></g><circle cx="108" cy="90" r="11" fill="#0d0f12"/><path d="M108 118V140" stroke="#b8a1ff" stroke-width="2"/><g font-size="13" font-weight="700"><rect x="86.0" y="140" width="44" height="26" rx="13" fill="#b8a1ff"/><text x="108" y="158" fill="#121212" text-anchor="middle">S4</text></g><circle cx="160" cy="90" r="11" fill="#0d0f12"/><path d="M160 118V140" stroke="#939393" stroke-width="2"/><g font-size="13" font-weight="700"><rect x="138.0" y="140" width="44" height="26" rx="13" fill="#0d0f12" stroke="#939393"/><text x="160" y="158" fill="#fff" text-anchor="middle">G</text></g><circle cx="212" cy="90" r="11" fill="#0d0f12"/><path d="M212 118V140" stroke="#b8a1ff" stroke-width="2"/><g font-size="13" font-weight="700"><rect x="190.0" y="140" width="44" height="26" rx="13" fill="#b8a1ff"/><text x="212" y="158" fill="#121212" text-anchor="middle">S3</text></g><rect x="262" y="62" width="216" height="56" rx="5" fill="#35c26b" stroke="#145a30"/><circle cx="292" cy="90" r="11" fill="#0d0f12"/><path d="M292 118V140" stroke="#939393" stroke-width="2"/><g font-size="13" font-weight="700"><rect x="270.0" y="140" width="44" height="26" rx="13" fill="#0d0f12" stroke="#939393"/><text x="292" y="158" fill="#fff" text-anchor="middle">G</text></g><circle cx="344" cy="90" r="11" fill="#0d0f12"/><path d="M344 118V140" stroke="#b8a1ff" stroke-width="2"/><g font-size="13" font-weight="700"><rect x="322.0" y="140" width="44" height="26" rx="13" fill="#b8a1ff"/><text x="344" y="158" fill="#121212" text-anchor="middle">S2</text></g><circle cx="396" cy="90" r="11" fill="#0d0f12"/><path d="M396 118V140" stroke="#939393" stroke-width="2"/><g font-size="13" font-weight="700"><rect x="374.0" y="140" width="44" height="26" rx="13" fill="#0d0f12" stroke="#939393"/><text x="396" y="158" fill="#fff" text-anchor="middle">G</text></g><circle cx="448" cy="90" r="11" fill="#0d0f12"/><path d="M448 118V140" stroke="#b8a1ff" stroke-width="2"/><g font-size="13" font-weight="700"><rect x="426.0" y="140" width="44" height="26" rx="13" fill="#b8a1ff"/><text x="448" y="158" fill="#121212" text-anchor="middle">S1</text></g>
-    <rect x="548" y="62" width="386" height="56" rx="5" fill="#efe6cf" stroke="#b8a878"/>
-    <rect x="579" y="83" width="14" height="14" fill="#939393"/><path d="M586 118V140" stroke="#939393" stroke-width="2"/><g font-size="13" font-weight="700"><rect x="559.0" y="140" width="54" height="26" rx="13" fill="#0d0f12" stroke="#939393"/><text x="586" y="158" fill="#fff" text-anchor="middle">H NC</text></g><rect x="641" y="83" width="14" height="14" fill="#939393"/><path d="M648 118V140" stroke="#ff9f43" stroke-width="2"/><g font-size="13" font-weight="700"><rect x="621.0" y="140" width="54" height="26" rx="13" fill="#ff9f43"/><text x="648" y="158" fill="#201004" text-anchor="middle">L</text></g><rect x="703" y="83" width="14" height="14" fill="#939393"/><path d="M710 118V140" stroke="#5fb3ff" stroke-width="2"/><g font-size="13" font-weight="700"><rect x="683.0" y="140" width="54" height="26" rx="13" fill="#5fb3ff"/><text x="710" y="158" fill="#171717" text-anchor="middle">P</text></g><rect x="765" y="83" width="14" height="14" fill="#939393"/><path d="M772 118V140" stroke="#5fb3ff" stroke-width="2"/><g font-size="13" font-weight="700"><rect x="745.0" y="140" width="54" height="26" rx="13" fill="#5fb3ff"/><text x="772" y="158" fill="#171717" text-anchor="middle">G</text></g><rect x="827" y="83" width="14" height="14" fill="#939393"/><path d="M834 118V140" stroke="#606060" stroke-width="2"/><g font-size="13" font-weight="700"><rect x="807.0" y="140" width="54" height="26" rx="13" fill="#292929" stroke="#606060"/><text x="834" y="158" fill="#b3b3b3" text-anchor="middle">IN</text></g><rect x="889" y="83" width="14" height="14" fill="#939393"/><path d="M896 118V140" stroke="#939393" stroke-width="2"/><g font-size="13" font-weight="700"><rect x="869.0" y="140" width="54" height="26" rx="13" fill="#0d0f12" stroke="#939393"/><text x="896" y="158" fill="#fff" text-anchor="middle">5V</text></g>
-    <g font-size="12" fill="#b3b3b3" text-anchor="middle"><text x="78" y="194">loop 4</text><text x="182" y="194">loop 3</text><text x="314" y="194">loop 2</text><text x="418" y="194">loop 1</text><text x="741" y="194">2.54 mm keyed header · bottom right</text></g>
-      <rect x="548" y="210" width="386" height="50" rx="5" fill="#2f9e4f" stroke="#124d24"/>
-    <circle cx="586" cy="235" r="10" fill="#d5d5d5" stroke="#48514c"/><path d="M580 235h12" stroke="#48514c" stroke-width="2"/>
-    <circle cx="648" cy="235" r="10" fill="#d5d5d5" stroke="#48514c"/><path d="M642 235h12" stroke="#48514c" stroke-width="2"/>
-    <circle cx="710" cy="235" r="10" fill="#d5d5d5" stroke="#48514c"/><path d="M704 235h12" stroke="#48514c" stroke-width="2"/>
-    <circle cx="772" cy="235" r="10" fill="#d5d5d5" stroke="#48514c"/><path d="M766 235h12" stroke="#48514c" stroke-width="2"/>
-    <circle cx="834" cy="235" r="10" fill="#d5d5d5" stroke="#48514c"/><path d="M828 235h12" stroke="#48514c" stroke-width="2"/>
-    <circle cx="896" cy="235" r="10" fill="#d5d5d5" stroke="#48514c"/><path d="M890 235h12" stroke="#48514c" stroke-width="2"/>
-    <text x="741" y="285" font-size="12" fill="#b3b3b3" text-anchor="middle">5.00 mm screw terminal · top right</text>
-  </svg>
-  </div>
-  <figcaption>The screws and connector positions from left to right, with the board held as in the tour above. Each loop is one G screw and the S screw to its right. The two PSU connectors share the coloured pin labels. The drawing is enlarged for readability.</figcaption>
-</figure>
+<p>J7 and J8 are alternate 2.54 mm contact rows for J3 and J4 respectively. Fit either connector at each loop position.</p>
 {:/nomarkdown}
 
 ## What you need {#what-you-need}
@@ -280,68 +239,7 @@ Terminal names differ between laser supplies. The last column shows the labels m
 These steps take you from an unconnected board to outputs you have checked with a multimeter, with the laser supply not connected at all. Connect the supply only after step 6 works.
 
 {::nomarkdown}
-<figure class="xb-fig">
-  <div class="xb-fig-scroll" tabindex="0" role="region" aria-label="Wiring overview">
-  <svg viewBox="0 0 1000 470" role="img" aria-labelledby="xb-lpa-hookup-t">
-    <title id="xb-lpa-hookup-t">Wiring overview: a remapped harness or chain from the host to Y IN; a lid switch on loop 1 and a water-flow switch on loop 2, each between an S screw and the G screw beside it; loops 3 and 4 bypassed; four wires from the laser supply connector to the terminals G, IN, L and P of the supply's six-way signal block.</title>
-    <!-- adapter board -->
-    <rect x="330" y="150" width="380" height="250" rx="8" fill="#1f2226" stroke="#e4e4e4" stroke-width="1.5"/>
-    <text x="440" y="278" text-anchor="middle" font-size="17" font-weight="700" fill="#eaeaea">Adapter board</text>
-    <rect x="360" y="156" width="150" height="28" rx="3" fill="#2f9e4f" stroke="#124d24"/>
-    <rect x="530" y="156" width="150" height="28" rx="3" fill="#2f9e4f" stroke="#124d24"/>
-    <g fill="#d5d5d5" stroke="#646464">
-      <circle cx="379" cy="170" r="6"/><circle cx="416" cy="170" r="6"/><circle cx="454" cy="170" r="6"/><circle cx="491" cy="170" r="6"/>
-      <circle cx="549" cy="170" r="6"/><circle cx="586" cy="170" r="6"/><circle cx="624" cy="170" r="6"/><circle cx="661" cy="170" r="6"/>
-    </g>
-    <g font-size="11" font-weight="700" fill="#eaeaea" text-anchor="middle">
-      <text x="379" y="200">G</text><text x="416" y="200">S4</text><text x="454" y="200">G</text><text x="491" y="200">S3</text>
-      <text x="549" y="200">G</text><text x="586" y="200">S2</text><text x="624" y="200">G</text><text x="661" y="200">S1</text>
-    </g>
-    <text x="435" y="222" text-anchor="middle" font-size="12" fill="#ffcc33">BYP3 and BYP4 bridged</text>
-    <!-- switches -->
-    <g fill="none" stroke="#5fb3ff" stroke-width="4">
-      <path d="M661 164V70H690"/><path d="M730 70H760V40H624V164" />
-      <path d="M460 100H430V125H549V164" stroke="#57d18c"/>
-    </g>
-    <path d="M586 164V100H500" fill="none" stroke="#57d18c" stroke-width="4"/>
-    <path d="M690 70L728 58" stroke="#5fb3ff" stroke-width="4" stroke-linecap="round"/><circle cx="690" cy="70" r="5" fill="#5fb3ff"/><circle cx="730" cy="70" r="5" fill="#5fb3ff"/>
-    <path d="M500 100L462 88" stroke="#57d18c" stroke-width="4" stroke-linecap="round"/><circle cx="500" cy="100" r="5" fill="#57d18c"/><circle cx="460" cy="100" r="5" fill="#57d18c"/>
-    <text x="772" y="62" font-size="13" font-weight="700" fill="#9cc3ff">Lid switch (loop 1)</text>
-    <text x="772" y="80" font-size="12" fill="#b3b3b3">closed while the lid is shut</text>
-    <text x="418" y="84" text-anchor="end" font-size="13" font-weight="700" fill="#8fe0b0">Water-flow switch (loop 2)</text>
-    <text x="418" y="102" text-anchor="end" font-size="12" fill="#b3b3b3">closed while water flows</text>
-    <!-- Y IN -->
-    <rect x="380" y="352" width="58" height="30" rx="3" fill="#0d0f12" stroke="#939393"/>
-    <text x="409" y="342" text-anchor="middle" font-size="11" fill="#eaeaea">Y IN</text>
-    <!-- Smoothieboard -->
-    <rect x="30" y="290" width="190" height="130" rx="8" fill="#1f2226" stroke="#e4e4e4" stroke-width="1.5"/>
-    <text x="112" y="346" text-anchor="middle" font-size="15" font-weight="700" fill="#eaeaea">Smoothieboard</text>
-    <text x="112" y="366" text-anchor="middle" font-size="15" font-weight="700" fill="#eaeaea">V2 Prime</text>
-    <rect x="186" y="336" width="26" height="46" rx="3" fill="#0d0f12" stroke="#939393"/>
-    <text x="199" y="326" text-anchor="middle" font-size="12" font-weight="700" fill="#ffcc33">HOST</text>
-    <path d="M212 360C300 360 300 367 380 367" fill="none" stroke="#939393" stroke-width="16"/>
-    <path d="M212 353C300 353 300 360 380 360" fill="none" stroke="#ff5d5d" stroke-width="2"/>
-    <text x="270" y="444" text-anchor="middle" font-size="12" fill="#b3b3b3">Remapped harness or chain</text>
-    <text x="270" y="460" text-anchor="middle" font-size="12" fill="#b3b3b3">PWM to pin 3, TTL to pin 4</text>
-    <!-- PSU connector -->
-    <rect x="518" y="352" width="184" height="30" rx="3" fill="#efe6cf" stroke="#b8a878"/>
-    <g fill="#939393"><rect x="530" y="362" width="10" height="10"/><rect x="560" y="362" width="10" height="10"/><rect x="590" y="362" width="10" height="10"/><rect x="620" y="362" width="10" height="10"/><rect x="650" y="362" width="10" height="10"/><rect x="680" y="362" width="10" height="10"/></g>
-    <g font-size="10" font-weight="700" fill="#eaeaea" text-anchor="middle"><text x="535" y="396">H NC</text><text x="565" y="396">L</text><text x="595" y="396">P</text><text x="625" y="396">G</text><text x="655" y="396">IN</text><text x="685" y="396">5V</text></g>
-    <!-- PSU: drawing of a typical supply's signal block (smoothie-diagrams, data/external-equipment/co2-laser-power-supply-panel) -->
-    <text x="890" y="222" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">CO2 laser supply</text>
-    <text x="890" y="240" text-anchor="middle" font-size="11" fill="#b3b3b3">signal terminals of a typical unit</text>
-    <svg x="800" y="250" width="180" height="110.8" viewBox="84 8 52 32"><image href="https://assets.smoothieware.org/images/extensions/equipment/co2-laser-power-supply-panel.webp" width="170" height="46"/></svg>
-    <g fill="none" stroke-width="4" stroke-linejoin="round">
-      <path d="M655 362V306H745V425H928.7V314.7" stroke="#5fb3ff"/>
-      <path d="M565 362V318H775V380H849.5V314.7" stroke="#c9a6ff"/>
-      <path d="M595 362V330H765V395H875.9V314.7" stroke="#e6ebf2"/>
-      <path d="M625 367H755V410H902.3V314.7" stroke="#aeb7c2" stroke-width="7"/><path d="M625 367H755V410H902.3V314.7" stroke="#0d0f12" stroke-width="4.5"/>
-    </g>
-    <g font-size="10.5" fill="#a9b4c2"><text x="775" y="450"><tspan fill="#5fb3ff" font-weight="700">PWM → IN</tspan> power</text><text x="775" y="466"><tspan fill="#c9a6ff" font-weight="700">TTL → L</tspan> fire</text><text x="893" y="450"><tspan fill="#e6ebf2" font-weight="700">WP → P</tspan> enable</text><text x="893" y="466"><tspan fill="#aeb7c2" font-weight="700">GND → G</tspan> ground</text></g>
-  </svg>
-  </div>
-  <figcaption>A typical installation: two switches on loops 1 and 2, loops 3 and 4 bypassed, and four wires to the laser supply. The supply's terminal names are the common ones; yours may differ.</figcaption>
-</figure>
+<p>The v28 board places both protection connectors along the bottom edge and the laser supply connectors along the top. Keep the controller harness, switch wiring and supply harness identifiable at each end. The following steps refer to those connector designators.</p>
 
 <ol class="xb-steps">
   <li class="xb-step">
@@ -478,38 +376,17 @@ The pin is checked fifty times a second. The board blocks the laser by itself an
 </sl-alert>
 
 {::nomarkdown}
-<figure class="xb-fig">
-  <div class="xb-fig-scroll" tabindex="0" role="region" aria-label="The four wires between the board and the laser supply">
-  <svg viewBox="0 0 900 525" role="img" aria-labelledby="xb-lpa-psu-t" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif">
-    <title id="xb-lpa-psu-t">The connector panel of a typical CO2 laser supply above the top edge of the adapter board. Four wires: board PWM to supply IN, board TTL to supply L, board WP to supply P, board G to supply G. Supply terminals H and 5V and the board's 5V screw stay empty.</title>
-    <text x="25" y="20" font-size="14" font-weight="700" fill="#eaeaea">CO2 laser supply, connector panel</text><text x="345" y="20" font-size="13" fill="#b3b3b3">a typical unit, not a specific model</text>
-    <image href="https://assets.smoothieware.org/images/extensions/equipment/co2-laser-power-supply-panel.webp" x="25" y="30" width="850" height="230"/>
-    <svg x="88.85" y="380" width="626.3" height="115" viewBox="-0.95 0.1683 82 15.057"><image href="/images/extensions/laser-psu-adapter-board/laser-psu-adapter-diagram.webp" x="-0.95" y="0.1683" width="82" height="57.75"/></svg>
-    <g fill="none" stroke-linejoin="round">
-      <path d="M516.5 392V163.5" stroke="#c9a6ff" stroke-width="4"/>
-      <path d="M554.7 392V163.5" stroke="#e6ebf2" stroke-width="4"/>
-      <path d="M592.8 392V163.5" stroke="#aeb7c2" stroke-width="7"/><path d="M592.8 392V163.5" stroke="#0d0f12" stroke-width="4.5"/>
-      <path d="M630.9 392V163.5" stroke="#5fb3ff" stroke-width="4"/>
-    </g>
-    <g font-size="12" fill="#a9b4c2">
-      <text x="466" y="337" text-anchor="end">H: leave empty</text>
-      <text x="686" y="337">5V: leave empty as delivered</text>
-    </g>
-    <text x="25" y="514" font-size="14" font-weight="700" fill="#e6ebf2">Adapter board, top edge</text><text x="250" y="514" font-size="13" fill="#a9b4c2">PSU SCREW terminal; the keyed header carries the same six signals</text>
-  </svg>
-  </div>
-  <figcaption>The supply is a drawing of a typical unit, not made to one maker's dimensions; the board is drawn from its design files, with screws 5&nbsp;mm apart. Yours can have the terminals in another order or under other names, so follow the printing on your supply and its manual, not the positions in this drawing. Never connect anything to the mains block on the left of the panel from this board.</figcaption>
-</figure>
+<figure class="xb-fig"><img src="/images/extensions/laser-psu-adapter-board/psu-wiring.png" alt="Low-voltage wiring from laser adapter terminal J5 to L, P, G and IN on an example supply panel. H and 5 V are open."><figcaption>Check your supply’s terminal names and positions against its manual before wiring.</figcaption></figure>
 {:/nomarkdown}
 
 1. **Find the control terminals in your supply's manual.** Most CO2 supplies have a six-way block printed H, L, P, G, IN, 5V: H (fire when high, also printed TH), L (fire when low, TL), P (enable when connected to ground, WP), G (ground), IN (power level) and 5V.
 2. **Choose one PSU connector and connect four wires**, as in the [wiring overview](#get-started): board **GND** to G, **PWM** to IN, **TTL** to L, **WP** to P, as shown above. The four wires run in the same order on both ends when your supply matches the example panel. Leave the board's 5V pin unconnected unless you [power the output stage from the supply](#options).
-3. **Move the water-flow switch to the board.** Many machines have their flow switch wired straight between the supply's P and G terminals. Remove that connection and wire the switch to one of the board's loops instead. The board's WP output then takes its place and stands for all four loops at once.
+3. **Preserve the machine’s independent flow and enclosure interlocks.** The field loops accept isolated contacts. Use spare isolated contacts for monitoring where the machine design allows it.
 4. **Leave H unconnected**, and remove any link the machine's previous controller had on L.
 5. **Keep the cable short** and away from the high-voltage lead to the tube. Two holes along the board's right side take a cable tie for strain relief.
 6. **Test at low power first.** With the enclosure closed and eye protection on, send `fire 10 200` and check that the tube fires briefly. Then open each switch in turn and check that the same command no longer fires.
 
-What each output does, with the links as delivered:
+The intended output states with the links as delivered are shown below. They have not been verified on hardware, including during power loss or a disconnected cable.
 
 {::nomarkdown}
 <div class="xb-tablewrap"><table>
@@ -537,12 +414,12 @@ One column per light, in the order they sit on the board:
 </table></div>
 {:/nomarkdown}
 
-A red light tells you which switch stopped the laser. All lights dark means the board has no power, not that the laser is safe.
+A lit red indicator identifies a loop that reports open. An unlit indicator can also mean its LED link is open, the indicator has failed, or the board has lost power. Isolate the laser supply and verify it is de-energized before working on the machine.
 
 Three things this board does not do, and what to do about them:
 
 - **It is not a certified safety device.** It has one signal path per loop, no self-checking and no approval. Keep an emergency stop that cuts the laser supply's mains, and a key switch.
-- **It does not hold TTL at 5 V when the controller is off.** In the last row above, the output chips have no power, and an unpowered output can pull the supply's L terminal towards 0 V, which means "fire" as delivered. In that situation only the WP line holds the laser off. To keep TTL at 5 V in that situation too, power the output stage from the laser supply: see [options](#options).
+- **It does not hold TTL at 5 V when the controller is off.** An unpowered output can pull the supply's L terminal towards 0 V, which means "fire" as delivered. The design intends WP to disconnect in that situation, but the power-loss behavior and the supply's response have not been verified. Do not rely on WP as the sole means of stopping the laser.
 - **It does not detect a switch that is stuck closed or bypassed.** Test every switch by operating it, when you install it and regularly afterwards.
 
 ## How it works {#how-it-works}
@@ -644,7 +521,7 @@ The three options are solder links on the top side, each with three pads: the mi
 </div>
 {:/nomarkdown}
 
-**Powering the output stage from the laser supply.** With SRC5V on PSU and the board's 5V pin wired to the supply's 5V terminal, the output gates and the loops stay powered while the controller is off. TTL and PWM then stay at their "off" levels instead of being undefined. The 5V pin is an input only: the board never feeds 5 V into the supply.
+**Powering the output stage from the laser supply.** SRC5V selects the supply's 5 V terminal for the output stage. The intended TTL and PWM levels with the controller off, and isolation between the two 5 V sources, require verification with the actual supply and board before use.
 
 <sl-alert variant="danger" open>
   <sl-icon slot="icon" name="exclamation-octagon"></sl-icon>
@@ -686,65 +563,28 @@ Still stuck? Read [how to ask for help](/help-guidelines) or see the general [tr
 <div class="xb-tablewrap"><table>
   <thead><tr><th>File</th><th>What it is</th></tr></thead>
   <tbody>
-    <tr><td><a href="/images/extensions/laser-psu-adapter-board/laser-psu-adapter-schematic.pdf">Schematic (PDF)</a></td><td>The complete circuit diagram.</td></tr>
-    <tr><td><a href="/images/extensions/laser-psu-adapter-board/laser-psu-adapter-bom.csv">Parts list (CSV)</a></td><td>Every component with its value and footprint</td></tr>
-    <tr><td><a href="/images/extensions/laser-psu-adapter-board/laser-psu-adapter-diagram.webp">Board drawing (WebP)</a></td><td>The top view used on this page, at full resolution</td></tr>
+    <tr><td><a href="/images/extensions/laser-psu-adapter-board/schematic.pdf">Schematic (PDF)</a></td><td>The complete circuit diagram.</td></tr>
+    <tr><td><a href="/images/extensions/laser-psu-adapter-board/bom.csv">Parts list (CSV)</a></td><td>Every component with its value and footprint</td></tr>
+    <tr><td><a href="/images/extensions/laser-psu-adapter-board/laser-psu-adapter-board-assembly-diagram.png">Board drawing (PNG)</a></td><td>The top view used on this page, at full resolution</td></tr>
+    <tr><td><a href="/images/extensions/laser-psu-adapter-board/populated-isometric.png">Populated board render (PNG)</a></td><td>Component-side isometric view of the revised layout.</td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}
 
 ## Appendix: mounting dimensions {#mounting}
 
-For drilling a mounting plate or designing an enclosure. Positions are hole centres, in millimetres, measured from the corner marked 0, 0 with the board seen from the component side.
+The board outline is 70 × 50 mm. Measure hole centres from the top-left corner with the component side up, X increasing to the right and Y increasing down.
 
-{::nomarkdown}
-<figure class="xb-fig">
-  <div class="xb-fig-scroll" tabindex="0" role="region" aria-label="Mounting drawing">
-  <svg viewBox="0 0 1000 480" role="img" aria-labelledby="xb-lpa-mount-t">
-  <title id="xb-lpa-mount-t">Mounting drawing of the laser PSU adapter board, component side: outline 80 by 55.75 millimetres with 4 mounting holes and 2 cable-tie holes. Hole positions are listed in the table below.</title>
-  <text x="480.0" y="24" text-anchor="middle" font-size="13" font-weight="700" letter-spacing="1" fill="#b3b3b3">COMPONENT SIDE · millimetres</text>
-  <rect x="236.1" y="78.0" width="487.9" height="340.0" rx="9.1" fill="#1f2226" stroke="#eaeaea" stroke-width="1.5"/>
-  <g stroke="#b3b3b3" stroke-width="1.2" fill="none"><path d="M236.1 56H723.9"/><path d="M236.1 50V62"/><path d="M723.9 50V62"/><path d="M749.9 78.0V418.0"/><path d="M743.9 78.0h12"/><path d="M743.9 418.0h12"/></g>
-  <text x="480.0" y="48" text-anchor="middle" font-size="15" font-weight="700" fill="#eaeaea">80</text>
-  <text x="761.9" y="253.0" font-size="15" font-weight="700" fill="#eaeaea">55.75</text>
-  <circle cx="236.1" cy="78.0" r="4" fill="#ffcc33"/>
-  <text x="224.1" y="83.0" text-anchor="end" font-size="14" font-weight="700" fill="#ffcc33">0, 0</text>
-  <g stroke="#ffcc33" stroke-width="1.5" fill="#ffcc33"><path d="M178.1 104.0h30" fill="none"/><path d="M212.1 104.0l-8 -4v8z"/><path d="M178.1 104.0v30" fill="none"/><path d="M178.1 138.0l-4 -8h8z"/></g>
-  <text x="216.1" y="109.0" font-size="12" font-weight="700" fill="#ffcc33">X</text>
-  <text x="174.1" y="154.0" font-size="12" font-weight="700" fill="#ffcc33">Y</text>
-  <circle cx="284.8" cy="171.0" r="9.8" fill="#191919" stroke="#ffcc33" stroke-width="2"/>
-  <path d="M271.1 171.0h27.5M284.8 157.2v27.5" stroke="#ffcc33" stroke-width=".8" fill="none"/>
-  <text x="275.1" y="200.8" text-anchor="start" font-size="13" fill="#eaeaea"><tspan font-weight="700" fill="#ffcc33">1</tspan>  8.00, 15.25</text>
-  <circle cx="528.8" cy="171.0" r="9.8" fill="#191919" stroke="#ffcc33" stroke-width="2"/>
-  <path d="M515.0 171.0h27.5M528.8 157.2v27.5" stroke="#ffcc33" stroke-width=".8" fill="none"/>
-  <text x="538.5" y="200.8" text-anchor="end" font-size="13" fill="#eaeaea"><tspan font-weight="700" fill="#ffcc33">2</tspan>  48.00, 15.25</text>
-  <circle cx="284.8" cy="293.0" r="9.8" fill="#191919" stroke="#ffcc33" stroke-width="2"/>
-  <path d="M271.1 293.0h27.5M284.8 279.2v27.5" stroke="#ffcc33" stroke-width=".8" fill="none"/>
-  <text x="275.1" y="273.2" text-anchor="start" font-size="13" fill="#eaeaea"><tspan font-weight="700" fill="#ffcc33">3</tspan>  8.00, 35.25</text>
-  <circle cx="528.8" cy="293.0" r="9.8" fill="#191919" stroke="#ffcc33" stroke-width="2"/>
-  <path d="M515.0 293.0h27.5M528.8 279.2v27.5" stroke="#ffcc33" stroke-width=".8" fill="none"/>
-  <text x="538.5" y="273.2" text-anchor="end" font-size="13" fill="#eaeaea"><tspan font-weight="700" fill="#ffcc33">4</tspan>  48.00, 35.25</text>
-  <circle cx="687.4" cy="201.5" r="7.6" fill="#191919" stroke="#b3b3b3" stroke-width="1.5"/>
-  <circle cx="687.4" cy="232.0" r="7.6" fill="#191919" stroke="#b3b3b3" stroke-width="1.5"/>
-  <text x="687.4" y="184.9" text-anchor="middle" font-size="12" fill="#b3b3b3">cable tie</text>
-  <text x="480.0" y="448.0" text-anchor="middle" font-size="13" fill="#b3b3b3">Numbered rings are mounting holes. Positions are hole centres, X then Y, from the marked corner.</text>
-  </svg>
-  </div>
-  <figcaption>Board outline 80 × 55.75&nbsp;mm, corners rounded to a 1.5&nbsp;mm radius, board thickness 1.6&nbsp;mm. Drawn from the design files, component side up, in the same orientation as the board tour.</figcaption>
-</figure>
-
-<div class="xb-tablewrap"><table>
-  <thead><tr><th>Hole</th><th>X (mm)</th><th>Y (mm)</th><th>Diameter</th><th>Use</th></tr></thead>
-  <tbody>
-    <tr><td>1</td><td>8.00</td><td>15.25</td><td>3.2&nbsp;mm, not plated</td><td>Mounting, M3 screw</td></tr>
-    <tr><td>2</td><td>48.00</td><td>15.25</td><td>3.2&nbsp;mm, not plated</td><td>Mounting, M3 screw</td></tr>
-    <tr><td>3</td><td>8.00</td><td>35.25</td><td>3.2&nbsp;mm, not plated</td><td>Mounting, M3 screw</td></tr>
-    <tr><td>4</td><td>48.00</td><td>35.25</td><td>3.2&nbsp;mm, not plated</td><td>Mounting, M3 screw</td></tr>
-    <tr><td>–</td><td>74.00</td><td>20.25</td><td>2.5&nbsp;mm, not plated</td><td>Cable tie</td></tr>
-    <tr><td>–</td><td>74.00</td><td>25.25</td><td>2.5&nbsp;mm, not plated</td><td>Cable tie</td></tr>
-  </tbody>
-</table></div>
-{:/nomarkdown}
+| Hole | X (mm) | Y (mm) |
+| --- | ---: | ---: |
+| M3, upper left | 5 | 5 |
+| M3, upper right | 65 | 5 |
+| M3, lower left | 5 | 45 |
+| M3, lower right | 65 | 45 |
+| Upper cable tie | 56 | 6 |
+| Upper cable tie | 56 | 12 |
+| Lower cable tie | 58 | 39 |
+| Lower cable tie | 58 | 45 |
 
 ## Appendix: electrical specifications {#electrical}
 
@@ -804,7 +644,7 @@ These are circuit simulations, not measurements. The circuit was simulated with 
     <tr><td>A loop closes (reset delay)</td><td>57 to 169&nbsp;ms with nominal parts; 28 to 203&nbsp;ms over part tolerances and capacitor loss at DC bias</td><td>About 100&nbsp;ms</td><td>Pass</td></tr>
     <tr><td>WP output, 20&nbsp;mA sunk</td><td>0.10 to 0.50&nbsp;V low level across transistor limits</td><td>Below 0.8&nbsp;V</td><td>Pass</td></tr>
     <tr><td>PWM output, 20&nbsp;kHz into 1&nbsp;nF and 1&nbsp;k&Omega;, 4.75&nbsp;V supply</td><td>4.0&nbsp;V high, rise time 315&nbsp;ns</td><td>At least 3.5&nbsp;V</td><td>Pass</td></tr>
-    <tr><td>Open loop with the 5&nbsp;V supply absent and worst-case chip input leakage (5&nbsp;&micro;A)</td><td>The open loop is not guaranteed to read open (the guarantee holds up to about 1.3&nbsp;&micro;A)</td><td>Above 2.0&nbsp;V</td><td>Warning; no safety effect, because with no 5&nbsp;V supply the outputs are off and the laser stays inhibited</td></tr>
+    <tr><td>Open loop with the 5&nbsp;V supply absent and worst-case chip input leakage (5&nbsp;&micro;A)</td><td>The open loop is not guaranteed to read open (the guarantee holds up to about 1.3&nbsp;&micro;A)</td><td>Above 2.0&nbsp;V</td><td>Warning; the simulation assumes the outputs are disabled. Actual unpowered behavior and the supply's response remain unverified.</td></tr>
   </tbody>
 </table></div>
 

@@ -6,6 +6,10 @@ History: see CHANGELOG.archive.md.
 
 ## [Unreleased]
 
+### Changed
+
+- Refresh ten extension-board guides with verified drawings, renders and downloads, and add the Basic H-bridge guide.
+
 ### Added
 
 - Added the Bouni RS-232 spindle control wiring guide and listed the design on the homepage, in the extension-board directory and on the spindle family page.

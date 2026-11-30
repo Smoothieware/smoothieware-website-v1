@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "64-pin SPI I/O expander"
-description: "Four MCP23S17 expanders give 64 protected 3.3 V inputs or outputs from one SPI chip select: pinout, wiring, addressing, limits and files."
+description: "Four MCP23S17 expanders give 64 3.3 V inputs or outputs from one SPI chip select: pinout, wiring, addressing, limits and files."
 permalink: /extensions/spi-io-expander
 ---
 
@@ -20,8 +20,8 @@ permalink: /extensions/spi-io-expander
     </div>
   </div>
   <figure>
-    <img src="/images/extensions/spi-io-expander/spi-io-expander-diagram.webp" alt="Top view of the I/O expander: four expander chips, resistor arrays and four 20-way pin headers, with sockets on the left and right edges.">
-    <figcaption>Top view, drawn from the board&rsquo;s design files. This is a drawing, not a photograph.</figcaption>
+    <img src="/images/extensions/spi-io-expander/spi-io-expander-assembly-diagram.png" alt="Top view of the I/O expander: four expander chips, resistor arrays and four 20-way pin headers, with sockets on the left and right edges.">
+    <figcaption>Component-side drawing of the v02 SPI expander.</figcaption>
   </figure>
 </div>
 <div class="xb-stats">
@@ -30,7 +30,7 @@ permalink: /extensions/spi-io-expander
   <div class="xb-stat"><b>220 &Omega;</b><span>in series with every line</span></div>
   <div class="xb-stat"><b>10 MHz</b><span>maximum SPI clock</span></div>
   <div class="xb-stat"><b>&lt; 100 mA</b><span>recommended total load</span></div>
-  <div class="xb-stat"><b>110 &times; 80</b><span>millimetres, four M3 holes</span></div>
+  <div class="xb-stat"><b>100 &times; 80</b><span>millimetres, four M3 holes</span></div>
 </div>
 <nav class="xb-nav" aria-label="On this page">
   <a href="#specs">Tech specs</a>
@@ -51,8 +51,19 @@ permalink: /extensions/spi-io-expander
 </nav>
 <sl-alert variant="warning" open>
   <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
-  Every line is 3.3&nbsp;V only. 12 or 24&nbsp;V on any line destroys the expander. Do not drive relays, motors or solenoids directly, and do not use these lines for safety inputs.
+  Every signal line is 3.3&nbsp;V only. Do not apply 5&nbsp;V, 12&nbsp;V or 24&nbsp;V to a signal line: the resistors and generic-diode simulation do not establish overvoltage tolerance. Do not drive relays, motors or solenoids directly, and do not use these lines for safety inputs.
 </sl-alert>
+{:/nomarkdown}
+
+## Perimeter connectors {#perimeter-connector-draft}
+
+The four edge headers each provide 16 I/O signals, two ground contacts, two 5 V supply contacts and one 3.3 V supply contact. The I/O signals use 3.3 V logic. Confirm the available current on both supply rails before attaching a load.
+
+{::nomarkdown}
+<figure class="xb-fig">
+  <img src="/images/extensions/spi-io-expander/populated-isometric.png" alt="Angled view of the assembled SPI expander showing four single-row perimeter headers">
+  <figcaption>The activity light stretches clock pulses so they are visible. It responds to all clock traffic on the shared bus. The two supply lights indicate 3.3 V and 5 V.</figcaption>
+</figure>
 {:/nomarkdown}
 
 ## Tech specs {#specs}
@@ -65,8 +76,8 @@ permalink: /extensions/spi-io-expander
     <tr><td>Lines</td><td>64 at 3.3&nbsp;V, 220&nbsp;&Omega; in series; about 7&nbsp;mA into a short</td></tr>
     <tr><td>Interrupt</td><td>One shared line on contact 3, 10&nbsp;k&Omega; pull-up</td></tr>
     <tr><td>Supply</td><td>3.3&nbsp;V from the socket; stay under 100&nbsp;mA of external load</td></tr>
-    <tr><td>Connectors</td><td>Four 2 &times; 10 pin headers; two Gadgeteer type S sockets (Samtec SHF-105, 1.27&nbsp;mm)</td></tr>
-    <tr><td>Size</td><td>110 &times; 80&nbsp;mm, four M3 holes on a 100 &times; 70&nbsp;mm pattern</td></tr>
+    <tr><td>Connectors</td><td>Four single-row 21-contact headers; two Gadgeteer type S sockets (Samtec SHF-105, 1.27&nbsp;mm)</td></tr>
+    <tr><td>Size</td><td>100 &times; 80&nbsp;mm, four M3 holes on a 90 &times; 70&nbsp;mm pattern</td></tr>
     <tr><td>Works with</td><td><a href="/smoothieboard-v2-prime">Smoothieboard V2 Prime</a> header GE electrically; no firmware driver</td></tr>
     <tr><td>Licence</td><td>Open hardware, CERN-OHL-S-2.0</td></tr>
   </tbody>
@@ -83,34 +94,27 @@ The numbers on the drawing match the list below it. The board is shown from the 
 <figure class="xb-tour">
   <div class="xb-tour-scroll" tabindex="0" role="region" aria-label="Annotated top view of the board">
     <div class="xb-tour-stage">
-      <img src="/images/extensions/spi-io-expander/spi-io-expander-diagram.webp" alt="Top view of the I/O expander board with 11 numbered markers that are explained in the list below.">
-      <a class="xb-mk xb-pl" href="#tour-1" style="left:5.0%;top:50.0%" aria-label="1: input socket s in (j1)">1<span class="xb-pop"><b>Input socket S IN (J1)</b> — Chip select 6, MOSI 7, MISO 8, clock 9, interrupt 3, reset 4.</span></a>
-      <a class="xb-mk xb-pr" href="#tour-2" style="left:95.0%;top:50.0%" aria-label="2: chain socket chain (j2)">2<span class="xb-pop"><b>Chain socket CHAIN (J2)</b> — SPI data and clock continue.</span></a>
-      <a class="xb-mk xb-pb xb-pl" href="#tour-3" style="left:20.2%;top:9.1%" aria-label="3: port 1 header (j3)">3<span class="xb-pop"><b>Port 1 header (J3)</b> — Lines of expander U1.</span></a>
-      <a class="xb-mk xb-pb" href="#tour-4" style="left:59.4%;top:9.1%" aria-label="4: port 2 header (j4)">4<span class="xb-pop"><b>Port 2 header (J4)</b> — Lines of U2.</span></a>
-      <a class="xb-mk" href="#tour-5" style="left:40.6%;top:90.9%" aria-label="5: port 3 header (j5)">5<span class="xb-pop"><b>Port 3 header (J5)</b> — Lines of U3.</span></a>
-      <a class="xb-mk xb-pr" href="#tour-6" style="left:79.8%;top:90.9%" aria-label="6: port 4 header (j6)">6<span class="xb-pop"><b>Port 4 header (J6)</b> — Lines of U4.</span></a>
-      <a class="xb-mk xb-pb" href="#tour-7" style="left:30.4%;top:29.3%" aria-label="7: expanders (u1 to u4)">7<span class="xb-pop"><b>Expanders (U1 to U4)</b> — Hardware addresses 0 to 3.</span></a>
-      <a class="xb-mk xb-pb xb-pl" href="#tour-8" style="left:22.3%;top:26.9%" aria-label="8: series resistor arrays (rn1 to rn16)">8<span class="xb-pop"><b>Series resistor arrays (RN1 to RN16)</b> — 220&nbsp;&Omega; on every line.</span></a>
-      <a class="xb-mk xb-pb" href="#tour-9" style="left:36.6%;top:37.8%" aria-label="9: interrupt resistors (r1 to r4)">9<span class="xb-pop"><b>Interrupt resistors (R1 to R4)</b> — Join the four interrupt outputs safely.</span></a>
-      <a class="xb-mk xb-pl" href="#tour-10" style="left:14.3%;top:50.0%" aria-label="10: chain links">10<span class="xb-pop"><b>Chain links</b> — Data and clock closed; interrupt, reset and chip select open.</span></a>
-      <a class="xb-mk xb-pb xb-pl" href="#tour-11" style="left:5.4%;top:7.3%" aria-label="11: mounting hole">11<span class="xb-pop"><b>Mounting hole</b> — One of four M3 holes.</span></a>
+      <img src="/images/extensions/spi-io-expander/spi-io-expander-assembly-diagram.png" alt="SPI expander top view with numbered sockets, edge headers and circuitry">
+      <a class="xb-mk xb-pb" href="#tour-1" style="left:69.7%;top:5.1%" aria-label="1. Host socket">1<span class="xb-pop"><b>Host socket (J1)</b> SPI, power, reset and interrupt enter here.</span></a>
+      <a class="xb-mk xb-pb" href="#tour-2" style="left:83.3%;top:5.1%" aria-label="2. Chain socket">2<span class="xb-pop"><b>Chain socket (J2)</b> The default links pass the SPI data and clock lines.</span></a>
+      <a class="xb-mk xb-pb" href="#tour-3" style="left:11.3%;top:3.7%" aria-label="3. Port 1">3<span class="xb-pop"><b>Port 1 (J3)</b> The top edge row connects to the first expander.</span></a>
+      <a class="xb-mk xb-pb" href="#tour-4" style="left:97.1%;top:19.0%" aria-label="4. Port 2">4<span class="xb-pop"><b>Port 2 (J4)</b> The right edge row connects to the second expander.</span></a>
+      <a class="xb-mk xb-pb" href="#tour-5" style="left:2.9%;top:19.0%" aria-label="5. Port 3">5<span class="xb-pop"><b>Port 3 (J5)</b> The left edge row connects to the third expander.</span></a>
+      <a class="xb-mk xb-pb" href="#tour-6" style="left:25.1%;top:96.3%" aria-label="6. Port 4">6<span class="xb-pop"><b>Port 4 (J6)</b> The bottom edge row connects to the fourth expander.</span></a>
+      <a class="xb-mk xb-pb" href="#tour-7" style="left:33.3%;top:29.3%" aria-label="7. First GPIO expander">7<span class="xb-pop"><b>First GPIO expander (U1)</b> Each MCP23S17 supplies two eight-bit ports.</span></a>
+      <a class="xb-mk xb-pb" href="#tour-8" style="left:60.8%;top:11.6%" aria-label="8. Clock activity light">8<span class="xb-pop"><b>Clock activity light (D1)</b> The pulse stretcher makes SPI clock edges visible.</span></a>
     </div>
   </div>
   <ol class="xb-tour-list">
-    <li id="tour-1"><span class="xb-n">1</span><div><b>Input socket S IN (J1)</b> — Chip select 6, MOSI 7, MISO 8, clock 9, interrupt 3, reset 4.</div></li>
-    <li id="tour-2"><span class="xb-n">2</span><div><b>Chain socket CHAIN (J2)</b> — SPI data and clock continue.</div></li>
-    <li id="tour-3"><span class="xb-n">3</span><div><b>Port 1 header (J3)</b> — Lines of expander U1.</div></li>
-    <li id="tour-4"><span class="xb-n">4</span><div><b>Port 2 header (J4)</b> — Lines of U2.</div></li>
-    <li id="tour-5"><span class="xb-n">5</span><div><b>Port 3 header (J5)</b> — Lines of U3.</div></li>
-    <li id="tour-6"><span class="xb-n">6</span><div><b>Port 4 header (J6)</b> — Lines of U4.</div></li>
-    <li id="tour-7"><span class="xb-n">7</span><div><b>Expanders (U1 to U4)</b> — Hardware addresses 0 to 3.</div></li>
-    <li id="tour-8"><span class="xb-n">8</span><div><b>Series resistor arrays (RN1 to RN16)</b> — 220&nbsp;&Omega; on every line.</div></li>
-    <li id="tour-9"><span class="xb-n">9</span><div><b>Interrupt resistors (R1 to R4)</b> — Join the four interrupt outputs safely.</div></li>
-    <li id="tour-10"><span class="xb-n">10</span><div><b>Chain links</b> — Data and clock closed; interrupt, reset and chip select open.</div></li>
-    <li id="tour-11"><span class="xb-n">11</span><div><b>Mounting hole</b> — One of four M3 holes.</div></li>
+    <li id="tour-1"><span class="xb-n">1</span><div><b>Host socket (J1)</b> SPI, power, reset and interrupt enter here.</div></li>
+    <li id="tour-2"><span class="xb-n">2</span><div><b>Chain socket (J2)</b> The default links pass the SPI data and clock lines.</div></li>
+    <li id="tour-3"><span class="xb-n">3</span><div><b>Port 1 (J3)</b> The top edge row connects to the first expander.</div></li>
+    <li id="tour-4"><span class="xb-n">4</span><div><b>Port 2 (J4)</b> The right edge row connects to the second expander.</div></li>
+    <li id="tour-5"><span class="xb-n">5</span><div><b>Port 3 (J5)</b> The left edge row connects to the third expander.</div></li>
+    <li id="tour-6"><span class="xb-n">6</span><div><b>Port 4 (J6)</b> The bottom edge row connects to the fourth expander.</div></li>
+    <li id="tour-7"><span class="xb-n">7</span><div><b>First GPIO expander (U1)</b> Each MCP23S17 supplies two eight-bit ports.</div></li>
+    <li id="tour-8"><span class="xb-n">8</span><div><b>Clock activity light (D1)</b> The pulse stretcher makes SPI clock edges visible.</div></li>
   </ol>
-  <figcaption>Point at a number, or tap it, to read what the part is; the same text is in the list. On a small screen, scroll the drawing sideways.</figcaption>
 </figure>
 {:/nomarkdown}
 
@@ -125,9 +129,10 @@ Check pin 1 of each header against the board printing before wiring.
   <thead><tr><th>Pins</th><th>Signal</th></tr></thead>
   <tbody>
     <tr><td>1 to 8</td><td>Port B, bit 7 down to bit 0</td></tr>
-    <tr><td>9 to 16</td><td>Port A, bit 7 down to bit 0</td></tr>
-    <tr><td>17, 18</td><td>3.3 V</td></tr>
-    <tr><td>19, 20</td><td>Ground</td></tr>
+    <tr><td>9, 20</td><td>Ground</td></tr>
+    <tr><td>10, 21</td><td>5 V supply</td></tr>
+    <tr><td>11</td><td>3.3 V supply</td></tr>
+    <tr><td>12 to 19</td><td>Port A, bit 7 down to bit 0</td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}
@@ -238,7 +243,7 @@ There is nothing to add to `config.ini`.
 <rect x="780.0" y="20" width="200" height="62" rx="8" fill="#1f2226" stroke="#e4e4e4" stroke-width="1.5"/><text x="880.0" y="47.0" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">J3 to J6</text><text x="880.0" y="67.0" text-anchor="middle" font-size="12" fill="#b3b3b3">64 lines</text>
 <rect x="20.0" y="110" width="200" height="62" rx="8" fill="#1f2226" stroke="#e4e4e4" stroke-width="1.5"/><text x="120.0" y="137.0" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">4 interrupts</text><text x="120.0" y="157.0" text-anchor="middle" font-size="12" fill="#b3b3b3">open drain</text>
 <path d="M220.0 141H273.3" stroke="#b3b3b3" stroke-width="3"/><path d="M273.3 141l-9 -5v10z" fill="#b3b3b3"/>
-<rect x="273.3" y="110" width="200" height="62" rx="8" fill="#1f2226" stroke="#5fb3ff" stroke-width="1.5"/><text x="373.3" y="137.0" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">1 k each</text><text x="373.3" y="157.0" text-anchor="middle" font-size="12" fill="#b3b3b3">isolate</text>
+<rect x="273.3" y="110" width="200" height="62" rx="8" fill="#1f2226" stroke="#5fb3ff" stroke-width="1.5"/><text x="373.3" y="137.0" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">1 k each</text><text x="373.3" y="157.0" text-anchor="middle" font-size="12" fill="#b3b3b3">limit current</text>
 <path d="M473.3 141H526.6" stroke="#b3b3b3" stroke-width="3"/><path d="M526.6 141l-9 -5v10z" fill="#b3b3b3"/>
 <rect x="526.7" y="110" width="200" height="62" rx="8" fill="#1f2226" stroke="#5fb3ff" stroke-width="1.5"/><text x="626.7" y="137.0" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">10 k pull-up</text><text x="626.7" y="157.0" text-anchor="middle" font-size="12" fill="#b3b3b3">shared</text>
 <path d="M726.7 141H780.0" stroke="#b3b3b3" stroke-width="3"/><path d="M780.0 141l-9 -5v10z" fill="#b3b3b3"/>
@@ -249,7 +254,7 @@ There is nothing to add to `config.ini`.
 </figure>
 {:/nomarkdown}
 
-Each SPI transfer starts with a byte containing the device address, so four chips share the chip select once hardware addressing is on. Port B and port A of each chip appear on one header. The interrupt outputs default to push-pull, so each has a 1&nbsp;k&Omega; resistor that makes that harmless until software selects open drain.
+Each SPI transfer starts with a byte containing the device address, so four chips share the chip select once hardware addressing is on. Port B and port A of each chip appear on one header. The interrupt outputs default to push-pull. Configure every chip for open drain before relying on the shared interrupt; the resistors limit contention current but do not guarantee a valid interrupt level or fault protection.
 
 ## Solder links {#options}
 
@@ -309,6 +314,26 @@ SPI data and clock continue to another board with a separate chip select.
 </table></div>
 {:/nomarkdown}
 
+### Share the bus with a thermocouple reader
+
+![Smoothieboard V2 Prime and SPI expander with a MAX31855 thermocouple reader.](/images/extensions/spi-io-expander/thermocouple-chaining.png)
+
+A control panel can use the expander for buttons and lights while a [MAX31855 thermocouple breakout](/extensions/spi-thermocouple-breakout) reads an enclosure temperature. On the Prime G_E header (J36), reserve PD15 for the expander's chip select and PJ8 for the thermocouple reader. Verify those GPIO assignments on the controller revision you have.
+
+Keep expander JP6 open and JP8 and JP9 closed. Use a repinned cable between the expander chain socket and the reader's input. The thermocouple needs no controller-to-device data line, so leave that wire out of the downstream cable.
+
+| Expander chain contact | Thermocouple input contact | Function |
+| --- | --- | --- |
+| 1 | 1 | 3.3 V |
+| 5 | 6 | Thermocouple chip select from PJ8 |
+| 8 | 8 | Data from the devices to the controller (CIPO) |
+| 9 | 9 | Shared clock |
+| 10 | 10 | Ground |
+
+Check the cable end to end by contact number before applying power. The firmware must hold both chip-select lines high while idle, select one device at a time, and use a clock and mode supported by the selected device. Configure the thermocouple and expander with separate chip-select GPIOs once the host driver and pin ownership have been verified. This is a wiring example for the shared bus. It does not establish simultaneous driver support on a particular firmware build.
+
+The expander chip's maximum SPI rate is a component limit. Set the initial clock conservatively and check the clock and return-data edges at the far end of the actual cable. Verify reads from both devices with the other chip select high, then alternate transfers and check for read errors before increasing the clock rate.
+
 ## Troubleshooting {#troubleshooting}
 
 {::nomarkdown}
@@ -324,7 +349,20 @@ SPI data and clock continue to another board with a separate chip select.
 </table></div>
 {:/nomarkdown}
 
-The board has no indicator lights; use the test points.
+Probe TP3 for chip select, TP4 for clock and TP5 for the shared interrupt. Use TP2 as ground.
+
+{::nomarkdown}
+<div class="xb-tablewrap"><table class="xb-leds">
+  <caption>v02 revision indicators</caption>
+  <thead><tr><th>Light</th><th>Lit means</th></tr></thead>
+  <tbody>
+    <tr><td>D1, blue</td><td>SPI clock edges have occurred. Open JP20 to disable the light.</td></tr>
+    <tr><td>D2, green</td><td>The 3.3 V rail is present. Open JP21 to disable the light.</td></tr>
+    <tr><td>D3, red</td><td>The 5 V rail is present. Open JP22 to disable the light.</td></tr>
+  </tbody>
+</table></div>
+{:/nomarkdown}
+
 
 Still stuck? Read [how to ask for help](/help-guidelines) or see the general [troubleshooting guide](/troubleshooting/).
 
@@ -334,9 +372,9 @@ Still stuck? Read [how to ask for help](/help-guidelines) or see the general [tr
 <div class="xb-tablewrap"><table>
   <thead><tr><th>File</th><th>What it is</th></tr></thead>
   <tbody>
-    <tr><td><a href="/images/extensions/spi-io-expander/spi-io-expander-schematic.pdf">Schematic (PDF)</a></td><td>The circuit diagram</td></tr>
-    <tr><td><a href="/images/extensions/spi-io-expander/spi-io-expander-bom.csv">Parts list (CSV)</a></td><td>Every component with its value, footprint and part number where one is chosen</td></tr>
-    <tr><td><a href="/images/extensions/spi-io-expander/spi-io-expander-diagram.webp">Board drawing (WebP)</a></td><td>The top view used on this page</td></tr>
+    <tr><td><a href="/images/extensions/spi-io-expander/schematic.pdf">Schematic (PDF)</a></td><td>The circuit diagram</td></tr>
+    <tr><td><a href="/images/extensions/spi-io-expander/bom.csv">Parts list (CSV)</a></td><td>Every component with its value, footprint and part number where one is chosen</td></tr>
+    <tr><td><a href="/images/extensions/spi-io-expander/spi-io-expander-assembly-diagram.png">Board drawing (PNG)</a></td><td>The top view used on this page</td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}
@@ -345,48 +383,14 @@ Still stuck? Read [how to ask for help](/help-guidelines) or see the general [tr
 
 For drilling a mounting plate or designing an enclosure. Positions are hole centres, in millimetres, measured from the top-left corner with the board seen from the component side. 
 
-{::nomarkdown}
-<figure class="xb-fig">
-  <div class="xb-fig-scroll" tabindex="0" role="region" aria-label="Mounting drawing">
-  <svg viewBox="0 0 1000 480" role="img" aria-labelledby="xb-io-mount-t">
-  <title id="xb-io-mount-t">Mounting drawing of the I/O expander board, component side: outline 110 by 80 millimetres with 4 mounting holes. Hole positions are listed in the table below.</title>
-  <text x="480.0" y="24" text-anchor="middle" font-size="13" font-weight="700" letter-spacing="1" fill="#b3b3b3">COMPONENT SIDE · millimetres</text>
-  <rect x="246.2" y="78.0" width="467.5" height="340.0" rx="4.2" fill="#1f2226" stroke="#eaeaea" stroke-width="1.5"/>
-  <g stroke="#b3b3b3" stroke-width="1.2" fill="none"><path d="M246.2 56H713.8"/><path d="M246.2 50V62"/><path d="M713.8 50V62"/><path d="M739.8 78.0V418.0"/><path d="M733.8 78.0h12"/><path d="M733.8 418.0h12"/></g>
-  <text x="480.0" y="48" text-anchor="middle" font-size="15" font-weight="700" fill="#eaeaea">110</text>
-  <text x="751.8" y="253.0" font-size="15" font-weight="700" fill="#eaeaea">80</text>
-  <circle cx="246.2" cy="78.0" r="4" fill="#ffcc33"/>
-  <text x="234.2" y="83.0" text-anchor="end" font-size="14" font-weight="700" fill="#ffcc33">0, 0</text>
-  <g stroke="#ffcc33" stroke-width="1.5" fill="#ffcc33"><path d="M188.2 104.0h30" fill="none"/><path d="M222.2 104.0l-8 -4v8z"/><path d="M188.2 104.0v30" fill="none"/><path d="M188.2 138.0l-4 -8h8z"/></g>
-  <text x="226.2" y="109.0" font-size="12" font-weight="700" fill="#ffcc33">X</text>
-  <text x="184.2" y="154.0" font-size="12" font-weight="700" fill="#ffcc33">Y</text>
-  <circle cx="267.5" cy="99.2" r="6.8" fill="#191919" stroke="#ffcc33" stroke-width="2"/>
-  <path d="M256.7 99.2h21.6M267.5 88.5v21.6" stroke="#ffcc33" stroke-width=".8" fill="none"/>
-  <text x="260.7" y="126.0" text-anchor="start" font-size="13" fill="#eaeaea"><tspan font-weight="700" fill="#ffcc33">1</tspan>  5.00, 5.00</text>
-  <circle cx="692.5" cy="99.2" r="6.8" fill="#191919" stroke="#ffcc33" stroke-width="2"/>
-  <path d="M681.7 99.2h21.6M692.5 88.5v21.6" stroke="#ffcc33" stroke-width=".8" fill="none"/>
-  <text x="699.3" y="126.0" text-anchor="end" font-size="13" fill="#eaeaea"><tspan font-weight="700" fill="#ffcc33">2</tspan>  105.00, 5.00</text>
-  <circle cx="267.5" cy="396.8" r="6.8" fill="#191919" stroke="#ffcc33" stroke-width="2"/>
-  <path d="M256.7 396.8h21.6M267.5 385.9v21.6" stroke="#ffcc33" stroke-width=".8" fill="none"/>
-  <text x="260.7" y="379.9" text-anchor="start" font-size="13" fill="#eaeaea"><tspan font-weight="700" fill="#ffcc33">3</tspan>  5.00, 75.00</text>
-  <circle cx="692.5" cy="396.8" r="6.8" fill="#191919" stroke="#ffcc33" stroke-width="2"/>
-  <path d="M681.7 396.8h21.6M692.5 385.9v21.6" stroke="#ffcc33" stroke-width=".8" fill="none"/>
-  <text x="699.3" y="379.9" text-anchor="end" font-size="13" fill="#eaeaea"><tspan font-weight="700" fill="#ffcc33">4</tspan>  105.00, 75.00</text>
-  <text x="480.0" y="448.0" text-anchor="middle" font-size="13" fill="#b3b3b3">Numbered rings are mounting holes. Positions are hole centres, X then Y, from the marked corner.</text>
-  </svg>
-  </div>
-  <figcaption>Board outline 110 × 80&nbsp;mm, corners rounded to a 1&nbsp;mm radius, board thickness 1.6&nbsp;mm. Drawn from the design files, component side up, in the same orientation as the board tour.</figcaption>
-</figure>
-<div class="xb-tablewrap"><table>
-  <thead><tr><th>Hole</th><th>X (mm)</th><th>Y (mm)</th><th>Diameter</th><th>Use</th></tr></thead>
-  <tbody>
-    <tr><td>1</td><td>5.00</td><td>5.00</td><td>3.2&nbsp;mm, not plated</td><td>Mounting, M3 screw</td></tr>
-    <tr><td>2</td><td>105.00</td><td>5.00</td><td>3.2&nbsp;mm, not plated</td><td>Mounting, M3 screw</td></tr>
-    <tr><td>3</td><td>5.00</td><td>75.00</td><td>3.2&nbsp;mm, not plated</td><td>Mounting, M3 screw</td></tr>
-    <tr><td>4</td><td>105.00</td><td>75.00</td><td>3.2&nbsp;mm, not plated</td><td>Mounting, M3 screw</td></tr>
-  </tbody>
-</table></div>
-{:/nomarkdown}
+The board is 100 × 80 mm and 1.6 mm thick. Four unplated 3.2 mm holes accept M3 screws.
+
+| Hole | X (mm) | Y (mm) |
+|---|---:|---:|
+| Upper left | 5 | 5 |
+| Upper right | 95 | 5 |
+| Lower left | 5 | 75 |
+| Lower right | 95 | 75 |
 
 ## Appendix: electrical specifications {#electrical}
 
@@ -398,9 +402,9 @@ Every figure is a design value, a calculated or simulated value, or a manufactur
   <tbody>
     <tr><td>Supply and signals</td><td>All lines</td><td>&mdash;</td><td>3.3 V</td><td>&mdash;</td><td>Design</td></tr>
     <tr><td>SPI clock</td><td>J1</td><td>&mdash;</td><td>&mdash;</td><td>10 MHz</td><td>Microchip data sheet</td></tr>
-    <tr><td>Current per line</td><td>Any line</td><td>&mdash;</td><td>&mdash;</td><td>25 mA</td><td>Absolute maximum</td></tr>
+    <tr><td>Output current per line</td><td>Any output</td><td>&mdash;</td><td>&mdash;</td><td>25 mA</td><td>Absolute maximum</td></tr>
     <tr><td>Current into a shorted output</td><td>One line</td><td>&mdash;</td><td>7.3 mA</td><td>25 mA</td><td>Simulated</td></tr>
-    <tr><td>Current with 5 V applied to a line</td><td>One line</td><td>&mdash;</td><td>4.6 mA</td><td>25 mA</td><td>Simulated, generic clamp diode</td></tr>
+    <tr><td>5 V on a signal line</td><td>One line</td><td>&mdash;</td><td>&mdash;</td><td>Not qualified</td><td>A generic-diode calculation is not a device fault rating</td></tr>
     <tr><td>Shared interrupt low level</td><td>Contact 3</td><td>&mdash;</td><td>0.40 V</td><td>0.66 V</td><td>Simulated</td></tr>
     <tr><td>Total external load</td><td>3.3 V</td><td>&mdash;</td><td>&mdash;</td><td>100 mA</td><td>Design budget</td></tr>
   </tbody>
@@ -422,22 +426,17 @@ Every figure is a design value, a calculated or simulated value, or a manufactur
 
 ## Appendix: simulation {#simulation}
 
-Fault and interrupt cases were simulated with ngspice.
+The first simulation used a 375&nbsp;&Omega; model for the asserted interrupt output. The v02 recheck also held the device pin at its specified 0.6&nbsp;V worst-case low. With one interrupt asserted, the 1&nbsp;k&Omega; branch and 10&nbsp;k&Omega; pull-up put the host input at 0.845&nbsp;V with a 3.3&nbsp;V rail, or 0.873&nbsp;V at 3.6&nbsp;V. Both exceed the earlier study’s 0.66&nbsp;V target. Qualify the interrupt against the intended host’s input threshold, pull-ups and cable before relying on it.
 
 {::nomarkdown}
 <figure class="xb-fig">
   <div class="xb-fig-scroll" tabindex="0" role="region" aria-label="Simulated results against limits">
-<svg viewBox="0 0 1000 238" role="img" aria-labelledby="xb-io-sim-t">
+<svg viewBox="0 0 1000 134" role="img" aria-labelledby="xb-io-sim-t">
 <title id="xb-io-sim-t">Each simulated value (yellow mark) against its allowed range (green band).</title>
 <text x="385" y="41" text-anchor="end" font-size="13" fill="#eaeaea">Shared interrupt low level</text>
 <path d="M400 36H860" stroke="#404040" stroke-width="10" stroke-linecap="round"/><path d="M400.0 36H810.7" stroke="#2f8f5b" stroke-width="10"/><path d="M648.2 23v26" stroke="#ffcc33" stroke-width="4"/><text x="880" y="41" font-size="13" font-weight="700" fill="#ffcc33">0.40&nbsp;V</text>
-<text x="385" y="85" text-anchor="end" font-size="13" fill="#eaeaea">Current into the low INT output during</text>
-<text x="385" y="101" text-anchor="end" font-size="13" fill="#eaeaea">misconfiguration</text>
-<path d="M400 88H860" stroke="#404040" stroke-width="10" stroke-linecap="round"/><path d="M400.0 88H810.7" stroke="#2f8f5b" stroke-width="10"/><path d="M430.6 75v26" stroke="#ffcc33" stroke-width="4"/><text x="880" y="93" font-size="13" font-weight="700" fill="#ffcc33">1.86&nbsp;mA</text>
-<text x="385" y="145" text-anchor="end" font-size="13" fill="#eaeaea">Output shorted to ground</text>
-<path d="M400 140H860" stroke="#404040" stroke-width="10" stroke-linecap="round"/><path d="M400.0 140H810.7" stroke="#2f8f5b" stroke-width="10"/><path d="M519.7 127v26" stroke="#ffcc33" stroke-width="4"/><text x="880" y="145" font-size="13" font-weight="700" fill="#ffcc33">7.3&nbsp;mA</text>
-<text x="385" y="197" text-anchor="end" font-size="13" fill="#eaeaea">External 5 V on one line (generic clamp diode)</text>
-<path d="M400 192H860" stroke="#404040" stroke-width="10" stroke-linecap="round"/><path d="M400.0 192H810.7" stroke="#2f8f5b" stroke-width="10"/><path d="M475.4 179v26" stroke="#ffcc33" stroke-width="4"/><text x="880" y="197" font-size="13" font-weight="700" fill="#ffcc33">4.6&nbsp;mA</text>
+<text x="385" y="93" text-anchor="end" font-size="13" fill="#eaeaea">Output shorted to ground</text>
+<path d="M400 88H860" stroke="#404040" stroke-width="10" stroke-linecap="round"/><path d="M400.0 88H810.7" stroke="#2f8f5b" stroke-width="10"/><path d="M519.7 75v26" stroke="#ffcc33" stroke-width="4"/><text x="880" y="93" font-size="13" font-weight="700" fill="#ffcc33">7.3&nbsp;mA</text>
 </svg>
   </div>
   <figcaption>Simulated value (yellow) against the limit used for it (green). Each bar has its own scale.</figcaption>
@@ -446,14 +445,12 @@ Fault and interrupt cases were simulated with ngspice.
   <thead><tr><th>Result</th><th>Simulated value</th><th>Limit</th><th>Outcome</th></tr></thead>
   <tbody>
     <tr><td>Shared interrupt low level</td><td>0.40&nbsp;V</td><td>at most 660&nbsp;mV</td><td>Within</td></tr>
-    <tr><td>Current into the low INT output during misconfiguration</td><td>1.86&nbsp;mA</td><td>at most 25&nbsp;mA</td><td>Within</td></tr>
     <tr><td>Output shorted to ground</td><td>7.3&nbsp;mA</td><td>at most 25&nbsp;mA</td><td>Within</td></tr>
-    <tr><td>External 5 V on one line (generic clamp diode)</td><td>4.6&nbsp;mA</td><td>at most 25&nbsp;mA</td><td>Within</td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}
 
-Not simulated: the expanders themselves, SPI signal quality and electrostatic discharge.
+The historical generic-diode calculation for a 5 V input produced 4.6 mA, but it did not model the expander's input clamp and does not establish safe fault operation. The data sheet's 25 mA output-current absolute maximum is not the input-clamp limit. A separate resistor-only interrupt-contention calculation does not qualify the interrupt outputs or all power states. Not simulated: the expanders themselves, SPI signal quality and electrostatic discharge.
 
 ## Appendix: datasheet {#datasheets}
 

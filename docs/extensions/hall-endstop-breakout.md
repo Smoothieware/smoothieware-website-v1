@@ -12,7 +12,7 @@ permalink: /extensions/hall-endstop-breakout
   <div>
     <p class="xb-eyebrow">Extension board · Endstops</p>
     <h1 id="hall-endstop-breakout">Hall endstop breakout</h1>
-    <p class="xb-lead">A contactless endstop built around a DRV5033AJ Hall sensor. It detects either pole of a magnet and pulls the signal low through a transistor; the host supplies the pull-up. An unplugged signal wire therefore reads the same as a detected magnet.</p>
+    <p class="xb-lead">A contactless endstop built around a DRV5033AJ Hall sensor. It detects either pole of a magnet; a host pull-up raises the signal when the magnet is detected. An unplugged signal wire also reads high.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
       <a class="xb-btn" href="#pinout">Pinout</a>
@@ -20,8 +20,8 @@ permalink: /extensions/hall-endstop-breakout
     </div>
   </div>
   <figure>
-    <img src="https://assets.smoothieware.org/images/extensions/hall-endstop-breakout/hall-endstop-breakout-diagram.webp" alt="Top view of the Hall endstop breakout: a small black Hall sensor at the top, a transistor at the left and a three-contact connector at the bottom.">
-    <figcaption>Top view, drawn from the board&rsquo;s design files. This is a drawing, not a photograph.</figcaption>
+    <img src="/images/extensions/hall-endstop-breakout/hall-endstop-breakout-assembly-diagram.png" alt="Top view of the Hall endstop breakout: a small black Hall sensor at the top, a transistor at the left and a three-contact connector at the bottom.">
+    <figcaption>Component-side drawing of revision v19.</figcaption>
   </figure>
 </div>
 
@@ -29,9 +29,9 @@ permalink: /extensions/hall-endstop-breakout
   <div class="xb-stat"><b>3 wires</b><span>signal, ground and 5&nbsp;V on one connector</span></div>
   <div class="xb-stat"><b>Either pole</b><span>the sensor is omnipolar; the trip distance depends on the magnet and geometry</span></div>
   <div class="xb-stat"><b>Open drain</b><span>the board only pulls low; the host provides the pull-up</span></div>
-  <div class="xb-stat"><b>High = triggered</b><span>magnet detected, signal wire open or sensor power absent</span></div>
+  <div class="xb-stat"><b>High = triggered</b><span>magnet detected or signal wire open, with host pull-up; power-loss response unqualified</span></div>
   <div class="xb-stat"><b>Yellow LED</b><span>lights while a magnet is detected</span></div>
-  <div class="xb-stat"><b>28 × 17</b><span>millimetres, two M3 mounting holes</span></div>
+  <div class="xb-stat"><b>50 × 40</b><span>millimetres, four M3 mounting holes</span></div>
 </div>
 
 <nav class="xb-nav" aria-label="On this page">
@@ -46,13 +46,24 @@ permalink: /extensions/hall-endstop-breakout
   <a href="#downloads">Downloads</a>
   <a href="#mounting">Mounting</a>
   <a href="#electrical">Electrical</a>
+  <a href="#connector-options">Connector options</a>
 </nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
   <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
-  The sensor&rsquo;s switching field does not give a repeatable trip distance in millimetres: test it with your magnet, orientation and approach path. A signal wire shorted to ground reads as clear and is not detected.
+  This design has not been physically qualified; do not rely on it as a machine limit until its switching, wiring and fault behavior have been verified. The indicator connection also requires verification. The sensor&rsquo;s switching field does not give a repeatable trip distance in millimetres: test it with your magnet, orientation and approach path. A signal wire shorted to ground reads as clear and is not detected.
 </sl-alert>
+
+## Connector options {#connector-options}
+
+The 50 × 40 mm revision includes four M3 holes on a 40 × 30 mm rectangle, a red sensor-power light and a yellow magnet indicator. Each light has its own disable link on the back. Five rear probe pads expose ground, sensor power, the raw Hall output, the host signal and the protected field supply.
+
+The Field input has three alternative connectors. The 5.00 mm screw terminal and the 2.54 mm row immediately behind it use Signal, Ground, 5 V in the same order. The optional JST-PH uses Ground, 5 V, Signal. The draft power switch selects host power or the protected field input for the sensor. Moving the switch interrupts sensor power.
+
+On the Gadgeteer input, pin 3 carries the endstop signal. Pins 4–9 feed chain pins 3–8 in order through six normally connected links. Chain pin 9 has no upstream signal. The host supplies the chain's power through pins 1 and 2, with ground on pin 10.
+
+Anchor a separately wired field cable to the enclosure outside the connector edge, leaving enough slack to service the fitted connector. Keep fasteners near the Hall sensor non-ferrous and leave the magnet path clear.
 
 ## Tech specs {#specs}
 
@@ -64,11 +75,11 @@ permalink: /extensions/hall-endstop-breakout
     <tr><td>Output stage</td><td>A BSS138BK transistor pulls the signal low when no magnet is present. The board never drives the signal high, so the host must pull it up (3.3&nbsp;V in the example).</td></tr>
     <tr><td>Series resistor</td><td>330&nbsp;&Omega;, 1&nbsp;%, 1206</td></tr>
     <tr><td>Protection</td><td>A PESD5V0S1BA diode and a 10&nbsp;nF capacitor on the signal</td></tr>
-    <tr><td>Indicator</td><td>Yellow LED with a 2.2&nbsp;k&Omega; resistor, lit while a magnet is detected; cut link JP1 turns it off</td></tr>
-    <tr><td>Connector</td><td>3 contacts, S, G and 5V, at 2.54&nbsp;mm</td></tr>
-    <tr><td>Test points</td><td>Five test points on the board for 5&nbsp;V, signal, sensor output and two grounds (not drawn in the top view)</td></tr>
-    <tr><td>Size</td><td>28 &times; 17&nbsp;mm with two M3 mounting holes</td></tr>
-    <tr><td>Works with</td><td><a href="/smoothieboard-v2-prime">Smoothieboard V2 Prime</a></td></tr>
+    <tr><td>Indicator</td><td>Yellow magnet indicator and red sensor-power indicator, each with a rear disable link</td></tr>
+    <tr><td>Connector</td><td>Gadgeteer input and chain, plus a choice of 5.00 mm field screw terminal, 2.54 mm header or JST-PH</td></tr>
+    <tr><td>Test points</td><td>Five rear pads expose ground, sensor power, the raw Hall output, the host signal and the protected field supply</td></tr>
+    <tr><td>Size</td><td>50 &times; 40&nbsp;mm with four M3 mounting holes</td></tr>
+    <tr><td>Intended host</td><td><a href="/smoothieboard-v2-prime">Smoothieboard V2 Prime</a>; verify the cable, pull-up and signal levels before use</td></tr>
     <tr><td>Licence</td><td>Open hardware, CERN-OHL-S-2.0</td></tr>
   </tbody>
 </table></div>
@@ -84,27 +95,27 @@ The numbers on the drawing match the list below it. The board is shown from the 
 <figure class="xb-tour">
   <div class="xb-tour-scroll" tabindex="0" role="region" aria-label="Annotated top view of the board">
     <div class="xb-tour-stage">
-      <img src="https://assets.smoothieware.org/images/extensions/hall-endstop-breakout/hall-endstop-breakout-diagram.webp" alt="Top view of the Hall endstop breakout with nine numbered markers that are explained in the list below.">
-      <a class="xb-mk" href="#tour-1" style="left:49%;top:74%" aria-label="1: connector">1<span class="xb-pop"><b>Field connector (J1)</b> — a 3-contact connector marked S, G, 5V. Contact 1 (S, signal) is at the left, next to the white dot; 2 is ground; 3 is 5&nbsp;V. The drawing shows two sets of pads for the same three contacts. <i>See the pinout.</i></span></a>
-      <a class="xb-mk xb-pb" href="#tour-2" style="left:50%;top:20.5%" aria-label="2: Hall sensor">2<span class="xb-pop"><b>Hall sensor (U1)</b> — a DRV5033AJ continuous, omnipolar, open-drain Hall sensor. Either magnetic pole pulls its output low when the field is strong enough. The circle on the board marks where the magnet should be brought.</span></a>
-      <a class="xb-mk xb-pb xb-pl" href="#tour-3" style="left:17.7%;top:22.6%" aria-label="3: inverter">3<span class="xb-pop"><b>Inverter transistor (Q1)</b> — a BSS138BK MOSFET. The sensor output drives its gate; its drain, through a series resistor, is the board&rsquo;s signal output. It only pulls the signal low; it never drives it high.</span></a>
-      <a class="xb-mk xb-pb" href="#tour-4" style="left:31.7%;top:20%" aria-label="4: sensor pull-up">4<span class="xb-pop"><b>Sensor pull-up (R1)</b> — a 10&nbsp;k&Omega; resistor from 5&nbsp;V to the sensor output.</span></a>
-      <a class="xb-mk xb-pb xb-pl" href="#tour-5" style="left:18%;top:37%" aria-label="5: series resistor">5<span class="xb-pop"><b>Series resistor (R2)</b> — a 330&nbsp;&Omega; resistor between the transistor and the signal contact.</span></a>
-      <a class="xb-mk" href="#tour-6" style="left:31.7%;top:61%" aria-label="6: noise capacitor">6<span class="xb-pop"><b>Signal capacitor (C2)</b> — a 10&nbsp;nF capacitor from the signal to ground that smooths noise.</span></a>
-      <a class="xb-mk" href="#tour-7" style="left:31.4%;top:80%" aria-label="7: surge diode">7<span class="xb-pop"><b>Surge diode (D1)</b> — a PESD5V0S1BA protection diode from the signal to ground.</span></a>
-      <a class="xb-mk xb-pb xb-pr" href="#tour-8" style="left:82.5%;top:20%" aria-label="8: state LED">8<span class="xb-pop"><b>Magnet LED (D2)</b> — a yellow LED, marked MAG, that lights while the sensor output is low, which is when the magnet is detected. Cut link JP1 turns it off.</span></a>
-      <a class="xb-mk xb-pb" href="#tour-9" style="left:50%;top:33.5%" aria-label="9: supply capacitor">9<span class="xb-pop"><b>Supply capacitor (C1)</b> — a 100&nbsp;nF capacitor next to the sensor.</span></a>
+      <img src="/images/extensions/hall-endstop-breakout/hall-endstop-breakout-assembly-diagram.png" alt="Top view of the Hall endstop breakout with nine numbered markers that are explained in the list below.">
+      <a class="xb-mk" href="#tour-1" style="left:72.12%;top:15.00%" aria-label="1: connector">1<span class="xb-pop"><b>Field connector (J3)</b> — a 3-contact connector marked S, G, 5V. Contact 1 (S, signal) is at the left, next to the white dot; 2 is ground; 3 is 5&nbsp;V. The drawing shows two sets of pads for the same three contacts. <i>See the pinout.</i></span></a>
+      <a class="xb-mk xb-pb" href="#tour-2" style="left:9.62%;top:50.00%" aria-label="2: Hall sensor">2<span class="xb-pop"><b>Hall sensor (U1)</b> — a DRV5033AJ continuous, omnipolar, open-drain Hall sensor. Either magnetic pole pulls its output low when the field is strong enough. The circle on the board marks where the magnet should be brought.</span></a>
+      <a class="xb-mk xb-pb xb-pl" href="#tour-3" style="left:34.62%;top:50.00%" aria-label="3: inverter">3<span class="xb-pop"><b>Inverter transistor (Q1)</b> — a BSS138BK MOSFET. The sensor output drives its gate; its drain, through a series resistor, is the board&rsquo;s signal output. It only pulls the signal low; it never drives it high.</span></a>
+      <a class="xb-mk xb-pb" href="#tour-4" style="left:25.00%;top:50.00%" aria-label="4: sensor pull-up">4<span class="xb-pop"><b>Sensor pull-up (R1)</b> — a 10&nbsp;k&Omega; resistor from 5&nbsp;V to the sensor output.</span></a>
+      <a class="xb-mk xb-pb xb-pl" href="#tour-5" style="left:46.15%;top:50.00%" aria-label="5: series resistor">5<span class="xb-pop"><b>Series resistor (R2)</b> — a 330&nbsp;&Omega; resistor between the transistor and the signal contact.</span></a>
+      <a class="xb-mk" href="#tour-6" style="left:51.92%;top:57.14%" aria-label="6: noise capacitor">6<span class="xb-pop"><b>Signal capacitor (C2)</b> — a 10&nbsp;nF capacitor from the signal to ground that smooths noise.</span></a>
+      <a class="xb-mk" href="#tour-7" style="left:58.65%;top:57.14%" aria-label="7: surge diode">7<span class="xb-pop"><b>Surge diode (D1)</b> — a PESD5V0S1BA protection diode from the signal to ground.</span></a>
+      <a class="xb-mk xb-pb xb-pr" href="#tour-8" style="left:25.00%;top:29.76%" aria-label="8: state LED">8<span class="xb-pop"><b>Magnet LED (D2)</b> — a yellow LED, marked MAG, intended to light when a magnet is detected. Its connection and disable link need verification.</span></a>
+      <a class="xb-mk xb-pb" href="#tour-9" style="left:17.31%;top:50.00%" aria-label="9: supply capacitor">9<span class="xb-pop"><b>Supply capacitor (C1)</b> — a 100&nbsp;nF capacitor next to the sensor.</span></a>
     </div>
   </div>
   <ol class="xb-tour-list">
-    <li id="tour-1"><span class="xb-n">1</span><div><b>Field connector (J1)</b> — a 3-contact connector marked S, G, 5V. Contact 1 (S, signal) is at the left, next to the white dot; 2 is ground; 3 is 5&nbsp;V. The drawing shows two sets of pads for the same three contacts. <i>See the pinout.</i></div></li>
+    <li id="tour-1"><span class="xb-n">1</span><div><b>Field connector (J3)</b> — a 3-contact connector marked S, G, 5V. Contact 1 (S, signal) is at the left, next to the white dot; 2 is ground; 3 is 5&nbsp;V. The drawing shows two sets of pads for the same three contacts. <i>See the pinout.</i></div></li>
     <li id="tour-2"><span class="xb-n">2</span><div><b>Hall sensor (U1)</b> — a DRV5033AJ continuous, omnipolar, open-drain Hall sensor. Either magnetic pole pulls its output low when the field is strong enough. The circle on the board marks where the magnet should be brought.</div></li>
     <li id="tour-3"><span class="xb-n">3</span><div><b>Inverter transistor (Q1)</b> — a BSS138BK MOSFET. The sensor output drives its gate; its drain, through a series resistor, is the board&rsquo;s signal output. It only pulls the signal low; it never drives it high.</div></li>
     <li id="tour-4"><span class="xb-n">4</span><div><b>Sensor pull-up (R1)</b> — a 10&nbsp;k&Omega; resistor from 5&nbsp;V to the sensor output.</div></li>
     <li id="tour-5"><span class="xb-n">5</span><div><b>Series resistor (R2)</b> — a 330&nbsp;&Omega; resistor between the transistor and the signal contact.</div></li>
     <li id="tour-6"><span class="xb-n">6</span><div><b>Signal capacitor (C2)</b> — a 10&nbsp;nF capacitor from the signal to ground that smooths noise.</div></li>
     <li id="tour-7"><span class="xb-n">7</span><div><b>Surge diode (D1)</b> — a PESD5V0S1BA protection diode from the signal to ground.</div></li>
-    <li id="tour-8"><span class="xb-n">8</span><div><b>Magnet LED (D2)</b> — a yellow LED, marked MAG, that lights while the sensor output is low, which is when the magnet is detected. Cut link JP1 turns it off.</div></li>
+    <li id="tour-8"><span class="xb-n">8</span><div><b>Magnet LED (D2)</b> — a yellow LED, marked MAG, intended to light when a magnet is detected. Its connection and disable link need verification.</div></li>
     <li id="tour-9"><span class="xb-n">9</span><div><b>Supply capacitor (C1)</b> — a 100&nbsp;nF capacitor next to the sensor.</div></li>
   </ol>
   <figcaption>Point at a number, or tap it, to read what the part is; the same text is in the list. On a small screen, scroll the drawing sideways.</figcaption>
@@ -113,9 +124,9 @@ The numbers on the drawing match the list below it. The board is shown from the 
 
 ## Pinout {#pinout}
 
-### J1: field connector
+### J3 and J3H: field screw terminal and alternate header
 
-Seen from the component side as in the tour, contact 1 (S) is at the left next to the white dot and contact 3 (5V) at the right.
+Use the printed S, G and 5V labels to identify the numbered contacts on J3 or J3H. J4 uses a different order, with ground on pad 1, 5 V on pad 2 and signal on pad 3. Fit one field connector.
 
 {::nomarkdown}
 <div class="xb-tablewrap"><table>
@@ -128,13 +139,32 @@ Seen from the component side as in the tour, contact 1 (S) is at the left next t
 </table></div>
 {:/nomarkdown}
 
-### Link and test points
+### Gadgeteer input and chain
+
+| Contact | J1 input | J2 chain |
+| --- | --- | --- |
+| 1 | 3.3 V | 3.3 V |
+| 2 | 5 V | 5 V |
+| 3 | Endstop output | From J1.4 through JP4 |
+| 4 | Available host signal | From J1.5 through JP5 |
+| 5 | Available host signal | From J1.6 through JP6 |
+| 6 | Available host signal | From J1.7 through JP7 |
+| 7 | Available host signal | From J1.8 through JP8 |
+| 8 | Available host signal | From J1.9 through JP9 |
+| 9 | Available host signal | Open |
+| 10 | Ground | Ground |
+
+For a second Hall endstop on Prime header G_F (J37), the upstream board reports on PB1 and the next board reports on PJ4. Configure each as its own endstop input with a host pull-up. Check the two inputs individually with motion disabled. SW1 selects the sensor supply. For direct Gadgeteer wiring, select HOST. For three-wire field wiring, select FIELD. In either setting the chain’s 5 V comes from the host input. The chain uses shared supply and return conductors, so include both boards in the host cable budget.
+
+![Two hall endstop boards on Smoothieboard V2 Prime connector G_F.](/images/extensions/hall-endstop-breakout/chaining.png)
+
+### Links and test points
 
 {::nomarkdown}
 <div class="xb-tablewrap"><table>
   <thead><tr><th>Name</th><th>What it is</th></tr></thead>
   <tbody>
-    <tr><td>JP1</td><td>Solder link marked CUT TO DISABLE D2: bridged as delivered; cutting it turns the LED off</td></tr>
+    <tr><td>JP2, JP3</td><td>Rear magnet and sensor-power indicator disable links respectively</td></tr>
     <tr><td>TP1</td><td>5&nbsp;V</td></tr>
     <tr><td>TP2, TP5</td><td>Ground</td></tr>
     <tr><td>TP3</td><td>SIGNAL_OUT</td></tr>
@@ -155,20 +185,13 @@ Seen from the component side as in the tour, contact 1 (S) is at the left next t
 
 ## Get started {#get-started}
 
-{::nomarkdown}
-<figure class="xb-fig">
-  <div class="xb-fig-scroll" tabindex="0" role="region" aria-label="Wiring">
-  <svg viewBox="0 0 1000 472" role="img" aria-labelledby="xb-hall-endstop-breakout-wire"><title id="xb-hall-endstop-breakout-wire">Wiring: controller contact 3 to J1 contact 1; controller contact 10 to J1 contact 2; controller contact 2 to J1 contact 3.</title><image href="https://assets.smoothieware.org/images/extensions/hall-endstop-breakout/hall-endstop-breakout-diagram.webp" x="333" y="14" width="335" height="230"/><circle cx="497" cy="184" r="17" fill="none" stroke="#ffcc33" stroke-width="3"/><rect x="478" y="203" width="38" height="19" rx="9" fill="#ffcc33" stroke="#ffcc33" stroke-width="1.5"/><text x="497" y="217" text-anchor="middle" font-size="13" font-weight="700" fill="#111">J1</text><text x="130" y="292" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">Prime header G_F/J37</text><text x="870" y="292" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">J1 on this board</text><rect x="30" y="304" width="200" height="150" rx="8" fill="#1f2226" stroke="#e4e4e4" stroke-width="1.5"/><text x="130" y="375" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">Smoothieboard</text><text x="130" y="395" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">V2 Prime</text><rect x="770" y="304" width="200" height="150" rx="8" fill="#2f2f2f" stroke="#a1a1a1" stroke-width="1.5"/><path d="M230 349.0H770" fill="none" stroke="#2f7fe0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="230" cy="349" r="5" fill="#2f7fe0" stroke="#fff" stroke-width="1.5"/><circle cx="770" cy="349" r="5" fill="#2f7fe0" stroke="#fff" stroke-width="1.5"/><text x="216" y="354" text-anchor="end" font-size="14" font-weight="700" fill="#eaeaea">3</text><text x="784" y="354" text-anchor="start" font-size="14" fill="#eaeaea">1  SIGNAL_OUT</text><rect x="400" y="338" width="200" height="22" rx="11" fill="#2f7fe0" stroke="#2f7fe0" stroke-width="1.5"/><text x="500" y="354" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">3 to 1: SIGNAL_OUT</text><path d="M230 379.0H770" fill="none" stroke="#939393" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="230" cy="379" r="5" fill="#939393" stroke="#fff" stroke-width="1.5"/><circle cx="770" cy="379" r="5" fill="#939393" stroke="#fff" stroke-width="1.5"/><text x="216" y="384" text-anchor="end" font-size="14" font-weight="700" fill="#eaeaea">10</text><text x="784" y="384" text-anchor="start" font-size="14" fill="#eaeaea">2  GND</text><rect x="400" y="368" width="200" height="22" rx="11" fill="#939393" stroke="#939393" stroke-width="1.5"/><text x="500" y="384" text-anchor="middle" font-size="13" font-weight="700" fill="#111">10 to 2: GND</text><path d="M230 409.0H770" fill="none" stroke="#e8820c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="230" cy="409" r="5" fill="#e8820c" stroke="#fff" stroke-width="1.5"/><circle cx="770" cy="409" r="5" fill="#e8820c" stroke="#fff" stroke-width="1.5"/><text x="216" y="414" text-anchor="end" font-size="14" font-weight="700" fill="#eaeaea">2</text><text x="784" y="414" text-anchor="start" font-size="14" fill="#eaeaea">3  5 V</text><rect x="400" y="398" width="200" height="22" rx="11" fill="#e8820c" stroke="#e8820c" stroke-width="1.5"/><text x="500" y="414" text-anchor="middle" font-size="13" font-weight="700" fill="#111">2 to 3: 5 V</text></svg>
-  </div>
-  <figcaption>Leave the host 3.3 V contact unused. Check the input with M119 before any homing.</figcaption>
-</figure>
-{:/nomarkdown}
+![Hall endstop revision v19 with the field terminal at the top and Gadgeteer input and chain sockets below.](/images/extensions/hall-endstop-breakout/hall-endstop-breakout-assembly-diagram.png)
 
 {::nomarkdown}
 <ol class="xb-steps">
   <li class="xb-step">
     <h3>Wire the board</h3>
-    <p>With the power off, connect header G_F (J37) contact 3 (PB1) to J1 contact 1 (signal), contact 10 to J1 contact 2 (ground) and contact 2 (5&nbsp;V) to J1 contact 3. Leave the host 3.3&nbsp;V contact unused: the PB1 pull-up biases the signal. Check the contact numbers on the real boards.</p>
+    <p>With power off, connect Prime G_F (J37) to J1 for a direct Gadgeteer setup. For three-wire field wiring, connect host pin 3 (PB1) to J3.1, pin 10 to J3.2 and pin 2 (5 V) to J3.3. Use one wiring path and check the pin-1 marks.</p>
     <p class="xb-expect">The rail positions on the Prime&rsquo;s physical header must be checked against the board before powering; see the Prime header note in the electrical appendix.</p>
   </li>
   <li class="xb-step">
@@ -246,7 +269,7 @@ Reload the configuration, then repeat `M119` with the magnet clear and triggered
       <rect x="250" y="55" width="170" height="60" rx="8" fill="#292929" stroke="#6fe08a"/><text x="335" y="80">Hall sensor U1</text><text x="335" y="100" font-weight="400" fill="#b3b3b3">open drain, pull-up 10 k</text>
       <rect x="480" y="55" width="170" height="60" rx="8" fill="#292929" stroke="#5fb3ff"/><text x="565" y="80">Transistor Q1</text><text x="565" y="100" font-weight="400" fill="#b3b3b3">pulls signal low</text>
       <rect x="710" y="55" width="130" height="60" rx="8" fill="#292929" stroke="#5fb3ff"/><text x="775" y="80">330 &#937;</text><text x="775" y="100" font-weight="400" fill="#b3b3b3">series</text>
-      <rect x="880" y="55" width="100" height="60" rx="8" fill="#1f2226" stroke="#e4e4e4"/><text x="930" y="90">J1.1</text>
+      <rect x="880" y="55" width="100" height="60" rx="8" fill="#1f2226" stroke="#e4e4e4"/><text x="930" y="90">J3.1</text>
     </g>
     <g stroke-width="3" fill="none" stroke="#b3b3b3"><path d="M190 85H250"/><path d="M420 85H480"/><path d="M650 85H710"/><path d="M840 85H880"/></g>
   </svg>
@@ -255,7 +278,7 @@ Reload the configuration, then repeat `M119` with the magnet clear and triggered
 </figure>
 {:/nomarkdown}
 
-With no magnet near, the sensor output is high through its 10&nbsp;k&Omega; pull-up, the transistor is on and the signal is pulled to ground: clear, read as 0. When a magnet is near, the sensor pulls its output low, the transistor turns off and the host pull-up raises the signal: triggered, read as 1. An unplugged signal wire or lost sensor power also lets the host pull-up raise the line, so both read as triggered. A signal shorted to ground reads as clear and is not detected.
+With no magnet near, the sensor output is high through its 10&nbsp;k&Omega; pull-up, the transistor is on and the signal is pulled to ground: clear, read as 0. When a magnet is near, the sensor pulls its output low, the transistor turns off and the host pull-up raises the signal: triggered, read as 1. An unplugged signal wire lets the host pull-up raise the line, so it reads as triggered. The circuit is intended to do the same when sensor power is absent, but power loss and brownout behavior have not been qualified. A signal shorted to ground reads as clear and is not detected.
 
 ## Troubleshooting {#troubleshooting}
 
@@ -263,10 +286,10 @@ With no magnet near, the sensor output is high through its 10&nbsp;k&Omega; pull
 <div class="xb-tablewrap"><table>
   <thead><tr><th>Symptom</th><th>Check</th></tr></thead>
   <tbody>
-    <tr><td>Always reads triggered</td><td>The signal wire is open, 5&nbsp;V is missing, or the magnet sits too close. Measure TP1 and TP4.</td></tr>
+    <tr><td>Always reads triggered</td><td>Check for an open signal wire, missing 5&nbsp;V or a magnet sitting too close. Measure TP1 and TP4; the response to lost supply is not qualified.</td></tr>
     <tr><td>Never reads triggered</td><td>Signal shorted to ground, wrong input pin, or the magnet never reaches the sensor&rsquo;s operate field.</td></tr>
     <tr><td>Reads high with no pull-up</td><td>The input has no pull-up: check the <code>^</code> in the pin name.</td></tr>
-    <tr><td>Trip point moves</td><td>Temperature, magnet and geometry are all affect it.</td></tr>
+    <tr><td>Trip point moves</td><td>Temperature, magnet and geometry all affect the trip point.</td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}
@@ -276,8 +299,8 @@ With no magnet near, the sensor output is high through its 10&nbsp;k&Omega; pull
   <thead><tr><th>Light</th><th><span class="xb-led xb-led-amber"></span>Yellow (D2, MAG)</th></tr></thead>
   <tbody>
     <tr><td>Where</td><td>Top right, labelled HALL ENDSTOP</td></tr>
-    <tr><td>Lit means</td><td>The sensor output is low: a magnet is detected</td></tr>
-    <tr><td>Off means</td><td>No magnet, 5&nbsp;V missing, or link JP1 cut</td></tr>
+    <tr><td>Lit means</td><td>Intended to indicate magnet detection; connection unverified</td></tr>
+    <tr><td>Off means</td><td>Not a reliable indication until the LED connection is verified</td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}
@@ -290,54 +313,24 @@ Still stuck? Read [how to ask for help](/help-guidelines) or see the general [tr
 <div class="xb-tablewrap"><table>
   <thead><tr><th>File</th><th>What it is</th></tr></thead>
   <tbody>
-    <tr><td><a href="https://assets.smoothieware.org/images/extensions/hall-endstop-breakout/hall-endstop-breakout-schematic.pdf">Schematic (PDF)</a></td><td>The complete circuit diagram.</td></tr>
-    <tr><td><a href="https://assets.smoothieware.org/images/extensions/hall-endstop-breakout/hall-endstop-breakout-bom.csv">Parts list (CSV)</a></td><td>Every component with its value and footprint</td></tr>
-    <tr><td><a href="https://assets.smoothieware.org/images/extensions/hall-endstop-breakout/hall-endstop-breakout-diagram.webp">Board drawing (WebP)</a></td><td>The top view used on this page, at full resolution</td></tr>
-    <tr><td><a href="https://assets.smoothieware.org/assets/downloads/extensions/hall-endstop-breakout/hall-cad-study.zip">CAD files (ZIP, 70 KiB)</a></td><td>KiCad 9 project, schematic, local libraries and notes.</td></tr>
+    <tr><td><a href="/images/extensions/hall-endstop-breakout/schematic.pdf">Schematic (PDF)</a></td><td>The complete circuit diagram.</td></tr>
+    <tr><td><a href="/images/extensions/hall-endstop-breakout/bom.csv">Parts list (CSV)</a></td><td>Every component with its value and footprint</td></tr>
+    <tr><td><a href="/images/extensions/hall-endstop-breakout/hall-endstop-breakout-assembly-diagram.png">Board drawing (PNG)</a></td><td>The top view used on this page, at full resolution</td></tr>
+    <tr><td><a href="/images/extensions/hall-endstop-breakout/populated-isometric.png">Populated board render (PNG)</a></td><td>Component-side isometric view.</td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}
 
 ## Appendix: mounting dimensions {#mounting}
 
-For drilling a mounting plate or designing an enclosure. Positions are hole centres, in millimetres, measured from the top-left corner with the board seen from the component side. The connector overhangs the lower edge.
+The board is 50 × 40 mm. With the component side up, measure hole centres from the top-left corner, X increasing to the right and Y increasing down.
 
-{::nomarkdown}
-<figure class="xb-fig">
-  <div class="xb-fig-scroll" tabindex="0" role="region" aria-label="Mounting drawing">
-  <svg viewBox="0 0 1000 480" role="img" aria-labelledby="xb-hall-mount-t">
-  <title id="xb-hall-mount-t">Mounting drawing of the hall endstop breakout, component side: outline 28 by 17 millimetres with 2 mounting holes. Hole positions are listed in the table below.</title>
-  <text x="480.0" y="24" text-anchor="middle" font-size="13" font-weight="700" letter-spacing="1" fill="#b3b3b3">COMPONENT SIDE · millimetres</text>
-  <rect x="200.0" y="78.0" width="560.0" height="340.0" rx="20.0" fill="#1f2226" stroke="#eaeaea" stroke-width="1.5"/>
-  <g stroke="#b3b3b3" stroke-width="1.2" fill="none"><path d="M200.0 56H760.0"/><path d="M200.0 50V62"/><path d="M760.0 50V62"/><path d="M786.0 78.0V418.0"/><path d="M780.0 78.0h12"/><path d="M780.0 418.0h12"/></g>
-  <text x="480.0" y="48" text-anchor="middle" font-size="15" font-weight="700" fill="#eaeaea">28</text>
-  <text x="798.0" y="253.0" font-size="15" font-weight="700" fill="#eaeaea">17</text>
-  <circle cx="200.0" cy="78.0" r="4" fill="#ffcc33"/>
-  <text x="188.0" y="83.0" text-anchor="end" font-size="14" font-weight="700" fill="#ffcc33">0, 0</text>
-  <g stroke="#ffcc33" stroke-width="1.5" fill="#ffcc33"><path d="M142.0 104.0h30" fill="none"/><path d="M176.0 104.0l-8 -4v8z"/><path d="M142.0 104.0v30" fill="none"/><path d="M142.0 138.0l-4 -8h8z"/></g>
-  <text x="180.0" y="109.0" font-size="12" font-weight="700" fill="#ffcc33">X</text>
-  <text x="138.0" y="154.0" font-size="12" font-weight="700" fill="#ffcc33">Y</text>
-  <circle cx="280.0" cy="338.0" r="32.0" fill="#191919" stroke="#ffcc33" stroke-width="2"/>
-  <path d="M244.0 338.0h72.0M280.0 302.0v72.0" stroke="#ffcc33" stroke-width=".8" fill="none"/>
-  <text x="248.0" y="296.0" text-anchor="start" font-size="13" fill="#eaeaea"><tspan font-weight="700" fill="#ffcc33">1</tspan>  4.00, 13.00</text>
-  <circle cx="680.0" cy="338.0" r="32.0" fill="#191919" stroke="#ffcc33" stroke-width="2"/>
-  <path d="M644.0 338.0h72.0M680.0 302.0v72.0" stroke="#ffcc33" stroke-width=".8" fill="none"/>
-  <text x="712.0" y="296.0" text-anchor="end" font-size="13" fill="#eaeaea"><tspan font-weight="700" fill="#ffcc33">2</tspan>  24.00, 13.00</text>
-  <text x="480.0" y="448.0" text-anchor="middle" font-size="13" fill="#b3b3b3">Numbered rings are mounting holes. Positions are hole centres, X then Y, from the marked corner.</text>
-  </svg>
-  </div>
-  <figcaption>Board outline 28 × 17&nbsp;mm, corners rounded to a 1&nbsp;mm radius, board thickness 1.6&nbsp;mm. Drawn from the design files, component side up, in the same orientation as the board tour.</figcaption>
-</figure>
-
-<div class="xb-tablewrap"><table>
-  <thead><tr><th>Hole</th><th>X (mm)</th><th>Y (mm)</th><th>Diameter</th><th>Use</th></tr></thead>
-  <tbody>
-    <tr><td>1</td><td>4.00</td><td>13.00</td><td>3.2&nbsp;mm, not plated</td><td>Mounting, M3 screw</td></tr>
-    <tr><td>2</td><td>24.00</td><td>13.00</td><td>3.2&nbsp;mm, not plated</td><td>Mounting, M3 screw</td></tr>
-  </tbody>
-</table></div>
-
-{:/nomarkdown}
+| Hole | X (mm) | Y (mm) |
+| --- | ---: | ---: |
+| H1 | 5 | 5 |
+| H2 | 45 | 5 |
+| H3 | 5 | 35 |
+| H4 | 45 | 35 |
 
 ## Appendix: electrical specifications {#electrical}
 
@@ -347,10 +340,10 @@ The table lists the supply, sensor and signal values and their basis.
 <div class="xb-tablewrap"><table class="xb-elec">
   <thead><tr><th>Parameter</th><th>Applies to</th><th>Lower</th><th>Nominal</th><th>Upper</th><th>Basis and conditions</th></tr></thead>
   <tbody>
-    <tr><td>Sensor supply</td><td>J1 contact 3</td><td>—</td><td>5 V</td><td>—</td><td>Host-derived</td></tr>
+    <tr><td>Sensor supply</td><td>J1.2 or J3.3</td><td>—</td><td>5 V</td><td>—</td><td>Host-derived</td></tr>
     <tr><td>Operate field</td><td>DRV5033AJ</td><td>3 mT</td><td>—</td><td>12 mT</td><td>From the sensor data sheet; does not give a trip gap</td></tr>
     <tr><td>Release field</td><td>DRV5033AJ</td><td>1 mT</td><td>—</td><td>5 mT</td><td>From the sensor data sheet</td></tr>
-    <tr><td>Signal output</td><td>J1 contact 1</td><td>—</td><td>Open drain, high = triggered</td><td>—</td><td>Host pull-up required</td></tr>
+    <tr><td>Signal output</td><td>J1.3 or J3.1</td><td>—</td><td>Open drain, high = triggered</td><td>—</td><td>Host pull-up required</td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}
@@ -358,5 +351,9 @@ The table lists the supply, sensor and signal values and their basis.
 ### Prime header G_F (J37)
 
 On the Prime, header G_F (J37) has 3.3&nbsp;V on contact 1, 5&nbsp;V on contact 2, PB1 on 3, PJ4 on 4 and ground on 10. Verify numbered continuity of the rail positions with the power removed. The header is unshrouded.
+
+## Appendix: simulation {#simulation}
+
+The v19 output model used the board's 330 Ω series resistor and 10 nF filter, a 47 kΩ pull-up to 3.3 V, and ideal switches to represent the Hall sensor and inverter. The simulated input was 23 mV with no magnet and rose to 1.65 V in about 323 µs when the model detected a magnet. It approached 3.3 V when the model's sensor supply was switched off. Real controller pull-ups, cable capacitance and input thresholds change the timing. The model leaves the magnetic trip distance, wiring faults and brownout unverified.
 
 See all boards on the [extension boards](/extension-boards) page.

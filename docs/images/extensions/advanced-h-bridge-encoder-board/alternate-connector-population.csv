@@ -1,0 +1,5 @@
+Reference,Value,Footprint,Population
+J3,XT30PW-M,AMASS_XT30PW-M_1x02_P2.50mm_Horizontal,omit
+J4,1715721,J4_Assembly_Outline,omit
+J6,ALTERNATIVE TO J3,J6_Assembly_Outline,fit
+J7,MOTOR OUTPUT XT30,AMASS_XT30PW-F_1x02_P2.50mm_Horizontal,fit

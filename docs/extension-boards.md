@@ -22,12 +22,16 @@ Historical entries appear alongside related modern boards. A similar name does n
 <tbody aria-labelledby="motor-and-motion-control">
   <tr class="extension-board-category"><th id="motor-and-motion-control" colspan="2" scope="rowgroup">Motor and motion control</th></tr>
   <tr>
-    <td><a href="/extensions/three-channel-a5984-stepper-driver" aria-label="Open the Three-channel A5984 stepper driver board guide"><img src="https://assets.smoothieware.org/images/extensions/three-channel-a5984-stepper-driver/directory-board-render.webp" alt="" loading="lazy" decoding="async"></a></td>
+    <td><a href="/extensions/three-channel-a5984-stepper-driver" aria-label="Open the Three-channel A5984 stepper driver board guide"><img src="/images/extensions/three-channel-a5984-stepper-driver/owner-assembly-thumbnail.webp" alt="" loading="lazy" decoding="async"></a></td>
     <td><p class="extension-board-name"><a href="/extensions/three-channel-a5984-stepper-driver">Three-channel A5984 stepper driver board</a></p><p>Drives three bipolar stepper motors from STEP and DIR, with 8 to 36 V motor power.</p></td>
   </tr>
   <tr>
-    <td><a href="/extensions/advanced-h-bridge-encoder-board" aria-label="Open the Advanced H-bridge encoder board guide"><img src="https://assets.smoothieware.org/images/extensions/advanced-h-bridge-encoder-board/directory-board-render.webp" alt="" loading="lazy" decoding="async"></a></td>
+    <td><a href="/extensions/advanced-h-bridge-encoder-board" aria-label="Open the Advanced H-bridge encoder board guide"><img src="/images/extensions/advanced-h-bridge-encoder-board/owner-assembly-thumbnail.webp" alt="" loading="lazy" decoding="async"></a></td>
     <td><p class="extension-board-name"><a href="/extensions/advanced-h-bridge-encoder-board">Advanced H-bridge encoder board</a></p><p>A brushed DC motor controller combining a VNH5019A-E H-bridge, quadrature encoder inputs and current monitoring.</p></td>
+  </tr>
+  <tr>
+    <td><a href="/extensions/basic-h-bridge-board" aria-label="Open the Basic H-bridge board guide"><img src="/images/extensions/basic-h-bridge-board/owner-assembly-thumbnail.webp" alt="" loading="lazy" decoding="async"></a></td>
+    <td><p class="extension-board-name"><a href="/extensions/basic-h-bridge-board">Basic H-bridge board</a></p><p>Prototype for one small brushed DC motor, with speed and direction inputs and Gadgeteer chaining.</p></td>
   </tr>
   <tr>
     <td><a href="/extensions/analog-spindle-control-breakout" aria-label="Open the ANALOG SPINDLE CONTROL BREAKOUT (bouni) guide"><img src="https://assets.smoothieware.org/images/extensions/analog-spindle-control-breakout/directory-board-render.webp" alt="" loading="lazy" decoding="async"></a></td>
@@ -50,11 +54,11 @@ Historical entries appear alongside related modern boards. A similar name does n
     <td><p class="extension-board-name"><a href="/extensions/historical-multi-motor-single-axis-splitter">Multi-motor single-axis command splitter</a></p><p>This logic board gates one shared STEP stream separately to four motor-driver channels while sharing buffered DIR and ENABLE.</p></td>
   </tr>
   <tr>
-    <td><a href="/extensions/pololu-driver-breakout-board" aria-label="Open the Pololu driver breakout board guide"><img src="https://assets.smoothieware.org/images/extensions/pololu-driver-breakout-board/directory-board-render.webp" alt="" loading="lazy" decoding="async"></a></td>
+    <td><a href="/extensions/pololu-driver-breakout-board" aria-label="Open the Pololu driver breakout board guide"><img src="/images/extensions/pololu-driver-breakout-board/owner-assembly-thumbnail.webp" alt="" loading="lazy" decoding="async"></a></td>
     <td><p class="extension-board-name"><a href="/extensions/pololu-driver-breakout-board">Pololu driver breakout board</a></p><p>This carrier board accepts three genuine Pololu 2128 A4988 Black Edition stepper modules, each with STEP/DIR and one shared active-low ENABLE.</p></td>
   </tr>
   <tr>
-    <td><a href="/extensions/position-feedback-board" aria-label="Open the Position feedback board guide"><img src="https://assets.smoothieware.org/images/extensions/position-feedback-board/directory-board-render.webp" alt="" loading="lazy" decoding="async"></a></td>
+    <td><a href="/extensions/position-feedback-board" aria-label="Open the Position feedback board guide"><img src="/images/extensions/position-feedback-board/owner-assembly-thumbnail.webp" alt="" loading="lazy" decoding="async"></a></td>
     <td><p class="extension-board-name"><a href="/extensions/position-feedback-board">Position feedback board</a></p><p>Counts a differential incremental ABZ encoder with an AM26LV32 receiver and LS7366R SPI counter.</p></td>
   </tr>
   <tr>
@@ -89,7 +93,7 @@ Historical entries appear alongside related modern boards. A similar name does n
     <td><p class="extension-board-name"><a href="/extensions/nine-axis-imu">9-axis IMU</a></p><p>Reports orientation from an accelerometer, gyroscope and magnetometer over I2C.</p></td>
   </tr>
   <tr>
-    <td><a href="/extensions/acs712-current-sensor" aria-label="Open the ACS712 current sensor guide"><img src="https://assets.smoothieware.org/images/extensions/acs712-current-sensor/directory-board-render.webp" alt="" loading="lazy" decoding="async"></a></td>
+    <td><a href="/extensions/acs712-current-sensor" aria-label="Open the ACS712 current sensor guide"><img src="/images/extensions/acs712-current-sensor/owner-assembly-thumbnail.webp" alt="" loading="lazy" decoding="async"></a></td>
     <td><p class="extension-board-name"><a href="/extensions/acs712-current-sensor">ACS712 current sensor</a></p><p>Measures current in a low-voltage DC wire, isolated from the controller.</p></td>
   </tr>
   <tr>
@@ -113,7 +117,7 @@ Historical entries appear alongside related modern boards. A similar name does n
     <td><p class="extension-board-name"><a href="/extensions/endstop-and-probe-inputs-advanced">Endstop and probe inputs (advanced)</a></p><p>This board brings six ordinary endstop inputs and a separate positive-voltage probe input to one Gadgeteer connector.</p></td>
   </tr>
   <tr>
-    <td><a href="/extensions/filament-encoder-board" aria-label="Open the Filament encoder board guide"><img src="https://assets.smoothieware.org/images/extensions/filament-encoder-board/directory-board-render.webp" alt="" loading="lazy" decoding="async"></a></td>
+    <td><a href="/extensions/filament-encoder-board" aria-label="Open the Filament encoder board guide"><img src="/images/extensions/filament-encoder-board/owner-assembly-thumbnail.webp" alt="" loading="lazy" decoding="async"></a></td>
     <td><p class="extension-board-name"><a href="/extensions/filament-encoder-board">Filament encoder board</a></p><p>A magnetic-encoder interface for monitoring filament motion.</p></td>
   </tr>
   <tr>
@@ -129,11 +133,11 @@ Historical entries appear alongside related modern boards. A similar name does n
     <td><p class="extension-board-name"><a href="/extensions/hall-effect-sensor-board">Hall effect sensor board</a></p><p>Turns the field of a nearby magnet into an analog voltage.</p></td>
   </tr>
   <tr>
-    <td><a href="/extensions/hall-endstop-breakout" aria-label="Open the Hall endstop breakout guide"><img src="https://assets.smoothieware.org/images/extensions/hall-endstop-breakout/directory-board-render.webp" alt="" loading="lazy" decoding="async"></a></td>
+    <td><a href="/extensions/hall-endstop-breakout" aria-label="Open the Hall endstop breakout guide"><img src="/images/extensions/hall-endstop-breakout/owner-assembly-thumbnail.webp" alt="" loading="lazy" decoding="async"></a></td>
     <td><p class="extension-board-name"><a href="/extensions/hall-endstop-breakout">Hall endstop breakout</a></p><p>A magnetic endstop using a DRV5033AJ omnipolar Hall sensor and transistor interface for a host-biased digital output.</p></td>
   </tr>
   <tr>
-    <td><a href="/extensions/hx711-load-cell-amplifier" aria-label="Open the HX711 load-cell amplifier guide"><img src="https://assets.smoothieware.org/images/extensions/hx711-load-cell-amplifier/directory-board-render.webp" alt="" loading="lazy" decoding="async"></a></td>
+    <td><a href="/extensions/hx711-load-cell-amplifier" aria-label="Open the HX711 load-cell amplifier guide"><img src="/images/extensions/hx711-load-cell-amplifier/owner-assembly-thumbnail.webp" alt="" loading="lazy" decoding="async"></a></td>
     <td><p class="extension-board-name"><a href="/extensions/hx711-load-cell-amplifier">HX711 load-cell amplifier</a></p><p>An AVIA HX711 measures a resistive Wheatstone-bridge load cell and reports signed 24-bit conversions over a dedicated data/clock interface.</p></td>
   </tr>
   <tr>
@@ -284,7 +288,7 @@ Historical entries appear alongside related modern boards. A similar name does n
     <td><p class="extension-board-name"><a href="/extensions/laser-emitter-board">Laser light emitter</a></p><p>Switches a small laser pointer module from one controller output.</p></td>
   </tr>
   <tr>
-    <td><a href="/extensions/laser-psu-adapter-board" aria-label="Open the Laser PSU adapter board guide"><img src="https://assets.smoothieware.org/images/extensions/laser-psu-adapter-board/directory-board-render.webp" alt="" loading="lazy" decoding="async"></a></td>
+    <td><a href="/extensions/laser-psu-adapter-board" aria-label="Open the Laser PSU adapter board guide"><img src="/images/extensions/laser-psu-adapter-board/owner-assembly-thumbnail.webp" alt="" loading="lazy" decoding="async"></a></td>
     <td><p class="extension-board-name"><a href="/extensions/laser-psu-adapter-board">Laser PSU adapter board</a></p><p>This control adapter combines a CO2 laser PSU PWM/TTL interface with four separately observable protection-loop inputs.</p></td>
   </tr>
   <tr>
@@ -339,7 +343,7 @@ Historical entries appear alongside related modern boards. A similar name does n
 <tbody aria-labelledby="communication-and-signal-interfaces">
   <tr class="extension-board-category"><th id="communication-and-signal-interfaces" colspan="2" scope="rowgroup">Communication and signal interfaces</th></tr>
   <tr>
-    <td><a href="/extensions/spi-io-expander" aria-label="Open the 64-pin SPI I/O expander guide"><img src="https://assets.smoothieware.org/images/extensions/spi-io-expander/directory-board-render.webp" alt="" loading="lazy" decoding="async"></a></td>
+    <td><a href="/extensions/spi-io-expander" aria-label="Open the 64-pin SPI I/O expander guide"><img src="/images/extensions/spi-io-expander/owner-assembly-thumbnail.webp" alt="" loading="lazy" decoding="async"></a></td>
     <td><p class="extension-board-name"><a href="/extensions/spi-io-expander">64-pin SPI I/O expander</a></p><p>Adds 64 inputs or outputs at 3.3 V on one SPI port.</p></td>
   </tr>
   <tr>

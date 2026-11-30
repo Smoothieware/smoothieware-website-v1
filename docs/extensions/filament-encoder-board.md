@@ -20,8 +20,8 @@ permalink: /extensions/filament-encoder-board
     </div>
   </div>
   <figure>
-    <img src="/images/extensions/filament-encoder-board/filament-encoder-board-diagram.webp" alt="Top view of the filament encoder board: a 10-contact socket at the top, small chips in a column in the middle and the encoder chip at the bottom.">
-    <figcaption>Top view, drawn from the board&rsquo;s design files. This is a drawing, not a photograph.</figcaption>
+    <img src="/images/extensions/filament-encoder-board/filament-encoder-board-assembly-diagram.png" alt="Top view of the filament encoder board: the host and chain sockets face opposite edges, and the encoder chip is near the bottom.">
+    <figcaption>Component-side drawing of the v15 filament encoder.</figcaption>
   </figure>
 </div>
 
@@ -31,7 +31,7 @@ permalink: /extensions/filament-encoder-board
   <div class="xb-stat"><b>A only</b><span>the firmware counts rising edges of A; it does not decode direction</span></div>
   <div class="xb-stat"><b>3.3 V</b><span>logic supply; 5&nbsp;V is not used</span></div>
   <div class="xb-stat"><b>Not hot-pluggable</b><span>the board is marked NO HOT-PLUG</span></div>
-  <div class="xb-stat"><b>28 × 30</b><span>millimetres, two M3 mounting holes</span></div>
+  <div class="xb-stat"><b>28 × 40</b><span>millimetres, four M3 mounting holes</span></div>
 </div>
 
 <nav class="xb-nav" aria-label="On this page">
@@ -54,6 +54,87 @@ permalink: /extensions/filament-encoder-board
   The board has no magnet or wheel: the magnet, the wheel, the air gap and the filament path are your mechanical design. The current alarm only checks for zero pulses while extrusion is required, so stray pulses at rest can hide a jam, and it is not a calibrated slip or diameter measurement.
 </sl-alert>
 
+## Chain a second board {#two-socket-draft}
+
+Revision v15 has a second socket, four mounting holes on 20 × 30 mm centres, and separate 3.3 V and A-signal indicators. The two sockets face opposite side edges of the 28 × 40 mm board. Keep the front of the sensor clear for the magnet and leave room to reach the two selectors on the back.
+
+Both selectors default to LOCAL so the encoder retains its B and index outputs. For an A-only setup, setting B to CHAIN gives the downstream socket one GPIO on pin 3. Setting index to CHAIN gives it a second GPIO on pin 4. SPI stays on the host socket. The draft still needs routing, connector mating and fixture access checks.
+
+{::nomarkdown}
+<figure class="xb-wire">
+  <svg viewBox="0 0 720 490" role="img" aria-labelledby="filament-draft-title filament-draft-desc">
+    <title id="filament-draft-title">Front and rear access on the two-socket filament encoder</title>
+    <desc id="filament-draft-desc">The cable connectors face opposite sides. The Hall encoder is near the bottom with an eight millimetre wheel exclusion. The rear shows the B and index selectors, LED disable links, and six test pads. Front and rear share the same orientation at the top edge.</desc>
+    <defs><clipPath id="filament-draft-front"><rect x="65" y="52" width="252" height="360" rx="9"/></clipPath></defs>
+    <rect width="720" height="490" rx="12" fill="#14191f"/>
+    <g fill="#f0f4f6" font-size="19" text-anchor="middle">
+      <text x="191" y="30">Front</text><text x="529" y="30">Rear</text>
+    </g>
+    <g fill="#242b30" stroke="#9eacb7" stroke-width="1.5">
+      <rect x="65" y="52" width="252" height="360" rx="9"/>
+      <rect x="403" y="52" width="252" height="360" rx="9"/>
+    </g>
+    <g fill="#11161a" stroke="#aebbc5" stroke-width="1.5">
+      <circle cx="101" cy="106.9" r="14.4"/><circle cx="281" cy="106.9" r="14.4"/>
+      <circle cx="101" cy="376.9" r="14.4"/><circle cx="281" cy="376.9" r="14.4"/>
+      <circle cx="439" cy="106.9" r="14.4"/><circle cx="619" cy="106.9" r="14.4"/>
+      <circle cx="439" cy="376.9" r="14.4"/><circle cx="619" cy="376.9" r="14.4"/>
+    </g>
+    <g fill="#11161a" stroke="#7b8d98" stroke-width="1.5">
+      <rect x="127" y="143" width="56" height="108" rx="5"/>
+      <rect x="199" y="143" width="56" height="108" rx="5"/>
+      <rect x="179" y="366" width="24" height="22" rx="2"/>
+    </g>
+    <g fill="#cfdae5" font-size="13" text-anchor="middle">
+      <text x="155" y="195">J1</text><text x="155" y="213">HOST</text>
+      <text x="227" y="195">J2</text><text x="227" y="213">CHAIN</text>
+      <text x="191" y="381">U1</text>
+    </g>
+    <g fill="none" stroke="#e7be6c" stroke-width="2">
+      <path d="M125 197H88m7-6-7 6 7 6M257 197H294m-7-6 7 6-7 6"/>
+      <circle cx="191" cy="376.9" r="72" stroke-dasharray="5 4" clip-path="url(#filament-draft-front)"/>
+    </g>
+    <g text-anchor="middle" fill="#f0f4f6" font-size="13">
+      <circle cx="155" cy="86.2" r="4" fill="#ed786d"/>
+      <circle cx="227" cy="86.2" r="4" fill="#75baf4"/>
+      <text x="155" y="109">3.3 V</text><text x="227" y="109">A LEVEL</text>
+      <text x="191" y="332">Wheel area</text>
+    </g>
+    <g fill="#343e48" stroke="#9eacb7" stroke-width="1.5">
+      <rect x="439" y="280" width="72" height="44" rx="5"/>
+      <rect x="530.15" y="278" width="76" height="44" rx="5"/>
+    </g>
+    <g fill="#d9b468">
+      <circle cx="493" cy="81.7" r="4"/><circle cx="565" cy="81.7" r="4"/>
+      <circle cx="418.75" cy="286" r="4"/><circle cx="418.75" cy="265.75" r="4"/>
+      <circle cx="418.75" cy="308.5" r="4"/><circle cx="418.75" cy="328.75" r="4"/>
+      <circle cx="475" cy="351.25" r="4"/><circle cx="479.5" cy="371.5" r="4"/>
+    </g>
+    <g fill="#f0f4f6" font-size="13" text-anchor="middle">
+      <text x="493" y="106">A LED</text><text x="565" y="106">3.3 V LED</text>
+      <text x="475" y="305">INDEX</text><text x="568.15" y="303">B</text>
+      <text x="540" y="354">Probe pads</text>
+    </g>
+    <text x="360" y="478" text-anchor="middle" fill="#f0f4f6" font-size="16">28 × 40 mm · four M3 holes on 20 × 30 mm centres</text>
+  </svg>
+  <figcaption>Draft placement drawing. Leave room to insert both cables and reach the rear selectors after mounting.</figcaption>
+</figure>
+{:/nomarkdown}
+
+### Pair the filament monitor with a Hall input
+
+For a bench check with motion and heaters disabled, connect the encoder's input to the Prime G_E header (J36). The filament detector counts A pulses on PE8, which is J36 contact 3. With power off, put the B selector on CHAIN and leave index on LOCAL. That sends PJ7 from J36 contact 4 to the encoder's downstream contact 3.
+
+Use a three-wire harness from the encoder chain to the retained [Hall endstop breakout](/extensions/hall-endstop-breakout).
+
+| Encoder chain contact | Hall board contact | Function |
+| --- | --- | --- |
+| 3 | J1.1 | Hall signal on PJ7 |
+| 10 | J1.2 | Ground |
+| 2 | J1.3 | 5 V |
+
+For this pairing, use `encoder_pin = PE8` in the calibrated filament-detector example below. Use `bench_endstop.pin = PJ7^` in the Hall guide's input-check example, with homing and limit motion disabled. Check the encoder pulse count and Hall input independently. Keep the optional index output local in this example: if you later route PJ8 to the chain, its interrupt line number is already used by PE8 on the inspected Smoothieware source. The wiring and pin assignments are checked against the design sources. This combination still needs a bench test on the intended firmware build and hardware.
+
 ## Tech specs {#specs}
 
 {::nomarkdown}
@@ -69,8 +150,8 @@ permalink: /extensions/filament-encoder-board
     <tr><td>SPI</td><td>Mode 1, no more than 1&nbsp;MHz and a cable no longer than 0.3&nbsp;m</td></tr>
     <tr><td>Controller socket</td><td>One 10-contact Gadgeteer socket, S (Samtec SHF-105, 1.27&nbsp;mm). Not for hot-plugging.</td></tr>
     <tr><td>Test points</td><td>Six on the board: A, B, index, 3.3&nbsp;V and two grounds (not drawn in the top view)</td></tr>
-    <tr><td>Size</td><td>28 &times; 30&nbsp;mm with two M3 mounting holes</td></tr>
-    <tr><td>Works with</td><td><a href="/smoothieboard-v2-prime">Smoothieboard V2 Prime</a></td></tr>
+    <tr><td>Size</td><td>28 &times; 40&nbsp;mm with four M3 mounting holes</td></tr>
+    <tr><td>Intended host</td><td><a href="/smoothieboard-v2-prime">Smoothieboard V2 Prime</a>; check the actual header, cable and power budget before use</td></tr>
     <tr><td>Licence</td><td>Open hardware, CERN-OHL-S-2.0</td></tr>
   </tbody>
 </table></div>
@@ -80,36 +161,35 @@ Every figure with its basis is in the [electrical specifications](#electrical) a
 
 ## Board tour {#tour}
 
-The numbers on the drawing match the list below it. The board is shown from the component side. The test points are on the underside and are not drawn.
-
 {::nomarkdown}
 <figure class="xb-tour">
   <div class="xb-tour-scroll" tabindex="0" role="region" aria-label="Annotated top view of the board">
     <div class="xb-tour-stage">
-      <img src="/images/extensions/filament-encoder-board/filament-encoder-board-diagram.webp" alt="Top view of the filament encoder board with nine numbered markers that are explained in the list below.">
-      <a class="xb-mk xb-pb" href="#tour-1" style="left:50%;top:23.1%" aria-label="1: host socket">1<span class="xb-pop"><b>Gadgeteer socket S (J1)</b> — the 10-contact socket to the controller. Contact 3 is the conditioned A pulse. <i>See the pinout.</i></span></a>
-      <a class="xb-mk xb-pb" href="#tour-2" style="left:50%;top:8.9%" aria-label="2: upper protection array">2<span class="xb-pop"><b>Protection array (U3)</b> — a TPD4E1U06 surge-protection array on the sensor-to-host lines (blocks ESD pulses, not a current limit).</span></a>
-      <a class="xb-mk xb-pb" href="#tour-3" style="left:50%;top:39.4%" aria-label="3: lower protection array">3<span class="xb-pop"><b>Protection array (U4)</b> — a second TPD4E1U06 array on the host-to-sensor lines.</span></a>
-      <a class="xb-mk" href="#tour-4" style="left:50%;top:70.2%" aria-label="4: buffer">4<span class="xb-pop"><b>Output buffer (U2)</b> — a 74LVC3G17 Schmitt-trigger buffer that conditions the A, B and index outputs for the host.</span></a>
-      <a class="xb-mk" href="#tour-5" style="left:50%;top:84.7%" aria-label="5: encoder sensor">5<span class="xb-pop"><b>Encoder sensor (U1)</b> — an AS5047P magnetic encoder. The white cross marks the sensor centre, over which the magnet axis must sit. The magnet and wheel are not part of the board.</span></a>
-      <a class="xb-mk" href="#tour-6" style="left:50%;top:55.7%" aria-label="6: signal resistors">6<span class="xb-pop"><b>Series resistors (R4 to R10)</b> — seven 100&nbsp;&Omega; resistors, 1&nbsp;%, in the signal lines.</span></a>
-      <a class="xb-mk xb-pl" href="#tour-7" style="left:16.6%;top:67%" aria-label="7: bias resistors">7<span class="xb-pop"><b>Bias resistors (R1 to R3)</b> — three 10&nbsp;k&Omega; resistors, 1&nbsp;%; the design notes describe local bias of the unused SPI inputs.</span></a>
-      <a class="xb-mk" href="#tour-8" style="left:60%;top:63%" aria-label="8: sensor capacitor">8<span class="xb-pop"><b>Bypass capacitor (C2)</b> — a 1&nbsp;&micro;F capacitor for the sensor supply. The design asks for at least 0.7&nbsp;&micro;F effective capacitance.</span></a>
-      <a class="xb-mk" href="#tour-9" style="left:65.8%;top:86%" aria-label="9: small capacitors">9<span class="xb-pop"><b>Bypass capacitors (C1, C3)</b> — two 100&nbsp;nF capacitors next to the sensor.</span></a>
+      <img src="/images/extensions/filament-encoder-board/filament-encoder-board-assembly-diagram.png" alt="Filament encoder top view with numbered part locations">
+      <a class="xb-mk xb-pb" href="#tour-1" style="left:36.7%;top:40.7%" aria-label="1. Host socket">1<span class="xb-pop"><b>Host socket (J1)</b> Connect J1 to the controller. Contact 3 carries the A pulse.</span></a>
+      <a class="xb-mk xb-pb" href="#tour-2" style="left:63.3%;top:40.7%" aria-label="2. Chain socket">2<span class="xb-pop"><b>Chain socket (J2)</b> Connect an optional second board. The rear selectors choose which host GPIO reaches contacts 3 and 4.</span></a>
+      <a class="xb-mk xb-pb" href="#tour-3" style="left:36.7%;top:11.4%" aria-label="3. Supply indicator">3<span class="xb-pop"><b>Supply indicator (D1)</b> The red LED lights when 3.3 V is present.</span></a>
+      <a class="xb-mk xb-pb" href="#tour-4" style="left:63.3%;top:11.4%" aria-label="4. A indicator">4<span class="xb-pop"><b>A indicator (D2)</b> The blue LED follows the A output level.</span></a>
+      <a class="xb-mk xb-pb" href="#tour-5" style="left:50.0%;top:88.3%" aria-label="5. Magnetic encoder">5<span class="xb-pop"><b>Magnetic encoder (U1)</b> Centre the wheel magnet over the AS5047P sensor.</span></a>
+      <a class="xb-mk xb-pb" href="#tour-6" style="left:50.0%;top:75.5%" aria-label="6. Output buffer">6<span class="xb-pop"><b>Output buffer (U2)</b> The Schmitt-trigger buffer conditions A, B and index.</span></a>
+      <a class="xb-mk xb-pb" href="#tour-7" style="left:36.7%;top:18.3%" aria-label="7. Host-side protection">7<span class="xb-pop"><b>Host-side protection (U3)</b> The suppressor limits short electrostatic pulses on the host signal lines.</span></a>
+      <a class="xb-mk xb-pb" href="#tour-8" style="left:35.0%;top:61.0%" aria-label="8. Encoder-line protection">8<span class="xb-pop"><b>Encoder-line protection (U4)</b> The second suppressor protects the signal group nearer the encoder.</span></a>
     </div>
   </div>
   <ol class="xb-tour-list">
-    <li id="tour-1"><span class="xb-n">1</span><div><b>Gadgeteer socket S (J1)</b> — the 10-contact socket to the controller. Contact 3 is the conditioned A pulse. <i>See the pinout.</i></div></li>
-    <li id="tour-2"><span class="xb-n">2</span><div><b>Protection array (U3)</b> — a TPD4E1U06 surge-protection array on the sensor-to-host lines (blocks ESD pulses, not a current limit).</div></li>
-    <li id="tour-3"><span class="xb-n">3</span><div><b>Protection array (U4)</b> — a second TPD4E1U06 array on the host-to-sensor lines.</div></li>
-    <li id="tour-4"><span class="xb-n">4</span><div><b>Output buffer (U2)</b> — a 74LVC3G17 Schmitt-trigger buffer that conditions the A, B and index outputs for the host.</div></li>
-    <li id="tour-5"><span class="xb-n">5</span><div><b>Encoder sensor (U1)</b> — an AS5047P magnetic encoder. The white cross marks the sensor centre, over which the magnet axis must sit. The magnet and wheel are not part of the board.</div></li>
-    <li id="tour-6"><span class="xb-n">6</span><div><b>Series resistors (R4 to R10)</b> — seven 100&nbsp;&Omega; resistors, 1&nbsp;%, in the signal lines.</div></li>
-    <li id="tour-7"><span class="xb-n">7</span><div><b>Bias resistors (R1 to R3)</b> — three 10&nbsp;k&Omega; resistors, 1&nbsp;%; the design notes describe local bias of the unused SPI inputs.</div></li>
-    <li id="tour-8"><span class="xb-n">8</span><div><b>Bypass capacitor (C2)</b> — a 1&nbsp;&micro;F capacitor for the sensor supply. The design asks for at least 0.7&nbsp;&micro;F effective capacitance.</div></li>
-    <li id="tour-9"><span class="xb-n">9</span><div><b>Bypass capacitors (C1, C3)</b> — two 100&nbsp;nF capacitors next to the sensor.</div></li>
+    <li id="tour-1"><span class="xb-n">1</span><div><b>Host socket (J1)</b> Connect J1 to the controller. Contact 3 carries the A pulse.</div></li>
+    <li id="tour-2"><span class="xb-n">2</span><div><b>Chain socket (J2)</b> Connect an optional second board. The rear selectors choose which host GPIO reaches contacts 3 and 4.</div></li>
+    <li id="tour-3"><span class="xb-n">3</span><div><b>Supply indicator (D1)</b> The red LED lights when 3.3 V is present.</div></li>
+    <li id="tour-4"><span class="xb-n">4</span><div><b>A indicator (D2)</b> The blue LED follows the A output level.</div></li>
+    <li id="tour-5"><span class="xb-n">5</span><div><b>Magnetic encoder (U1)</b> Centre the wheel magnet over the AS5047P sensor.</div></li>
+    <li id="tour-6"><span class="xb-n">6</span><div><b>Output buffer (U2)</b> The Schmitt-trigger buffer conditions A, B and index.</div></li>
+    <li id="tour-7"><span class="xb-n">7</span><div><b>Host-side protection (U3)</b> The suppressor limits short electrostatic pulses on the host signal lines.</div></li>
+    <li id="tour-8"><span class="xb-n">8</span><div><b>Encoder-line protection (U4)</b> The second suppressor protects the signal group nearer the encoder.</div></li>
   </ol>
-  <figcaption>Point at a number, or tap it, to read what the part is; the same text is in the list. On a small screen, scroll the drawing sideways.</figcaption>
+</figure>
+<figure class="xb-fig">
+  <img src="/images/extensions/filament-encoder-board/populated-bottom.png" alt="Rear of the v15 filament encoder showing both GPIO selectors and indicator links">
+  <figcaption>Keep the rear accessible to reach the B and index selectors, the LED enable links and the six test pads.</figcaption>
 </figure>
 {:/nomarkdown}
 
@@ -165,10 +245,12 @@ Contact 1 is at the lower left of the socket in the tour (the arrow marks the lo
 
 ## Get started {#get-started}
 
+![Smoothieboard V2 Prime G_F to the filament encoder board host socket.](/images/extensions/filament-encoder-board/prime-host-wiring.png)
+
 {::nomarkdown}
 <figure class="xb-fig">
   <div class="xb-fig-scroll" tabindex="0" role="region" aria-label="Wiring">
-  <svg viewBox="0 0 1000 472" role="img" aria-labelledby="xb-filament-encoder-board-wire"><title id="xb-filament-encoder-board-wire">Wiring: controller contact 1 to J1 contact 1; controller contact 3 to J1 contact 3; controller contact 10 to J1 contact 10.</title><image href="/images/extensions/filament-encoder-board/filament-encoder-board-diagram.webp" x="392" y="14" width="216" height="230"/><circle cx="500" cy="67" r="17" fill="none" stroke="#ffcc33" stroke-width="3"/><rect x="481" y="86" width="38" height="19" rx="9" fill="#ffcc33" stroke="#ffcc33" stroke-width="1.5"/><text x="500" y="100" text-anchor="middle" font-size="13" font-weight="700" fill="#111">J1</text><text x="130" y="292" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">Prime header G_F/J37</text><text x="870" y="292" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">J1 on this board</text><rect x="30" y="304" width="200" height="150" rx="8" fill="#1f2226" stroke="#e4e4e4" stroke-width="1.5"/><text x="130" y="375" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">Smoothieboard</text><text x="130" y="395" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">V2 Prime</text><rect x="770" y="304" width="200" height="150" rx="8" fill="#2f2f2f" stroke="#a1a1a1" stroke-width="1.5"/><path d="M230 349.0H770" fill="none" stroke="#d92d2d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="230" cy="349" r="5" fill="#d92d2d" stroke="#fff" stroke-width="1.5"/><circle cx="770" cy="349" r="5" fill="#d92d2d" stroke="#fff" stroke-width="1.5"/><text x="216" y="354" text-anchor="end" font-size="14" font-weight="700" fill="#eaeaea">1</text><text x="784" y="354" text-anchor="start" font-size="14" fill="#eaeaea">1  3.3 V</text><rect x="400" y="338" width="200" height="22" rx="11" fill="#d92d2d" stroke="#d92d2d" stroke-width="1.5"/><text x="500" y="354" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">1 to 1: 3.3 V</text><path d="M230 379.0H770" fill="none" stroke="#2f7fe0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="230" cy="379" r="5" fill="#2f7fe0" stroke="#fff" stroke-width="1.5"/><circle cx="770" cy="379" r="5" fill="#2f7fe0" stroke="#fff" stroke-width="1.5"/><text x="216" y="384" text-anchor="end" font-size="14" font-weight="700" fill="#eaeaea">3</text><text x="784" y="384" text-anchor="start" font-size="14" fill="#eaeaea">3  ENC_A</text><rect x="400" y="368" width="200" height="22" rx="11" fill="#2f7fe0" stroke="#2f7fe0" stroke-width="1.5"/><text x="500" y="384" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">3 to 3: ENC_A</text><path d="M230 409.0H770" fill="none" stroke="#939393" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="230" cy="409" r="5" fill="#939393" stroke="#fff" stroke-width="1.5"/><circle cx="770" cy="409" r="5" fill="#939393" stroke="#fff" stroke-width="1.5"/><text x="216" y="414" text-anchor="end" font-size="14" font-weight="700" fill="#eaeaea">10</text><text x="784" y="414" text-anchor="start" font-size="14" fill="#eaeaea">10  GND</text><rect x="400" y="398" width="200" height="22" rx="11" fill="#939393" stroke="#939393" stroke-width="1.5"/><text x="500" y="414" text-anchor="middle" font-size="13" font-weight="700" fill="#111">10 to 10: GND</text></svg>
+  <svg viewBox="0 0 1000 472" role="img" aria-labelledby="xb-filament-encoder-board-wire"><title id="xb-filament-encoder-board-wire">Wiring: controller contact 1 to J1 contact 1; controller contact 3 to J1 contact 3; controller contact 10 to J1 contact 10.</title><image href="/images/extensions/filament-encoder-board/filament-encoder-board-assembly-diagram.png" x="392" y="14" width="216" height="230"/><circle cx="500" cy="67" r="17" fill="none" stroke="#ffcc33" stroke-width="3"/><rect x="481" y="86" width="38" height="19" rx="9" fill="#ffcc33" stroke="#ffcc33" stroke-width="1.5"/><text x="500" y="100" text-anchor="middle" font-size="13" font-weight="700" fill="#111">J1</text><text x="130" y="292" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">Prime header G_F/J37</text><text x="870" y="292" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">J1 on this board</text><rect x="30" y="304" width="200" height="150" rx="8" fill="#1f2226" stroke="#e4e4e4" stroke-width="1.5"/><text x="130" y="375" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">Smoothieboard</text><text x="130" y="395" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">V2 Prime</text><rect x="770" y="304" width="200" height="150" rx="8" fill="#2f2f2f" stroke="#a1a1a1" stroke-width="1.5"/><path d="M230 349.0H770" fill="none" stroke="#d92d2d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="230" cy="349" r="5" fill="#d92d2d" stroke="#fff" stroke-width="1.5"/><circle cx="770" cy="349" r="5" fill="#d92d2d" stroke="#fff" stroke-width="1.5"/><text x="216" y="354" text-anchor="end" font-size="14" font-weight="700" fill="#eaeaea">1</text><text x="784" y="354" text-anchor="start" font-size="14" fill="#eaeaea">1  3.3 V</text><rect x="400" y="338" width="200" height="22" rx="11" fill="#d92d2d" stroke="#d92d2d" stroke-width="1.5"/><text x="500" y="354" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">1 to 1: 3.3 V</text><path d="M230 379.0H770" fill="none" stroke="#2f7fe0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="230" cy="379" r="5" fill="#2f7fe0" stroke="#fff" stroke-width="1.5"/><circle cx="770" cy="379" r="5" fill="#2f7fe0" stroke="#fff" stroke-width="1.5"/><text x="216" y="384" text-anchor="end" font-size="14" font-weight="700" fill="#eaeaea">3</text><text x="784" y="384" text-anchor="start" font-size="14" fill="#eaeaea">3  ENC_A</text><rect x="400" y="368" width="200" height="22" rx="11" fill="#2f7fe0" stroke="#2f7fe0" stroke-width="1.5"/><text x="500" y="384" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">3 to 3: ENC_A</text><path d="M230 409.0H770" fill="none" stroke="#939393" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="230" cy="409" r="5" fill="#939393" stroke="#fff" stroke-width="1.5"/><circle cx="770" cy="409" r="5" fill="#939393" stroke="#fff" stroke-width="1.5"/><text x="216" y="414" text-anchor="end" font-size="14" font-weight="700" fill="#eaeaea">10</text><text x="784" y="414" text-anchor="start" font-size="14" fill="#eaeaea">10  GND</text><rect x="400" y="398" width="200" height="22" rx="11" fill="#939393" stroke="#939393" stroke-width="1.5"/><text x="500" y="414" text-anchor="middle" font-size="13" font-weight="700" fill="#111">10 to 10: GND</text></svg>
   </div>
   <figcaption>Hold the magnet 2.0 ± 0.5 mm above the sensor centre, within 0.5 mm of the axis. Leave other contacts unconnected.</figcaption>
 </figure>
@@ -285,7 +367,19 @@ As the filament turns the wheel, the magnet turns over the sensor and it produce
 </table></div>
 {:/nomarkdown}
 
-This board has no indicator lights. Use the test points: TP2 shows A, TP3 B and TP5 the index after the buffer.
+On v15, TP2 shows A, TP3 shows B and TP5 shows the buffered index.
+
+{::nomarkdown}
+<div class="xb-tablewrap"><table class="xb-leds">
+  <caption>v15 revision indicators</caption>
+  <thead><tr><th>Light</th><th>Lit means</th></tr></thead>
+  <tbody>
+    <tr><td>D1, red</td><td>The 3.3 V supply is present.</td></tr>
+    <tr><td>D2, blue</td><td>The buffered A signal is high. It can stay lit while the encoder is stopped.</td></tr>
+  </tbody>
+</table></div>
+{:/nomarkdown}
+
 
 Still stuck? Read [how to ask for help](/help-guidelines) or see the general [troubleshooting guide](/troubleshooting/).
 
@@ -295,53 +389,27 @@ Still stuck? Read [how to ask for help](/help-guidelines) or see the general [tr
 <div class="xb-tablewrap"><table>
   <thead><tr><th>File</th><th>What it is</th></tr></thead>
   <tbody>
-    <tr><td><a href="/images/extensions/filament-encoder-board/filament-encoder-board-schematic.pdf">Schematic (PDF)</a></td><td>The complete circuit diagram.</td></tr>
-    <tr><td><a href="/images/extensions/filament-encoder-board/filament-encoder-board-bom.csv">Parts list (CSV)</a></td><td>Every component with its value and footprint</td></tr>
-    <tr><td><a href="/images/extensions/filament-encoder-board/filament-encoder-board-diagram.webp">Board drawing (WebP)</a></td><td>The top view used on this page, at full resolution</td></tr>
+    <tr><td><a href="/images/extensions/filament-encoder-board/schematic.pdf">Schematic (PDF)</a></td><td>The complete circuit diagram.</td></tr>
+    <tr><td><a href="/images/extensions/filament-encoder-board/bom.csv">Parts list (CSV)</a></td><td>Every component with its value and footprint</td></tr>
+    <tr><td><a href="/images/extensions/filament-encoder-board/filament-encoder-board-assembly-diagram.png">Board drawing (PNG)</a></td><td>The top view used on this page, at full resolution</td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}
 
 ## Appendix: mounting dimensions {#mounting}
 
-For drilling a mounting plate or designing an enclosure. Positions are hole centres, in millimetres, measured from the top-left corner with the board seen from the component side. The sensor centre is at the cross on the board.
+For drilling a mounting plate or designing an enclosure. Positions are hole centres, in millimetres, measured from the top-left corner with the board seen from the component side.
 
-{::nomarkdown}
-<figure class="xb-fig">
-  <div class="xb-fig-scroll" tabindex="0" role="region" aria-label="Mounting drawing">
-  <svg viewBox="0 0 1000 480" role="img" aria-labelledby="xb-fenc-mount-t">
-  <title id="xb-fenc-mount-t">Mounting drawing of the filament encoder board, component side: outline 28 by 30 millimetres with 2 mounting holes. Hole positions are listed in the table below.</title>
-  <text x="480.0" y="24" text-anchor="middle" font-size="13" font-weight="700" letter-spacing="1" fill="#b3b3b3">COMPONENT SIDE · millimetres</text>
-  <rect x="321.3" y="78.0" width="317.3" height="340.0" rx="11.3" fill="#1f2226" stroke="#eaeaea" stroke-width="1.5"/>
-  <g stroke="#b3b3b3" stroke-width="1.2" fill="none"><path d="M321.3 56H638.7"/><path d="M321.3 50V62"/><path d="M638.7 50V62"/><path d="M664.7 78.0V418.0"/><path d="M658.7 78.0h12"/><path d="M658.7 418.0h12"/></g>
-  <text x="480.0" y="48" text-anchor="middle" font-size="15" font-weight="700" fill="#eaeaea">28</text>
-  <text x="676.7" y="253.0" font-size="15" font-weight="700" fill="#eaeaea">30</text>
-  <circle cx="321.3" cy="78.0" r="4" fill="#ffcc33"/>
-  <text x="309.3" y="83.0" text-anchor="end" font-size="14" font-weight="700" fill="#ffcc33">0, 0</text>
-  <g stroke="#ffcc33" stroke-width="1.5" fill="#ffcc33"><path d="M263.3 104.0h30" fill="none"/><path d="M297.3 104.0l-8 -4v8z"/><path d="M263.3 104.0v30" fill="none"/><path d="M263.3 138.0l-4 -8h8z"/></g>
-  <text x="301.3" y="109.0" font-size="12" font-weight="700" fill="#ffcc33">X</text>
-  <text x="259.3" y="154.0" font-size="12" font-weight="700" fill="#ffcc33">Y</text>
-  <circle cx="366.7" cy="373.8" r="18.1" fill="#191919" stroke="#ffcc33" stroke-width="2"/>
-  <path d="M344.5 373.8h44.3M366.7 351.7v44.3" stroke="#ffcc33" stroke-width=".8" fill="none"/>
-  <text x="348.5" y="345.7" text-anchor="start" font-size="13" fill="#eaeaea"><tspan font-weight="700" fill="#ffcc33">1</tspan>  4.00, 26.10</text>
-  <circle cx="593.3" cy="373.8" r="18.1" fill="#191919" stroke="#ffcc33" stroke-width="2"/>
-  <path d="M571.2 373.8h44.3M593.3 351.7v44.3" stroke="#ffcc33" stroke-width=".8" fill="none"/>
-  <text x="611.5" y="345.7" text-anchor="end" font-size="13" fill="#eaeaea"><tspan font-weight="700" fill="#ffcc33">2</tspan>  24.00, 26.10</text>
-  <text x="480.0" y="448.0" text-anchor="middle" font-size="13" fill="#b3b3b3">Numbered rings are mounting holes. Positions are hole centres, X then Y, from the marked corner.</text>
-  </svg>
-  </div>
-  <figcaption>Board outline 28 × 30&nbsp;mm, corners rounded to a 1&nbsp;mm radius, board thickness 1.6&nbsp;mm. Drawn from the design files, component side up, in the same orientation as the board tour.</figcaption>
-</figure>
+The board is 28 × 40 mm and 1.6 mm thick. Four unplated 3.2 mm holes accept M3 screws.
 
-<div class="xb-tablewrap"><table>
-  <thead><tr><th>Hole</th><th>X (mm)</th><th>Y (mm)</th><th>Diameter</th><th>Use</th></tr></thead>
-  <tbody>
-    <tr><td>1</td><td>4.00</td><td>26.10</td><td>3.2&nbsp;mm, not plated</td><td>Mounting, M3 screw</td></tr>
-    <tr><td>2</td><td>24.00</td><td>26.10</td><td>3.2&nbsp;mm, not plated</td><td>Mounting, M3 screw</td></tr>
-  </tbody>
-</table></div>
+| Hole | X (mm) | Y (mm) |
+|---|---:|---:|
+| Upper left | 4.0 | 6.1 |
+| Upper right | 24.0 | 6.1 |
+| Lower left | 4.0 | 36.1 |
+| Lower right | 24.0 | 36.1 |
 
-{:/nomarkdown}
+The sensor centre is at X 14.0 mm, Y 36.1 mm. Keep an 8 mm radius around the sensor clear for the wheel. Check connector and rear selector clearance in the assembled fixture.
 
 ## Appendix: electrical specifications {#electrical}
 
@@ -365,5 +433,9 @@ Every figure is a design value, a value calculated from the design or a value fr
 ### Prime header G_F (J37)
 
 On the Prime, header G_F (J37) has 3.3&nbsp;V on contact 1, 5&nbsp;V on contact 2, PB1 on 3, PJ4 on 4 and ground on 10. Verify numbered continuity and the rail positions on the physical connector with the power removed. The header is unshrouded.
+
+## Appendix: simulation {#simulation}
+
+The v15 ngspice signal model applied an ideal 3.3 V step through the 100 Ω series resistor. With an example 50 pF cable and receiver load and 0.8 pF of protection capacitance, the simulated 10–90% rise time was 11.2 ns. Real cable capacitance, buffer drive and voltage thresholds set the installed timing. The simulation leaves ESD, hot-plugging and pulse counting unverified.
 
 See all boards on the [extension boards](/extension-boards) page.

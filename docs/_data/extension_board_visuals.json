@@ -63,40 +63,55 @@
   "advanced-h-bridge-encoder-board": [
     {
       "role": "advanced h bridge",
-      "version": "v38",
-      "cad_source_path": "extension-boards/src/advanced-h-bridge-encoder-board/attempt/versions/v38/advanced-h-bridge.kicad_pcb",
-      "cad_sha256": "a4ff8563f8b3738deba7514c09e950e378e7bd49ba0200ca085a75705b9fbbc0",
+      "version": "v39",
+      "cad_source_path": "extension-boards/src/advanced-h-bridge-encoder-board/attempt/versions/v39/advanced-h-bridge.kicad_pcb",
+      "cad_sha256": "65ee1877211e9ba197d6d820068d6f3fad0051b475960e065fbbc2138ad06df6",
       "diagram": {
-        "url": "https://assets.smoothieware.org/images/extensions/advanced-h-bridge-encoder-board/advanced-h-bridge-diagram.webp",
-        "sha256": "769cd435fff067d9667457cb30e418734299293eb4a4fe8c01bbb7b449930e23",
-        "source_path": "smoothie-diagrams/data/extension-board-renders/advanced-h-bridge-encoder-board/v38/advanced-h-bridge.svg",
+        "url": "/images/extensions/advanced-h-bridge-encoder-board/advanced-h-bridge-encoder-board-assembly-diagram.png",
+        "sha256": "2431d162bc4e5fef47038038289805045c1a5231826d2360b80b892ea4c652b1",
+        "source_path": "smoothie-diagrams/data/extension-board-renders/advanced-h-bridge-encoder-board/v39/advanced-h-bridge.svg",
         "source_hash_matches": true,
-        "embedded_cad_sha256": "a4ff8563f8b3738deba7514c09e950e378e7bd49ba0200ca085a75705b9fbbc0",
-        "caption": "v38; source hash matches this CAD revision.",
-        "archived_svg": "smoothie-diagrams/data/website-extension-svg/advanced-h-bridge-encoder-board/advanced-h-bridge-diagram.svg",
-        "archived_svg_sha256": "c66ed4f37500cfb26c823491aa924b6f2b96bca8463eb56ede98736c979959c8"
+        "embedded_cad_sha256": "65ee1877211e9ba197d6d820068d6f3fad0051b475960e065fbbc2138ad06df6",
+        "caption": "v39 top-view drawing.",
+        "archived_svg": "smoothie-diagrams/data/website-extension-svg/advanced-h-bridge-encoder-board/v39/advanced-v39-diagram.svg.gz",
+        "archived_svg_sha256": "2e1245b15ffe1dd5ea7abe13d186b898ff0f034fe2f6f2d855897248b84de1ea"
       },
       "renders": [
         {
-          "url": "https://assets.smoothieware.org/images/extensions/advanced-h-bridge-encoder-board/advanced-h-bridge-populated-isometric.png",
-          "sha256": "57c1a83e31a3a3af8acbef33b0e968efb61082eb51904a226adf1164f1744612",
-          "source_path": "extension-boards/src/advanced-h-bridge-encoder-board/attempt/versions/v38/populations/advanced-h-bridge/normal/populated-isometric.png",
-          "label": "Populated board, perspective view",
-          "caption": "Normal connector population; source and image hashes verified. Computer render, not a photograph."
+          "url": "/images/extensions/advanced-h-bridge-encoder-board/populated-isometric.png",
+          "sha256": "dc5e37236e391f26dcf517cbe4ada05c47b64769518083ccb7069910bbe905f6",
+          "source_path": "extension-boards/src/advanced-h-bridge-encoder-board/attempt/versions/v39/renders/populated-isometric.png",
+          "label": "Populated board, isometric view"
         },
         {
-          "url": "https://assets.smoothieware.org/images/extensions/advanced-h-bridge-encoder-board/advanced-h-bridge-populated-top.png",
-          "sha256": "24a3bbaad8bb4d1c76b9900ec503af0f2aa3007b240fd602760062dc408c933c",
-          "source_path": "extension-boards/src/advanced-h-bridge-encoder-board/attempt/versions/v38/populations/advanced-h-bridge/normal/populated-top.png",
-          "label": "Populated board, top view",
-          "caption": "Normal connector population; source and image hashes verified. Computer render, not a photograph."
+          "url": "/images/extensions/advanced-h-bridge-encoder-board/populated-top.png",
+          "sha256": "8143ef8457d405f40de81c45199bc2ea982da86b03043ca871764d91c7116651",
+          "source_path": "extension-boards/src/advanced-h-bridge-encoder-board/attempt/versions/v39/renders/populated-top.png",
+          "label": "Populated board, top view"
         },
         {
-          "url": "https://assets.smoothieware.org/images/extensions/advanced-h-bridge-encoder-board/advanced-h-bridge-populated-bottom.png",
-          "sha256": "f9edeca730203d7e43ad1b0575264a25ea691f5c4cc7f71cfa818acab6eb7cba",
-          "source_path": "extension-boards/src/advanced-h-bridge-encoder-board/attempt/versions/v38/populations/advanced-h-bridge/normal/populated-bottom.png",
-          "label": "Populated board, bottom view",
-          "caption": "Normal connector population; source and image hashes verified. Computer render, not a photograph."
+          "url": "/images/extensions/advanced-h-bridge-encoder-board/populated-bottom.png",
+          "sha256": "1360765624613208c1cfcbd4eec3db6412fc21511a5e0629e789f1d3e7a4ca0b",
+          "source_path": "extension-boards/src/advanced-h-bridge-encoder-board/attempt/versions/v39/renders/populated-bottom.png",
+          "label": "Populated board, bottom view"
+        },
+        {
+          "url": "/images/extensions/advanced-h-bridge-encoder-board/bare-isometric.png",
+          "sha256": "1eb890beb3a37a31ba80b2dffbf1039f83eeb08f849a12937f943f2b09a2de5c",
+          "source_path": "extension-boards/src/advanced-h-bridge-encoder-board/attempt/versions/v39/renders/bare-isometric.png",
+          "label": "Bare board, isometric view"
+        },
+        {
+          "url": "/images/extensions/advanced-h-bridge-encoder-board/bare-top.png",
+          "sha256": "20ca0ac3dd59df89f331327d60a7b5281d2393943d1400b2c7c8678e38352cc5",
+          "source_path": "extension-boards/src/advanced-h-bridge-encoder-board/attempt/versions/v39/renders/bare-top.png",
+          "label": "Bare board, top view"
+        },
+        {
+          "url": "/images/extensions/advanced-h-bridge-encoder-board/bare-bottom.png",
+          "sha256": "193d466d62fce71ef1b3962225bd0c18d9bbfddc9afdb3d46e35293edc5c31df",
+          "source_path": "extension-boards/src/advanced-h-bridge-encoder-board/attempt/versions/v39/renders/bare-bottom.png",
+          "label": "Bare board, bottom view"
         }
       ]
     }
@@ -1139,40 +1154,55 @@
   "filament-encoder-board": [
     {
       "role": "filament encoder",
-      "version": "v14",
-      "cad_source_path": "extension-boards/src/filament-encoder-board/attempt/versions/v14/filament-encoder.kicad_pcb",
-      "cad_sha256": "29f24168274853de5a3b2508809af022366cf7a1b0688ce1b0cfd58495eef190",
+      "version": "v15",
+      "cad_source_path": "extension-boards/src/filament-encoder-board/attempt/versions/v15/filament-encoder-board.kicad_pcb",
+      "cad_sha256": "9818eaaa3360e3fe3ccb8a2b57d2c33480628b216b692df9b342ba2553cb0223",
       "diagram": {
-        "url": "https://assets.smoothieware.org/images/extensions/filament-encoder-board/filament-encoder-diagram.webp",
-        "sha256": "b8aec9fabb00ae60acd3998fc20038cc855f10d36dbe17f4edea240474ed4302",
-        "source_path": "smoothie-diagrams/data/extension-board-renders/filament-encoder-board/v14/filament-encoder.svg",
+        "url": "/images/extensions/filament-encoder-board/filament-encoder-board-assembly-diagram.png",
+        "sha256": "ca5e8d981d29a046731dc33f72dcd338977ab5deeb7dc84f6c191465afdaa66f",
+        "source_path": "smoothie-diagrams/data/extension-board-renders/filament-encoder-board/v15/filament-encoder-board.svg",
         "source_hash_matches": true,
-        "embedded_cad_sha256": "29f24168274853de5a3b2508809af022366cf7a1b0688ce1b0cfd58495eef190",
-        "caption": "v14; source hash matches this CAD revision.",
-        "archived_svg": "smoothie-diagrams/data/website-extension-svg/filament-encoder-board/filament-encoder-diagram.svg",
-        "archived_svg_sha256": "00d505104d6eafc54c8d3052692b7ca29093c899e87719e2671d6975971d393d"
+        "embedded_cad_sha256": "9818eaaa3360e3fe3ccb8a2b57d2c33480628b216b692df9b342ba2553cb0223",
+        "caption": "v15 top-view drawing.",
+        "archived_svg": "smoothie-diagrams/data/website-extension-svg/filament-encoder-board/v15/filament-v15-diagram.svg.gz",
+        "archived_svg_sha256": "a0a0ae0c84a256ddef9e9f4c49d486d9c744f265cb6e96c91be5ad2a51945903"
       },
       "renders": [
         {
-          "url": "https://assets.smoothieware.org/images/extensions/filament-encoder-board/filament-encoder-populated-isometric.png",
-          "sha256": "abbca3e0fb2adcd2890172fe806e5181204eb907cb153477c277f33263963427",
-          "source_path": "extension-boards/src/filament-encoder-board/attempt/versions/v14/populations/filament-encoder/normal/populated-isometric.png",
-          "label": "Populated board, perspective view",
-          "caption": "Normal connector population; source and image hashes verified. Computer render, not a photograph."
+          "url": "/images/extensions/filament-encoder-board/populated-isometric.png",
+          "sha256": "5e009f65313c5dfab83031694bb2cd0e28ffc7f1bac3e80f988bdabf1b0ec4ba",
+          "source_path": "extension-boards/src/filament-encoder-board/attempt/versions/v15/renders/populated-isometric.png",
+          "label": "Populated board, isometric view"
         },
         {
-          "url": "https://assets.smoothieware.org/images/extensions/filament-encoder-board/filament-encoder-populated-top.png",
-          "sha256": "95552b834582975d999f70b30c6b199649d87223e21cda843f92f3779cc230b5",
-          "source_path": "extension-boards/src/filament-encoder-board/attempt/versions/v14/populations/filament-encoder/normal/populated-top.png",
-          "label": "Populated board, top view",
-          "caption": "Normal connector population; source and image hashes verified. Computer render, not a photograph."
+          "url": "/images/extensions/filament-encoder-board/populated-top.png",
+          "sha256": "9711364734e2ad1ef26f7e51fab6ccf05d508d394aa6fbbdc26be60869ea1cb3",
+          "source_path": "extension-boards/src/filament-encoder-board/attempt/versions/v15/renders/populated-top.png",
+          "label": "Populated board, top view"
         },
         {
-          "url": "https://assets.smoothieware.org/images/extensions/filament-encoder-board/filament-encoder-populated-bottom.png",
-          "sha256": "3d85fc0f125b657a45fe7a24ca0ef7a9d86941fc2aceff79f6824da03079e269",
-          "source_path": "extension-boards/src/filament-encoder-board/attempt/versions/v14/populations/filament-encoder/normal/populated-bottom.png",
-          "label": "Populated board, bottom view",
-          "caption": "Normal connector population; source and image hashes verified. Computer render, not a photograph."
+          "url": "/images/extensions/filament-encoder-board/populated-bottom.png",
+          "sha256": "975eaaebf6252b9dc088b8a45e6921785629b7d516305ec424d815394859f601",
+          "source_path": "extension-boards/src/filament-encoder-board/attempt/versions/v15/renders/populated-bottom.png",
+          "label": "Populated board, bottom view"
+        },
+        {
+          "url": "/images/extensions/filament-encoder-board/bare-isometric.png",
+          "sha256": "cb40790a58104bf76d16080588590a5b4f3d37d078a4ccbaef7cdcf11ad3b5bb",
+          "source_path": "extension-boards/src/filament-encoder-board/attempt/versions/v15/renders/bare-isometric.png",
+          "label": "Bare board, isometric view"
+        },
+        {
+          "url": "/images/extensions/filament-encoder-board/bare-top.png",
+          "sha256": "d4cc766e270e5bed06197ad4a5854d8d1b26fa5fd65efc73b39e1b1c0d4da26f",
+          "source_path": "extension-boards/src/filament-encoder-board/attempt/versions/v15/renders/bare-top.png",
+          "label": "Bare board, top view"
+        },
+        {
+          "url": "/images/extensions/filament-encoder-board/bare-bottom.png",
+          "sha256": "9dcbea1224891f1743927b388aca92ef519bf7e95bbc38e4648dcddeebe286de",
+          "source_path": "extension-boards/src/filament-encoder-board/attempt/versions/v15/renders/bare-bottom.png",
+          "label": "Bare board, bottom view"
         }
       ]
     }
@@ -1427,40 +1457,53 @@
   "hall-endstop-breakout": [
     {
       "role": "hall endstop",
-      "version": "v18",
-      "cad_source_path": "extension-boards/src/hall-endstop-breakout/attempt/versions/v18/hall-endstop.kicad_pcb",
-      "cad_sha256": "2af85424da054ad77b81d73755e712ebbfe8f022b647018225b5d53e313f8fc5",
+      "version": "v19",
+      "cad_source_path": "extension-boards/src/hall-endstop-breakout/attempt/versions/v19/hall-endstop-breakout.kicad_pcb",
+      "cad_sha256": "fc230130e83684257098a1a959c3e69c3a9737cafea5dfefe861678e5c197fd3",
       "diagram": {
-        "url": "https://assets.smoothieware.org/images/extensions/hall-endstop-breakout/hall-endstop-diagram.webp",
-        "sha256": "8c751606b7b7bc75f46831a0d94265b3d9f675ee60a208a5ad0bc631bec2ed2e",
-        "source_path": "smoothie-diagrams/data/extension-board-renders/hall-endstop-breakout/v18/hall-endstop.svg",
+        "url": "/images/extensions/hall-endstop-breakout/hall-endstop-breakout-assembly-diagram.png",
+        "sha256": "965f809a302f5ac8373870553540e2c6e669bbda5e04eda0adffa2f12cae9a6d",
+        "source_path": "smoothie-diagrams/data/extension-board-renders/hall-endstop-breakout/v19/hall-endstop-breakout.svg",
         "source_hash_matches": true,
-        "embedded_cad_sha256": "2af85424da054ad77b81d73755e712ebbfe8f022b647018225b5d53e313f8fc5",
-        "caption": "v18; source hash matches this CAD revision.",
-        "archived_svg": "smoothie-diagrams/data/website-extension-svg/hall-endstop-breakout/hall-endstop-diagram.svg",
-        "archived_svg_sha256": "a4fc4ebb3d2ca33a51ca24199e059a0465d2c8f0553ee4c8687850f019156694"
+        "embedded_cad_sha256": "fc230130e83684257098a1a959c3e69c3a9737cafea5dfefe861678e5c197fd3",
+        "caption": "v19 top-view drawing."
       },
       "renders": [
         {
-          "url": "https://assets.smoothieware.org/images/extensions/hall-endstop-breakout/hall-endstop-populated-isometric.png",
-          "sha256": "2d750efa99487c10d9a97c1155b1f047383251b38892ec3ded1370fcef266321",
-          "source_path": "extension-boards/src/hall-endstop-breakout/attempt/versions/v18/populations/hall-endstop/normal/populated-isometric.png",
-          "label": "Populated board, perspective view",
-          "caption": "Normal connector population; source and image hashes verified. Computer render, not a photograph."
+          "url": "/images/extensions/hall-endstop-breakout/populated-isometric.png",
+          "sha256": "1455238741f7dd21b7553711c119db8d8e714a94e6477a3994616cd3ba828bd2",
+          "source_path": "extension-boards/src/hall-endstop-breakout/attempt/versions/v19/renders/populated-isometric.png",
+          "label": "Populated board, isometric view"
         },
         {
-          "url": "https://assets.smoothieware.org/images/extensions/hall-endstop-breakout/hall-endstop-populated-top.png",
-          "sha256": "fb134f446e72619a6c4d927e6eeab828155b74b9fe326e1f343d35dc0d1e7178",
-          "source_path": "extension-boards/src/hall-endstop-breakout/attempt/versions/v18/populations/hall-endstop/normal/populated-top.png",
-          "label": "Populated board, top view",
-          "caption": "Normal connector population; source and image hashes verified. Computer render, not a photograph."
+          "url": "/images/extensions/hall-endstop-breakout/populated-top.png",
+          "sha256": "0d19728d4113d99d89479b1a4da1d5d127ed82783482aaf29d8a1492d5f8673a",
+          "source_path": "extension-boards/src/hall-endstop-breakout/attempt/versions/v19/renders/populated-top.png",
+          "label": "Populated board, top view"
         },
         {
-          "url": "https://assets.smoothieware.org/images/extensions/hall-endstop-breakout/hall-endstop-populated-bottom.png",
-          "sha256": "e3b88b52c5e3224989eddb15408a4d156bf111f6c8cc9c825f98a83f40289f55",
-          "source_path": "extension-boards/src/hall-endstop-breakout/attempt/versions/v18/populations/hall-endstop/normal/populated-bottom.png",
-          "label": "Populated board, bottom view",
-          "caption": "Normal connector population; source and image hashes verified. Computer render, not a photograph."
+          "url": "/images/extensions/hall-endstop-breakout/populated-bottom.png",
+          "sha256": "ace26316171a354313e85edf9afd91c0f194cc5d9fbf182532729555ce59512d",
+          "source_path": "extension-boards/src/hall-endstop-breakout/attempt/versions/v19/renders/populated-bottom.png",
+          "label": "Populated board, bottom view"
+        },
+        {
+          "url": "/images/extensions/hall-endstop-breakout/bare-isometric.png",
+          "sha256": "b6ce72cdd28eefd5c0dfed778eb9716fe514358fcec150d0b44f9a2befb8279f",
+          "source_path": "extension-boards/src/hall-endstop-breakout/attempt/versions/v19/renders/bare-isometric.png",
+          "label": "Bare board, isometric view"
+        },
+        {
+          "url": "/images/extensions/hall-endstop-breakout/bare-top.png",
+          "sha256": "d2492b342f52d24b7378a62cec6586a3e0508a3ef1cf517acf0822d467e323b3",
+          "source_path": "extension-boards/src/hall-endstop-breakout/attempt/versions/v19/renders/bare-top.png",
+          "label": "Bare board, top view"
+        },
+        {
+          "url": "/images/extensions/hall-endstop-breakout/bare-bottom.png",
+          "sha256": "ddce25fccab0ac0560195c3bc56dbf42849d271759f24f363749af15ee35fed4",
+          "source_path": "extension-boards/src/hall-endstop-breakout/attempt/versions/v19/renders/bare-bottom.png",
+          "label": "Bare board, bottom view"
         }
       ]
     }
@@ -1468,40 +1511,53 @@
   "hx711-load-cell-amplifier": [
     {
       "role": "hx711_load_cell_amplifier",
-      "version": "v16",
-      "cad_source_path": "extension-boards/src/hx711-load-cell-amplifier/attempt/versions/v16/hx711_load_cell_amplifier.kicad_pcb",
-      "cad_sha256": "9339d337e1b4492193d171075379e4c7e4aa2c3db0d0a382b9f37ec23ff8bac3",
+      "version": "v17",
+      "cad_source_path": "extension-boards/src/hx711-load-cell-amplifier/attempt/versions/v17/hx711_load_cell_amplifier.kicad_pcb",
+      "cad_sha256": "d7f63e79fd2ff6b208a3bdc23d571feaec9dc9cea375b5519ca50c7acf3019fe",
       "diagram": {
-        "url": "https://assets.smoothieware.org/images/extensions/hx711-load-cell-amplifier/hx711_load_cell_amplifier-diagram.webp",
-        "sha256": "27c67ce95c90bfdc7c5b12caa458146bfd3c2a693dc2d82f79e689cfabc937a7",
-        "source_path": "smoothie-diagrams/data/extension-board-renders/hx711-load-cell-amplifier/v16/hx711_load_cell_amplifier.svg",
+        "url": "/images/extensions/hx711-load-cell-amplifier/hx711-load-cell-amplifier-assembly-diagram.png",
+        "sha256": "6d700ce131776bb9344cba25d5b5ecd2b9c95008cb198e653ec55338539771f4",
+        "source_path": "smoothie-diagrams/data/extension-board-renders/hx711-load-cell-amplifier/v17/hx711_load_cell_amplifier.svg",
         "source_hash_matches": true,
-        "embedded_cad_sha256": "9339d337e1b4492193d171075379e4c7e4aa2c3db0d0a382b9f37ec23ff8bac3",
-        "caption": "v16; source hash matches this CAD revision.",
-        "archived_svg": "smoothie-diagrams/data/website-extension-svg/hx711-load-cell-amplifier/hx711_load_cell_amplifier-diagram.svg",
-        "archived_svg_sha256": "ac0c7c120ea45c1deb31ef557b5f065f257fcbecf22df837576a2b7b0ad6eb09"
+        "embedded_cad_sha256": "d7f63e79fd2ff6b208a3bdc23d571feaec9dc9cea375b5519ca50c7acf3019fe",
+        "caption": "v17 top-view drawing."
       },
       "renders": [
         {
-          "url": "https://assets.smoothieware.org/images/extensions/hx711-load-cell-amplifier/hx711_load_cell_amplifier-populated-isometric.png",
-          "sha256": "f451fd82ff26eef0f211ed1f92051e081a938356b2c8f1d356dbcfb01e31e9f2",
-          "source_path": "extension-boards/src/hx711-load-cell-amplifier/attempt/versions/v16/populations/hx711_load_cell_amplifier/normal/populated-isometric.png",
-          "label": "Populated board, perspective view",
-          "caption": "Normal connector population; source and image hashes verified. Computer render, not a photograph."
+          "url": "/images/extensions/hx711-load-cell-amplifier/populated-isometric.png",
+          "sha256": "1764dfdaa0695301624d890acbb68c273dd53bd90f71b4a1bbe109e2246a7c4a",
+          "source_path": "extension-boards/src/hx711-load-cell-amplifier/attempt/versions/v17/renders/populated-isometric.png",
+          "label": "Populated board, isometric view"
         },
         {
-          "url": "https://assets.smoothieware.org/images/extensions/hx711-load-cell-amplifier/hx711_load_cell_amplifier-populated-top.png",
-          "sha256": "f42e0d5536e6f02df5a6dd7a166acc4a4579ab92a285e0679221eff4a44bc05d",
-          "source_path": "extension-boards/src/hx711-load-cell-amplifier/attempt/versions/v16/populations/hx711_load_cell_amplifier/normal/populated-top.png",
-          "label": "Populated board, top view",
-          "caption": "Normal connector population; source and image hashes verified. Computer render, not a photograph."
+          "url": "/images/extensions/hx711-load-cell-amplifier/populated-top.png",
+          "sha256": "2d8185cb8d6d6fa9b0cbc174bf316e8ca7c719e6462b41b4a409b882f02d2a65",
+          "source_path": "extension-boards/src/hx711-load-cell-amplifier/attempt/versions/v17/renders/populated-top.png",
+          "label": "Populated board, top view"
         },
         {
-          "url": "https://assets.smoothieware.org/images/extensions/hx711-load-cell-amplifier/hx711_load_cell_amplifier-populated-bottom.png",
-          "sha256": "6762cfbccbb0a9edf1ad7941e1e2058e2db50d94ecfc6e0ae91804d6789a8f24",
-          "source_path": "extension-boards/src/hx711-load-cell-amplifier/attempt/versions/v16/populations/hx711_load_cell_amplifier/normal/populated-bottom.png",
-          "label": "Populated board, bottom view",
-          "caption": "Normal connector population; source and image hashes verified. Computer render, not a photograph."
+          "url": "/images/extensions/hx711-load-cell-amplifier/populated-bottom.png",
+          "sha256": "6d2a2a2634f1942344803cffc4a6687cab5cb93172cd3c814fc364c7f837f0a0",
+          "source_path": "extension-boards/src/hx711-load-cell-amplifier/attempt/versions/v17/renders/populated-bottom.png",
+          "label": "Populated board, bottom view"
+        },
+        {
+          "url": "/images/extensions/hx711-load-cell-amplifier/bare-isometric.png",
+          "sha256": "6f60fa28e39aaa451c46f3fd1609a0f62f442b2cae61dd5192e9a7363afe4131",
+          "source_path": "extension-boards/src/hx711-load-cell-amplifier/attempt/versions/v17/renders/bare-isometric.png",
+          "label": "Bare board, isometric view"
+        },
+        {
+          "url": "/images/extensions/hx711-load-cell-amplifier/bare-top.png",
+          "sha256": "7ee4e25f5f11305607ec409ab404198d8d9d44f6fadad5e72f2be728f59a4b18",
+          "source_path": "extension-boards/src/hx711-load-cell-amplifier/attempt/versions/v17/renders/bare-top.png",
+          "label": "Bare board, top view"
+        },
+        {
+          "url": "/images/extensions/hx711-load-cell-amplifier/bare-bottom.png",
+          "sha256": "efe1116e4953907f62bea920217b9110b2858803f4ce8a21900454cf34042ce0",
+          "source_path": "extension-boards/src/hx711-load-cell-amplifier/attempt/versions/v17/renders/bare-bottom.png",
+          "label": "Bare board, bottom view"
         }
       ]
     }
@@ -1757,40 +1813,53 @@
   "laser-psu-adapter-board": [
     {
       "role": "laser psu adapter",
-      "version": "v25",
-      "cad_source_path": "extension-boards/src/laser-psu-adapter-board/attempt/versions/v25/laser-psu-adapter.kicad_pcb",
-      "cad_sha256": "395c7962f581ff027e882851b8622f48f01aa6a7ee888ba1434fff35b3ace518",
+      "version": "v28",
+      "cad_source_path": "extension-boards/src/laser-psu-adapter-board/attempt/versions/v28/laser-psu-adapter.kicad_pcb",
+      "cad_sha256": "bf520236d92fd4ed979bff9f3dbf026f84dc17ffcb9ab0900080a0c836650c70",
       "diagram": {
-        "url": "https://assets.smoothieware.org/images/extensions/laser-psu-adapter-board/earlier-design/laser-psu-adapter-diagram.webp",
-        "sha256": "5f4b63a0f2b9d9adc68f9af3122039077fd9fa6fc57298f934cc04f786b35c90",
-        "source_path": "smoothie-diagrams/data/extension-board-renders/laser-psu-adapter-board/v25/laser-psu-adapter.svg",
+        "url": "/images/extensions/laser-psu-adapter-board/laser-psu-adapter-board-assembly-diagram.png",
+        "sha256": "1f47012f638deb7f910885ad3d8e20a10d569c96ecdc8a8a954cf0ac88469595",
+        "source_path": "smoothie-diagrams/data/extension-board-renders/laser-psu-adapter-board/v28/laser-psu-adapter.svg",
         "source_hash_matches": true,
-        "embedded_cad_sha256": "395c7962f581ff027e882851b8622f48f01aa6a7ee888ba1434fff35b3ace518",
-        "caption": "v25; source hash matches this CAD revision.",
-        "archived_svg": "smoothie-diagrams/data/website-extension-svg/laser-psu-adapter-board/earlier-design/laser-psu-adapter-diagram.svg",
-        "archived_svg_sha256": "2d5cc2c22e617046d4d9f202e9009352373705ea40e937650c17d0f91552f64d"
+        "embedded_cad_sha256": "bf520236d92fd4ed979bff9f3dbf026f84dc17ffcb9ab0900080a0c836650c70",
+        "caption": "v28 top-view drawing."
       },
       "renders": [
         {
-          "url": "https://assets.smoothieware.org/images/extensions/laser-psu-adapter-board/laser-psu-adapter-populated-isometric.png",
-          "sha256": "c8df6138882d57a23f4a6cbd2e642ae1866bc8427deb07801cbe1768cb28c533",
-          "source_path": "extension-boards/src/laser-psu-adapter-board/attempt/versions/v25/populations/laser-psu-adapter/normal/populated-isometric.png",
-          "label": "Populated board, perspective view",
-          "caption": "Normal connector population; source and image hashes verified. Computer render, not a photograph."
+          "url": "/images/extensions/laser-psu-adapter-board/populated-isometric.png",
+          "sha256": "cd7f67e691f604f7b62a77959e9685bc45ed50a89845947c0e766eb479089d16",
+          "source_path": "extension-boards/src/laser-psu-adapter-board/attempt/versions/v28/renders/populated-isometric.png",
+          "label": "Populated board, isometric view"
         },
         {
-          "url": "https://assets.smoothieware.org/images/extensions/laser-psu-adapter-board/laser-psu-adapter-populated-top.png",
-          "sha256": "92845458775d116b92201254752562a5f776dc21a7e88481c50961a9e4046a08",
-          "source_path": "extension-boards/src/laser-psu-adapter-board/attempt/versions/v25/populations/laser-psu-adapter/normal/populated-top.png",
-          "label": "Populated board, top view",
-          "caption": "Normal connector population; source and image hashes verified. Computer render, not a photograph."
+          "url": "/images/extensions/laser-psu-adapter-board/populated-top.png",
+          "sha256": "c01fa07d29e20a443f0a9018fb6dbc33b2c37fafd4fa1bc8fbc001672582c4ef",
+          "source_path": "extension-boards/src/laser-psu-adapter-board/attempt/versions/v28/renders/populated-top.png",
+          "label": "Populated board, top view"
         },
         {
-          "url": "https://assets.smoothieware.org/images/extensions/laser-psu-adapter-board/laser-psu-adapter-populated-bottom.png",
-          "sha256": "b14a6aecfaa77cb21f318bac12b5cb4c6cd49f032a7bcea535ace66edf6e0a72",
-          "source_path": "extension-boards/src/laser-psu-adapter-board/attempt/versions/v25/populations/laser-psu-adapter/normal/populated-bottom.png",
-          "label": "Populated board, bottom view",
-          "caption": "Normal connector population; source and image hashes verified. Computer render, not a photograph."
+          "url": "/images/extensions/laser-psu-adapter-board/populated-bottom.png",
+          "sha256": "eb93d645b98ec7c99a5b53c171943fee00b3a061c15a60604e2a2d3bb409cae6",
+          "source_path": "extension-boards/src/laser-psu-adapter-board/attempt/versions/v28/renders/populated-bottom.png",
+          "label": "Populated board, bottom view"
+        },
+        {
+          "url": "/images/extensions/laser-psu-adapter-board/bare-isometric.png",
+          "sha256": "50c0f3299fd3d9e80145b353f9a238709b2dcaa09d6d894fad729496dcb04a77",
+          "source_path": "extension-boards/src/laser-psu-adapter-board/attempt/versions/v28/renders/bare-isometric.png",
+          "label": "Bare board, isometric view"
+        },
+        {
+          "url": "/images/extensions/laser-psu-adapter-board/bare-top.png",
+          "sha256": "597fd329c90a7818b842021afee5acfaf0cc08ea085a9d28cb46ee7a508303a3",
+          "source_path": "extension-boards/src/laser-psu-adapter-board/attempt/versions/v28/renders/bare-top.png",
+          "label": "Bare board, top view"
+        },
+        {
+          "url": "/images/extensions/laser-psu-adapter-board/bare-bottom.png",
+          "sha256": "6f40f1547dec09b7ed31820bb3dd1e806e1140d941c599434e340f9adff6b2f4",
+          "source_path": "extension-boards/src/laser-psu-adapter-board/attempt/versions/v28/renders/bare-bottom.png",
+          "label": "Bare board, bottom view"
         }
       ]
     }
@@ -2184,40 +2253,55 @@
   "pololu-driver-breakout-board": [
     {
       "role": "pololu driver breakout",
-      "version": "v34",
-      "cad_source_path": "extension-boards/src/pololu-driver-breakout-board/attempt/versions/v34/pololu-driver-breakout.kicad_pcb",
-      "cad_sha256": "e51a4f5945a3ea59ad4a124f615735adeb44b2305b4c8eeb2894fce1dfc772a2",
+      "version": "v37",
+      "cad_source_path": "extension-boards/src/pololu-driver-breakout-board/attempt/versions/v37/pololu-driver-breakout.kicad_pcb",
+      "cad_sha256": "a8c133e3d85b467005b215f42513bc8377c0807486b331d6ebb2333410ffe002",
       "diagram": {
-        "url": "https://assets.smoothieware.org/images/extensions/pololu-driver-breakout-board/pololu-driver-breakout-diagram.webp",
-        "sha256": "44eda941d0ec399c29219dab5bd4b54ac4e8927b9a77cb882434d9f1aeabe5da",
-        "source_path": "smoothie-diagrams/data/extension-board-renders/pololu-driver-breakout-board/v34/pololu-driver-breakout.svg",
+        "url": "/images/extensions/pololu-driver-breakout-board/pololu-driver-breakout-board-assembly-diagram.png",
+        "sha256": "39265a1bce51522482df8ad4ca4faa1f62f53dc531d425989de3ed671d7cfa7b",
+        "source_path": "smoothie-diagrams/data/extension-board-renders/pololu-driver-breakout-board/v37/pololu-driver-breakout.svg",
         "source_hash_matches": true,
-        "embedded_cad_sha256": "e51a4f5945a3ea59ad4a124f615735adeb44b2305b4c8eeb2894fce1dfc772a2",
-        "caption": "v34; source hash matches this CAD revision.",
-        "archived_svg": "smoothie-diagrams/data/website-extension-svg/pololu-driver-breakout-board/pololu-driver-breakout-diagram.svg",
-        "archived_svg_sha256": "a923f067564ed30d569ae9336fa1586e83be3528a93b5ef60aaee252a761bf14"
+        "embedded_cad_sha256": "a8c133e3d85b467005b215f42513bc8377c0807486b331d6ebb2333410ffe002",
+        "caption": "v37 top-view drawing.",
+        "archived_svg": "smoothie-diagrams/data/website-extension-svg/pololu-driver-breakout-board/v37/pololu-v37-diagram.svg.gz",
+        "archived_svg_sha256": "3fe6721c269448f15b3bcea57b09c7f8cfad790cd461c16c59be62baca5b7bcf"
       },
       "renders": [
         {
-          "url": "https://assets.smoothieware.org/images/extensions/pololu-driver-breakout-board/pololu-driver-breakout-populated-isometric.png",
-          "sha256": "243be4c136bd36e6f2174d0c4cd9f3a8a8b99783b6cb65f3d4c867a5fff7245e",
-          "source_path": "extension-boards/src/pololu-driver-breakout-board/attempt/versions/v34/populations/pololu-driver-breakout/normal/populated-isometric.png",
-          "label": "Populated board, perspective view",
-          "caption": "Normal connector population; source and image hashes verified. Computer render, not a photograph."
+          "url": "/images/extensions/pololu-driver-breakout-board/populated-isometric.png",
+          "sha256": "87fd371f7fde64388b71425a4c8d76fd1cf11aeeccb0d3b310a6b2a7d16961fe",
+          "source_path": "extension-boards/src/pololu-driver-breakout-board/attempt/versions/v37/renders/populated-isometric.png",
+          "label": "Populated board, isometric view"
         },
         {
-          "url": "https://assets.smoothieware.org/images/extensions/pololu-driver-breakout-board/pololu-driver-breakout-populated-top.png",
-          "sha256": "7cefea167f452b6034c4cdf185917c2e54067d5af976a4f55f2a227cb36fc115",
-          "source_path": "extension-boards/src/pololu-driver-breakout-board/attempt/versions/v34/populations/pololu-driver-breakout/normal/populated-top.png",
-          "label": "Populated board, top view",
-          "caption": "Normal connector population; source and image hashes verified. Computer render, not a photograph."
+          "url": "/images/extensions/pololu-driver-breakout-board/populated-top.png",
+          "sha256": "d2230d9aa19cae6028333e90e61fc9fafc6c03eec10e9b42dc0333d65baddb6c",
+          "source_path": "extension-boards/src/pololu-driver-breakout-board/attempt/versions/v37/renders/populated-top.png",
+          "label": "Populated board, top view"
         },
         {
-          "url": "https://assets.smoothieware.org/images/extensions/pololu-driver-breakout-board/pololu-driver-breakout-populated-bottom.png",
-          "sha256": "0cb8734f4c22852c532f0f67ad62236c0b0f0186940ad5398fce5b085871a4c5",
-          "source_path": "extension-boards/src/pololu-driver-breakout-board/attempt/versions/v34/populations/pololu-driver-breakout/normal/populated-bottom.png",
-          "label": "Populated board, bottom view",
-          "caption": "Normal connector population; source and image hashes verified. Computer render, not a photograph."
+          "url": "/images/extensions/pololu-driver-breakout-board/populated-bottom.png",
+          "sha256": "088549a0f6f47aa08f55935b488f6bcdcebb139d104f4d73db3739adbc4684a8",
+          "source_path": "extension-boards/src/pololu-driver-breakout-board/attempt/versions/v37/renders/populated-bottom.png",
+          "label": "Populated board, bottom view"
+        },
+        {
+          "url": "/images/extensions/pololu-driver-breakout-board/bare-isometric.png",
+          "sha256": "c9bb345a43be59fdf18854b7bfe9ebb4c8c092f0ff7ab882f4f9ff74cbf64f12",
+          "source_path": "extension-boards/src/pololu-driver-breakout-board/attempt/versions/v37/renders/bare-isometric.png",
+          "label": "Bare board, isometric view"
+        },
+        {
+          "url": "/images/extensions/pololu-driver-breakout-board/bare-top.png",
+          "sha256": "7eff2c1ec5195f264b241dee476a8f1aaeb66e9f91b06cc4d83c6f43e5c648c5",
+          "source_path": "extension-boards/src/pololu-driver-breakout-board/attempt/versions/v37/renders/bare-top.png",
+          "label": "Bare board, top view"
+        },
+        {
+          "url": "/images/extensions/pololu-driver-breakout-board/bare-bottom.png",
+          "sha256": "3d8ed1f5b37cbab9b6571dc1ba4806f2cd4ddfe7220f2c50453a3fdfec45aade",
+          "source_path": "extension-boards/src/pololu-driver-breakout-board/attempt/versions/v37/renders/bare-bottom.png",
+          "label": "Bare board, bottom view"
         }
       ]
     }
@@ -2225,40 +2309,55 @@
   "position-feedback-board": [
     {
       "role": "position feedback",
-      "version": "v33",
-      "cad_source_path": "extension-boards/src/position-feedback-board/attempt/versions/v33/position-feedback.kicad_pcb",
-      "cad_sha256": "e9ff7319c7506563b9b18d593dc6c7b26699494477569ac95608a7c91fa6a810",
+      "version": "v34",
+      "cad_source_path": "extension-boards/src/position-feedback-board/attempt/versions/v34/position-feedback.kicad_pcb",
+      "cad_sha256": "d354d26bd8c899efed2e74d1597af2f948c0b768c073b0efb53b47d6bf8d9128",
       "diagram": {
-        "url": "https://assets.smoothieware.org/images/extensions/position-feedback-board/position-feedback-diagram.webp",
-        "sha256": "e8b74ed55762e7b57ec34e850acbe2dd48f78265f71d52df5855350ad38d383d",
-        "source_path": "smoothie-diagrams/data/extension-board-renders/position-feedback-board/v33/position-feedback.svg",
+        "url": "/images/extensions/position-feedback-board/position-feedback-board-assembly-diagram.png",
+        "sha256": "201d5dbed1e8d0022094cdd092738ca34e36eb3e6e69081c83b24df7f22adf33",
+        "source_path": "smoothie-diagrams/data/extension-board-renders/position-feedback-board/v34/position-feedback.svg",
         "source_hash_matches": true,
-        "embedded_cad_sha256": "e9ff7319c7506563b9b18d593dc6c7b26699494477569ac95608a7c91fa6a810",
-        "caption": "v33; source hash matches this CAD revision.",
-        "archived_svg": "smoothie-diagrams/data/website-extension-svg/position-feedback-board/position-feedback-diagram.svg",
-        "archived_svg_sha256": "5ba7a2fc328484b423956dd2ba73c04a1853f8b7e5cc375755a913151990d6f6"
+        "embedded_cad_sha256": "d354d26bd8c899efed2e74d1597af2f948c0b768c073b0efb53b47d6bf8d9128",
+        "caption": "v34 top-view drawing.",
+        "archived_svg": "smoothie-diagrams/data/website-extension-svg/position-feedback-board/v34/position-v34-diagram.svg.gz",
+        "archived_svg_sha256": "8c4c91f532c0e87bab8b6fd9612283c082bd50f3c8a9ceeed26d77a7b11c497b"
       },
       "renders": [
         {
-          "url": "https://assets.smoothieware.org/images/extensions/position-feedback-board/position-feedback-populated-isometric.png",
-          "sha256": "58aedc83718872412da255a79f3f542f3374950cfe935438f7d6b4f350ad83fa",
-          "source_path": "extension-boards/src/position-feedback-board/attempt/versions/v33/populations/position-feedback/normal/populated-isometric.png",
-          "label": "Populated board, perspective view",
-          "caption": "Normal connector population; source and image hashes verified. Computer render, not a photograph."
+          "url": "/images/extensions/position-feedback-board/populated-isometric.png",
+          "sha256": "e4250d453824ae2d4597844a976a9ec93744c6c350d4d010b34af4039da28b12",
+          "source_path": "extension-boards/src/position-feedback-board/attempt/versions/v34/renders/populated-isometric.png",
+          "label": "Populated board, isometric view"
         },
         {
-          "url": "https://assets.smoothieware.org/images/extensions/position-feedback-board/position-feedback-populated-top.png",
-          "sha256": "8a4723189eda01f40326b29a439add4ecef9d68828d4e31a8fdc24f854d94d6c",
-          "source_path": "extension-boards/src/position-feedback-board/attempt/versions/v33/populations/position-feedback/normal/populated-top.png",
-          "label": "Populated board, top view",
-          "caption": "Normal connector population; source and image hashes verified. Computer render, not a photograph."
+          "url": "/images/extensions/position-feedback-board/populated-top.png",
+          "sha256": "52cc431cd3201a0f920f51ad1a089932ea91690fe7a8e009f903b541fb6929fd",
+          "source_path": "extension-boards/src/position-feedback-board/attempt/versions/v34/renders/populated-top.png",
+          "label": "Populated board, top view"
         },
         {
-          "url": "https://assets.smoothieware.org/images/extensions/position-feedback-board/position-feedback-populated-bottom.png",
-          "sha256": "0588f276dc35a2f39b9287e355b139a5aed4e4943503efa6f00ee76d586b5399",
-          "source_path": "extension-boards/src/position-feedback-board/attempt/versions/v33/populations/position-feedback/normal/populated-bottom.png",
-          "label": "Populated board, bottom view",
-          "caption": "Normal connector population; source and image hashes verified. Computer render, not a photograph."
+          "url": "/images/extensions/position-feedback-board/populated-bottom.png",
+          "sha256": "add127b5ddeadad1126a81e94e46fda60e93ce9ebd7cbc4731026ef1b0a8a5a3",
+          "source_path": "extension-boards/src/position-feedback-board/attempt/versions/v34/renders/populated-bottom.png",
+          "label": "Populated board, bottom view"
+        },
+        {
+          "url": "/images/extensions/position-feedback-board/bare-isometric.png",
+          "sha256": "cba6b6e3124dcb202829cb9145278777b89c1712bb80e0a1eec92652127b5a9a",
+          "source_path": "extension-boards/src/position-feedback-board/attempt/versions/v34/renders/bare-isometric.png",
+          "label": "Bare board, isometric view"
+        },
+        {
+          "url": "/images/extensions/position-feedback-board/bare-top.png",
+          "sha256": "a02eaff91c42d79194f248ee87cd88e891f9e78245e6197c2dc698a1f4912e9d",
+          "source_path": "extension-boards/src/position-feedback-board/attempt/versions/v34/renders/bare-top.png",
+          "label": "Bare board, top view"
+        },
+        {
+          "url": "/images/extensions/position-feedback-board/bare-bottom.png",
+          "sha256": "8f5236747453e5fab005c253fbdd4d873c08d95692996ef472839eca5bbf8c03",
+          "source_path": "extension-boards/src/position-feedback-board/attempt/versions/v34/renders/bare-bottom.png",
+          "label": "Bare board, bottom view"
         }
       ]
     }
@@ -3084,20 +3183,57 @@
   "three-channel-a5984-stepper-driver": [
     {
       "role": "stepper driver three-channel a5984",
-      "version": "v03",
-      "cad_source_path": "extension-boards/src/three-channel-A5984-stepper-driver-board/attempt/website/a5984-3ch.kicad_pcb",
-      "cad_sha256": "1bd88cbeb444730a151ed9709f9abf5b4ffbca33f9fcbcc490c826f9dc8375ee",
+      "version": "v04",
+      "cad_source_path": "extension-boards/src/three-channel-A5984-stepper-driver-board/attempt/versions/v04/a5984-3ch.kicad_pcb",
+      "cad_sha256": "5ae39814325d9fa10ccb936e24e62d5ba400c68e7ddc8de6f083ec380cabf83c",
       "diagram": {
-        "url": "https://assets.smoothieware.org/images/extensions/three-channel-a5984-stepper-driver/three-channel-a5984-stepper-driver-diagram.webp",
-        "sha256": "471347d62ba5824b7f03cd68fbe437cef7f71b14a1b9f588f6c66081c08bf7ac",
-        "source_path": "smoothie-diagrams/data/extension-board-renders/three-channel-a5984-stepper-driver/v03/a5984-3ch.svg",
+        "url": "/images/extensions/three-channel-a5984-stepper-driver/three-channel-a5984-stepper-driver-assembly-diagram.png",
+        "sha256": "d404fb98f1d4a3e7bda3ab510070b4c47b0708bae8f4f6d79d4467c6b727d75d",
+        "source_path": "smoothie-diagrams/data/extension-board-renders/three-channel-a5984-stepper-driver/v04/a5984-3ch.svg",
         "source_hash_matches": true,
-        "embedded_cad_sha256": "1bd88cbeb444730a151ed9709f9abf5b4ffbca33f9fcbcc490c826f9dc8375ee",
-        "caption": "v03; drawn from the website copy of the board file.",
-        "archived_svg": "smoothie-diagrams/data/website-extension-svg/three-channel-a5984-stepper-driver/three-channel-a5984-stepper-driver-diagram.svg",
-        "archived_svg_sha256": "ffe611c2bdbb4fcf06e9e2c7fa6acf4e4c1465234af882f8e276bccf035b63ae"
+        "embedded_cad_sha256": "5ae39814325d9fa10ccb936e24e62d5ba400c68e7ddc8de6f083ec380cabf83c",
+        "caption": "v04 top-view drawing.",
+        "archived_svg": "smoothie-diagrams/data/website-extension-svg/three-channel-a5984-stepper-driver/v04/a5984-v04-diagram.svg.gz",
+        "archived_svg_sha256": "1dfd4d4511265ab8227216320546d0ed827b73b4c89c139c5504fa4141be3382"
       },
-      "renders": []
+      "renders": [
+        {
+          "url": "/images/extensions/three-channel-a5984-stepper-driver/populated-isometric.png",
+          "sha256": "d9bf4ef5794d668644ec3ea4010d8c4dba1ea7534f922626c09bd00c0dea2db2",
+          "source_path": "extension-boards/src/three-channel-A5984-stepper-driver-board/attempt/versions/v04/renders/populated-isometric.png",
+          "label": "Populated board, isometric view"
+        },
+        {
+          "url": "/images/extensions/three-channel-a5984-stepper-driver/populated-top.png",
+          "sha256": "a31cead6ebf9260da496657817378767a05b439ae36bc7fedc82978f1e9bbd8f",
+          "source_path": "extension-boards/src/three-channel-A5984-stepper-driver-board/attempt/versions/v04/renders/populated-top.png",
+          "label": "Populated board, top view"
+        },
+        {
+          "url": "/images/extensions/three-channel-a5984-stepper-driver/populated-bottom.png",
+          "sha256": "2c590f1f8799a6bb72b7f4404a22c2aaa5464511a11227532d69508993e3717a",
+          "source_path": "extension-boards/src/three-channel-A5984-stepper-driver-board/attempt/versions/v04/renders/populated-bottom.png",
+          "label": "Populated board, bottom view"
+        },
+        {
+          "url": "/images/extensions/three-channel-a5984-stepper-driver/bare-isometric.png",
+          "sha256": "730f4f56fa595c467df22acc3978e93126f773e528475dacc42b0e13114a0888",
+          "source_path": "extension-boards/src/three-channel-A5984-stepper-driver-board/attempt/versions/v04/renders/bare-isometric.png",
+          "label": "Bare board, isometric view"
+        },
+        {
+          "url": "/images/extensions/three-channel-a5984-stepper-driver/bare-top.png",
+          "sha256": "64af86595da0a0961c208b81a67feb1e42c6eda5d975bfdc6bd216dfbffbbf09",
+          "source_path": "extension-boards/src/three-channel-A5984-stepper-driver-board/attempt/versions/v04/renders/bare-top.png",
+          "label": "Bare board, top view"
+        },
+        {
+          "url": "/images/extensions/three-channel-a5984-stepper-driver/bare-bottom.png",
+          "sha256": "a5061f6ecde5a857fcfeec3d6751aabc887875172c1960490972895eaeeca10d",
+          "source_path": "extension-boards/src/three-channel-A5984-stepper-driver-board/attempt/versions/v04/renders/bare-bottom.png",
+          "label": "Bare board, bottom view"
+        }
+      ]
     }
   ],
   "stepper-driver-breakout-trinamic": [
@@ -3404,6 +3540,172 @@
         "archived_svg_sha256": "b650c3e5559eb87b38fb14764388a851b48c79249d2261738e21c9ea34ecf2ce"
       },
       "renders": []
+    }
+  ],
+  "acs712-current-sensor": [
+    {
+      "role": "ACS712 current sensor",
+      "version": "v02",
+      "cad_source_path": "extension-boards/src/acs712-current-sensor/attempt/versions/v02/acs712-current-sensor.kicad_pcb",
+      "cad_sha256": "4c2a4107225afca7aae4f46fad5d24dfa3dfc4f8cf82cb422c79c7f5b1570dc7",
+      "diagram": {
+        "url": "/images/extensions/acs712-current-sensor/acs712-current-sensor-assembly-diagram.png",
+        "sha256": "3505216c583d219c6939440f8dfd3115eda4a80cede904f97230bde09590223e",
+        "source_path": "smoothie-diagrams/data/extension-board-renders/acs712-current-sensor/v02/acs712-current-sensor.svg",
+        "source_hash_matches": true,
+        "embedded_cad_sha256": "4c2a4107225afca7aae4f46fad5d24dfa3dfc4f8cf82cb422c79c7f5b1570dc7",
+        "caption": "v02 top-view drawing.",
+        "archived_svg": "smoothie-diagrams/data/website-extension-svg/acs712-current-sensor/v02/acs712-v02-diagram.svg.gz",
+        "archived_svg_sha256": "79dbbc82a209f38e487030aec4d995852f9434074710911413a508b2b124198c"
+      },
+      "renders": [
+        {
+          "url": "/images/extensions/acs712-current-sensor/populated-isometric.png",
+          "sha256": "fa69504daede44187a6112084f48a93a6cdedd6451d411af11832b71ed41d6e1",
+          "source_path": "extension-boards/src/acs712-current-sensor/attempt/versions/v02/renders/populated-isometric.png",
+          "label": "Populated board, isometric view"
+        },
+        {
+          "url": "/images/extensions/acs712-current-sensor/populated-top.png",
+          "sha256": "ab0c7a6de78445f1245d6e96decfadb1cb8f4f34bff8ffd419a6372bfe3cc898",
+          "source_path": "extension-boards/src/acs712-current-sensor/attempt/versions/v02/renders/populated-top.png",
+          "label": "Populated board, top view"
+        },
+        {
+          "url": "/images/extensions/acs712-current-sensor/populated-bottom.png",
+          "sha256": "94616d610eaa3e56b4f9299a79a8a833cdac22729ac77e8d6992533f517014c9",
+          "source_path": "extension-boards/src/acs712-current-sensor/attempt/versions/v02/renders/populated-bottom.png",
+          "label": "Populated board, bottom view"
+        },
+        {
+          "url": "/images/extensions/acs712-current-sensor/bare-isometric.png",
+          "sha256": "802d7fb9db833f32cbead14c01a5f08192a3c777befe0e6da0345d73d6fc386b",
+          "source_path": "extension-boards/src/acs712-current-sensor/attempt/versions/v02/renders/bare-isometric.png",
+          "label": "Bare board, isometric view"
+        },
+        {
+          "url": "/images/extensions/acs712-current-sensor/bare-top.png",
+          "sha256": "5a75b2e6cc6e2db86bb09298dfbbb60d8f7603e365d4adfcf7b9c73c51beaafe",
+          "source_path": "extension-boards/src/acs712-current-sensor/attempt/versions/v02/renders/bare-top.png",
+          "label": "Bare board, top view"
+        },
+        {
+          "url": "/images/extensions/acs712-current-sensor/bare-bottom.png",
+          "sha256": "ab08f6a2df4055f2ccf77fa376bc19e3ea7d2dea55c3a0488df992665015ee2f",
+          "source_path": "extension-boards/src/acs712-current-sensor/attempt/versions/v02/renders/bare-bottom.png",
+          "label": "Bare board, bottom view"
+        }
+      ]
+    }
+  ],
+  "basic-h-bridge-board": [
+    {
+      "role": "Basic H-bridge",
+      "version": "v01",
+      "cad_source_path": "extension-boards/src/basic-h-bridge-board/attempt/versions/v01/basic-h-bridge-board.kicad_pcb",
+      "cad_sha256": "afd245764b6d127c5eb32d96a3922b1761a2cdf27594583dee83a1ffd0f1e0ec",
+      "diagram": {
+        "url": "/images/extensions/basic-h-bridge-board/basic-h-bridge-board-assembly-diagram.png",
+        "sha256": "9494cdfac1714fed34e3f4cfd4cf1fb1f51982500ecf032d0c5052529a24b3f7",
+        "source_path": "smoothie-diagrams/data/extension-board-renders/basic-h-bridge-board/v01/basic-h-bridge-board.svg",
+        "source_hash_matches": true,
+        "embedded_cad_sha256": "afd245764b6d127c5eb32d96a3922b1761a2cdf27594583dee83a1ffd0f1e0ec",
+        "caption": "v01 top-view drawing."
+      },
+      "renders": [
+        {
+          "url": "/images/extensions/basic-h-bridge-board/populated-isometric.png",
+          "sha256": "73d4da71b64ab1d1407b66713f36d483e45323c55380cdcdec5755be9cf61270",
+          "source_path": "extension-boards/src/basic-h-bridge-board/attempt/versions/v01/renders/populated-isometric.png",
+          "label": "Populated board, isometric view"
+        },
+        {
+          "url": "/images/extensions/basic-h-bridge-board/populated-top.png",
+          "sha256": "8a0454200707c22740c58dd270ca493c0882b45eb1e7debd0d8c92434e129366",
+          "source_path": "extension-boards/src/basic-h-bridge-board/attempt/versions/v01/renders/populated-top.png",
+          "label": "Populated board, top view"
+        },
+        {
+          "url": "/images/extensions/basic-h-bridge-board/populated-bottom.png",
+          "sha256": "21e8e69877ad8575937b0122284a80a8f48c9300e8ec01caf1b42ee441887cf3",
+          "source_path": "extension-boards/src/basic-h-bridge-board/attempt/versions/v01/renders/populated-bottom.png",
+          "label": "Populated board, bottom view"
+        },
+        {
+          "url": "/images/extensions/basic-h-bridge-board/bare-isometric.png",
+          "sha256": "f06a21bce1dfd23da560c038d172941d5c1f4986cc2a71a98ea44a2709c4b239",
+          "source_path": "extension-boards/src/basic-h-bridge-board/attempt/versions/v01/renders/bare-isometric.png",
+          "label": "Bare board, isometric view"
+        },
+        {
+          "url": "/images/extensions/basic-h-bridge-board/bare-top.png",
+          "sha256": "0775b747d73ca45bfee5268695b0942d689aa9261dac58e3e26fe57ba581f091",
+          "source_path": "extension-boards/src/basic-h-bridge-board/attempt/versions/v01/renders/bare-top.png",
+          "label": "Bare board, top view"
+        },
+        {
+          "url": "/images/extensions/basic-h-bridge-board/bare-bottom.png",
+          "sha256": "972a097dd7070b0351542fb20d0e114c931c56bacd5338168aaab8a77e03115c",
+          "source_path": "extension-boards/src/basic-h-bridge-board/attempt/versions/v01/renders/bare-bottom.png",
+          "label": "Bare board, bottom view"
+        }
+      ]
+    }
+  ],
+  "spi-io-expander": [
+    {
+      "role": "64-pin SPI I/O expander",
+      "version": "v02",
+      "cad_source_path": "extension-boards/src/spi-io-expander/attempt/versions/v02/spi-io-expander.kicad_pcb",
+      "cad_sha256": "b5d35c79b44c44dcd49348191af40b5e69fc848449bce45a0d1e250682ad7e36",
+      "diagram": {
+        "url": "/images/extensions/spi-io-expander/spi-io-expander-assembly-diagram.png",
+        "sha256": "4f344ced3cb0484294d214cc304c30a289caa8e2c3038bac3b214e0f8c7ad464",
+        "source_path": "smoothie-diagrams/data/extension-board-renders/spi-io-expander/v02/spi-io-expander.svg",
+        "source_hash_matches": true,
+        "embedded_cad_sha256": "b5d35c79b44c44dcd49348191af40b5e69fc848449bce45a0d1e250682ad7e36",
+        "caption": "v02 top-view drawing.",
+        "archived_svg": "smoothie-diagrams/data/website-extension-svg/spi-io-expander/v02/spi-v02-diagram.svg.gz",
+        "archived_svg_sha256": "2760e73f0211095f82e710f86e310ca63c25e388df09c602422ad0479533f985"
+      },
+      "renders": [
+        {
+          "url": "/images/extensions/spi-io-expander/populated-isometric.png",
+          "sha256": "8272a2b6ee018b88fc88ed7d75db5370a7ff2102a11eb5d846f046eef0b5173f",
+          "source_path": "extension-boards/src/spi-io-expander/attempt/versions/v02/renders/populated-isometric.png",
+          "label": "Populated board, isometric view"
+        },
+        {
+          "url": "/images/extensions/spi-io-expander/populated-top.png",
+          "sha256": "93fce7654abaf52a5a551f3bb1f3d1f76c8807f71f5df59e36bc3b979c847e9d",
+          "source_path": "extension-boards/src/spi-io-expander/attempt/versions/v02/renders/populated-top.png",
+          "label": "Populated board, top view"
+        },
+        {
+          "url": "/images/extensions/spi-io-expander/populated-bottom.png",
+          "sha256": "9076008809b4acff7e21a3b9a9abe33081757c28588be50cb058d2c52486044f",
+          "source_path": "extension-boards/src/spi-io-expander/attempt/versions/v02/renders/populated-bottom.png",
+          "label": "Populated board, bottom view"
+        },
+        {
+          "url": "/images/extensions/spi-io-expander/bare-isometric.png",
+          "sha256": "0bc578219a96e882bb8323ae388ecc10cb32345e61aaba643144fcde6e85d67a",
+          "source_path": "extension-boards/src/spi-io-expander/attempt/versions/v02/renders/bare-isometric.png",
+          "label": "Bare board, isometric view"
+        },
+        {
+          "url": "/images/extensions/spi-io-expander/bare-top.png",
+          "sha256": "8a6a2b3b166af9c6c578e43760e966d6f7574b58d8add7e6543de21e02fff5ce",
+          "source_path": "extension-boards/src/spi-io-expander/attempt/versions/v02/renders/bare-top.png",
+          "label": "Bare board, top view"
+        },
+        {
+          "url": "/images/extensions/spi-io-expander/bare-bottom.png",
+          "sha256": "fc5b2bf4c8cc0959fe0e2bfacf4e1f7f8f9b5f4d213455d7b455d8f30bb7bbd3",
+          "source_path": "extension-boards/src/spi-io-expander/attempt/versions/v02/renders/bare-bottom.png",
+          "label": "Bare board, bottom view"
+        }
+      ]
     }
   ]
 }

@@ -12,7 +12,7 @@ permalink: /extensions/three-channel-a5984-stepper-driver
   <div>
     <p class="xb-eyebrow">Extension board · Motors</p>
     <h1 id="three-channel-a5984-stepper-driver">Three-channel A5984 stepper driver board</h1>
-    <p class="xb-lead">Three bipolar stepper motor drivers on one 90&nbsp;mm square board, for example for the X, Y and Z axes. Each channel is an <a href="https://assets.smoothieware.org/datasheets/44929977cf852327/a5984.pdf">A5984</a> driver with its own current trimmer, controlled by STEP and DIR from a single ten-way cable. Motor power of 8 to 36&nbsp;V comes in on a screw terminal.</p>
+    <p class="xb-lead">Three bipolar stepper motor drivers on one 70 × 90&nbsp;mm board, for example for the X, Y and Z axes. Each channel is an <a href="https://assets.smoothieware.org/datasheets/44929977cf852327/a5984.pdf">A5984</a> driver with its own current trimmer, controlled by STEP and DIR from a single ten-way cable. Motor power of 8 to 36&nbsp;V comes in on a screw terminal.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
       <a class="xb-btn" href="#pinout">Pinout</a>
@@ -20,7 +20,7 @@ permalink: /extensions/three-channel-a5984-stepper-driver
     </div>
   </div>
   <figure>
-    <img src="https://assets.smoothieware.org/images/extensions/three-channel-a5984-stepper-driver/three-channel-a5984-stepper-driver-diagram.webp" alt="Top view of the Three-channel A5984 stepper driver board: two ten-pin connectors and a green power terminal on the left, three driver channels in a column with their capacitors, chips, trimmers and four-pin motor headers.">
+    <img src="/images/extensions/three-channel-a5984-stepper-driver/three-channel-a5984-stepper-driver-assembly-diagram.png" alt="Top view of the Three-channel A5984 stepper driver board: two ten-pin connectors and a green power terminal on the left, three driver channels in a column with their capacitors, chips, trimmers and four-pin motor headers.">
     <figcaption>Top view, drawn from the board&rsquo;s design files. This is a drawing, not a photograph.</figcaption>
   </figure>
 </div>
@@ -31,7 +31,7 @@ permalink: /extensions/three-channel-a5984-stepper-driver
   <div class="xb-stat"><b>1.65 A</b><span>peak at the top of the trimmer, calculated</span></div>
   <div class="xb-stat"><b>8 to 36 V</b><span>motor supply</span></div>
   <div class="xb-stat"><b>1/32</b><span>finest microstep setting</span></div>
-  <div class="xb-stat"><b>90 × 90</b><span>millimetres, four layers</span></div>
+  <div class="xb-stat"><b>70 × 90</b><span>millimetres, four layers</span></div>
 </div>
 
 <nav class="xb-nav" aria-label="On this page">
@@ -58,7 +58,7 @@ permalink: /extensions/three-channel-a5984-stepper-driver
 
 <sl-alert variant="danger" open>
   <sl-icon slot="icon" name="exclamation-octagon"></sl-icon>
-  The motor power input has <b>no protection against reversed polarity or over-voltage</b>. Check plus and minus before every first connection, never exceed 36&nbsp;V, and fit a fuse in the supply lead. Never connect or disconnect a motor while motor power is on.
+  This design is not physically qualified, and the motor power input has <b>no protection against reversed polarity or over-voltage</b>. Its copper, cooling, connector and fabrication limits remain unverified. Check plus and minus before every first connection, never exceed 36&nbsp;V, and fit a fuse in the supply lead. Never connect or disconnect a motor while motor power is on.
 </sl-alert>
 
 <sl-alert variant="warning" open>
@@ -80,7 +80,7 @@ permalink: /extensions/three-channel-a5984-stepper-driver
     <tr><td>Connectors</td><td>INPUT Y and CHAIN Y, 2×5 at 1.27&nbsp;mm (Gadgeteer type Y); three 1×4 motor headers at 2.54&nbsp;mm; 3.5&nbsp;mm screw terminal</td></tr>
     <tr><td>Protection</td><td>In the driver chip: overcurrent latch, thermal shutdown, undervoltage lockout. On the board: none for the power input.</td></tr>
     <tr><td>Cooling</td><td>Fan under the board; four fan holes on a 60&nbsp;mm square</td></tr>
-    <tr><td>Size</td><td>90 × 90&nbsp;mm, four copper layers, eight 3&nbsp;mm holes</td></tr>
+    <tr><td>Size</td><td>70 × 90&nbsp;mm, four copper layers, four M3 mounting holes</td></tr>
     <tr><td>Works with</td><td><a href="/smoothieboard-v2-prime">Smoothieboard V2 Prime</a>, or any controller with 3.3&nbsp;V STEP and DIR outputs</td></tr>
     <tr><td>Licence</td><td>Open hardware, CERN OHL v1.2</td></tr>
   </tbody>
@@ -97,35 +97,35 @@ The numbers on the drawing match the list below it. The board is shown from the 
 <figure class="xb-tour">
   <div class="xb-tour-scroll" tabindex="0" role="region" aria-label="Annotated top view of the board">
     <div class="xb-tour-stage">
-      <img src="https://assets.smoothieware.org/images/extensions/three-channel-a5984-stepper-driver/three-channel-a5984-stepper-driver-diagram.webp" alt="Top view of the Three-channel A5984 stepper driver board with thirteen numbered markers that are explained in the list below.">
-      <a class="xb-mk xb-pb xb-pl" href="#tour-1" style="left:20.6%;top:30.9%" aria-label="1: input connector (input y)">1<span class="xb-pop"><b>Input connector (INPUT Y)</b> — a 2×5, 1.27 mm Gadgeteer Y connector that brings STEP and DIR for all three motors, the shared enable line, 3.3 V and ground from the controller.</span></a>
-      <a class="xb-mk xb-pl" href="#tour-2" style="left:21.1%;top:65.7%" aria-label="2: chain connector (chain y)">2<span class="xb-pop"><b>Chain connector (CHAIN Y)</b> — a second connector wired contact for contact to the input. It passes all seven control signals on.</span></a>
-      <a class="xb-mk xb-pb xb-pl" href="#tour-3" style="left:8.6%;top:49.7%" aria-label="3: motor power terminal">3<span class="xb-pop"><b>Motor power terminal</b> — a two-way screw terminal for 8 to 36 V DC. Plus is the upper screw, minus the lower one. There is no reverse-polarity protection.</span></a>
-      <a class="xb-mk xb-pb" href="#tour-4" style="left:75.5%;top:24.9%" aria-label="4: motor x header">4<span class="xb-pop"><b>Motor X header</b> — four pins for one bipolar motor: coil 1 on 1B and 1A, coil 2 on 2A and 2B.</span></a>
-      <a class="xb-mk" href="#tour-5" style="left:75.5%;top:52.1%" aria-label="5: motor y header">5<span class="xb-pop"><b>Motor Y header</b> — the same four pins for the second motor.</span></a>
-      <a class="xb-mk" href="#tour-6" style="left:75.5%;top:79.3%" aria-label="6: motor z header">6<span class="xb-pop"><b>Motor Z header</b> — the same four pins for the third motor.</span></a>
-      <a class="xb-mk xb-pb" href="#tour-7" style="left:43.9%;top:20.6%" aria-label="7: driver chips">7<span class="xb-pop"><b>Driver chips</b> — three Allegro A5984 stepper drivers, one per motor, X at the top. Each has an exposed pad soldered to the board on its underside.</span></a>
-      <a class="xb-mk xb-pb" href="#tour-8" style="left:64.6%;top:36.9%" aria-label="8: current trimmers">8<span class="xb-pop"><b>Current trimmers</b> — one trimmer below each driver sets that motor’s current. The single pad on the side facing its driver chip is the wiper, where you measure VREF.</span></a>
-      <a class="xb-mk xb-pb" href="#tour-9" style="left:54.8%;top:11.1%" aria-label="9: microstep positions">9<span class="xb-pop"><b>Microstep positions</b> — three 0603 positions above each driver, from left to right MS3, MS2 and MS1. A fitted link makes that input high.</span></a>
-      <a class="xb-mk xb-pb" href="#tour-10" style="left:60.6%;top:14.9%" aria-label="10: sense resistors">10<span class="xb-pop"><b>Sense resistors</b> — two 0.1 Ω resistors per driver that measure the coil current.</span></a>
-      <a class="xb-mk xb-pb" href="#tour-11" style="left:27.6%;top:22.2%" aria-label="11: supply capacitors">11<span class="xb-pop"><b>Supply capacitors</b> — two 47 µF, 63 V capacitors next to each driver.</span></a>
-      <a class="xb-mk xb-pb xb-pr" href="#tour-12" style="left:89.0%;top:17.3%" aria-label="12: fan holes">12<span class="xb-pop"><b>Fan holes</b> — four non-plated 3 mm holes on a 60 × 60 mm square, for a fan under the board.</span></a>
-      <a class="xb-mk xb-pb xb-pr" href="#tour-13" style="left:86.9%;top:6.4%" aria-label="13: board mounting holes">13<span class="xb-pop"><b>Board mounting holes</b> — four plated 3 mm holes in the corners, connected to ground.</span></a>
+      <img src="/images/extensions/three-channel-a5984-stepper-driver/three-channel-a5984-stepper-driver-assembly-diagram.png" alt="Top view of the Three-channel A5984 stepper driver board with thirteen numbered markers that are explained in the list below.">
+      <a class="xb-mk xb-pb xb-pl" href="#tour-1" style="left:14.58%;top:63.59%" aria-label="1: input connector (input y)">1<span class="xb-pop"><b>Input connector (INPUT Y)</b> — a 2×5, 1.27 mm Gadgeteer Y connector that brings STEP and DIR for all three motors, the shared enable line, 3.3 V and ground from the controller.</span></a>
+      <a class="xb-mk xb-pl" href="#tour-2" style="left:14.58%;top:36.41%" aria-label="2: chain connector (chain y)">2<span class="xb-pop"><b>Chain connector (CHAIN Y)</b> — a second connector wired contact for contact to the input. It passes all seven control signals on.</span></a>
+      <a class="xb-mk xb-pb xb-pl" href="#tour-3" style="left:41.67%;top:7.39%" aria-label="3: motor power terminal">3<span class="xb-pop"><b>Motor power terminal</b> — a two-way screw terminal for 8 to 36 V DC. Pin 1 is positive and pin 2 is the return. There is no reverse-polarity protection.</span></a>
+      <a class="xb-mk xb-pb" href="#tour-4" style="left:90.56%;top:31.11%" aria-label="4: motor x header">4<span class="xb-pop"><b>Motor X header</b> — four pins for one bipolar motor: coil 1 on 1B and 1A, coil 2 on 2A and 2B.</span></a>
+      <a class="xb-mk" href="#tour-5" style="left:90.56%;top:58.28%" aria-label="5: motor y header">5<span class="xb-pop"><b>Motor Y header</b> — the same four pins for the second motor.</span></a>
+      <a class="xb-mk" href="#tour-6" style="left:90.56%;top:85.46%" aria-label="6: motor z header">6<span class="xb-pop"><b>Motor Z header</b> — the same four pins for the third motor.</span></a>
+      <a class="xb-mk xb-pb" href="#tour-7" style="left:61.11%;top:25.00%" aria-label="7: driver chips">7<span class="xb-pop"><b>Driver chips</b> — three Allegro A5984 stepper drivers, one per motor, X at the top. Each has an exposed pad soldered to the board on its underside.</span></a>
+      <a class="xb-mk xb-pb" href="#tour-8" style="left:67.36%;top:35.33%" aria-label="8: current trimmers">8<span class="xb-pop"><b>Current trimmers</b> — one trimmer below each driver sets that motor’s current. The single pad on the side facing its driver chip is the wiper, where you measure VREF.</span></a>
+      <a class="xb-mk xb-pb" href="#tour-9" style="left:52.08%;top:8.15%" aria-label="9: microstep positions">9<span class="xb-pop"><b>Microstep positions</b> — three rear solder links per channel, marked MS1, MS2 and MS3. A fitted link makes that input high.</span></a>
+      <a class="xb-mk xb-pb" href="#tour-10" style="left:54.86%;top:31.52%" aria-label="10: sense resistors">10<span class="xb-pop"><b>Sense resistors</b> — two 0.1 Ω resistors per driver that measure the coil current.</span></a>
+      <a class="xb-mk xb-pb" href="#tour-11" style="left:30.56%;top:19.57%" aria-label="11: supply capacitors">11<span class="xb-pop"><b>Supply capacitors</b> — two 47 µF, 63 V capacitors next to each driver.</span></a>
+      <a class="xb-mk xb-pb xb-pr" href="#tour-12" style="left:9.72%;top:77.17%" aria-label="12: fan connector">12<span class="xb-pop"><b>Fan connector</b> — a three-pin fan header. Mount the fan on a separate bracket.</span></a>
+      <a class="xb-mk xb-pb xb-pr" href="#tour-13" style="left:91.67%;top:6.52%" aria-label="13: board mounting holes">13<span class="xb-pop"><b>Board mounting holes</b> — four plated 3 mm holes in the corners, connected to ground.</span></a>
     </div>
   </div>
   <ol class="xb-tour-list">
     <li id="tour-1"><span class="xb-n">1</span><div><b>Input connector (INPUT Y)</b> — a 2×5, 1.27 mm Gadgeteer Y connector that brings STEP and DIR for all three motors, the shared enable line, 3.3 V and ground from the controller.</div></li>
     <li id="tour-2"><span class="xb-n">2</span><div><b>Chain connector (CHAIN Y)</b> — a second connector wired contact for contact to the input. It passes all seven control signals on.</div></li>
-    <li id="tour-3"><span class="xb-n">3</span><div><b>Motor power terminal</b> — a two-way screw terminal for 8 to 36 V DC. Plus is the upper screw, minus the lower one. There is no reverse-polarity protection.</div></li>
+    <li id="tour-3"><span class="xb-n">3</span><div><b>Motor power terminal</b> — a two-way screw terminal for 8 to 36 V DC. Pin 1 is positive and pin 2 is the return. There is no reverse-polarity protection.</div></li>
     <li id="tour-4"><span class="xb-n">4</span><div><b>Motor X header</b> — four pins for one bipolar motor: coil 1 on 1B and 1A, coil 2 on 2A and 2B.</div></li>
     <li id="tour-5"><span class="xb-n">5</span><div><b>Motor Y header</b> — the same four pins for the second motor.</div></li>
     <li id="tour-6"><span class="xb-n">6</span><div><b>Motor Z header</b> — the same four pins for the third motor.</div></li>
     <li id="tour-7"><span class="xb-n">7</span><div><b>Driver chips</b> — three Allegro <a href="https://assets.smoothieware.org/datasheets/44929977cf852327/a5984.pdf">A5984</a> stepper drivers, one per motor, X at the top. Each has an exposed pad soldered to the board on its underside.</div></li>
     <li id="tour-8"><span class="xb-n">8</span><div><b>Current trimmers</b> — one trimmer below each driver sets that motor’s current. The single pad on the side facing its driver chip is the wiper, where you measure VREF.</div></li>
-    <li id="tour-9"><span class="xb-n">9</span><div><b>Microstep positions</b> — three 0603 positions above each driver, from left to right MS3, MS2 and MS1. A fitted link makes that input high.</div></li>
+    <li id="tour-9"><span class="xb-n">9</span><div><b>Microstep positions</b> — three rear solder links per channel, marked MS1, MS2 and MS3. A fitted link makes that input high.</div></li>
     <li id="tour-10"><span class="xb-n">10</span><div><b>Sense resistors</b> — two 0.1 Ω resistors per driver that measure the coil current.</div></li>
     <li id="tour-11"><span class="xb-n">11</span><div><b>Supply capacitors</b> — two 47 µF, 63 V capacitors next to each driver.</div></li>
-    <li id="tour-12"><span class="xb-n">12</span><div><b>Fan holes</b> — four non-plated 3 mm holes on a 60 × 60 mm square, for a fan under the board.</div></li>
+    <li id="tour-12"><span class="xb-n">12</span><div><b>Fan connector</b> — a three-pin fan header. Mount the fan on a separate bracket.</div></li>
     <li id="tour-13"><span class="xb-n">13</span><div><b>Board mounting holes</b> — four plated 3 mm holes in the corners, connected to ground.</div></li>
   </ol>
   <figcaption>Point at a number, or tap it, to read what the part is; the same text is in the list. On a small screen, scroll the drawing sideways.</figcaption>
@@ -143,7 +143,7 @@ Connect INPUT Y to the header labelled **G_F** (J37) on the Smoothieboard V2 Pri
   <thead><tr><th>Pin</th><th>Signal</th><th>What it does</th><th>Prime pin (header G_F)</th></tr></thead>
   <tbody>
     <tr><td>1</td><td><span class="xb-pill xb-p-3v3">3.3 V</span></td><td>Logic supply for the current trimmers and links</td><td>3.3 V</td></tr>
-    <tr><td>2</td><td>Not connected</td><td>The board does not use 5 V</td><td>—</td></tr>
+    <tr><td>2</td><td>5 V</td><td>Logic-side indicators and optional fan supply</td><td>5 V</td></tr>
     <tr><td>3</td><td><span class="xb-pill xb-p-sig">X STEP</span></td><td>Motor X moves one microstep on each rising edge</td><td><code>PB1</code></td></tr>
     <tr><td>4</td><td><span class="xb-pill xb-p-sig">X DIR</span></td><td>Motor X direction</td><td><code>PJ4</code></td></tr>
     <tr><td>5</td><td><span class="xb-pill xb-p-sig">Y STEP</span></td><td>Motor Y step</td><td><code>PA4</code></td></tr>
@@ -187,8 +187,8 @@ The pin names are printed beside each header. Pin 1 is **1B**, at the bottom of 
 <div class="xb-tablewrap"><table>
   <thead><tr><th>Marking</th><th>Signal</th><th>Notes</th></tr></thead>
   <tbody>
-    <tr><td>+ (upper screw)</td><td>Motor supply</td><td>8 to 36&nbsp;V DC. No polarity protection.</td></tr>
-    <tr><td>− (lower screw)</td><td><span class="xb-pill xb-p-gnd">GND</span></td><td>Common with controller ground and the four corner holes</td></tr>
+    <tr><td>+ (pin 1)</td><td>Motor supply</td><td>8 to 36&nbsp;V DC. No polarity protection.</td></tr>
+    <tr><td>− (pin 2)</td><td><span class="xb-pill xb-p-gnd">GND</span></td><td>Common with controller ground and the four corner holes</td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}
@@ -203,13 +203,38 @@ The pin names are printed beside each header. Pin 1 is **1B**, at the bottom of 
 
 {::nomarkdown}
 <figure class="xb-fig">
-  <div class="xb-fig-scroll" tabindex="0" role="region" aria-label="Minimal wiring">
-  <svg viewBox="0 0 1000 450" role="img" aria-labelledby="xb-a3-wire">
-    <title id="xb-a3-wire">The controller connects to INPUT Y with a ten-way ribbon cable, three motors connect to the motor headers and a DC supply connects to the power terminal.</title>
-    <rect x="20" y="70" width="210" height="190" rx="8" fill="#1f2226" stroke="#e4e4e4" stroke-width="1.5"/><text x="125.0" y="96" text-anchor="middle" font-size="15" font-weight="700" fill="#eaeaea">Smoothieboard</text><text x="125.0" y="118" text-anchor="middle" font-size="13" fill="#b3b3b3">V2 Prime</text><text x="125.0" y="136" text-anchor="middle" font-size="13" fill="#b3b3b3">header G_F</text><rect x="390" y="40" width="240" height="260" rx="8" fill="#1f2226" stroke="#e4e4e4" stroke-width="1.5"/><text x="510.0" y="66" text-anchor="middle" font-size="15" font-weight="700" fill="#eaeaea">Stepper driver</text><text x="510.0" y="88" text-anchor="middle" font-size="13" fill="#b3b3b3">board</text><text x="510.0" y="106" text-anchor="middle" font-size="13" fill="#b3b3b3"></text><text x="510.0" y="124" text-anchor="middle" font-size="13" fill="#b3b3b3">INPUT Y · power</text><text x="510.0" y="142" text-anchor="middle" font-size="13" fill="#b3b3b3">MOTOR X, Y, Z</text><rect x="780" y="30" width="200" height="70" rx="8" fill="#1f2226" stroke="#e4e4e4" stroke-width="1.5"/><text x="880.0" y="56" text-anchor="middle" font-size="15" font-weight="700" fill="#eaeaea">Motor X</text><rect x="780" y="135" width="200" height="70" rx="8" fill="#1f2226" stroke="#e4e4e4" stroke-width="1.5"/><text x="880.0" y="161" text-anchor="middle" font-size="15" font-weight="700" fill="#eaeaea">Motor Y</text><rect x="780" y="240" width="200" height="70" rx="8" fill="#1f2226" stroke="#e4e4e4" stroke-width="1.5"/><text x="880.0" y="266" text-anchor="middle" font-size="15" font-weight="700" fill="#eaeaea">Motor Z</text><path d="M230 165H390" fill="none" stroke="#5fb3ff" stroke-width="12"/><text x="310" y="142" text-anchor="middle" font-size="13" fill="#5fb3ff">10-way ribbon cable</text><text x="310" y="194" text-anchor="middle" font-size="13" fill="#b3b3b3">pin 1 to pin 1</text><path d="M630 85C700 85 710 65 780 65" fill="none" stroke="#4be07f" stroke-width="6"/><path d="M630 170C700 170 710 170 780 170" fill="none" stroke="#4be07f" stroke-width="6"/><path d="M630 255C700 255 710 275 780 275" fill="none" stroke="#4be07f" stroke-width="6"/><text x="705" y="30" text-anchor="middle" font-size="13" fill="#4be07f">4 wires each</text><rect x="390" y="345" width="240" height="80" rx="8" fill="#1f2226" stroke="#e4e4e4" stroke-width="1.5"/><text x="510.0" y="371" text-anchor="middle" font-size="15" font-weight="700" fill="#eaeaea">DC power supply</text><text x="510.0" y="393" text-anchor="middle" font-size="13" fill="#b3b3b3">8 to 36 V</text><path d="M470 345V300" fill="none" stroke="#ff6b6b" stroke-width="4"/><path d="M550 345V300" fill="none" stroke="#b3b3b3" stroke-width="4"/><text x="455" y="328" text-anchor="end" font-size="20" fill="#ff6b6b">+</text><text x="568" y="328" text-anchor="start" font-size="20" fill="#b3b3b3">−</text>
+  <div class="xb-fig-scroll" tabindex="0" role="region" aria-label="Stepper board wiring">
+  <svg viewBox="0 0 1000 540" role="img" aria-labelledby="xb-a3-wire">
+    <title id="xb-a3-wire">Ribbon cable from the Smoothieboard V2 Prime G_F socket to INPUT Y, three four-wire stepper motors and a fused DC supply connected to the extension board.</title>
+    <image href="https://assets.smoothieware.org/images/extensions/equipment/smoothieboard-v2-prime-2660.webp" x="20" y="57" width="225" height="225"/>
+    <image href="/images/extensions/three-channel-a5984-stepper-driver/three-channel-a5984-stepper-driver-assembly-diagram.png" x="380" y="58" width="240" height="240"/>
+    <image href="https://assets.smoothieware.org/images/extensions/equipment/bar-power-supply-9-terminal.webp" x="64" y="345" width="255" height="145"/>
+    <image href="/images/stepper-basic.svg" x="818" y="20" width="137" height="103"/>
+    <image href="/images/stepper-basic.svg" x="818" y="177" width="137" height="103"/>
+    <image href="/images/stepper-basic.svg" x="818" y="334" width="137" height="103"/>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M245 161H380" stroke="#5fb3ff" stroke-width="8"/>
+      <path d="M620 103H706L755 72H818 M620 173H717L757 228H818 M620 243H703L755 385H818" stroke="#4be07f" stroke-width="4"/>
+      <path d="M302 442H397V317" stroke="#ff6b6b" stroke-width="4"/>
+      <path d="M302 457H417V317" stroke="#aab5bc" stroke-width="4"/>
+    </g>
+    <g font-family="sans-serif" font-size="17" text-anchor="middle" fill="#ddd">
+      <text x="132" y="30">Smoothieboard V2 Prime</text>
+      <text x="500" y="30">Three-channel stepper board</text>
+      <text x="312" y="142" fill="#5fb3ff">10-way ribbon</text>
+      <text x="277" y="193">G_F</text>
+      <text x="365" y="193">INPUT Y</text>
+      <text x="888" y="145">Motor X · 4 wires</text>
+      <text x="888" y="302">Motor Y · 4 wires</text>
+      <text x="888" y="459">Motor Z · 4 wires</text>
+      <text x="190" y="515">8–36 V DC supply</text>
+      <text x="452" y="310">Power terminal</text>
+      <text x="433" y="442" fill="#ff6b6b">Fused +</text>
+      <text x="439" y="463">−</text>
+    </g>
   </svg>
   </div>
-  <figcaption>Minimal wiring: one ribbon cable, up to three motors and the motor supply. Add the fan under the board.</figcaption>
+  <figcaption>Use a straight ten-way ribbon from G_F to INPUT Y and one four-wire harness per motor. Follow the pinout tables for individual contacts. Connect the fused DC supply to the motor power terminal and arrange airflow under the board.</figcaption>
 </figure>
 <ol class="xb-steps">
   <li class="xb-step">
@@ -270,13 +295,15 @@ Motor ratings are usually given as current per phase. Start at about 70&nbsp;% o
     <tr><td>A different microstep setting</td><td>Actuator <code>steps_per_mm</code></td><td><a href="#config-steps">3</a></td></tr>
     <tr><td>Speed and acceleration limits per axis</td><td>Actuator</td><td><a href="#config-limits">4</a></td></tr>
     <tr><td>Only the X channel, other axes unchanged</td><td>Actuator</td><td><a href="#config-one">5</a></td></tr>
+    <tr><td>Keep X, Y and Z on the controller and add A, B and C</td><td>Six-axis firmware</td><td><a href="#config-six-axis">6</a></td></tr>
+    <tr><td>Four independent extruder motors</td><td>Firmware actuator limit</td><td><a href="#config-extruders">7</a></td></tr>
     <tr><td>Motor current set from the configuration</td><td>None</td><td>Not possible: use the trimmers</td></tr>
     <tr><td>A separate enable per motor</td><td>None</td><td>Not possible: one enable line serves all three</td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}
 
-These blocks are for SmoothieV2 on a Smoothieboard V2 Prime. Merge them into your existing `config.ini`, replacing the matching lines; the motors then move off the Prime&rsquo;s own drivers and onto this board, so unplug them from the Prime. Make sure nothing else in the file uses the G_F pins.
+Examples 1–5 use SmoothieV2 on a Smoothieboard V2 Prime. Merge the relevant settings into your existing `config.ini` and reserve the G_F pins for this board. With power off, move each motor assigned to an external driver from its Prime driver to the corresponding channel on this board. Example 6 covers both firmware versions and keeps X, Y and Z on the controller.
 
 ### 1. X, Y and Z on this board {#config-xyz}
 
@@ -352,6 +379,75 @@ alpha.en_pin = PJ2!
 step_pulse_us = 2
 ```
 
+### 6. Keep X, Y and Z on the controller and add A, B and C {#config-six-axis}
+
+Use a [six-axis firmware build](/6axis) and keep the existing X, Y and Z wiring and settings. Connect the three additional motors to the extension board's X, Y and Z outputs in A, B and C order. Feed the extension board from its own motor power input. All three channels share the active-low enable, assigned to A in these examples. Use the controller's global motor enable or disable when operating the three channels together.
+
+{::nomarkdown}
+<versioned orientation="vertical">
+<v1>
+{:/nomarkdown}
+
+Smoothieboard V1 requires a breakout harness. Use the INPUT Y pinout above to connect regulated 3.3 V to pin 1, the six STEP and DIR signals to pins 3–8, the common active-low enable to pin 9, and ground to pin 10. Leave pin 2 open on the board shown here. Check that your V1 revision exposes seven free outputs with compatible 3.3 V logic levels. Replace each angle-bracketed name with the corresponding verified V1 pin. Set the step pulse to at least 2 µs.
+
+```text
+delta_step_pin       <A_STEP>
+delta_dir_pin        <A_DIR>
+delta_en_pin         <COMMON_ENABLE>!
+delta_steps_per_mm   100
+epsilon_step_pin     <B_STEP>
+epsilon_dir_pin      <B_DIR>
+epsilon_en_pin       nc
+epsilon_steps_per_mm 100
+zeta_step_pin        <C_STEP>
+zeta_dir_pin         <C_DIR>
+zeta_en_pin          nc
+zeta_steps_per_mm    100
+microseconds_per_step_pulse 2
+```
+
+{::nomarkdown}
+</v1>
+<v2>
+{:/nomarkdown}
+
+On Smoothieboard V2 Prime, connect the extension board to G_F. Use a build with six actuator slots and six primary axes. Merge these lines into the existing sections in `config.ini` and reserve the G_F signals for this board.
+
+```ini
+[actuator]
+delta.driver = external
+delta.step_pin = PB1
+delta.dir_pin = PJ4
+delta.en_pin = PJ2!
+delta.steps_per_mm = 100
+epsilon.driver = external
+epsilon.step_pin = PA4
+epsilon.dir_pin = PG0
+epsilon.en_pin = nc
+epsilon.steps_per_mm = 100
+zeta.driver = external
+zeta.step_pin = PJ3
+zeta.dir_pin = PG1
+zeta.en_pin = nc
+zeta.steps_per_mm = 100
+
+[system]
+step_pulse_us = 2
+```
+
+{::nomarkdown}
+</v2>
+</versioned>
+{:/nomarkdown}
+
+Calculate the steps per millimetre or degree for each mechanism and set its speed and acceleration before running motion. The sample value of 100 is a starting point for the configuration, with calibration required for each axis.
+
+### 7. Independent extruder motors {#config-extruders}
+
+Four independent extruder motors plus X, Y and Z require seven firmware actuator slots and seven driver channels. The Smoothieware V1 and V2 source both cap actuator slots at six. V1 registers each extruder motor against the shared slot limit. V2 assigns each extruder tool to one of the actuator slots after Z. Adding this board gives you three physical driver channels. See the firmware limits and setup notes before choosing a multi-extruder layout. [Multiple extruders](/multiple-extruders)
+
+If your machine needs four independent extruder motors, contact the maintainer about firmware support. [wolf.arthur@gmail.com](mailto:wolf.arthur@gmail.com)
+
 ## Motors and power {#motors}
 
 A bipolar motor has two coils. With the motor unplugged, a multimeter shows a few ohms between the two leads of one coil and an open circuit between coils. Put one coil on 1B and 1A and the other on 2A and 2B. If the motor runs backwards, use [example 2](#config-direction), or swap the two leads of one coil with power off.
@@ -380,27 +476,27 @@ All three enable pins share one line with a 10&nbsp;kΩ pull-up to 3.3&nbsp;V, s
 
 ## Microstep positions {#options}
 
-Each driver has three 0603 positions above it, from left to right MS3, MS2 and MS1. Fit a 0&nbsp;Ω resistor or a solder bridge to make the input high; leave it open for low, since the chip has its own pull-down resistors. The parts list fits all nine, giving 1/8 step. Change them only with all power off, then update the steps per millimetre.
+Each driver has three labelled rear solder links. Open a bridge for logic low and close it for logic high. The default links select 1/32 step. Disconnect both power supplies before changing the links.
 
 {::nomarkdown}
 <div class="xb-tablewrap"><table>
-  <thead><tr><th>MS3 (left)</th><th>MS2 (middle)</th><th>MS1 (right)</th><th>Resolution</th></tr></thead>
+  <thead><tr><th>MS3</th><th>MS2</th><th>MS1</th><th>Resolution</th></tr></thead>
   <tbody>
     <tr><td>open</td><td>open</td><td>open</td><td>Full step</td></tr>
     <tr><td>open</td><td>open</td><td>fitted</td><td>Half step</td></tr>
     <tr><td>open</td><td>fitted</td><td>open</td><td>1/16</td></tr>
-    <tr><td>open</td><td>fitted</td><td>fitted</td><td>1/32</td></tr>
+    <tr><td>open</td><td>fitted</td><td>fitted</td><td>1/32 (default)</td></tr>
     <tr><td>fitted</td><td>open</td><td>open</td><td>Full step (modified)</td></tr>
     <tr><td>fitted</td><td>open</td><td>fitted</td><td>Half step (modified)</td></tr>
     <tr><td>fitted</td><td>fitted</td><td>open</td><td>1/4</td></tr>
-    <tr><td>fitted</td><td>fitted</td><td>fitted</td><td>1/8 (parts list)</td></tr>
+    <tr><td>fitted</td><td>fitted</td><td>fitted</td><td>1/8</td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}
 
 ## Chaining {#chaining}
 
-CHAIN Y is joined to INPUT Y contact for contact, with no links to cut. This board uses all seven signal pins, so anything plugged into CHAIN Y receives the same signals: a second identical board would repeat the same three movements. Do not connect a device that needs its own pins.
+CHAIN Y forwards 3.3 V, ground and the seven control signals, with no links to cut. Pin 2 is open. This board uses all seven signal pins, so anything plugged into CHAIN Y receives the same signals: a second identical board would repeat the same three movements. Do not connect a device that needs its own pins.
 
 {::nomarkdown}
 {% include _includes/extension-chain-figure.html id="xb-a3" board="stepper driver board" in_label="INPUT Y" chain_label="CHAIN Y" lane1="pin 3, X STEP" lane2="pin 4, X DIR" lane3="pin 9, ENABLE" s1="closed" s2="closed" s3="closed" links="none" caption="Every signal is shared with whatever is connected to CHAIN Y." %}
@@ -408,7 +504,7 @@ CHAIN Y is joined to INPUT Y contact for contact, with no links to cut. This boa
   <thead><tr><th>Pin</th><th>Signal</th><th>On CHAIN Y</th></tr></thead>
   <tbody>
     <tr><td>1</td><td>3.3&nbsp;V</td><td>Passed on</td></tr>
-    <tr><td>2</td><td>5&nbsp;V</td><td>Not connected on either connector</td></tr>
+    <tr><td>2</td><td>5&nbsp;V</td><td>Used locally and left open on CHAIN Y</td></tr>
     <tr><td>3 to 8</td><td>STEP and DIR for X, Y, Z</td><td>Passed on, used by this board</td></tr>
     <tr><td>9</td><td>ENABLE</td><td>Passed on, used by this board</td></tr>
     <tr><td>10</td><td>GND</td><td>Passed on</td></tr>
@@ -416,9 +512,31 @@ CHAIN Y is joined to INPUT Y contact for contact, with no links to cut. This boa
 </table></div>
 {:/nomarkdown}
 
+## Cooling and connector options {#compact-revision}
+
+The v04 layout is 70 × 90 mm with four mounting holes on a 60 × 80 mm grid. Motor terminals sit on the east edge. The front row has red host-power, yellow motor-supply and six blue STEP and DIR indicators. Rear links JP2–JP9 disable them individually. Each motor has a choice of a four-pin header or a screw terminal. The motor supply has a choice of a 5.08 mm screw terminal or a horizontal XT30. Fit one connector for each position.
+
+Fan header J1 carries ground on pin 1 and the selected supply on pin 2. Pin 3 is reserved for a tachometer and stays open. The rear JP1 solder selector ships open. With both supplies disconnected, bridge only pins 1–2 for a 5 V fan from INPUT Y, or only pins 2–3 for a fan rated for the motor supply and its transients. Bridging both pairs connects the motor supply to the host 5 V rail. Use a separate fan bracket. Check the fan’s starting current and host budget before connecting a 5 V fan.
+
+Rear microstep links select each channel’s resolution. The default is 1/32 step. The native electrical and layout checks passed. The current target still needs thermal qualification.
+
 ## Troubleshooting {#troubleshooting}
 
-The board has no indicator lights. A multimeter on the power terminal and on INPUT Y is the first check.
+The board shown above is v03. The v04 candidate below adds indicators. For either revision, start by measuring the power terminal and INPUT Y.
+
+{::nomarkdown}
+<div class="xb-tablewrap"><table class="xb-leds">
+  <caption>v04 revision indicators</caption>
+  <thead><tr><th>Light</th><th>Lit means</th></tr></thead>
+  <tbody>
+    <tr><td>D1, red</td><td>Host 5 V is present.</td></tr>
+    <tr><td>D2, yellow</td><td>Motor supply is present.</td></tr>
+    <tr><td>D3–D5, blue</td><td>STEP input for the corresponding channel is active. The light cannot confirm motor motion.</td></tr>
+    <tr><td>D6–D8, blue</td><td>DIR input for the corresponding channel is high. This light can stay on with the motor stopped.</td></tr>
+  </tbody>
+</table></div>
+{:/nomarkdown}
+
 
 {::nomarkdown}
 <div class="xb-tablewrap"><table>
@@ -446,76 +564,23 @@ Still stuck? Read [how to ask for help](/help-guidelines) or see the general [tr
 <div class="xb-tablewrap"><table>
   <thead><tr><th>File</th><th>What it is</th></tr></thead>
   <tbody>
-    <tr><td><a href="https://assets.smoothieware.org/images/extensions/three-channel-a5984-stepper-driver/three-channel-a5984-stepper-driver-schematic.pdf">Schematic (PDF)</a></td><td>The circuit diagram</td></tr>
-    <tr><td><a href="https://assets.smoothieware.org/images/extensions/three-channel-a5984-stepper-driver/three-channel-a5984-stepper-driver-bom.csv">Parts list (CSV)</a></td><td>Every component with its value, footprint and part number where one is chosen</td></tr>
-    <tr><td><a href="https://assets.smoothieware.org/images/extensions/three-channel-a5984-stepper-driver/three-channel-a5984-stepper-driver-diagram.webp">Board drawing (WebP)</a></td><td>The top view used on this page</td></tr>
+    <tr><td><a href="/images/extensions/three-channel-a5984-stepper-driver/schematic.pdf">Schematic (PDF)</a></td><td>The circuit diagram</td></tr>
+    <tr><td><a href="/images/extensions/three-channel-a5984-stepper-driver/bom.csv">Parts list (CSV)</a></td><td>Every component with its value, footprint and part number where one is chosen</td></tr>
+    <tr><td><a href="/images/extensions/three-channel-a5984-stepper-driver/three-channel-a5984-stepper-driver-assembly-diagram.png">Board drawing (PNG)</a></td><td>The top view used on this page</td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}
 
 ## Appendix: mounting dimensions {#mounting}
 
-For drilling a mounting plate or designing an enclosure. Positions are hole centres, in millimetres, measured from the top-left corner with the board seen from the component side. The corner holes are connected to ground: a metal screw or spacer there ties your frame to the supply minus. The inner four are the fan holes and are not connected.
+The board is 70 × 90 mm. With the component side up, measure hole centres from the top-left corner, X increasing to the right and Y increasing down.
 
-{::nomarkdown}
-<figure class="xb-fig">
-  <div class="xb-fig-scroll" tabindex="0" role="region" aria-label="Mounting drawing">
-  <svg viewBox="0 0 1000 480" role="img" aria-labelledby="xb-a3-mount-t">
-  <title id="xb-a3-mount-t">Mounting drawing of the three-channel A5984 stepper driver board, component side: outline 90 by 90 millimetres with 8 mounting holes. Hole positions are listed in the table below.</title>
-  <text x="480.0" y="24" text-anchor="middle" font-size="13" font-weight="700" letter-spacing="1" fill="#b3b3b3">COMPONENT SIDE · millimetres</text>
-  <rect x="310.0" y="78.0" width="340.0" height="340.0" rx="0.0" fill="#1f2226" stroke="#eaeaea" stroke-width="1.5"/>
-  <g stroke="#b3b3b3" stroke-width="1.2" fill="none"><path d="M310.0 56H650.0"/><path d="M310.0 50V62"/><path d="M650.0 50V62"/><path d="M676.0 78.0V418.0"/><path d="M670.0 78.0h12"/><path d="M670.0 418.0h12"/></g>
-  <text x="480.0" y="48" text-anchor="middle" font-size="15" font-weight="700" fill="#eaeaea">90</text>
-  <text x="688.0" y="253.0" font-size="15" font-weight="700" fill="#eaeaea">90</text>
-  <circle cx="310.0" cy="78.0" r="4" fill="#ffcc33"/>
-  <text x="298.0" y="83.0" text-anchor="end" font-size="14" font-weight="700" fill="#ffcc33">0, 0</text>
-  <g stroke="#ffcc33" stroke-width="1.5" fill="#ffcc33"><path d="M252.0 104.0h30" fill="none"/><path d="M286.0 104.0l-8 -4v8z"/><path d="M252.0 104.0v30" fill="none"/><path d="M252.0 138.0l-4 -8h8z"/></g>
-  <text x="290.0" y="109.0" font-size="12" font-weight="700" fill="#ffcc33">X</text>
-  <text x="248.0" y="154.0" font-size="12" font-weight="700" fill="#ffcc33">Y</text>
-  <circle cx="328.9" cy="96.9" r="5.7" fill="#191919" stroke="#ffcc33" stroke-width="2"/>
-  <path d="M319.2 96.9h19.3M328.9 87.2v19.3" stroke="#ffcc33" stroke-width=".8" fill="none"/>
-  <text x="323.2" y="122.6" text-anchor="start" font-size="13" fill="#eaeaea"><tspan font-weight="700" fill="#ffcc33">1</tspan>  5.00, 5.00</text>
-  <circle cx="631.1" cy="96.9" r="5.7" fill="#191919" stroke="#ffcc33" stroke-width="2"/>
-  <path d="M621.4 96.9h19.3M631.1 87.2v19.3" stroke="#ffcc33" stroke-width=".8" fill="none"/>
-  <text x="636.8" y="122.6" text-anchor="end" font-size="13" fill="#eaeaea"><tspan font-weight="700" fill="#ffcc33">2</tspan>  85.00, 5.00</text>
-  <circle cx="366.7" cy="134.7" r="5.7" fill="#191919" stroke="#ffcc33" stroke-width="2"/>
-  <path d="M357.0 134.7h19.3M366.7 125.0v19.3" stroke="#ffcc33" stroke-width=".8" fill="none"/>
-  <text x="361.0" y="160.3" text-anchor="start" font-size="13" fill="#eaeaea"><tspan font-weight="700" fill="#ffcc33">3</tspan>  15.00, 15.00</text>
-  <circle cx="593.3" cy="134.7" r="5.7" fill="#191919" stroke="#ffcc33" stroke-width="2"/>
-  <path d="M583.7 134.7h19.3M593.3 125.0v19.3" stroke="#ffcc33" stroke-width=".8" fill="none"/>
-  <text x="599.0" y="160.3" text-anchor="end" font-size="13" fill="#eaeaea"><tspan font-weight="700" fill="#ffcc33">4</tspan>  75.00, 15.00</text>
-  <circle cx="366.7" cy="361.3" r="5.7" fill="#191919" stroke="#ffcc33" stroke-width="2"/>
-  <path d="M357.0 361.3h19.3M366.7 351.7v19.3" stroke="#ffcc33" stroke-width=".8" fill="none"/>
-  <text x="361.0" y="345.7" text-anchor="start" font-size="13" fill="#eaeaea"><tspan font-weight="700" fill="#ffcc33">5</tspan>  15.00, 75.00</text>
-  <circle cx="593.3" cy="361.3" r="5.7" fill="#191919" stroke="#ffcc33" stroke-width="2"/>
-  <path d="M583.7 361.3h19.3M593.3 351.7v19.3" stroke="#ffcc33" stroke-width=".8" fill="none"/>
-  <text x="599.0" y="345.7" text-anchor="end" font-size="13" fill="#eaeaea"><tspan font-weight="700" fill="#ffcc33">6</tspan>  75.00, 75.00</text>
-  <circle cx="328.9" cy="399.1" r="5.7" fill="#191919" stroke="#ffcc33" stroke-width="2"/>
-  <path d="M319.2 399.1h19.3M328.9 389.4v19.3" stroke="#ffcc33" stroke-width=".8" fill="none"/>
-  <text x="323.2" y="383.4" text-anchor="start" font-size="13" fill="#eaeaea"><tspan font-weight="700" fill="#ffcc33">7</tspan>  5.00, 85.00</text>
-  <circle cx="631.1" cy="399.1" r="5.7" fill="#191919" stroke="#ffcc33" stroke-width="2"/>
-  <path d="M621.4 399.1h19.3M631.1 389.4v19.3" stroke="#ffcc33" stroke-width=".8" fill="none"/>
-  <text x="636.8" y="383.4" text-anchor="end" font-size="13" fill="#eaeaea"><tspan font-weight="700" fill="#ffcc33">8</tspan>  85.00, 85.00</text>
-  <text x="480.0" y="448.0" text-anchor="middle" font-size="13" fill="#b3b3b3">Numbered rings are mounting holes. Positions are hole centres, X then Y, from the marked corner.</text>
-  </svg>
-  </div>
-  <figcaption>Board outline 90 × 90&nbsp;mm, square corners, board thickness 1.6&nbsp;mm. Drawn from the design files, component side up, in the same orientation as the board tour.</figcaption>
-</figure>
-
-<div class="xb-tablewrap"><table>
-  <thead><tr><th>Hole</th><th>X (mm)</th><th>Y (mm)</th><th>Diameter</th><th>Use</th></tr></thead>
-  <tbody>
-    <tr><td>1</td><td>5.00</td><td>5.00</td><td>3&nbsp;mm, plated, connected to GND</td><td>Board mounting</td></tr>
-    <tr><td>2</td><td>85.00</td><td>5.00</td><td>3&nbsp;mm, plated, connected to GND</td><td>Board mounting</td></tr>
-    <tr><td>3</td><td>15.00</td><td>15.00</td><td>3&nbsp;mm, not plated</td><td>Fan</td></tr>
-    <tr><td>4</td><td>75.00</td><td>15.00</td><td>3&nbsp;mm, not plated</td><td>Fan</td></tr>
-    <tr><td>5</td><td>15.00</td><td>75.00</td><td>3&nbsp;mm, not plated</td><td>Fan</td></tr>
-    <tr><td>6</td><td>75.00</td><td>75.00</td><td>3&nbsp;mm, not plated</td><td>Fan</td></tr>
-    <tr><td>7</td><td>5.00</td><td>85.00</td><td>3&nbsp;mm, plated, connected to GND</td><td>Board mounting</td></tr>
-    <tr><td>8</td><td>85.00</td><td>85.00</td><td>3&nbsp;mm, plated, connected to GND</td><td>Board mounting</td></tr>
-  </tbody>
-</table></div>
-{:/nomarkdown}
+| Hole | X (mm) | Y (mm) |
+| --- | ---: | ---: |
+| M3, upper left | 5 | 5 |
+| M3, upper right | 65 | 5 |
+| M3, lower left | 5 | 85 |
+| M3, lower right | 65 | 85 |
 
 ## Appendix: electrical specifications {#electrical}
 
@@ -563,7 +628,7 @@ The last column gives the basis for each figure. Datasheet values are for the dr
 
 ## Appendix: simulation {#simulation}
 
-The current-setting divider of one channel (3.3&nbsp;V, 75&nbsp;k&Omega;, 50&nbsp;k&Omega; trimmer) was solved with ngspice, and the datasheet relation applied to the result. The sweep moves the trimmer across its travel. The corner run combines 3.3&nbsp;V ±3&nbsp;%, resistors ±1&nbsp;% and the trimmer&rsquo;s end-to-end value ±25&nbsp;%.
+The v04 current-setting divider of one channel (3.3&nbsp;V, 75&nbsp;k&Omega;, 50&nbsp;k&Omega; trimmer and 0.10&nbsp;&Omega; sense resistor) was solved with ngspice, and the datasheet relation applied to the result. The sweep moves the trimmer across its travel. The corner run combines 3.3&nbsp;V ±3&nbsp;%, resistors ±1&nbsp;% and the trimmer&rsquo;s end-to-end value ±25&nbsp;%.
 
 {::nomarkdown}
 <figure class="xb-fig">
@@ -580,7 +645,7 @@ The current-setting divider of one channel (3.3&nbsp;V, 75&nbsp;k&Omega;, 50&nbs
   <tbody>
     <tr><td>Largest peak current, nominal parts</td><td>1.65&nbsp;A</td><td>2&nbsp;A absolute maximum</td><td>Within</td></tr>
     <tr><td>Largest peak current, worst corner</td><td>1.96&nbsp;A</td><td>2&nbsp;A absolute maximum</td><td>Within, with 2&nbsp;% margin</td></tr>
-    <tr><td>Sense voltage, worst corner</td><td>0.198&nbsp;V</td><td>0.5&nbsp;V</td><td>Within</td></tr>
+    <tr><td>Sense voltage, worst corner</td><td>0.194&nbsp;V</td><td>0.5&nbsp;V</td><td>Within</td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}

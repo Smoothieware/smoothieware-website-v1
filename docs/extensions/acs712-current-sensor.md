@@ -20,16 +20,16 @@ permalink: /extensions/acs712-current-sensor
     </div>
   </div>
   <figure>
-    <img src="/images/extensions/acs712-current-sensor/acs712-current-sensor-diagram.webp" alt="Top view of the current sensor board: a two-way screw terminal beside a wide copper path to the sensor, and a socket on each short edge of the signal side.">
-    <figcaption>Top view, drawn from the board&rsquo;s design files. This is a drawing, not a photograph.</figcaption>
+    <img src="/images/extensions/acs712-current-sensor/acs712-current-sensor-assembly-diagram.png" alt="Top view of the current sensor board with a screw terminal at the left and two Gadgeteer sockets along the top.">
+    <figcaption>Top-view drawing with the screw terminal fitted.</figcaption>
   </figure>
 </div>
 <div class="xb-stats">
   <div class="xb-stat"><b>&plusmn;20 A</b><span>sensor range</span></div>
   <div class="xb-stat"><b>15 A</b><span>continuous design target</span></div>
   <div class="xb-stat"><b>30 V DC</b><span>maximum measured circuit</span></div>
-  <div class="xb-stat"><b>64.3 mV/A</b><span>at the controller pin</span></div>
-  <div class="xb-stat"><b>1.61 V</b><span>output at zero current</span></div>
+  <div class="xb-stat"><b>50 mV/A</b><span>at the controller pin</span></div>
+  <div class="xb-stat"><b>1.25 V</b><span>output at zero current</span></div>
   <div class="xb-stat"><b>60 &times; 40</b><span>millimetres, four M3 holes</span></div>
 </div>
 <nav class="xb-nav" aria-label="On this page">
@@ -55,8 +55,9 @@ permalink: /extensions/acs712-current-sensor
 </sl-alert>
 <sl-alert variant="warning" open>
   <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
-  Do not rely on this reading as the only overcurrent protection.
+  Do not connect the signal socket to the controller until the supply voltage and controller input limits are checked. At 5.5 V, the supply monitor divider can output about 2.753 V. Check startup and shutdown while the controller reference changes. Do not rely on this reading as the only overcurrent protection.
 </sl-alert>
+
 {:/nomarkdown}
 
 ## Tech specs {#specs}
@@ -66,12 +67,12 @@ permalink: /extensions/acs712-current-sensor
   <tbody>
     <tr><td>Purpose</td><td>Watching the current of a 12 or 24&nbsp;V load, or detecting a stalled or open load</td></tr>
     <tr><td>Sensor</td><td>Allegro ACS712ELCTR-20A-T, 1.2&nbsp;m&Omega; path, 100&nbsp;mV/A nominal (96 to 104)</td></tr>
-    <tr><td>Outputs</td><td>Contact 3: current signal; contact 4: monitor of the 5&nbsp;V supply, both scaled by 18/28</td></tr>
+    <tr><td>Outputs</td><td>Contact 3: current signal; contact 4: monitor of the 5&nbsp;V supply, both divided by two</td></tr>
     <tr><td>Bandwidth</td><td>About 2.5&nbsp;kHz</td></tr>
     <tr><td>Supply</td><td>4.5 to 5.5&nbsp;V from the socket, about 10&nbsp;mA</td></tr>
     <tr><td>Connectors</td><td>Two-way 5&nbsp;mm screw terminal in series with one conductor; two Gadgeteer type A sockets</td></tr>
     <tr><td>Size</td><td>60 &times; 40&nbsp;mm, four M3 holes on a 50 &times; 30&nbsp;mm pattern; 2&nbsp;oz copper recommended</td></tr>
-    <tr><td>Works with</td><td><a href="/smoothieboard-v2-prime">Smoothieboard V2 Prime</a> header GH electrically; no firmware module scales the reading</td></tr>
+    <tr><td>Works with</td><td>Controller input voltage compatibility is not established; no firmware module scales the reading</td></tr>
     <tr><td>Licence</td><td>Open hardware, CERN-OHL-S-2.0</td></tr>
   </tbody>
 </table></div>
@@ -87,16 +88,16 @@ The numbers on the drawing match the list below it. The board is shown from the 
 <figure class="xb-tour">
   <div class="xb-tour-scroll" tabindex="0" role="region" aria-label="Annotated top view of the board">
     <div class="xb-tour-stage">
-      <img src="/images/extensions/acs712-current-sensor/acs712-current-sensor-diagram.webp" alt="Top view of the current sensor board with 10 numbered markers that are explained in the list below.">
-      <a class="xb-mk xb-pb xb-pl" href="#tour-1" style="left:16.1%;top:44.0%" aria-label="1: current terminal (j3)">1<span class="xb-pop"><b>Current terminal (J3)</b> — One wire of the measured circuit goes in at IN and leaves at OUT.</span></a>
+      <img src="/images/extensions/acs712-current-sensor/acs712-current-sensor-assembly-diagram.png" alt="Top view of the current sensor board with 10 numbered markers that are explained in the list below.">
+      <a class="xb-mk xb-pb xb-pl" href="#tour-1" style="left:21.8%;top:44.0%" aria-label="1: current terminal (j3)">1<span class="xb-pop"><b>Current terminal (J3)</b> — One wire of the measured circuit goes in at IN and leaves at OUT.</span></a>
       <a class="xb-mk" href="#tour-2" style="left:45.2%;top:50.0%" aria-label="2: current sensor (u1)">2<span class="xb-pop"><b>Current sensor (U1)</b> — Current flows through one side; the signal leaves isolated on the other.</span></a>
-      <a class="xb-mk xb-pb" href="#tour-3" style="left:69.4%;top:14.3%" aria-label="3: input socket a in (j1)">3<span class="xb-pop"><b>Input socket A IN (J1)</b> — Current on contact 3, supply monitor on 4.</span></a>
-      <a class="xb-mk" href="#tour-4" style="left:69.4%;top:85.7%" aria-label="4: chain socket chain (j2)">4<span class="xb-pop"><b>Chain socket CHAIN (J2)</b> — Contacts 5 to 9 pass through.</span></a>
-      <a class="xb-mk" href="#tour-5" style="left:64.5%;top:51.2%" aria-label="5: signal divider (r1, r2)">5<span class="xb-pop"><b>Signal divider (R1, R2)</b> — 10&nbsp;k&Omega; and 18&nbsp;k&Omega;, 0.1&nbsp;%.</span></a>
+      <a class="xb-mk xb-pb" href="#tour-3" style="left:50.8%;top:10.0%" aria-label="3: input socket a in (j1)">3<span class="xb-pop"><b>Input socket A IN (J1)</b> — Current on contact 3, supply monitor on 4.</span></a>
+      <a class="xb-mk xb-pb" href="#tour-4" style="left:73.4%;top:10.0%" aria-label="4: chain socket chain (j2)">4<span class="xb-pop"><b>Chain socket CHAIN (J2)</b> — Input 5 feeds chain 3 and input 6 feeds chain 6.</span></a>
+      <a class="xb-mk" href="#tour-5" style="left:64.5%;top:51.2%" aria-label="5: signal divider (r1, r2)">5<span class="xb-pop"><b>Signal divider (R1, R2)</b> — Two 10&nbsp;k&Omega; resistors, 0.1&nbsp;%.</span></a>
       <a class="xb-mk xb-pr" href="#tour-6" style="left:77.4%;top:51.2%" aria-label="6: monitor divider (r3, r4)">6<span class="xb-pop"><b>Monitor divider (R3, R4)</b> — Reports the 5&nbsp;V rail with the same ratio.</span></a>
       <a class="xb-mk" href="#tour-7" style="left:56.5%;top:52.4%" aria-label="7: filter capacitor (c3)">7<span class="xb-pop"><b>Filter capacitor (C3)</b> — Sets the sensor bandwidth.</span></a>
       <a class="xb-mk xb-pb" href="#tour-8" style="left:56.5%;top:40.5%" aria-label="8: supply capacitors (c1, c2)">8<span class="xb-pop"><b>Supply capacitors (C1, C2)</b> — On the sensor 5&nbsp;V.</span></a>
-      <a class="xb-mk xb-pb" href="#tour-9" style="left:54.8%;top:27.4%" aria-label="9: chain links (jp3, jp4)">9<span class="xb-pop"><b>Chain links (JP3, JP4)</b> — Open as delivered.</span></a>
+      <a class="xb-mk xb-pb" href="#tour-9" style="left:54.8%;top:27.4%" aria-label="9: chain links (jp5, jp6)">9<span class="xb-pop"><b>Chain links (JP5, JP6)</b> — Closed as delivered, accessible from the back.</span></a>
       <a class="xb-mk xb-pb xb-pl" href="#tour-10" style="left:9.7%;top:14.3%" aria-label="10: mounting hole">10<span class="xb-pop"><b>Mounting hole</b> — One of four M3 holes. Keep hardware clear of the current copper.</span></a>
     </div>
   </div>
@@ -104,12 +105,12 @@ The numbers on the drawing match the list below it. The board is shown from the 
     <li id="tour-1"><span class="xb-n">1</span><div><b>Current terminal (J3)</b> — One wire of the measured circuit goes in at IN and leaves at OUT.</div></li>
     <li id="tour-2"><span class="xb-n">2</span><div><b>Current sensor (U1)</b> — Current flows through one side; the signal leaves isolated on the other.</div></li>
     <li id="tour-3"><span class="xb-n">3</span><div><b>Input socket A IN (J1)</b> — Current on contact 3, supply monitor on 4.</div></li>
-    <li id="tour-4"><span class="xb-n">4</span><div><b>Chain socket CHAIN (J2)</b> — Contacts 5 to 9 pass through.</div></li>
-    <li id="tour-5"><span class="xb-n">5</span><div><b>Signal divider (R1, R2)</b> — 10&nbsp;k&Omega; and 18&nbsp;k&Omega;, 0.1&nbsp;%.</div></li>
+    <li id="tour-4"><span class="xb-n">4</span><div><b>Chain socket CHAIN (J2)</b> — Input 5 feeds chain 3 and input 6 feeds chain 6.</div></li>
+    <li id="tour-5"><span class="xb-n">5</span><div><b>Signal divider (R1, R2)</b> — Two 10&nbsp;k&Omega; resistors, 0.1&nbsp;%.</div></li>
     <li id="tour-6"><span class="xb-n">6</span><div><b>Monitor divider (R3, R4)</b> — Reports the 5&nbsp;V rail with the same ratio.</div></li>
     <li id="tour-7"><span class="xb-n">7</span><div><b>Filter capacitor (C3)</b> — Sets the sensor bandwidth.</div></li>
     <li id="tour-8"><span class="xb-n">8</span><div><b>Supply capacitors (C1, C2)</b> — On the sensor 5&nbsp;V.</div></li>
-    <li id="tour-9"><span class="xb-n">9</span><div><b>Chain links (JP3, JP4)</b> — Open as delivered.</div></li>
+    <li id="tour-9"><span class="xb-n">9</span><div><b>Chain links (JP5, JP6)</b> — Closed as delivered, accessible from the back.</div></li>
     <li id="tour-10"><span class="xb-n">10</span><div><b>Mounting hole</b> — One of four M3 holes. Keep hardware clear of the current copper.</div></li>
   </ol>
   <figcaption>Point at a number, or tap it, to read what the part is; the same text is in the list. On a small screen, scroll the drawing sideways.</figcaption>
@@ -121,6 +122,10 @@ The numbers on the drawing match the list below it. The board is shown from the 
 The terminal side and the socket side must never be connected to each other.
 
 ### J3: measured conductor
+
+Use either the screw terminal or the matching two-contact header. Fit one
+connector per board. Check the current limit of the exact header and mating
+lead before using that option.
 
 {::nomarkdown}
 <div class="xb-tablewrap"><table>
@@ -140,9 +145,11 @@ The terminal side and the socket side must never be connected to each other.
   <tbody>
     <tr><td>1</td><td><span class="xb-pill xb-p-3v3">3.3 V</span></td><td>Passed to the chain</td><td>3.3 V</td></tr>
     <tr><td>2</td><td><span class="xb-pill xb-p-5v">5 V</span></td><td>Sensor supply</td><td>5 V</td></tr>
-    <tr><td>3</td><td><span class="xb-pill xb-p-sig">I_OUT</span></td><td>Current signal</td><td>PC3 (ADC1_5)</td></tr>
-    <tr><td>4</td><td><span class="xb-pill xb-p-sig">V_MON</span></td><td>5 V monitor</td><td>PA3 (ADC1_6)</td></tr>
-    <tr><td>5 to 9</td><td>Passed through</td><td>Not used</td><td>PC2, PF2, PI10, PH7, PB12</td></tr>
+    <tr><td>3</td><td><span class="xb-pill xb-p-sig">I_OUT</span></td><td>Current signal</td><td>PC3 (MCU ADC1 channel 13, firmware logical channel 5)</td></tr>
+    <tr><td>4</td><td><span class="xb-pill xb-p-sig">V_MON</span></td><td>5 V monitor</td><td>PA3 (MCU ADC1 channel 15, firmware logical channel 6)</td></tr>
+    <tr><td>5</td><td>Spare analog input</td><td>To chain contact 3 through JP5</td><td>PC2</td></tr>
+    <tr><td>6</td><td>Spare GPIO</td><td>To chain contact 6 through JP6</td><td>PF2</td></tr>
+    <tr><td>7 to 9</td><td>Open</td><td>Unused</td><td>PI10, PH7, PB12</td></tr>
     <tr><td>10</td><td><span class="xb-pill xb-p-gnd">GND</span></td><td>Signal ground</td><td>GND</td></tr>
   </tbody>
 </table></div>
@@ -161,22 +168,9 @@ The terminal side and the socket side must never be connected to each other.
 
 ## Get started {#get-started}
 
-{::nomarkdown}
-<figure class="xb-fig">
-  <div class="xb-fig-scroll" tabindex="0" role="region" aria-label="Minimum wiring">
-<svg viewBox="0 0 1000 166" role="img" aria-labelledby="xb-amps-wire-t">
-<title id="xb-amps-wire-t">Minimum wiring: supply +, after fuse to IN, current in; to load + to OUT, current out.</title>
-<rect x="20" y="20" width="280" height="126" rx="8" fill="#1f2226" stroke="#e4e4e4" stroke-width="1.5"/><text x="160.0" y="88.0" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea"></text>
-<rect x="700" y="20" width="280" height="126" rx="8" fill="#1f2226" stroke="#e4e4e4" stroke-width="1.5"/><text x="840.0" y="88.0" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea"></text>
-<text x="160" y="48" text-anchor="middle" font-size="15" font-weight="700" fill="#eaeaea">Measured circuit</text>
-<text x="840" y="48" text-anchor="middle" font-size="15" font-weight="700" fill="#eaeaea">Terminal J3</text>
-<path d="M300 84H700" stroke="#ff9f43" stroke-width="3" fill="none"/><circle cx="300" cy="84" r="5" fill="#ff9f43"/><circle cx="700" cy="84" r="5" fill="#ff9f43"/><text x="286" y="89" text-anchor="end" font-size="13" fill="#eaeaea">supply +, after fuse</text><text x="714" y="89" font-size="13" fill="#eaeaea">IN</text><text x="500" y="77" text-anchor="middle" font-size="12" fill="#b3b3b3">current in</text>
-<path d="M300 122H700" stroke="#ff9f43" stroke-width="3" fill="none"/><circle cx="300" cy="122" r="5" fill="#ff9f43"/><circle cx="700" cy="122" r="5" fill="#ff9f43"/><text x="286" y="127" text-anchor="end" font-size="13" fill="#eaeaea">to load +</text><text x="714" y="127" font-size="13" fill="#eaeaea">OUT</text><text x="500" y="115" text-anchor="middle" font-size="12" fill="#b3b3b3">current out</text>
-</svg>
-  </div>
-  <figcaption>Only one conductor passes through the board. Never connect both supply poles to J3.</figcaption>
-</figure>
-{:/nomarkdown}
+![Smoothieboard Prime reads the ACS712 while a separately powered 12 V enclosure fan draws current through its positive terminal.](/images/extensions/acs712-current-sensor/fan-wiring.png)
+
+For a bench example, put the ACS712 in series with the positive lead of a 12 V enclosure fan. Size the fuse for the fan and wiring. Connect the load return directly to the supply and connect Prime G_H (J39) to the board’s A IN socket.
 
 {::nomarkdown}
 <ol class="xb-steps">
@@ -190,17 +184,17 @@ The terminal side and the socket side must never be connected to each other.
   </li>
   <li class="xb-step">
     <h3>Connect the signal side</h3>
-    <p>Plug J1 into header GH.</p>
+    <p>First check that both signal voltages remain within the controller input limits over the entire supply range; do not connect J1 until this is established.</p>
   </li>
   <li class="xb-step">
     <h3>Read zero</h3>
     <p>Power the controller with the load off and measure test points I_OUT and V_MON.</p>
-    <p class="xb-expect">By design about 1.61&nbsp;V and 3.21&nbsp;V.</p>
+    <p class="xb-expect">By design about 1.25&nbsp;V and 2.50&nbsp;V at a 5.00&nbsp;V supply.</p>
   </li>
   <li class="xb-step">
     <h3>Check with load</h3>
     <p>Apply a known current and compare. Watch the temperature of terminals and copper on the first long run.</p>
-    <p class="xb-expect">I_OUT should rise by about 0.064&nbsp;V per ampere.</p>
+    <p class="xb-expect">I_OUT should rise by about 0.050&nbsp;V per ampere at a 5.00&nbsp;V supply.</p>
   </li>
 </ol>
 {:/nomarkdown}
@@ -216,7 +210,7 @@ The terminal side and the socket side must never be connected to each other.
 </table></div>
 {:/nomarkdown}
 
-There is nothing to add to `config.ini`. Your own software computes the current as `(V3 - zero) / (0.0643 * V4 / 3.214)`, where `V3` and `V4` are the voltages on contacts 3 and 4 and `zero` is the contact 3 reading at no current, scaled the same way.
+Software can compute current as `(V3 / V4 - zero_ratio) / slope`. Measure `zero_ratio` with no current and obtain `slope` with a known current. The nominal ratio is 0.50 at zero current and changes by 0.020 per ampere. Sample both contacts with the sensor powered and discard readings when the supply monitor is near zero.
 
 ## How it works {#how-it-works}
 
@@ -232,7 +226,7 @@ There is nothing to add to `config.ini`. Your own software computes the current 
 <rect x="780.0" y="20" width="200" height="62" rx="8" fill="#1f2226" stroke="#e4e4e4" stroke-width="1.5"/><text x="880.0" y="47.0" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">J3 OUT</text><text x="880.0" y="67.0" text-anchor="middle" font-size="12" fill="#b3b3b3">to load</text>
 <rect x="20.0" y="110" width="200" height="62" rx="8" fill="#1f2226" stroke="#e4e4e4" stroke-width="1.5"/><text x="120.0" y="137.0" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">U1 Hall</text><text x="120.0" y="157.0" text-anchor="middle" font-size="12" fill="#b3b3b3">isolated</text>
 <path d="M220.0 141H400.0" stroke="#b3b3b3" stroke-width="3"/><path d="M400.0 141l-9 -5v10z" fill="#b3b3b3"/>
-<rect x="400.0" y="110" width="200" height="62" rx="8" fill="#1f2226" stroke="#5fb3ff" stroke-width="1.5"/><text x="500.0" y="137.0" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">10 k / 18 k</text><text x="500.0" y="157.0" text-anchor="middle" font-size="12" fill="#b3b3b3">scale</text>
+<rect x="400.0" y="110" width="200" height="62" rx="8" fill="#1f2226" stroke="#5fb3ff" stroke-width="1.5"/><text x="500.0" y="137.0" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">10 k / 10 k</text><text x="500.0" y="157.0" text-anchor="middle" font-size="12" fill="#b3b3b3">scale</text>
 <path d="M600.0 141H780.0" stroke="#b3b3b3" stroke-width="3"/><path d="M780.0 141l-9 -5v10z" fill="#b3b3b3"/>
 <rect x="780.0" y="110" width="200" height="62" rx="8" fill="#1f2226" stroke="#e4e4e4" stroke-width="1.5"/><text x="880.0" y="137.0" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">J1.3</text><text x="880.0" y="157.0" text-anchor="middle" font-size="12" fill="#b3b3b3">to ADC</text>
 </svg>
@@ -241,49 +235,33 @@ There is nothing to add to `config.ini`. Your own software computes the current 
 </figure>
 {:/nomarkdown}
 
-The sensor senses the magnetic field of the current in its internal conductor, so no electrical connection exists between the two sides. Its output sits at half the 5&nbsp;V supply and moves by 100&nbsp;mV per ampere. The divider keeps it under 3.3&nbsp;V even if it reaches the supply rail. Because both zero and scale follow the 5&nbsp;V supply, the second divider lets software correct for it.
+The sensor senses the magnetic field of the current in its internal conductor, so no electrical connection exists between the two sides. Its output sits at half the 5&nbsp;V supply and moves by 100&nbsp;mV per ampere. The equal resistors halve the output. At a 5.5&nbsp;V rail the resulting voltage can reach 2.753&nbsp;V. Verify the input voltage limit during power sequencing. Because both zero and scale follow the 5&nbsp;V supply, the second divider lets software correct for it.
 
 ## Solder links {#options}
 
-Leave both links open unless another board is meant to read the same signals.
+Both chain links are closed as delivered. Cut a link to disconnect its forwarded signal. Restore it by bridging the two pads with solder. Cut JP10 to turn off the red 5 V light.
 
-{::nomarkdown}
-<figure class="xb-fig">
-  <div class="xb-fig-scroll" tabindex="0" role="region" aria-label="Solder links">
-<svg viewBox="0 0 1000 114" role="img" aria-labelledby="xb-amps-jp-t">
-<title id="xb-amps-jp-t">Solder links as delivered: JP3 open; JP4 open.</title>
-<rect x="20" y="10" width="176" height="90" rx="8" fill="#1f2226" stroke="#606060"/><rect x="72" y="24" width="30" height="30" rx="6" fill="#e0b84a"/><rect x="114" y="24" width="30" height="30" rx="6" fill="#e0b84a"/>
-<text x="108" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="#eaeaea">JP3 · open</text><text x="108" y="90" text-anchor="middle" font-size="11" fill="#b3b3b3">chain contact 3</text>
-<rect x="216" y="10" width="176" height="90" rx="8" fill="#1f2226" stroke="#606060"/><rect x="268" y="24" width="30" height="30" rx="6" fill="#e0b84a"/><rect x="310" y="24" width="30" height="30" rx="6" fill="#e0b84a"/>
-<text x="304" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="#eaeaea">JP4 · open</text><text x="304" y="90" text-anchor="middle" font-size="11" fill="#b3b3b3">chain contact 4</text>
-</svg>
-  </div>
-  <figcaption>The links as delivered. Close one with a small blob of solder across both pads; open it by removing the solder or cutting the copper between the pads.</figcaption>
-</figure>
-<div class="xb-tablewrap"><table>
-  <thead><tr><th>Link</th><th>What it does</th><th>As delivered</th></tr></thead>
-  <tbody>
-    <tr><td>JP3</td><td>Joins the current signal to the chain</td><td>Open</td></tr>
-    <tr><td>JP4</td><td>Joins the monitor to the chain</td><td>Open</td></tr>
-  </tbody>
-</table></div>
-{:/nomarkdown}
+| Rear link | As delivered | Connection |
+| --- | --- | --- |
+| JP5 | Closed | Input contact 5 to chain contact 3 |
+| JP6 | Closed | Input contact 6 to chain contact 6 |
+| JP10 | Closed | 5 V indicator supply |
 
 ## Chaining {#chaining}
 
-Contacts 5 to 9 are free for a further board.
+The current sensor uses host contacts 3 and 4. On Smoothieboard v2 Prime GH, the remaining analog input on host contact 5 comes out at chain contact 3. GPIO on host contact 6 stays at chain contact 6.
 
-{::nomarkdown}
-{% include _includes/extension-chain-figure.html id="xb-amps" board="current sensor board" in_label="A IN" chain_label="CHAIN" lane1="pin 3, current" lane2="pin 4, monitor" lane3="pin 5, free" s1="open" s2="open" s3="closed" caption="The two signals stop here; pin 5 is wired straight through." %}
-<div class="xb-tablewrap"><table>
-  <thead><tr><th>Contact</th><th>Signal</th><th>On CHAIN</th></tr></thead>
-  <tbody>
-    <tr><td>1, 2, 10</td><td>Power and ground</td><td>Passed on</td></tr>
-    <tr><td>3, 4</td><td>Signals</td><td>Stopped by open links</td></tr>
-    <tr><td>5 to 9</td><td>Free</td><td>Passed on</td></tr>
-  </tbody>
-</table></div>
-{:/nomarkdown}
+| Chain contact | Comes from | Use |
+| --- | --- | --- |
+| 1 | Host contact 1 | 3.3 V supply |
+| 2 | Host contact 2 | 5 V supply |
+| 3 | Host contact 5 through JP5 | Spare analog input on Prime GH |
+| 4, 5 | Open | Unused |
+| 6 | Host contact 6 through JP6 | Spare GPIO on Prime GH |
+| 7–9 | Open | Unused |
+| 10 | Host contact 10 | Ground |
+
+Check the downstream board's pin assignment and current draw. Only one board may drive an analog or GPIO line.
 
 ## Troubleshooting {#troubleshooting}
 
@@ -292,7 +270,7 @@ Contacts 5 to 9 are free for a further board.
   <thead><tr><th>Symptom</th><th>Likely cause</th><th>What to check</th></tr></thead>
   <tbody>
     <tr><td>Reading stuck near zero volts</td><td>No 5 V</td><td>Test point +5V</td></tr>
-    <tr><td>Zero is not exactly 1.61 V</td><td>5 V tolerance and sensor offset</td><td>Record the zero and use the monitor</td></tr>
+    <tr><td>Zero is not exactly 1.25 V</td><td>5 V tolerance and sensor offset</td><td>Record the zero and use the monitor</td></tr>
     <tr><td>Current reads negative</td><td>IN and OUT exchanged</td><td>Swap with the power off, or invert in software</td></tr>
     <tr><td>Noisy reading</td><td>Switching loads</td><td>Average many samples</td></tr>
     <tr><td>Terminal or copper hot</td><td>Loose connection or too much current</td><td>Switch off at once</td></tr>
@@ -300,7 +278,18 @@ Contacts 5 to 9 are free for a further board.
 </table></div>
 {:/nomarkdown}
 
-The board has no indicator lights; use the test points.
+Use the rear test points to check the supplies, current output and supply monitor.
+
+{::nomarkdown}
+<div class="xb-tablewrap"><table class="xb-leds">
+  <caption>v02 revision indicator</caption>
+  <thead><tr><th>Light</th><th>Lit means</th></tr></thead>
+  <tbody>
+    <tr><td>D1, red</td><td>The sensor has a 5 V supply. Open JP10 to disable the light.</td></tr>
+  </tbody>
+</table></div>
+{:/nomarkdown}
+
 
 Still stuck? Read [how to ask for help](/help-guidelines) or see the general [troubleshooting guide](/troubleshooting/).
 
@@ -310,9 +299,11 @@ Still stuck? Read [how to ask for help](/help-guidelines) or see the general [tr
 <div class="xb-tablewrap"><table>
   <thead><tr><th>File</th><th>What it is</th></tr></thead>
   <tbody>
-    <tr><td><a href="/images/extensions/acs712-current-sensor/acs712-current-sensor-schematic.pdf">Schematic (PDF)</a></td><td>The circuit diagram</td></tr>
-    <tr><td><a href="/images/extensions/acs712-current-sensor/acs712-current-sensor-bom.csv">Parts list (CSV)</a></td><td>Every component with its value, footprint and part number where one is chosen</td></tr>
-    <tr><td><a href="/images/extensions/acs712-current-sensor/acs712-current-sensor-diagram.webp">Board drawing (WebP)</a></td><td>The top view used on this page</td></tr>
+    <tr><td><a href="/images/extensions/acs712-current-sensor/acs712-schematic.pdf">Schematic (PDF)</a></td><td>The circuit diagram</td></tr>
+    <tr><td><a href="/images/extensions/acs712-current-sensor/acs712-bom.csv">Parts list (CSV)</a></td><td>Components, values, footprints and assembly status</td></tr>
+    <tr><td><a href="/images/extensions/acs712-current-sensor/acs712-current-sensor-assembly-diagram.png">Board drawing (PNG)</a></td><td>The top view used on this page</td></tr>
+    <tr><td><a href="/images/extensions/acs712-current-sensor/acs712-header-top.png">Header assembly (PNG)</a></td><td>Top view with the 2.54 mm header fitted</td></tr>
+    <tr><td><a href="/images/extensions/acs712-current-sensor/acs712-header-bom.csv">Header assembly parts list (CSV)</a></td><td>Assembly status for the header option</td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}
@@ -375,10 +366,10 @@ Every figure is a design value, a calculated or simulated value, or a manufactur
     <tr><td>Measured circuit voltage</td><td>J3</td><td>&mdash;</td><td>&mdash;</td><td>30 V DC</td><td>Design limit</td></tr>
     <tr><td>Continuous current</td><td>J3</td><td>&mdash;</td><td>&mdash;</td><td>15 A</td><td>Design target</td></tr>
     <tr><td>Supply</td><td>5 V</td><td>4.5 V</td><td>5 V</td><td>5.5 V</td><td>Allegro data sheet</td></tr>
-    <tr><td>Zero-current output</td><td>Contact 3</td><td>1.59 V</td><td>1.61 V</td><td>1.62 V</td><td>Simulated at 5.00 V</td></tr>
-    <tr><td>Output with VIOUT at 4.5 V</td><td>Contact 3</td><td>2.85 V</td><td>2.89 V</td><td>2.93 V</td><td>Simulated</td></tr>
-    <tr><td>Highest possible output</td><td>Contact 3</td><td>&mdash;</td><td>3.21 V</td><td>3.3 V</td><td>Simulated</td></tr>
-    <tr><td>Filter step response, 90 %</td><td>Contact 3</td><td>&mdash;</td><td>0.15 ms</td><td>0.3 ms</td><td>Simulated</td></tr>
+    <tr><td>Zero-current output</td><td>Contact 3</td><td>&mdash;</td><td>1.25 V</td><td>&mdash;</td><td>Calculated at 5.00 V, ideal sensor</td></tr>
+    <tr><td>Output with VIOUT at 4.5 V</td><td>Contact 3</td><td>&mdash;</td><td>2.25 V</td><td>&mdash;</td><td>Calculated with nominal resistors</td></tr>
+    <tr><td>Divider output at 5.5 V input</td><td>Contacts 3 and 4</td><td>&mdash;</td><td>2.75 V</td><td>2.753 V</td><td>Simulated at resistor tolerance corner</td></tr>
+    <tr><td>Filter step response, 90 %</td><td>Contact 3</td><td>&mdash;</td><td>0.115 ms</td><td>&mdash;</td><td>Simulated with ideal sensor source</td></tr>
     <tr><td>Heat in the sensor path at 15 A</td><td>U1</td><td>&mdash;</td><td>0.27 W</td><td>&mdash;</td><td>Calculated</td></tr>
   </tbody>
 </table></div>
@@ -399,40 +390,7 @@ Every figure is a design value, a calculated or simulated value, or a manufactur
 
 ## Appendix: simulation {#simulation}
 
-The output dividers and filter were simulated with ngspice.
-
-{::nomarkdown}
-<figure class="xb-fig">
-  <div class="xb-fig-scroll" tabindex="0" role="region" aria-label="Simulated results against limits">
-<svg viewBox="0 0 1000 290" role="img" aria-labelledby="xb-amps-sim-t">
-<title id="xb-amps-sim-t">Each simulated value (yellow mark) against its allowed range (green band).</title>
-<text x="385" y="41" text-anchor="end" font-size="13" fill="#eaeaea">Output at zero current</text>
-<path d="M400 36H860" stroke="#404040" stroke-width="10" stroke-linecap="round"/><path d="M444.5 36H815.5" stroke="#2f8f5b" stroke-width="10"/><path d="M656.5 23v26" stroke="#ffcc33" stroke-width="4"/><text x="880" y="41" font-size="13" font-weight="700" fill="#ffcc33">1.61&nbsp;V</text>
-<text x="385" y="93" text-anchor="end" font-size="13" fill="#eaeaea">Output with VIOUT at 4.5 V (+20 A)</text>
-<path d="M400 88H860" stroke="#404040" stroke-width="10" stroke-linecap="round"/><path d="M444.5 88H815.5" stroke="#2f8f5b" stroke-width="10"/><path d="M643.2 75v26" stroke="#ffcc33" stroke-width="4"/><text x="880" y="93" font-size="13" font-weight="700" fill="#ffcc33">2.89&nbsp;V</text>
-<text x="385" y="145" text-anchor="end" font-size="13" fill="#eaeaea">Divider gain</text>
-<path d="M400 140H860" stroke="#404040" stroke-width="10" stroke-linecap="round"/><path d="M444.5 140H815.5" stroke="#2f8f5b" stroke-width="10"/><path d="M621.2 127v26" stroke="#ffcc33" stroke-width="4"/><text x="880" y="145" font-size="13" font-weight="700" fill="#ffcc33">0.643&nbsp;V/V</text>
-<text x="385" y="197" text-anchor="end" font-size="13" fill="#eaeaea">90 % step response of the output filter</text>
-<path d="M400 192H860" stroke="#404040" stroke-width="10" stroke-linecap="round"/><path d="M400.0 192H810.7" stroke="#2f8f5b" stroke-width="10"/><path d="M602.0 179v26" stroke="#ffcc33" stroke-width="4"/><text x="880" y="197" font-size="13" font-weight="700" fill="#ffcc33">0.15&nbsp;ms</text>
-<text x="385" y="249" text-anchor="end" font-size="13" fill="#eaeaea">Highest output with VIOUT at the 5 V rail</text>
-<path d="M400 244H860" stroke="#404040" stroke-width="10" stroke-linecap="round"/><path d="M400.0 244H810.7" stroke="#2f8f5b" stroke-width="10"/><path d="M800.0 231v26" stroke="#ffcc33" stroke-width="4"/><text x="880" y="249" font-size="13" font-weight="700" fill="#ffcc33">3.21&nbsp;V</text>
-</svg>
-  </div>
-  <figcaption>Simulated value (yellow) against the limit used for it (green). Each bar has its own scale.</figcaption>
-</figure>
-<div class="xb-tablewrap"><table>
-  <thead><tr><th>Result</th><th>Simulated value</th><th>Limit</th><th>Outcome</th></tr></thead>
-  <tbody>
-    <tr><td>Output at zero current</td><td>1.61&nbsp;V</td><td>1.59&nbsp;V to 1.62&nbsp;V</td><td>Within</td></tr>
-    <tr><td>Output with VIOUT at 4.5 V (+20 A)</td><td>2.89&nbsp;V</td><td>2.85&nbsp;V to 2.93&nbsp;V</td><td>Within</td></tr>
-    <tr><td>Divider gain</td><td>0.643&nbsp;V/V</td><td>0.64&nbsp;V/V to 0.646&nbsp;V/V</td><td>Within</td></tr>
-    <tr><td>90 % step response of the output filter</td><td>0.15&nbsp;ms</td><td>at most 300&nbsp;&micro;s</td><td>Within</td></tr>
-    <tr><td>Highest output with VIOUT at the 5 V rail</td><td>3.21&nbsp;V</td><td>at most 3.3&nbsp;V</td><td>Within</td></tr>
-  </tbody>
-</table></div>
-{:/nomarkdown}
-
-Not simulated: the temperature rise of the current path, which sets the real current limit, and the sensor itself.
+The ngspice model applied a 5.5 V step to the 10 kΩ dividers with opposing 0.1% resistor tolerances. The output reached 2.753 V, and the 10 nF current-output filter reached 90% of the step after about 115 µs. The model used an unloaded output and an ideal sensor source. Measure input loading, power sequencing and current-path temperature in the installed circuit.
 
 ## Appendix: datasheet {#datasheets}
 
