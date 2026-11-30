@@ -46,6 +46,7 @@ permalink: /extensions/advanced-h-bridge-encoder-board
   <a href="#downloads">Downloads</a>
   <a href="#mounting">Mounting</a>
   <a href="#electrical">Electrical</a>
+  <a href="#datasheets">Datasheets</a>
 </nav>
 {:/nomarkdown}
 
@@ -367,6 +368,45 @@ Still stuck? Read [how to ask for help](/help-guidelines) or see the general [tr
 
 ## Appendix: mounting dimensions {#mounting}
 
+{::nomarkdown}
+<figure class="xb-fig">
+  <div class="xb-fig-scroll" tabindex="0" role="region" aria-label="Mounting drawing">
+  <svg viewBox="0 0 1000 480" role="img" aria-labelledby="xb-advanced-h-bridge-encoder-board-mount-t">
+  <title id="xb-advanced-h-bridge-encoder-board-mount-t">Mounting drawing of the advanced h bridge, component side: outline 70 by 50 millimetres with 4 mounting holes and 4 cable-tie holes. Hole positions are listed in the table below.</title>
+  <text x="480.0" y="24" text-anchor="middle" font-size="13" font-weight="700" letter-spacing="1" fill="#a9b4c2">COMPONENT SIDE · millimetres</text>
+  <rect x="242.0" y="78.0" width="476.0" height="340.0" rx="0.0" fill="#1f2226" stroke="#e6ebf2" stroke-width="1.5"/>
+  <g stroke="#a9b4c2" stroke-width="1.2" fill="none"><path d="M242.0 56H718.0"/><path d="M242.0 50V62"/><path d="M718.0 50V62"/><path d="M744.0 78.0V418.0"/><path d="M738.0 78.0h12"/><path d="M738.0 418.0h12"/></g>
+  <text x="480.0" y="48" text-anchor="middle" font-size="15" font-weight="700" fill="#e6ebf2">70</text>
+  <text x="756.0" y="253.0" font-size="15" font-weight="700" fill="#e6ebf2">50</text>
+  <circle cx="242.0" cy="78.0" r="4" fill="#ffcc33"/>
+  <text x="230.0" y="83.0" text-anchor="end" font-size="14" font-weight="700" fill="#ffcc33">0, 0</text>
+  <g stroke="#ffcc33" stroke-width="1.5" fill="#ffcc33"><path d="M184.0 104.0h30" fill="none"/><path d="M218.0 104.0l-8 -4v8z"/><path d="M184.0 104.0v30" fill="none"/><path d="M184.0 138.0l-4 -8h8z"/></g>
+  <text x="222.0" y="109.0" font-size="12" font-weight="700" fill="#ffcc33">X</text>
+  <text x="180.0" y="154.0" font-size="12" font-weight="700" fill="#ffcc33">Y</text>
+  <circle cx="276.0" cy="112.0" r="10.9" fill="#141920" stroke="#ffcc33" stroke-width="2"/>
+  <path d="M261.1 112.0h29.8M276.0 97.1v29.8" stroke="#ffcc33" stroke-width=".8" fill="none"/>
+  <text x="265.1" y="142.9" text-anchor="start" font-size="13" fill="#e6ebf2"><tspan font-weight="700" fill="#ffcc33">1</tspan>  5.00, 5.00</text>
+  <circle cx="684.0" cy="112.0" r="10.9" fill="#141920" stroke="#ffcc33" stroke-width="2"/>
+  <path d="M669.1 112.0h29.8M684.0 97.1v29.8" stroke="#ffcc33" stroke-width=".8" fill="none"/>
+  <text x="694.9" y="142.9" text-anchor="end" font-size="13" fill="#e6ebf2"><tspan font-weight="700" fill="#ffcc33">2</tspan>  65.00, 5.00</text>
+  <circle cx="276.0" cy="384.0" r="10.9" fill="#141920" stroke="#ffcc33" stroke-width="2"/>
+  <path d="M261.1 384.0h29.8M276.0 369.1v29.8" stroke="#ffcc33" stroke-width=".8" fill="none"/>
+  <text x="265.1" y="323.7" text-anchor="start" font-size="13" fill="#e6ebf2"><tspan font-weight="700" fill="#ffcc33">3</tspan>  5.00, 45.00</text>
+  <circle cx="684.0" cy="384.0" r="10.9" fill="#141920" stroke="#ffcc33" stroke-width="2"/>
+  <path d="M669.1 384.0h29.8M684.0 369.1v29.8" stroke="#ffcc33" stroke-width=".8" fill="none"/>
+  <text x="694.9" y="323.7" text-anchor="end" font-size="13" fill="#e6ebf2"><tspan font-weight="700" fill="#ffcc33">4</tspan>  65.00, 45.00</text>
+  <circle cx="344.0" cy="343.2" r="8.5" fill="#141920" stroke="#a9b4c2" stroke-width="1.5"/>
+  <circle cx="626.2" cy="343.2" r="8.5" fill="#141920" stroke="#a9b4c2" stroke-width="1.5"/>
+  <circle cx="344.0" cy="370.4" r="8.5" fill="#141920" stroke="#a9b4c2" stroke-width="1.5"/>
+  <circle cx="626.2" cy="370.4" r="8.5" fill="#141920" stroke="#a9b4c2" stroke-width="1.5"/>
+  <text x="485.1" y="325.7" text-anchor="middle" font-size="12" fill="#a9b4c2">cable tie</text>
+  <text x="480.0" y="448.0" text-anchor="middle" font-size="13" fill="#a9b4c2">Numbered rings are mounting holes. Positions are hole centres, X then Y, from the marked corner.</text>
+  </svg>
+  </div>
+  <figcaption>Board outline 70 × 50&nbsp;mm, square corners, board thickness 1.6&nbsp;mm. Drawn from the design files, component side up, in the same orientation as the board tour.</figcaption>
+</figure>
+{:/nomarkdown}
+
 Coordinates are in millimetres from the upper-left corner of the 70 × 50 mm outline, component side up.
 
 | Feature | X (mm) | Y (mm) | Drill |
@@ -403,3 +443,7 @@ Design values and parts-list values, as the last column says.
 Check the rail positions on the Prime&rsquo;s physical headers: verify numbered continuity with the power removed, and name the Prime board for any pin allocation.
 
 See all boards on the [extension boards](/extension-boards) page.
+
+## Appendix: datasheets {#datasheets}
+
+- [VNH5019A-E motor driver datasheet](https://www.st.com/resource/en/datasheet/vnh5019a-e.pdf) (STMicroelectronics). Use its bridge truth table and fault behavior when integrating a motor controller.

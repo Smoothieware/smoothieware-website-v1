@@ -46,6 +46,7 @@ permalink: /extensions/filament-encoder-board
   <a href="#downloads">Downloads</a>
   <a href="#mounting">Mounting</a>
   <a href="#electrical">Electrical</a>
+  <a href="#datasheets">Datasheets</a>
 </nav>
 {:/nomarkdown}
 
@@ -53,87 +54,6 @@ permalink: /extensions/filament-encoder-board
   <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
   The board has no magnet or wheel: the magnet, the wheel, the air gap and the filament path are your mechanical design. The current alarm only checks for zero pulses while extrusion is required, so stray pulses at rest can hide a jam, and it is not a calibrated slip or diameter measurement.
 </sl-alert>
-
-## Chain a second board {#two-socket-draft}
-
-Revision v15 has a second socket, four mounting holes on 20 × 30 mm centres, and separate 3.3 V and A-signal indicators. The two sockets face opposite side edges of the 28 × 40 mm board. Keep the front of the sensor clear for the magnet and leave room to reach the two selectors on the back.
-
-Both selectors default to LOCAL so the encoder retains its B and index outputs. For an A-only setup, setting B to CHAIN gives the downstream socket one GPIO on pin 3. Setting index to CHAIN gives it a second GPIO on pin 4. SPI stays on the host socket. The draft still needs routing, connector mating and fixture access checks.
-
-{::nomarkdown}
-<figure class="xb-wire">
-  <svg viewBox="0 0 720 490" role="img" aria-labelledby="filament-draft-title filament-draft-desc">
-    <title id="filament-draft-title">Front and rear access on the two-socket filament encoder</title>
-    <desc id="filament-draft-desc">The cable connectors face opposite sides. The Hall encoder is near the bottom with an eight millimetre wheel exclusion. The rear shows the B and index selectors, LED disable links, and six test pads. Front and rear share the same orientation at the top edge.</desc>
-    <defs><clipPath id="filament-draft-front"><rect x="65" y="52" width="252" height="360" rx="9"/></clipPath></defs>
-    <rect width="720" height="490" rx="12" fill="#14191f"/>
-    <g fill="#f0f4f6" font-size="19" text-anchor="middle">
-      <text x="191" y="30">Front</text><text x="529" y="30">Rear</text>
-    </g>
-    <g fill="#242b30" stroke="#9eacb7" stroke-width="1.5">
-      <rect x="65" y="52" width="252" height="360" rx="9"/>
-      <rect x="403" y="52" width="252" height="360" rx="9"/>
-    </g>
-    <g fill="#11161a" stroke="#aebbc5" stroke-width="1.5">
-      <circle cx="101" cy="106.9" r="14.4"/><circle cx="281" cy="106.9" r="14.4"/>
-      <circle cx="101" cy="376.9" r="14.4"/><circle cx="281" cy="376.9" r="14.4"/>
-      <circle cx="439" cy="106.9" r="14.4"/><circle cx="619" cy="106.9" r="14.4"/>
-      <circle cx="439" cy="376.9" r="14.4"/><circle cx="619" cy="376.9" r="14.4"/>
-    </g>
-    <g fill="#11161a" stroke="#7b8d98" stroke-width="1.5">
-      <rect x="127" y="143" width="56" height="108" rx="5"/>
-      <rect x="199" y="143" width="56" height="108" rx="5"/>
-      <rect x="179" y="366" width="24" height="22" rx="2"/>
-    </g>
-    <g fill="#cfdae5" font-size="13" text-anchor="middle">
-      <text x="155" y="195">J1</text><text x="155" y="213">HOST</text>
-      <text x="227" y="195">J2</text><text x="227" y="213">CHAIN</text>
-      <text x="191" y="381">U1</text>
-    </g>
-    <g fill="none" stroke="#e7be6c" stroke-width="2">
-      <path d="M125 197H88m7-6-7 6 7 6M257 197H294m-7-6 7 6-7 6"/>
-      <circle cx="191" cy="376.9" r="72" stroke-dasharray="5 4" clip-path="url(#filament-draft-front)"/>
-    </g>
-    <g text-anchor="middle" fill="#f0f4f6" font-size="13">
-      <circle cx="155" cy="86.2" r="4" fill="#ed786d"/>
-      <circle cx="227" cy="86.2" r="4" fill="#75baf4"/>
-      <text x="155" y="109">3.3 V</text><text x="227" y="109">A LEVEL</text>
-      <text x="191" y="332">Wheel area</text>
-    </g>
-    <g fill="#343e48" stroke="#9eacb7" stroke-width="1.5">
-      <rect x="439" y="280" width="72" height="44" rx="5"/>
-      <rect x="530.15" y="278" width="76" height="44" rx="5"/>
-    </g>
-    <g fill="#d9b468">
-      <circle cx="493" cy="81.7" r="4"/><circle cx="565" cy="81.7" r="4"/>
-      <circle cx="418.75" cy="286" r="4"/><circle cx="418.75" cy="265.75" r="4"/>
-      <circle cx="418.75" cy="308.5" r="4"/><circle cx="418.75" cy="328.75" r="4"/>
-      <circle cx="475" cy="351.25" r="4"/><circle cx="479.5" cy="371.5" r="4"/>
-    </g>
-    <g fill="#f0f4f6" font-size="13" text-anchor="middle">
-      <text x="493" y="106">A LED</text><text x="565" y="106">3.3 V LED</text>
-      <text x="475" y="305">INDEX</text><text x="568.15" y="303">B</text>
-      <text x="540" y="354">Probe pads</text>
-    </g>
-    <text x="360" y="478" text-anchor="middle" fill="#f0f4f6" font-size="16">28 × 40 mm · four M3 holes on 20 × 30 mm centres</text>
-  </svg>
-  <figcaption>Draft placement drawing. Leave room to insert both cables and reach the rear selectors after mounting.</figcaption>
-</figure>
-{:/nomarkdown}
-
-### Pair the filament monitor with a Hall input
-
-For a bench check with motion and heaters disabled, connect the encoder's input to the Prime G_E header (J36). The filament detector counts A pulses on PE8, which is J36 contact 3. With power off, put the B selector on CHAIN and leave index on LOCAL. That sends PJ7 from J36 contact 4 to the encoder's downstream contact 3.
-
-Use a three-wire harness from the encoder chain to the retained [Hall endstop breakout](/extensions/hall-endstop-breakout).
-
-| Encoder chain contact | Hall board contact | Function |
-| --- | --- | --- |
-| 3 | J1.1 | Hall signal on PJ7 |
-| 10 | J1.2 | Ground |
-| 2 | J1.3 | 5 V |
-
-For this pairing, use `encoder_pin = PE8` in the calibrated filament-detector example below. Use `bench_endstop.pin = PJ7^` in the Hall guide's input-check example, with homing and limit motion disabled. Check the encoder pulse count and Hall input independently. Keep the optional index output local in this example: if you later route PJ8 to the chain, its interrupt line number is already used by PE8 on the inspected Smoothieware source. The wiring and pin assignments are checked against the design sources. This combination still needs a bench test on the intended firmware build and hardware.
 
 ## Tech specs {#specs}
 
@@ -353,6 +273,87 @@ A halt or restart resets the count. The test counts A rising edges in either dir
 
 As the filament turns the wheel, the magnet turns over the sensor and it produces quadrature pulses, which the buffer conditions. At the nominal 12&nbsp;mm and 1000 pulses per turn, the A output gives about 26.53 pulses per millimetre. The sensor&rsquo;s A, B and index outputs are specified for 1&nbsp;mA and 50&nbsp;pF loads, so check the cable and the host input against that. The SPI port lets you configure the sensor, but that is not part of the pulse counting above.
 
+## Chaining {#two-socket-draft}
+
+The two chain sockets face opposite edges. The 3.3 V and A-signal lights show power and activity. Keep the front of the sensor clear for the magnet and leave room to reach the two selectors on the back.
+
+Both selectors default to LOCAL so the encoder retains its B and index outputs. For an A-only setup, setting B to CHAIN gives the downstream socket one GPIO on pin 3. Setting index to CHAIN gives it a second GPIO on pin 4. SPI stays on the host socket. The draft still needs routing, connector mating and fixture access checks.
+
+{::nomarkdown}
+<figure class="xb-wire">
+  <svg viewBox="0 0 720 490" role="img" aria-labelledby="filament-draft-title filament-draft-desc">
+    <title id="filament-draft-title">Front and rear access on the two-socket filament encoder</title>
+    <desc id="filament-draft-desc">The cable connectors face opposite sides. The Hall encoder is near the bottom with an eight millimetre wheel exclusion. The rear shows the B and index selectors, LED disable links, and six test pads. Front and rear share the same orientation at the top edge.</desc>
+    <defs><clipPath id="filament-draft-front"><rect x="65" y="52" width="252" height="360" rx="9"/></clipPath></defs>
+    <rect width="720" height="490" rx="12" fill="#14191f"/>
+    <g fill="#f0f4f6" font-size="19" text-anchor="middle">
+      <text x="191" y="30">Front</text><text x="529" y="30">Rear</text>
+    </g>
+    <g fill="#242b30" stroke="#9eacb7" stroke-width="1.5">
+      <rect x="65" y="52" width="252" height="360" rx="9"/>
+      <rect x="403" y="52" width="252" height="360" rx="9"/>
+    </g>
+    <g fill="#11161a" stroke="#aebbc5" stroke-width="1.5">
+      <circle cx="101" cy="106.9" r="14.4"/><circle cx="281" cy="106.9" r="14.4"/>
+      <circle cx="101" cy="376.9" r="14.4"/><circle cx="281" cy="376.9" r="14.4"/>
+      <circle cx="439" cy="106.9" r="14.4"/><circle cx="619" cy="106.9" r="14.4"/>
+      <circle cx="439" cy="376.9" r="14.4"/><circle cx="619" cy="376.9" r="14.4"/>
+    </g>
+    <g fill="#11161a" stroke="#7b8d98" stroke-width="1.5">
+      <rect x="127" y="143" width="56" height="108" rx="5"/>
+      <rect x="199" y="143" width="56" height="108" rx="5"/>
+      <rect x="179" y="366" width="24" height="22" rx="2"/>
+    </g>
+    <g fill="#cfdae5" font-size="13" text-anchor="middle">
+      <text x="155" y="195">J1</text><text x="155" y="213">HOST</text>
+      <text x="227" y="195">J2</text><text x="227" y="213">CHAIN</text>
+      <text x="191" y="381">U1</text>
+    </g>
+    <g fill="none" stroke="#e7be6c" stroke-width="2">
+      <path d="M125 197H88m7-6-7 6 7 6M257 197H294m-7-6 7 6-7 6"/>
+      <circle cx="191" cy="376.9" r="72" stroke-dasharray="5 4" clip-path="url(#filament-draft-front)"/>
+    </g>
+    <g text-anchor="middle" fill="#f0f4f6" font-size="13">
+      <circle cx="155" cy="86.2" r="4" fill="#ed786d"/>
+      <circle cx="227" cy="86.2" r="4" fill="#75baf4"/>
+      <text x="155" y="109">3.3 V</text><text x="227" y="109">A LEVEL</text>
+      <text x="191" y="332">Wheel area</text>
+    </g>
+    <g fill="#343e48" stroke="#9eacb7" stroke-width="1.5">
+      <rect x="439" y="280" width="72" height="44" rx="5"/>
+      <rect x="530.15" y="278" width="76" height="44" rx="5"/>
+    </g>
+    <g fill="#d9b468">
+      <circle cx="493" cy="81.7" r="4"/><circle cx="565" cy="81.7" r="4"/>
+      <circle cx="418.75" cy="286" r="4"/><circle cx="418.75" cy="265.75" r="4"/>
+      <circle cx="418.75" cy="308.5" r="4"/><circle cx="418.75" cy="328.75" r="4"/>
+      <circle cx="475" cy="351.25" r="4"/><circle cx="479.5" cy="371.5" r="4"/>
+    </g>
+    <g fill="#f0f4f6" font-size="13" text-anchor="middle">
+      <text x="493" y="106">A LED</text><text x="565" y="106">3.3 V LED</text>
+      <text x="475" y="305">INDEX</text><text x="568.15" y="303">B</text>
+      <text x="540" y="354">Probe pads</text>
+    </g>
+    <text x="360" y="478" text-anchor="middle" fill="#f0f4f6" font-size="16">28 × 40 mm · four M3 holes on 20 × 30 mm centres</text>
+  </svg>
+  <figcaption>Draft placement drawing. Leave room to insert both cables and reach the rear selectors after mounting.</figcaption>
+</figure>
+{:/nomarkdown}
+
+### Pair the filament monitor with a Hall input
+
+For a bench check with motion and heaters disabled, connect the encoder's input to the Prime G_E header (J36). The filament detector counts A pulses on PE8, which is J36 contact 3. With power off, put the B selector on CHAIN and leave index on LOCAL. That sends PJ7 from J36 contact 4 to the encoder's downstream contact 3.
+
+Use a three-wire harness from the encoder chain to the retained [Hall endstop breakout](/extensions/hall-endstop-breakout).
+
+| Encoder chain contact | Hall board contact | Function |
+| --- | --- | --- |
+| 3 | J1.1 | Hall signal on PJ7 |
+| 10 | J1.2 | Ground |
+| 2 | J1.3 | 5 V |
+
+For this pairing, use `encoder_pin = PE8` in the calibrated filament-detector example below. Use `bench_endstop.pin = PJ7^` in the Hall guide's input-check example, with homing and limit motion disabled. Check the encoder pulse count and Hall input independently. Keep the optional index output local in this example: if you later route PJ8 to the chain, its interrupt line number is already used by PE8 on the inspected Smoothieware source. The wiring and pin assignments are checked against the design sources. This combination still needs a bench test on the intended firmware build and hardware.
+
 ## Troubleshooting {#troubleshooting}
 
 {::nomarkdown}
@@ -398,6 +399,40 @@ Still stuck? Read [how to ask for help](/help-guidelines) or see the general [tr
 
 ## Appendix: mounting dimensions {#mounting}
 
+{::nomarkdown}
+<figure class="xb-fig">
+  <div class="xb-fig-scroll" tabindex="0" role="region" aria-label="Mounting drawing">
+  <svg viewBox="0 0 1000 480" role="img" aria-labelledby="xb-filament-encoder-board-mount-t">
+  <title id="xb-filament-encoder-board-mount-t">Mounting drawing of the filament encoder, component side: outline 28 by 40 millimetres with 4 mounting holes. Hole positions are listed in the table below.</title>
+  <text x="480.0" y="24" text-anchor="middle" font-size="13" font-weight="700" letter-spacing="1" fill="#a9b4c2">COMPONENT SIDE · millimetres</text>
+  <rect x="361.0" y="78.0" width="238.0" height="340.0" rx="8.5" fill="#1f2226" stroke="#e6ebf2" stroke-width="1.5"/>
+  <g stroke="#a9b4c2" stroke-width="1.2" fill="none"><path d="M361.0 56H599.0"/><path d="M361.0 50V62"/><path d="M599.0 50V62"/><path d="M625.0 78.0V418.0"/><path d="M619.0 78.0h12"/><path d="M619.0 418.0h12"/></g>
+  <text x="480.0" y="48" text-anchor="middle" font-size="15" font-weight="700" fill="#e6ebf2">28</text>
+  <text x="637.0" y="253.0" font-size="15" font-weight="700" fill="#e6ebf2">40</text>
+  <circle cx="361.0" cy="78.0" r="4" fill="#ffcc33"/>
+  <text x="349.0" y="83.0" text-anchor="end" font-size="14" font-weight="700" fill="#ffcc33">0, 0</text>
+  <g stroke="#ffcc33" stroke-width="1.5" fill="#ffcc33"><path d="M303.0 104.0h30" fill="none"/><path d="M337.0 104.0l-8 -4v8z"/><path d="M303.0 104.0v30" fill="none"/><path d="M303.0 138.0l-4 -8h8z"/></g>
+  <text x="341.0" y="109.0" font-size="12" font-weight="700" fill="#ffcc33">X</text>
+  <text x="299.0" y="154.0" font-size="12" font-weight="700" fill="#ffcc33">Y</text>
+  <circle cx="395.0" cy="129.8" r="13.6" fill="#141920" stroke="#ffcc33" stroke-width="2"/>
+  <path d="M377.4 129.8h35.2M395.0 112.2v35.2" stroke="#ffcc33" stroke-width=".8" fill="none"/>
+  <text x="381.4" y="163.4" text-anchor="start" font-size="13" fill="#e6ebf2"><tspan font-weight="700" fill="#ffcc33">1</tspan>  4.00, 6.10</text>
+  <circle cx="565.0" cy="129.8" r="13.6" fill="#141920" stroke="#ffcc33" stroke-width="2"/>
+  <path d="M547.4 129.8h35.2M565.0 112.2v35.2" stroke="#ffcc33" stroke-width=".8" fill="none"/>
+  <text x="578.6" y="163.4" text-anchor="end" font-size="13" fill="#e6ebf2"><tspan font-weight="700" fill="#ffcc33">2</tspan>  24.00, 6.10</text>
+  <circle cx="395.0" cy="384.9" r="13.6" fill="#141920" stroke="#ffcc33" stroke-width="2"/>
+  <path d="M377.4 384.9h35.2M395.0 367.2v35.2" stroke="#ffcc33" stroke-width=".8" fill="none"/>
+  <text x="381.4" y="361.2" text-anchor="start" font-size="13" fill="#e6ebf2"><tspan font-weight="700" fill="#ffcc33">3</tspan>  4.00, 36.10</text>
+  <circle cx="565.0" cy="384.9" r="13.6" fill="#141920" stroke="#ffcc33" stroke-width="2"/>
+  <path d="M547.4 384.9h35.2M565.0 367.2v35.2" stroke="#ffcc33" stroke-width=".8" fill="none"/>
+  <text x="578.6" y="361.2" text-anchor="end" font-size="13" fill="#e6ebf2"><tspan font-weight="700" fill="#ffcc33">4</tspan>  24.00, 36.10</text>
+  <text x="480.0" y="448.0" text-anchor="middle" font-size="13" fill="#a9b4c2">Numbered rings are mounting holes. Positions are hole centres, X then Y, from the marked corner.</text>
+  </svg>
+  </div>
+  <figcaption>Board outline 28 × 40&nbsp;mm, corners rounded to a 1&nbsp;mm radius, board thickness 1.6&nbsp;mm. Drawn from the design files, component side up, in the same orientation as the board tour.</figcaption>
+</figure>
+{:/nomarkdown}
+
 For drilling a mounting plate or designing an enclosure. Positions are hole centres, in millimetres, measured from the top-left corner with the board seen from the component side.
 
 The board is 28 × 40 mm and 1.6 mm thick. Four unplated 3.2 mm holes accept M3 screws.
@@ -439,3 +474,9 @@ On the Prime, header G_F (J37) has 3.3&nbsp;V on contact 1, 5&nbsp;V on contact 
 The v15 ngspice signal model applied an ideal 3.3 V step through the 100 Ω series resistor. With an example 50 pF cable and receiver load and 0.8 pF of protection capacitance, the simulated 10–90% rise time was 11.2 ns. Real cable capacitance, buffer drive and voltage thresholds set the installed timing. The simulation leaves ESD, hot-plugging and pulse counting unverified.
 
 See all boards on the [extension boards](/extension-boards) page.
+
+## Appendix: datasheets {#datasheets}
+
+{::nomarkdown}
+<figure class="xb-fig"><a href="/images/extensions/filament-encoder-board/as5047p.pdf"><img src="/images/extensions/filament-encoder-board/as5047p-datasheet-cover.png" alt="First page of the AS5047P datasheet" loading="lazy" width="340"></a><figcaption><a href="/images/extensions/filament-encoder-board/as5047p.pdf">AS5047P datasheet</a> · ams · 42 pages.</figcaption></figure>
+{:/nomarkdown}

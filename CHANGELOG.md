@@ -8,6 +8,10 @@ History: see CHANGELOG.archive.md.
 
 ### Changed
 
+- Bring ten extension-board guides into alignment with shared mounting, wiring and configuration examples.
+
+### Changed
+
 - Refresh ten extension-board guides with verified drawings, renders and downloads, and add the Basic H-bridge guide.
 
 ### Added

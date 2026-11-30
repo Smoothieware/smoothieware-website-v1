@@ -21,7 +21,7 @@ permalink: /extensions/hall-endstop-breakout
   </div>
   <figure>
     <img src="/images/extensions/hall-endstop-breakout/hall-endstop-breakout-assembly-diagram.png" alt="Top view of the Hall endstop breakout: a small black Hall sensor at the top, a transistor at the left and a three-contact connector at the bottom.">
-    <figcaption>Component-side drawing of revision v19.</figcaption>
+    <figcaption>Component-side drawing showing the Hall sensor and connectors.</figcaption>
   </figure>
 </div>
 
@@ -47,6 +47,7 @@ permalink: /extensions/hall-endstop-breakout
   <a href="#mounting">Mounting</a>
   <a href="#electrical">Electrical</a>
   <a href="#connector-options">Connector options</a>
+  <a href="#datasheets">Datasheets</a>
 </nav>
 {:/nomarkdown}
 
@@ -54,16 +55,6 @@ permalink: /extensions/hall-endstop-breakout
   <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
   This design has not been physically qualified; do not rely on it as a machine limit until its switching, wiring and fault behavior have been verified. The indicator connection also requires verification. The sensor&rsquo;s switching field does not give a repeatable trip distance in millimetres: test it with your magnet, orientation and approach path. A signal wire shorted to ground reads as clear and is not detected.
 </sl-alert>
-
-## Connector options {#connector-options}
-
-The 50 × 40 mm revision includes four M3 holes on a 40 × 30 mm rectangle, a red sensor-power light and a yellow magnet indicator. Each light has its own disable link on the back. Five rear probe pads expose ground, sensor power, the raw Hall output, the host signal and the protected field supply.
-
-The Field input has three alternative connectors. The 5.00 mm screw terminal and the 2.54 mm row immediately behind it use Signal, Ground, 5 V in the same order. The optional JST-PH uses Ground, 5 V, Signal. The draft power switch selects host power or the protected field input for the sensor. Moving the switch interrupts sensor power.
-
-On the Gadgeteer input, pin 3 carries the endstop signal. Pins 4–9 feed chain pins 3–8 in order through six normally connected links. Chain pin 9 has no upstream signal. The host supplies the chain's power through pins 1 and 2, with ground on pin 10.
-
-Anchor a separately wired field cable to the enclosure outside the connector edge, leaving enough slack to service the fitted connector. Keep fasteners near the Hall sensor non-ferrous and leave the magnet path clear.
 
 ## Tech specs {#specs}
 
@@ -185,7 +176,7 @@ For a second Hall endstop on Prime header G_F (J37), the upstream board reports 
 
 ## Get started {#get-started}
 
-![Hall endstop revision v19 with the field terminal at the top and Gadgeteer input and chain sockets below.](/images/extensions/hall-endstop-breakout/hall-endstop-breakout-assembly-diagram.png)
+![Hall endstop with the field terminal at the top and Gadgeteer input and chain sockets below.](/images/extensions/hall-endstop-breakout/hall-endstop-breakout-assembly-diagram.png)
 
 {::nomarkdown}
 <ol class="xb-steps">
@@ -218,6 +209,8 @@ For a second Hall endstop on Prime header G_F (J37), the upstream board reports 
   <tbody>
     <tr><td>Read the sensor state without homing</td><td>Endstops (V2)</td><td>The input-check entry</td></tr>
     <tr><td>Home X towards the sensor</td><td>Endstops (V2)</td><td>The worked X-min example</td></tr>
+    <tr><td>Stop motion at the travel limit</td><td>Endstops (V2)</td><td><a href="#config-limit">Travel limit</a></td></tr>
+    <tr><td>Find a magnetic reference point</td><td>Probe (V2)</td><td><a href="#config-probe">Magnetic probe</a></td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}
@@ -257,6 +250,34 @@ minx.limit_enable = false
 
 Reload the configuration, then repeat `M119` with the magnet clear and triggered. Keep an emergency stop available and the travel path clear. With `grbl_mode = false` send `G28 X0`; with `grbl_mode = true` send `G28.2 X0`, because plain `G28` is a parking command there. Stop at once if the axis moves away from the sensor or does not stop when triggered. This example deliberately leaves `limit_enable = false`, so it does not give a continuous travel limit. The firmware defines the [homing direction, rates, retract and search distance](https://github.com/Smoothieware/SmoothieV2/blob/2a21c0108b1d095ecd8b2b9358e94055f053c003/Firmware/src/modules/tools/endstops/Endstops.cpp#L196-L235) and the [mode-dependent homing commands](https://github.com/Smoothieware/SmoothieV2/blob/2a21c0108b1d095ecd8b2b9358e94055f053c003/Firmware/src/modules/tools/endstops/Endstops.cpp#L919-L938).
 
+### Travel limit {#config-limit}
+
+Use the same sensor and magnet wiring as the homing example. Position the magnet so the sensor triggers with enough travel remaining to stop the machine. Replace the earlier PB1 entry with this one.
+
+```ini
+[endstops]
+minx.enable = true
+minx.pin = PB1^
+minx.axis = X
+minx.homing_direction = none
+minx.limit_enable = true
+```
+
+Confirm the input using `M119`, then test at low speed with an independent means of stopping motion. Keep the magnet within the sensing range through the available stopping distance.
+
+### Magnetic reference as a probe {#config-probe}
+
+Use the same powered sensor and place the magnet at the reference point. Replace any endstop entry using PB1 before enabling the probe.
+
+```ini
+[zprobe]
+enable = true
+probe_pin = PB1^
+slow_feedrate = 2
+```
+
+Check the probe state by moving the magnet by hand. Use a short, slow [straight probe move](/zprobe) toward the magnet after confirming the state changes in the expected direction.
+
 ## How it works {#how-it-works}
 
 {::nomarkdown}
@@ -279,6 +300,16 @@ Reload the configuration, then repeat `M119` with the magnet clear and triggered
 {:/nomarkdown}
 
 With no magnet near, the sensor output is high through its 10&nbsp;k&Omega; pull-up, the transistor is on and the signal is pulled to ground: clear, read as 0. When a magnet is near, the sensor pulls its output low, the transistor turns off and the host pull-up raises the signal: triggered, read as 1. An unplugged signal wire lets the host pull-up raise the line, so it reads as triggered. The circuit is intended to do the same when sensor power is absent, but power loss and brownout behavior have not been qualified. A signal shorted to ground reads as clear and is not detected.
+
+## Connector options {#connector-options}
+
+The red light shows sensor power and the yellow light shows magnet detection. Each light has its own disable link on the back. Five rear probe pads expose ground, sensor power, the raw Hall output, the host signal and the protected field supply.
+
+The Field input has three alternative connectors. The 5.00 mm screw terminal and the 2.54 mm row immediately behind it use Signal, Ground, 5 V in the same order. The optional JST-PH uses Ground, 5 V, Signal. The power switch selects host power or the protected field input for the sensor. Moving the switch interrupts sensor power.
+
+On the Gadgeteer input, pin 3 carries the endstop signal. Pins 4–9 feed chain pins 3–8 in order through six normally connected links. Chain pin 9 has no upstream signal. The host supplies the chain's power through pins 1 and 2, with ground on pin 10.
+
+Anchor a separately wired field cable to the enclosure outside the connector edge, leaving enough slack to service the fitted connector. Keep fasteners near the Hall sensor non-ferrous and leave the magnet path clear.
 
 ## Troubleshooting {#troubleshooting}
 
@@ -323,6 +354,40 @@ Still stuck? Read [how to ask for help](/help-guidelines) or see the general [tr
 
 ## Appendix: mounting dimensions {#mounting}
 
+{::nomarkdown}
+<figure class="xb-fig">
+  <div class="xb-fig-scroll" tabindex="0" role="region" aria-label="Mounting drawing">
+  <svg viewBox="0 0 1000 480" role="img" aria-labelledby="xb-hall-endstop-breakout-mount-t">
+  <title id="xb-hall-endstop-breakout-mount-t">Mounting drawing of the hall endstop, component side: outline 50 by 40 millimetres with 4 mounting holes. Hole positions are listed in the table below.</title>
+  <text x="480.0" y="24" text-anchor="middle" font-size="13" font-weight="700" letter-spacing="1" fill="#a9b4c2">COMPONENT SIDE · millimetres</text>
+  <rect x="267.5" y="78.0" width="425.0" height="340.0" rx="0.0" fill="#1f2226" stroke="#e6ebf2" stroke-width="1.5"/>
+  <g stroke="#a9b4c2" stroke-width="1.2" fill="none"><path d="M267.5 56H692.5"/><path d="M267.5 50V62"/><path d="M692.5 50V62"/><path d="M718.5 78.0V418.0"/><path d="M712.5 78.0h12"/><path d="M712.5 418.0h12"/></g>
+  <text x="480.0" y="48" text-anchor="middle" font-size="15" font-weight="700" fill="#e6ebf2">50</text>
+  <text x="730.5" y="253.0" font-size="15" font-weight="700" fill="#e6ebf2">40</text>
+  <circle cx="267.5" cy="78.0" r="4" fill="#ffcc33"/>
+  <text x="255.5" y="83.0" text-anchor="end" font-size="14" font-weight="700" fill="#ffcc33">0, 0</text>
+  <g stroke="#ffcc33" stroke-width="1.5" fill="#ffcc33"><path d="M209.5 104.0h30" fill="none"/><path d="M243.5 104.0l-8 -4v8z"/><path d="M209.5 104.0v30" fill="none"/><path d="M209.5 138.0l-4 -8h8z"/></g>
+  <text x="247.5" y="109.0" font-size="12" font-weight="700" fill="#ffcc33">X</text>
+  <text x="205.5" y="154.0" font-size="12" font-weight="700" fill="#ffcc33">Y</text>
+  <circle cx="310.0" cy="120.5" r="13.6" fill="#141920" stroke="#ffcc33" stroke-width="2"/>
+  <path d="M292.4 120.5h35.2M310.0 102.9v35.2" stroke="#ffcc33" stroke-width=".8" fill="none"/>
+  <text x="296.4" y="154.1" text-anchor="start" font-size="13" fill="#e6ebf2"><tspan font-weight="700" fill="#ffcc33">1</tspan>  5.00, 5.00</text>
+  <circle cx="650.0" cy="120.5" r="13.6" fill="#141920" stroke="#ffcc33" stroke-width="2"/>
+  <path d="M632.4 120.5h35.2M650.0 102.9v35.2" stroke="#ffcc33" stroke-width=".8" fill="none"/>
+  <text x="663.6" y="154.1" text-anchor="end" font-size="13" fill="#e6ebf2"><tspan font-weight="700" fill="#ffcc33">2</tspan>  45.00, 5.00</text>
+  <circle cx="310.0" cy="375.5" r="13.6" fill="#141920" stroke="#ffcc33" stroke-width="2"/>
+  <path d="M292.4 375.5h35.2M310.0 357.9v35.2" stroke="#ffcc33" stroke-width=".8" fill="none"/>
+  <text x="296.4" y="351.9" text-anchor="start" font-size="13" fill="#e6ebf2"><tspan font-weight="700" fill="#ffcc33">3</tspan>  5.00, 35.00</text>
+  <circle cx="650.0" cy="375.5" r="13.6" fill="#141920" stroke="#ffcc33" stroke-width="2"/>
+  <path d="M632.4 375.5h35.2M650.0 357.9v35.2" stroke="#ffcc33" stroke-width=".8" fill="none"/>
+  <text x="663.6" y="351.9" text-anchor="end" font-size="13" fill="#e6ebf2"><tspan font-weight="700" fill="#ffcc33">4</tspan>  45.00, 35.00</text>
+  <text x="480.0" y="448.0" text-anchor="middle" font-size="13" fill="#a9b4c2">Numbered rings are mounting holes. Positions are hole centres, X then Y, from the marked corner.</text>
+  </svg>
+  </div>
+  <figcaption>Board outline 50 × 40&nbsp;mm, square corners, board thickness 1.6&nbsp;mm. Drawn from the design files, component side up, in the same orientation as the board tour.</figcaption>
+</figure>
+{:/nomarkdown}
+
 The board is 50 × 40 mm. With the component side up, measure hole centres from the top-left corner, X increasing to the right and Y increasing down.
 
 | Hole | X (mm) | Y (mm) |
@@ -357,3 +422,9 @@ On the Prime, header G_F (J37) has 3.3&nbsp;V on contact 1, 5&nbsp;V on contact 
 The v19 output model used the board's 330 Ω series resistor and 10 nF filter, a 47 kΩ pull-up to 3.3 V, and ideal switches to represent the Hall sensor and inverter. The simulated input was 23 mV with no magnet and rose to 1.65 V in about 323 µs when the model detected a magnet. It approached 3.3 V when the model's sensor supply was switched off. Real controller pull-ups, cable capacitance and input thresholds change the timing. The model leaves the magnetic trip distance, wiring faults and brownout unverified.
 
 See all boards on the [extension boards](/extension-boards) page.
+
+## Appendix: datasheets {#datasheets}
+
+{::nomarkdown}
+<figure class="xb-fig"><a href="/images/extensions/hall-endstop-breakout/drv5033.pdf"><img src="/images/extensions/hall-endstop-breakout/drv5033-datasheet-cover.png" alt="First page of the DRV5033 datasheet" loading="lazy" width="340"></a><figcaption><a href="/images/extensions/hall-endstop-breakout/drv5033.pdf">DRV5033 datasheet</a> · Texas Instruments · 32 pages.</figcaption></figure>
+{:/nomarkdown}

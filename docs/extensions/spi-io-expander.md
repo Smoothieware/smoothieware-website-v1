@@ -55,17 +55,6 @@ permalink: /extensions/spi-io-expander
 </sl-alert>
 {:/nomarkdown}
 
-## Perimeter connectors {#perimeter-connector-draft}
-
-The four edge headers each provide 16 I/O signals, two ground contacts, two 5 V supply contacts and one 3.3 V supply contact. The I/O signals use 3.3 V logic. Confirm the available current on both supply rails before attaching a load.
-
-{::nomarkdown}
-<figure class="xb-fig">
-  <img src="/images/extensions/spi-io-expander/populated-isometric.png" alt="Angled view of the assembled SPI expander showing four single-row perimeter headers">
-  <figcaption>The activity light stretches clock pulses so they are visible. It responds to all clock traffic on the shared bus. The two supply lights indicate 3.3 V and 5 V.</figcaption>
-</figure>
-{:/nomarkdown}
-
 ## Tech specs {#specs}
 
 {::nomarkdown}
@@ -87,6 +76,10 @@ The four edge headers each provide 16 I/O signals, two ground contacts, two 5 V 
 Every figure with its basis is in the [electrical specifications](#electrical) appendix; hole positions are in the [mounting dimensions](#mounting) appendix.
 
 ## Board tour {#tour}
+
+<span id="perimeter-connector-draft"></span>
+
+Each edge header carries 16 signals at 3.3 V logic, two ground contacts, two 5 V supply contacts and one 3.3 V supply contact. The activity light responds to clock traffic on the shared bus.
 
 The numbers on the drawing match the list below it. The board is shown from the component side.
 
@@ -380,6 +373,40 @@ Still stuck? Read [how to ask for help](/help-guidelines) or see the general [tr
 {:/nomarkdown}
 
 ## Appendix: mounting dimensions {#mounting}
+
+{::nomarkdown}
+<figure class="xb-fig">
+  <div class="xb-fig-scroll" tabindex="0" role="region" aria-label="Mounting drawing">
+  <svg viewBox="0 0 1000 480" role="img" aria-labelledby="xb-spi-io-expander-mount-t">
+  <title id="xb-spi-io-expander-mount-t">Mounting drawing of the 64-pin SPI I/O expander, component side: outline 100 by 80 millimetres with 4 mounting holes. Hole positions are listed in the table below.</title>
+  <text x="480.0" y="24" text-anchor="middle" font-size="13" font-weight="700" letter-spacing="1" fill="#a9b4c2">COMPONENT SIDE · millimetres</text>
+  <rect x="267.5" y="78.0" width="425.0" height="340.0" rx="0.0" fill="#1f2226" stroke="#e6ebf2" stroke-width="1.5"/>
+  <g stroke="#a9b4c2" stroke-width="1.2" fill="none"><path d="M267.5 56H692.5"/><path d="M267.5 50V62"/><path d="M692.5 50V62"/><path d="M718.5 78.0V418.0"/><path d="M712.5 78.0h12"/><path d="M712.5 418.0h12"/></g>
+  <text x="480.0" y="48" text-anchor="middle" font-size="15" font-weight="700" fill="#e6ebf2">100</text>
+  <text x="730.5" y="253.0" font-size="15" font-weight="700" fill="#e6ebf2">80</text>
+  <circle cx="267.5" cy="78.0" r="4" fill="#ffcc33"/>
+  <text x="255.5" y="83.0" text-anchor="end" font-size="14" font-weight="700" fill="#ffcc33">0, 0</text>
+  <g stroke="#ffcc33" stroke-width="1.5" fill="#ffcc33"><path d="M209.5 104.0h30" fill="none"/><path d="M243.5 104.0l-8 -4v8z"/><path d="M209.5 104.0v30" fill="none"/><path d="M209.5 138.0l-4 -8h8z"/></g>
+  <text x="247.5" y="109.0" font-size="12" font-weight="700" fill="#ffcc33">X</text>
+  <text x="205.5" y="154.0" font-size="12" font-weight="700" fill="#ffcc33">Y</text>
+  <circle cx="288.8" cy="99.2" r="6.8" fill="#141920" stroke="#ffcc33" stroke-width="2"/>
+  <path d="M277.9 99.2h21.6M288.8 88.5v21.6" stroke="#ffcc33" stroke-width=".8" fill="none"/>
+  <text x="281.9" y="126.0" text-anchor="start" font-size="13" fill="#e6ebf2"><tspan font-weight="700" fill="#ffcc33">1</tspan>  5.00, 5.00</text>
+  <circle cx="671.2" cy="99.2" r="6.8" fill="#141920" stroke="#ffcc33" stroke-width="2"/>
+  <path d="M660.5 99.2h21.6M671.2 88.5v21.6" stroke="#ffcc33" stroke-width=".8" fill="none"/>
+  <text x="678.0" y="126.0" text-anchor="end" font-size="13" fill="#e6ebf2"><tspan font-weight="700" fill="#ffcc33">2</tspan>  95.00, 5.00</text>
+  <circle cx="288.8" cy="396.8" r="6.8" fill="#141920" stroke="#ffcc33" stroke-width="2"/>
+  <path d="M277.9 396.8h21.6M288.8 385.9v21.6" stroke="#ffcc33" stroke-width=".8" fill="none"/>
+  <text x="281.9" y="379.9" text-anchor="start" font-size="13" fill="#e6ebf2"><tspan font-weight="700" fill="#ffcc33">3</tspan>  5.00, 75.00</text>
+  <circle cx="671.2" cy="396.8" r="6.8" fill="#141920" stroke="#ffcc33" stroke-width="2"/>
+  <path d="M660.5 396.8h21.6M671.2 385.9v21.6" stroke="#ffcc33" stroke-width=".8" fill="none"/>
+  <text x="678.0" y="379.9" text-anchor="end" font-size="13" fill="#e6ebf2"><tspan font-weight="700" fill="#ffcc33">4</tspan>  95.00, 75.00</text>
+  <text x="480.0" y="448.0" text-anchor="middle" font-size="13" fill="#a9b4c2">Numbered rings are mounting holes. Positions are hole centres, X then Y, from the marked corner.</text>
+  </svg>
+  </div>
+  <figcaption>Board outline 100 × 80&nbsp;mm, square corners, board thickness 1.6&nbsp;mm. Drawn from the design files, component side up, in the same orientation as the board tour.</figcaption>
+</figure>
+{:/nomarkdown}
 
 For drilling a mounting plate or designing an enclosure. Positions are hole centres, in millimetres, measured from the top-left corner with the board seen from the component side. 
 

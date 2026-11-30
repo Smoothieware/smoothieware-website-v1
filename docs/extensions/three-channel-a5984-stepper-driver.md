@@ -296,7 +296,8 @@ Motor ratings are usually given as current per phase. Start at about 70&nbsp;% o
     <tr><td>Speed and acceleration limits per axis</td><td>Actuator</td><td><a href="#config-limits">4</a></td></tr>
     <tr><td>Only the X channel, other axes unchanged</td><td>Actuator</td><td><a href="#config-one">5</a></td></tr>
     <tr><td>Keep X, Y and Z on the controller and add A, B and C</td><td>Six-axis firmware</td><td><a href="#config-six-axis">6</a></td></tr>
-    <tr><td>Four independent extruder motors</td><td>Firmware actuator limit</td><td><a href="#config-extruders">7</a></td></tr>
+    <tr><td>Independent extruder motors</td><td>Extruder and actuator</td><td><a href="#config-extruders">7</a></td></tr>
+    <tr><td>Two motors following one axis</td><td>Actuator and shared harness</td><td><a href="#config-parallel">8</a></td></tr>
     <tr><td>Motor current set from the configuration</td><td>None</td><td>Not possible: use the trimmers</td></tr>
     <tr><td>A separate enable per motor</td><td>None</td><td>Not possible: one enable line serves all three</td></tr>
   </tbody>
@@ -442,11 +443,29 @@ step_pulse_us = 2
 
 Calculate the steps per millimetre or degree for each mechanism and set its speed and acceleration before running motion. The sample value of 100 is a starting point for the configuration, with calibration required for each axis.
 
-### 7. Independent extruder motors {#config-extruders}
+### 7. Keep X, Y and Z and add two or three extruder motors {#config-extruders}
 
-Four independent extruder motors plus X, Y and Z require seven firmware actuator slots and seven driver channels. The Smoothieware V1 and V2 source both cap actuator slots at six. V1 registers each extruder motor against the shared slot limit. V2 assigns each extruder tool to one of the actuator slots after Z. Adding this board gives you three physical driver channels. See the firmware limits and setup notes before choosing a multi-extruder layout. [Multiple extruders](/multiple-extruders)
+On Smoothieboard V2 Prime, leave X, Y and Z on their existing drivers. Connect G_F to the board input and wire the first two extruder motors to the first two driver outputs. Use the third output for a third extruder on a build with six actuator slots. Use the `delta`, `epsilon`, and optional `zeta` pin assignments from the six-axis example. Configure X, Y and Z as the three primary motion axes. Set each extruder actuator's steps per millimetre from its drive gearing and calibrate it before printing.
 
-If your machine needs four independent extruder motors, contact the maintainer about firmware support. [wolf.arthur@gmail.com](mailto:wolf.arthur@gmail.com)
+Merge these lines into the `[extruder]` section. Add the third pair only if you connected a third motor and configured `zeta`.
+
+```ini
+[extruder]
+e0.enable = true
+e0.tool_id = 0
+e1.enable = true
+e1.tool_id = 1
+e2.enable = true
+e2.tool_id = 2
+```
+
+Tool IDs 0, 1, and 2 select the fourth, fifth, and sixth actuators. These are motor assignments. Set up each heater and temperature sensor separately using the [multiple extruders guide](/multiple-extruders). Four independent extruders plus X, Y and Z require seven actuator slots. The documented V1 and V2 builds provide at most six.
+
+### 8. Move two motors together {#config-parallel}
+
+A hardware split can send the same STEP and DIR signals to two driver inputs. Use one controller output for STEP and one for DIR, tie the logic grounds together, and check the controller's drive capability for both inputs before connecting. The drivers must use compatible step settings. Both motors then receive the same motion commands and share the carrier's enable. This wiring cannot home the two motors independently. Keep power off while changing the harness.
+
+The V2 `slaved_to` path in the reviewed firmware configures on-board TMC drivers. For an external driver it does not configure this wiring. For independent homing or a different arrangement, contact the firmware maintainer at [wolf.arthur@gmail.com](mailto:wolf.arthur@gmail.com).
 
 ## Motors and power {#motors}
 
@@ -572,6 +591,40 @@ Still stuck? Read [how to ask for help](/help-guidelines) or see the general [tr
 {:/nomarkdown}
 
 ## Appendix: mounting dimensions {#mounting}
+
+{::nomarkdown}
+<figure class="xb-fig">
+  <div class="xb-fig-scroll" tabindex="0" role="region" aria-label="Mounting drawing">
+  <svg viewBox="0 0 1000 480" role="img" aria-labelledby="xb-three-channel-a5984-stepper-driver-mount-t">
+  <title id="xb-three-channel-a5984-stepper-driver-mount-t">Mounting drawing of the stepper driver three-channel a5984, component side: outline 70 by 90 millimetres with 4 mounting holes. Hole positions are listed in the table below.</title>
+  <text x="480.0" y="24" text-anchor="middle" font-size="13" font-weight="700" letter-spacing="1" fill="#a9b4c2">COMPONENT SIDE · millimetres</text>
+  <rect x="347.8" y="78.0" width="264.4" height="340.0" rx="0.0" fill="#1f2226" stroke="#e6ebf2" stroke-width="1.5"/>
+  <g stroke="#a9b4c2" stroke-width="1.2" fill="none"><path d="M347.8 56H612.2"/><path d="M347.8 50V62"/><path d="M612.2 50V62"/><path d="M638.2 78.0V418.0"/><path d="M632.2 78.0h12"/><path d="M632.2 418.0h12"/></g>
+  <text x="480.0" y="48" text-anchor="middle" font-size="15" font-weight="700" fill="#e6ebf2">70</text>
+  <text x="650.2" y="253.0" font-size="15" font-weight="700" fill="#e6ebf2">90</text>
+  <circle cx="347.8" cy="78.0" r="4" fill="#ffcc33"/>
+  <text x="335.8" y="83.0" text-anchor="end" font-size="14" font-weight="700" fill="#ffcc33">0, 0</text>
+  <g stroke="#ffcc33" stroke-width="1.5" fill="#ffcc33"><path d="M289.8 104.0h30" fill="none"/><path d="M323.8 104.0l-8 -4v8z"/><path d="M289.8 104.0v30" fill="none"/><path d="M289.8 138.0l-4 -8h8z"/></g>
+  <text x="327.8" y="109.0" font-size="12" font-weight="700" fill="#ffcc33">X</text>
+  <text x="285.8" y="154.0" font-size="12" font-weight="700" fill="#ffcc33">Y</text>
+  <circle cx="366.7" cy="96.9" r="5.7" fill="#141920" stroke="#ffcc33" stroke-width="2"/>
+  <path d="M357.0 96.9h19.3M366.7 87.2v19.3" stroke="#ffcc33" stroke-width=".8" fill="none"/>
+  <text x="361.0" y="122.6" text-anchor="start" font-size="13" fill="#e6ebf2"><tspan font-weight="700" fill="#ffcc33">1</tspan>  5.00, 5.00</text>
+  <circle cx="593.3" cy="96.9" r="5.7" fill="#141920" stroke="#ffcc33" stroke-width="2"/>
+  <path d="M583.7 96.9h19.3M593.3 87.2v19.3" stroke="#ffcc33" stroke-width=".8" fill="none"/>
+  <text x="599.0" y="122.6" text-anchor="end" font-size="13" fill="#e6ebf2"><tspan font-weight="700" fill="#ffcc33">2</tspan>  65.00, 5.00</text>
+  <circle cx="366.7" cy="399.1" r="5.7" fill="#141920" stroke="#ffcc33" stroke-width="2"/>
+  <path d="M357.0 399.1h19.3M366.7 389.4v19.3" stroke="#ffcc33" stroke-width=".8" fill="none"/>
+  <text x="361.0" y="383.4" text-anchor="start" font-size="13" fill="#e6ebf2"><tspan font-weight="700" fill="#ffcc33">3</tspan>  5.00, 85.00</text>
+  <circle cx="593.3" cy="399.1" r="5.7" fill="#141920" stroke="#ffcc33" stroke-width="2"/>
+  <path d="M583.7 399.1h19.3M593.3 389.4v19.3" stroke="#ffcc33" stroke-width=".8" fill="none"/>
+  <text x="599.0" y="383.4" text-anchor="end" font-size="13" fill="#e6ebf2"><tspan font-weight="700" fill="#ffcc33">4</tspan>  65.00, 85.00</text>
+  <text x="480.0" y="448.0" text-anchor="middle" font-size="13" fill="#a9b4c2">Numbered rings are mounting holes. Positions are hole centres, X then Y, from the marked corner.</text>
+  </svg>
+  </div>
+  <figcaption>Board outline 70 × 90&nbsp;mm, square corners, board thickness 1.6&nbsp;mm. Drawn from the design files, component side up, in the same orientation as the board tour.</figcaption>
+</figure>
+{:/nomarkdown}
 
 The board is 70 × 90 mm. With the component side up, measure hole centres from the top-left corner, X increasing to the right and Y increasing down.
 

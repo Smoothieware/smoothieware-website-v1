@@ -170,7 +170,7 @@ lead before using that option.
 
 ![Smoothieboard Prime reads the ACS712 while a separately powered 12 V enclosure fan draws current through its positive terminal.](/images/extensions/acs712-current-sensor/fan-wiring.png)
 
-For a bench example, put the ACS712 in series with the positive lead of a 12 V enclosure fan. Size the fuse for the fan and wiring. Connect the load return directly to the supply and connect Prime G_H (J39) to the board’s A IN socket.
+Put the ACS712 in series with the positive lead of a 12 V enclosure fan. Use a regulated 12 V DC brick and a polarized output adapter rated for the fan current. Size the fuse for the fan and wiring. Connect the load return directly to the supply and connect Prime G_H (J39) to the board’s A IN socket.
 
 {::nomarkdown}
 <ol class="xb-steps">
@@ -211,6 +211,14 @@ For a bench example, put the ACS712 in series with the positive lead of a 12 V e
 {:/nomarkdown}
 
 Software can compute current as `(V3 / V4 - zero_ratio) / slope`. Measure `zero_ratio` with no current and obtain `slope` with a known current. The nominal ratio is 0.50 at zero current and changes by 0.020 per ampere. Sample both contacts with the sensor powered and discard readings when the supply monitor is near zero.
+
+### Check whether the fan is drawing current {#config-fan-current}
+
+Use the fan wiring above. With the load switched off, record the zero reading. With the fan at a steady speed, record its running current and check that the two readings are far enough apart to distinguish reliably. A custom monitor can compare both readings after the start-up period. It cannot tell whether a motor is turning just because the motor draws current.
+
+### Flag an unexpected load {#config-current-alarm}
+
+For a custom overcurrent alarm, calibrate with a known load in the same direction as the intended current. Choose a threshold beyond normal operating variation and account for start-up peaks. Keep the correctly rated fuse in the circuit. The Temperature Switch module reads a temperature source and has no current input on this board. For firmware support, contact [wolf.arthur@gmail.com](mailto:wolf.arthur@gmail.com).
 
 ## How it works {#how-it-works}
 

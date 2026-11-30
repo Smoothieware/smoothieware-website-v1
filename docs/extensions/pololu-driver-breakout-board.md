@@ -21,7 +21,7 @@ permalink: /extensions/pololu-driver-breakout-board
   </div>
   <figure>
     <img src="/images/extensions/pololu-driver-breakout-board/pololu-driver-breakout-board-assembly-diagram.png" alt="Top view of the Pololu driver breakout board: two ten-contact sockets along the left edge, three stepper modules, an XT30 power connector at the right and three motor terminals below.">
-    <figcaption>Component-side drawing of revision v37 with the XT30 input and screw-terminal motor outputs fitted.</figcaption>
+    <figcaption>Component-side drawing with the XT30 input and screw-terminal motor outputs fitted.</figcaption>
   </figure>
 </div>
 
@@ -46,6 +46,7 @@ permalink: /extensions/pololu-driver-breakout-board
   <a href="#downloads">Downloads</a>
   <a href="#mounting">Mounting</a>
   <a href="#electrical">Electrical</a>
+  <a href="#datasheets">Datasheets</a>
 </nav>
 {:/nomarkdown}
 
@@ -233,18 +234,21 @@ This example uses one module in socket A1. The four motor lead colors distinguis
 
 ## Configuration {#configuration}
 
-{::nomarkdown}
-<div class="xb-tablewrap"><table>
-  <thead><tr><th>You want</th><th>Module</th><th>Example</th></tr></thead>
-  <tbody>
-    <tr><td>One stepper axis on an external driver</td><td>Actuator with the external driver type</td><td>The block below, for socket A1</td></tr>
-    <tr><td>Module current or stepping mode set from firmware</td><td>None</td><td>Not possible: set on the module; the board ties the mode inputs low</td></tr>
-    <tr><td>Independent enable per module</td><td>None</td><td>Not possible: the enable is shared</td></tr>
-  </tbody>
-</table></div>
-{:/nomarkdown}
+| You want | Module | Example |
+| --- | --- | --- |
+| Drive X, Y and Z | Actuator | [Three axes](#config-xyz) |
+| Drive one motor | Actuator | [A1 only](#config-one) |
+| Keep the controller axes and add A, B and C | Actuator | [Six axes](#config-six-axis) |
+| Keep the controller axes and add extruders | Extruder and actuator | [Independent extruders](#config-extruders) |
+| Move two motors together | Actuator and a shared harness | [Parallel signals](#config-parallel) |
 
-SmoothieV2 (source commit 2a21c0108b1d095ecd8b2b9358e94055f053c003) supports external STEP and DIR drivers. The block below is a single-motor example for socket A1, using this allocation on a Smoothieboard V2 Prime: J37 contacts 3 to 9 map to PB1, PJ4, PA4, PG0, PJ3, PG1 and PJ2, with contacts 1, 2 and 10 as 3.3&nbsp;V, 5&nbsp;V and ground. Merge it into a working base configuration, and reserve the pins.
+Use one example at a time. Reserve the seven G_F control signals for this board. All populated channels share one active-low enable.
+
+### 1. X, Y and Z on this board {#config-xyz}
+
+![Smoothieboard Prime connected to the Pololu carrier, with motors connected to all three outputs.](/images/extensions/pololu-driver-breakout-board/three-motor-wiring.png)
+
+The step values assume full-step mode, 200-step motors, a 20-tooth, 2 mm pitch belt on X and Y, and an 8 mm lead screw on Z. Connect X, Y and Z to A1, A2 and A3 respectively. The `!` on the enable pin matches the active-low input. The enable pin belongs to the first actuator, and it switches all three drivers. The longer step pulse gives margin over the driver&rsquo;s 1&nbsp;µs minimum.
 
 ```ini
 [actuator]
@@ -252,11 +256,150 @@ alpha.driver = external
 alpha.step_pin = PB1
 alpha.dir_pin = PJ4
 alpha.en_pin = PJ2!
+alpha.steps_per_mm = 5
+
+beta.driver = external
+beta.step_pin = PA4
+beta.dir_pin = PG0
 beta.en_pin = nc
+beta.steps_per_mm = 5
+
+gamma.driver = external
+gamma.step_pin = PJ3
+gamma.dir_pin = PG1
 gamma.en_pin = nc
+gamma.steps_per_mm = 25
+
+[system]
+step_pulse_us = 2
 ```
 
-The first actuator owns the shared enable, and the enable command enables every configured motor, so this example is for one populated socket. External mode does not program the module current or its stepping mode.
+After a restart, `M17` enables the motors and `M84` disables them. `M18 X` disables all three here, because they share the enable line.
+
+### 2. Reverse an axis {#config-direction}
+
+```ini
+[actuator]
+beta.reversed = true
+```
+
+### 3. Calibrate steps per millimetre {#config-steps}
+
+Divide motor full steps per turn by the distance the mechanism moves in one turn. A 200-step motor on a 2 mm pitch belt with a 16-tooth pulley moves 32 mm per turn, so set `alpha.steps_per_mm = 6.25`. The carrier holds the mode pins low, so it runs each module in full-step mode.
+
+### 4. Limit speed and acceleration {#config-limits}
+
+`max_rate` is in millimetres per minute and `acceleration` in millimetres per second squared. Start low and raise the values once the axis moves reliably.
+
+```ini
+[actuator]
+alpha.max_rate = 6000
+alpha.acceleration = 500
+gamma.max_rate = 600
+gamma.acceleration = 100
+```
+
+### 5. Use only the A1 socket {#config-one}
+
+Y and Z keep their existing driver wiring and settings. Leave carrier sockets A2 and A3 empty.
+
+```ini
+[actuator]
+alpha.driver = external
+alpha.step_pin = PB1
+alpha.dir_pin = PJ4
+alpha.en_pin = PJ2!
+
+[system]
+step_pulse_us = 2
+```
+
+### 6. Keep X, Y and Z on the controller and add A, B and C {#config-six-axis}
+
+Use a [six-axis firmware build](/6axis) and keep the existing X, Y and Z wiring and settings. Connect the three additional motors to the carrier's A1, A2 and A3 outputs in A, B and C order. Feed the extension board from its own motor power input. All three channels share the active-low enable, assigned to A in these examples. Use the controller's global motor enable or disable when operating the three channels together.
+
+{::nomarkdown}
+<versioned orientation="vertical">
+<v1>
+{:/nomarkdown}
+
+Smoothieboard V1 requires a breakout harness. Use the HOST pinout above to connect regulated 3.3 V to pin 1, the six STEP and DIR signals to pins 3–8, the common active-low enable to pin 9, and ground to pin 10. Leave pin 2 open for this installation. Check that your V1 revision exposes seven free outputs with compatible 3.3 V logic levels. Replace each angle-bracketed name with the corresponding verified V1 pin. Set the step pulse to at least 2 µs.
+
+```text
+delta_step_pin       <A_STEP>
+delta_dir_pin        <A_DIR>
+delta_en_pin         <COMMON_ENABLE>!
+delta_steps_per_mm   100
+epsilon_step_pin     <B_STEP>
+epsilon_dir_pin      <B_DIR>
+epsilon_en_pin       nc
+epsilon_steps_per_mm 100
+zeta_step_pin        <C_STEP>
+zeta_dir_pin         <C_DIR>
+zeta_en_pin          nc
+zeta_steps_per_mm    100
+microseconds_per_step_pulse 2
+```
+
+{::nomarkdown}
+</v1>
+<v2>
+{:/nomarkdown}
+
+On Smoothieboard V2 Prime, connect the extension board to G_F. Use a build with six actuator slots and six primary axes. Merge these lines into the existing sections in `config.ini` and reserve the G_F signals for this board.
+
+```ini
+[actuator]
+delta.driver = external
+delta.step_pin = PB1
+delta.dir_pin = PJ4
+delta.en_pin = PJ2!
+delta.steps_per_mm = 100
+epsilon.driver = external
+epsilon.step_pin = PA4
+epsilon.dir_pin = PG0
+epsilon.en_pin = nc
+epsilon.steps_per_mm = 100
+zeta.driver = external
+zeta.step_pin = PJ3
+zeta.dir_pin = PG1
+zeta.en_pin = nc
+zeta.steps_per_mm = 100
+
+[system]
+step_pulse_us = 2
+```
+
+{::nomarkdown}
+</v2>
+</versioned>
+{:/nomarkdown}
+
+Calculate the steps per millimetre or degree for each mechanism and set its speed and acceleration before running motion. The sample value of 100 is a starting point for the configuration, with calibration required for each axis.
+
+### 7. Keep X, Y and Z and add two or three extruder motors {#config-extruders}
+
+On Smoothieboard V2 Prime, leave X, Y and Z on their existing drivers. Connect G_F to the board input and wire the first two extruder motors to the first two driver outputs. Use the third output for a third extruder on a build with six actuator slots. Use the `delta`, `epsilon`, and optional `zeta` pin assignments from the six-axis example. Configure X, Y and Z as the three primary motion axes. Set each extruder actuator's steps per millimetre from its drive gearing and calibrate it before printing.
+
+Merge these lines into the `[extruder]` section. Add the third pair only if you connected a third motor and configured `zeta`.
+
+```ini
+[extruder]
+e0.enable = true
+e0.tool_id = 0
+e1.enable = true
+e1.tool_id = 1
+e2.enable = true
+e2.tool_id = 2
+```
+
+Tool IDs 0, 1, and 2 select the fourth, fifth, and sixth actuators. These are motor assignments. Set up each heater and temperature sensor separately using the [multiple extruders guide](/multiple-extruders). Four independent extruders plus X, Y and Z require seven actuator slots. The documented V1 and V2 builds provide at most six.
+
+### 8. Move two motors together {#config-parallel}
+
+A hardware split can send the same STEP and DIR signals to two driver inputs. Use one controller output for STEP and one for DIR, tie the logic grounds together, and check the controller's drive capability for both inputs before connecting. The drivers must use compatible step settings. Both motors then receive the same motion commands and share the carrier's enable. This wiring cannot home the two motors independently. Keep power off while changing the harness.
+
+The V2 `slaved_to` path in the reviewed firmware configures on-board TMC drivers. For an external driver it does not configure this wiring. For independent homing or a different arrangement, contact the firmware maintainer at [wolf.arthur@gmail.com](mailto:wolf.arthur@gmail.com).
 
 ## How it works {#how-it-works}
 
@@ -336,6 +479,49 @@ The motor power routes use 0.8 mm copper or wider on their tracks. The three loc
 
 ## Appendix: mounting dimensions {#mounting}
 
+{::nomarkdown}
+<figure class="xb-fig">
+  <div class="xb-fig-scroll" tabindex="0" role="region" aria-label="Mounting drawing">
+  <svg viewBox="0 0 1000 480" role="img" aria-labelledby="xb-pololu-driver-breakout-board-mount-t">
+  <title id="xb-pololu-driver-breakout-board-mount-t">Mounting drawing of the pololu driver breakout, component side: outline 100 by 60 millimetres with 4 mounting holes and 2 cable-tie holes. Hole positions are listed in the table below.</title>
+  <text x="480.0" y="24" text-anchor="middle" font-size="13" font-weight="700" letter-spacing="1" fill="#a9b4c2">COMPONENT SIDE · millimetres</text>
+  <rect x="196.7" y="78.0" width="566.7" height="340.0" rx="0.0" fill="#1f2226" stroke="#e6ebf2" stroke-width="1.5"/>
+  <rect x="291.2" y="216.8" width="51.0" height="51.0" fill="#141920" stroke="#a9b4c2" stroke-dasharray="4 3"><title>Driver 1 airflow opening, 9 × 9 mm</title></rect>
+  <text x="316.7" y="247.3" text-anchor="middle" font-size="13" fill="#e6ebf2">A1</text>
+  <rect x="426.2" y="216.8" width="51.0" height="51.0" fill="#141920" stroke="#a9b4c2" stroke-dasharray="4 3"><title>Driver 2 airflow opening, 9 × 9 mm</title></rect>
+  <text x="451.7" y="247.3" text-anchor="middle" font-size="13" fill="#e6ebf2">A2</text>
+  <rect x="544.2" y="216.8" width="51.0" height="51.0" fill="#141920" stroke="#a9b4c2" stroke-dasharray="4 3"><title>Driver 3 airflow opening, 9 × 9 mm</title></rect>
+  <text x="569.7" y="247.3" text-anchor="middle" font-size="13" fill="#e6ebf2">A3</text>
+  <g stroke="#a9b4c2" stroke-width="1.2" fill="none"><path d="M196.7 56H763.3"/><path d="M196.7 50V62"/><path d="M763.3 50V62"/><path d="M789.3 78.0V418.0"/><path d="M783.3 78.0h12"/><path d="M783.3 418.0h12"/></g>
+  <text x="480.0" y="48" text-anchor="middle" font-size="15" font-weight="700" fill="#e6ebf2">100</text>
+  <text x="801.3" y="253.0" font-size="15" font-weight="700" fill="#e6ebf2">60</text>
+  <circle cx="196.7" cy="78.0" r="4" fill="#ffcc33"/>
+  <text x="184.7" y="83.0" text-anchor="end" font-size="14" font-weight="700" fill="#ffcc33">0, 0</text>
+  <g stroke="#ffcc33" stroke-width="1.5" fill="#ffcc33"><path d="M138.7 104.0h30" fill="none"/><path d="M172.7 104.0l-8 -4v8z"/><path d="M138.7 104.0v30" fill="none"/><path d="M138.7 138.0l-4 -8h8z"/></g>
+  <text x="176.7" y="109.0" font-size="12" font-weight="700" fill="#ffcc33">X</text>
+  <text x="134.7" y="154.0" font-size="12" font-weight="700" fill="#ffcc33">Y</text>
+  <circle cx="225.0" cy="106.3" r="9.1" fill="#141920" stroke="#ffcc33" stroke-width="2"/>
+  <path d="M211.9 106.3h26.1M225.0 93.3v26.1" stroke="#ffcc33" stroke-width=".8" fill="none"/>
+  <text x="215.9" y="135.4" text-anchor="start" font-size="13" fill="#e6ebf2"><tspan font-weight="700" fill="#ffcc33">1</tspan>  5.00, 5.00</text>
+  <circle cx="735.0" cy="106.3" r="9.1" fill="#141920" stroke="#ffcc33" stroke-width="2"/>
+  <path d="M721.9 106.3h26.1M735.0 93.3v26.1" stroke="#ffcc33" stroke-width=".8" fill="none"/>
+  <text x="744.1" y="166.7" text-anchor="end" font-size="13" fill="#e6ebf2"><tspan font-weight="700" fill="#ffcc33">2</tspan>  95.00, 5.00</text>
+  <circle cx="225.0" cy="389.7" r="9.1" fill="#141920" stroke="#ffcc33" stroke-width="2"/>
+  <path d="M211.9 389.7h26.1M225.0 376.6v26.1" stroke="#ffcc33" stroke-width=".8" fill="none"/>
+  <text x="215.9" y="370.6" text-anchor="start" font-size="13" fill="#e6ebf2"><tspan font-weight="700" fill="#ffcc33">3</tspan>  5.00, 55.00</text>
+  <circle cx="735.0" cy="389.7" r="9.1" fill="#141920" stroke="#ffcc33" stroke-width="2"/>
+  <path d="M721.9 389.7h26.1M735.0 376.6v26.1" stroke="#ffcc33" stroke-width=".8" fill="none"/>
+  <text x="744.1" y="370.6" text-anchor="end" font-size="13" fill="#e6ebf2"><tspan font-weight="700" fill="#ffcc33">4</tspan>  95.00, 55.00</text>
+  <circle cx="729.3" cy="138.6" r="7.1" fill="#141920" stroke="#a9b4c2" stroke-width="1.5"/>
+  <circle cx="752.0" cy="138.6" r="7.1" fill="#141920" stroke="#a9b4c2" stroke-width="1.5"/>
+  <text x="714.2" y="142.6" text-anchor="end" font-size="12" fill="#a9b4c2">cable tie</text>
+  <text x="480.0" y="448.0" text-anchor="middle" font-size="13" fill="#a9b4c2">Numbered rings are mounting holes. Positions are hole centres, X then Y, from the marked corner.</text>
+  </svg>
+  </div>
+  <figcaption>Board outline 100 × 60&nbsp;mm, square corners, board thickness 1.6&nbsp;mm. Drawn from the design files, component side up, in the same orientation as the board tour.</figcaption>
+</figure>
+{:/nomarkdown}
+
 Hole and opening coordinates are measured in millimetres from the upper-left corner of the 100 × 60 mm outline, component side up.
 
 | Feature | X (mm) | Y (mm) | Size |
@@ -373,3 +559,9 @@ Every figure is a design value or a value from the parts list, as the last colum
 Verify numbered continuity on the Prime connector with the power removed.
 
 See all boards on the [extension boards](/extension-boards) page.
+
+## Appendix: datasheets {#datasheets}
+
+{::nomarkdown}
+<figure class="xb-fig"><a href="/images/extensions/pololu-driver-breakout-board/a4988.pdf"><img src="/images/extensions/pololu-driver-breakout-board/a4988-datasheet-cover.png" alt="First page of the A4988 datasheet" loading="lazy" width="340"></a><figcaption><a href="/images/extensions/pololu-driver-breakout-board/a4988.pdf">A4988 datasheet</a> · Allegro MicroSystems · 20 pages.</figcaption></figure>
+{:/nomarkdown}

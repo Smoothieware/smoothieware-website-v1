@@ -21,7 +21,7 @@ permalink: /extensions/hx711-load-cell-amplifier
   </div>
   <figure>
     <img src="/images/extensions/hx711-load-cell-amplifier/hx711-load-cell-amplifier-assembly-diagram.png" alt="Top view of the HX711 load-cell amplifier: two sockets on the left, the converter in the middle and two green screw terminals on the right.">
-    <figcaption>Top-view drawing of revision v17.</figcaption>
+    <figcaption>Top-view drawing with screw terminals fitted.</figcaption>
   </figure>
 </div>
 
@@ -47,6 +47,7 @@ permalink: /extensions/hx711-load-cell-amplifier
   <a href="#mounting">Mounting</a>
   <a href="#electrical">Electrical</a>
   <a href="#connector-revision">Connector revision</a>
+  <a href="#datasheets">Datasheets</a>
 </nav>
 {:/nomarkdown}
 
@@ -54,21 +55,6 @@ permalink: /extensions/hx711-load-cell-amplifier
   <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
   Smoothieware has no HX711 driver, so reading the board needs your own firmware. This design is not physically qualified: verify the actual host cable and rail capacity, load-cell excitation rating, bridge resistance and calibration before use. The target excitation is about 4.3&nbsp;V.
 </sl-alert>
-
-## Connector revision {#connector-revision}
-
-The v17 layout places four M3 holes on a 50 × 40 mm rectangle within a 60 × 48 mm outline. Each load-cell input has room for a 5.08 mm screw terminal or a matching 2.54 mm pin row behind it. Fit one connector per input. The red power light monitors the protected 5 V rail. The blue light follows DOUT low, which can occur when a conversion is ready and during a read. Each light has a rear disable link.
-
-| Input | Screw terminal | Alternate pin row | Contact order |
-| --- | --- | --- | --- |
-| Channel A and excitation | J3 | J5 | EXC+, EXC−, A+, A−, SHIELD |
-| Channel B | J4 | J6 | B+, B− |
-
-The chain changes on this revision. Input pins 3 and 4 serve its own data and clock. Five normally connected links forward input pins 5–9 to chain pins 3–7 in order. Chain pins 8 and 9 are open. Verify the revision before using this pin map.
-
-The board has two 2.5 mm cable-tie holes beside the channel B terminal. Anchor the east-facing channel A cable to the enclosure, with enough slack to service its connector.
-
-For a two-scale setup on the revised board, the first converter would use PB1 for data and PJ4 for clock on the Prime TMC2660's G_F header. A second converter on its chain would use PA4 for data and PG0 for clock. The controller needs a custom driver that treats these as two independent channels. Check that those pins are available on the exact controller and that the host and ribbon can supply both boards. The revised source passed native checks. Connector fit and analogue noise still need physical verification.
 
 ## Tech specs {#specs}
 
@@ -306,6 +292,21 @@ The HX711 turns the small differential voltage of a bridge into a signed 24-bit 
 
 The data line is a single output, so a second HX711 cannot share it.
 
+## Chaining and connector options {#connector-revision}
+
+Each load-cell input has room for a 5.08 mm screw terminal or a matching 2.54 mm pin row behind it. Fit one connector per input. The red power light monitors the protected 5 V rail. The blue light follows DOUT low, which can occur when a conversion is ready and during a read. Each light has a rear disable link.
+
+| Input | Screw terminal | Alternate pin row | Contact order |
+| --- | --- | --- | --- |
+| Channel A and excitation | J3 | J5 | EXC+, EXC−, A+, A−, SHIELD |
+| Channel B | J4 | J6 | B+, B− |
+
+Input pins 3 and 4 serve its own data and clock. Five normally connected links forward input pins 5–9 to chain pins 3–7 in order. Chain pins 8 and 9 are open.
+
+The board has two 2.5 mm cable-tie holes beside the channel B terminal. Anchor the east-facing channel A cable to the enclosure, with enough slack to service its connector.
+
+For a two-scale setup, the first converter would use PB1 for data and PJ4 for clock on the Prime TMC2660's G_F header. A second converter on its chain would use PA4 for data and PG0 for clock. The controller needs a custom driver that treats these as two independent channels. Check that those pins are available on the exact controller and that the host and ribbon can supply both boards.
+
 ## Troubleshooting {#troubleshooting}
 
 {::nomarkdown}
@@ -353,6 +354,43 @@ Still stuck? Read [how to ask for help](/help-guidelines) or see the general [tr
 
 ## Appendix: mounting dimensions {#mounting}
 
+{::nomarkdown}
+<figure class="xb-fig">
+  <div class="xb-fig-scroll" tabindex="0" role="region" aria-label="Mounting drawing">
+  <svg viewBox="0 0 1000 480" role="img" aria-labelledby="xb-hx711-load-cell-amplifier-mount-t">
+  <title id="xb-hx711-load-cell-amplifier-mount-t">Mounting drawing of the hx711_load_cell_amplifier, component side: outline 60 by 48 millimetres with 4 mounting holes and 2 cable-tie holes. Hole positions are listed in the table below.</title>
+  <text x="480.0" y="24" text-anchor="middle" font-size="13" font-weight="700" letter-spacing="1" fill="#a9b4c2">COMPONENT SIDE · millimetres</text>
+  <rect x="267.5" y="78.0" width="425.0" height="340.0" rx="0.0" fill="#1f2226" stroke="#e6ebf2" stroke-width="1.5"/>
+  <g stroke="#a9b4c2" stroke-width="1.2" fill="none"><path d="M267.5 56H692.5"/><path d="M267.5 50V62"/><path d="M692.5 50V62"/><path d="M718.5 78.0V418.0"/><path d="M712.5 78.0h12"/><path d="M712.5 418.0h12"/></g>
+  <text x="480.0" y="48" text-anchor="middle" font-size="15" font-weight="700" fill="#e6ebf2">60</text>
+  <text x="730.5" y="253.0" font-size="15" font-weight="700" fill="#e6ebf2">48</text>
+  <circle cx="267.5" cy="78.0" r="4" fill="#ffcc33"/>
+  <text x="255.5" y="83.0" text-anchor="end" font-size="14" font-weight="700" fill="#ffcc33">0, 0</text>
+  <g stroke="#ffcc33" stroke-width="1.5" fill="#ffcc33"><path d="M209.5 104.0h30" fill="none"/><path d="M243.5 104.0l-8 -4v8z"/><path d="M209.5 104.0v30" fill="none"/><path d="M209.5 138.0l-4 -8h8z"/></g>
+  <text x="247.5" y="109.0" font-size="12" font-weight="700" fill="#ffcc33">X</text>
+  <text x="205.5" y="154.0" font-size="12" font-weight="700" fill="#ffcc33">Y</text>
+  <circle cx="295.8" cy="106.3" r="11.3" fill="#141920" stroke="#ffcc33" stroke-width="2"/>
+  <path d="M280.5 106.3h30.7M295.8 91.0v30.7" stroke="#ffcc33" stroke-width=".8" fill="none"/>
+  <text x="284.5" y="137.7" text-anchor="start" font-size="13" fill="#e6ebf2"><tspan font-weight="700" fill="#ffcc33">1</tspan>  4.00, 4.00</text>
+  <circle cx="650.0" cy="106.3" r="11.3" fill="#141920" stroke="#ffcc33" stroke-width="2"/>
+  <path d="M634.7 106.3h30.7M650.0 91.0v30.7" stroke="#ffcc33" stroke-width=".8" fill="none"/>
+  <text x="661.3" y="137.7" text-anchor="end" font-size="13" fill="#e6ebf2"><tspan font-weight="700" fill="#ffcc33">2</tspan>  54.00, 4.00</text>
+  <circle cx="295.8" cy="389.7" r="11.3" fill="#141920" stroke="#ffcc33" stroke-width="2"/>
+  <path d="M280.5 389.7h30.7M295.8 374.3v30.7" stroke="#ffcc33" stroke-width=".8" fill="none"/>
+  <text x="284.5" y="368.3" text-anchor="start" font-size="13" fill="#e6ebf2"><tspan font-weight="700" fill="#ffcc33">3</tspan>  4.00, 44.00</text>
+  <circle cx="650.0" cy="389.7" r="11.3" fill="#141920" stroke="#ffcc33" stroke-width="2"/>
+  <path d="M634.7 389.7h30.7M650.0 374.3v30.7" stroke="#ffcc33" stroke-width=".8" fill="none"/>
+  <text x="661.3" y="368.3" text-anchor="end" font-size="13" fill="#e6ebf2"><tspan font-weight="700" fill="#ffcc33">4</tspan>  54.00, 44.00</text>
+  <circle cx="430.4" cy="396.8" r="8.9" fill="#141920" stroke="#a9b4c2" stroke-width="1.5"/>
+  <circle cx="465.8" cy="396.8" r="8.9" fill="#141920" stroke="#a9b4c2" stroke-width="1.5"/>
+  <text x="448.1" y="378.9" text-anchor="middle" font-size="12" fill="#a9b4c2">cable tie</text>
+  <text x="480.0" y="448.0" text-anchor="middle" font-size="13" fill="#a9b4c2">Numbered rings are mounting holes. Positions are hole centres, X then Y, from the marked corner.</text>
+  </svg>
+  </div>
+  <figcaption>Board outline 60 × 48&nbsp;mm, square corners, board thickness 1.6&nbsp;mm. Drawn from the design files, component side up, in the same orientation as the board tour.</figcaption>
+</figure>
+{:/nomarkdown}
+
 The board is 60 × 48 mm. With the component side up, measure hole centres from the top-left corner, X increasing to the right and Y increasing down.
 
 | Hole | X (mm) | Y (mm) |
@@ -393,3 +431,9 @@ On the Prime, header G_F (J37) has 3.3&nbsp;V on contact 1, 5&nbsp;V on contact 
 The v17 ngspice model used an ideal 1.25 V regulator reference and the schematic's 20 kΩ and 8.2 kΩ feedback resistors. It gave 4.299 V excitation and 12.28 mA in a 350 Ω bridge. A separate 5.5 V calculation with shorted LED models and both 3.3 kΩ resistors at 1% low drew 3.37 mA through the two indicator branches. These figures cover the bridge and the indicator resistors. Regulator headroom, transient behavior, protection and noise still need verification.
 
 See all boards on the [extension boards](/extension-boards) page.
+
+## Appendix: datasheets {#datasheets}
+
+{::nomarkdown}
+<figure class="xb-fig"><a href="/images/extensions/hx711-load-cell-amplifier/hx711.pdf"><img src="/images/extensions/hx711-load-cell-amplifier/hx711-datasheet-cover.png" alt="First page of the HX711 datasheet" loading="lazy" width="340"></a><figcaption><a href="/images/extensions/hx711-load-cell-amplifier/hx711.pdf">HX711 datasheet</a> · Avia Semiconductor · 9 pages.</figcaption></figure>
+{:/nomarkdown}
