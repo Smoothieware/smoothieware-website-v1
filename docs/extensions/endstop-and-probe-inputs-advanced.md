@@ -247,7 +247,7 @@ Every input has the same three contacts. Their order depends on which connector 
 
 ## Get started {#get-started}
 
-Start with one limit switch on input 1. Check its state at the console with motion disabled.
+These steps connect one limit switch to input 1 and show its state on the console. Nothing moves during the test. Check its state at the console with motion disabled.
 
 {::nomarkdown}
 <figure class="xb-fig">
@@ -326,7 +326,7 @@ Start with one limit switch on input 1. Check its state at the console with moti
 
 ## Configuration {#configuration}
 
-Choose what you want each switch or probe to do. Then give its controller pin to the module that handles that job. The five most common uses:
+The board needs no module of its own: each input is an ordinary pin of the controller, and you give that pin to whichever part of the firmware, called a module, should read it. Choose what you want each switch or probe to do. Then give its controller pin to the module that handles that job. The five most common uses:
 
 {::nomarkdown}
 <div class="xb-tablewrap"><table>

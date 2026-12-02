@@ -524,6 +524,10 @@ If you already have a V1 board and it runs your machine, you can keep using it. 
 - Try ping from computer
 - Test Telnet (port 23) or HTTP (port 80) individually
 
+## Appendix: older wiki figures not checked
+
+The older version of this page gave the V2 probe input voltage range as 3-45V (configurable via JP7). The table above uses 0-5V by default and up to 26V with JP7 cut. This has not been checked against the schematic; verify it before relying on either figure.
+
 ## Related Pages
 
 - [Smoothieboard V2 Prime](/smoothieboard-v2-prime) - Technical specifications

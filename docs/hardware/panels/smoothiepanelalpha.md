@@ -54,4 +54,5 @@ The Universal Panel Adapter allows connection of various standard RepRap panels 
 
 - [Panel setup](/panel)
 - [SmoothiePanel prototypes](/smoothiepanel)
+- [Smoothieboard](/smoothieboards): main board documentation
 - [Smoopi touchscreen host](/smoopi): modern touchscreen control option using a Raspberry Pi

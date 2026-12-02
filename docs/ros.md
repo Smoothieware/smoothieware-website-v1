@@ -11,13 +11,13 @@ If you want to run a robot from ROS, you can have ROS work out where the motors 
 
 ROS stands for Robot Operating System. You can use it to describe the robot, read sensors and see what the robot is doing. If you have an arm, MoveIt can work out the joint angles and check whether the arm would hit something on the way. Smoothie takes care of acceleration and sending steps to the motors.
 
-Below are examples for a Cartesian machine and an arm with three independent joints. Start with the projects below if you need a driver to work from. Check which controller and version of ROS the driver was written for, and do the calibration for your own machine before sending a move.
+Below are examples for a Cartesian machine and an arm with three independent joints. Start with the projects below if you need a driver to work from. Check which controller and version of ROS the driver was written for, and do the calibration for your own machine before sending a move. This page includes a small ROS 2 command example and a configuration outline for MoveIt. The projects below publish source for several control paths, including a historical Smoothie CNC interface.
 
 ![ROS and MoveIt on a computer, a serial G-code driver, Smoothie, and motor drivers](/images/ros/computer-to-motors.svg)
 
 ## Start with these projects
 
-Check what each project actually sends to its controller. A robot model can be useful on its own, even if the driver speaks a different protocol.
+Check what each project actually sends to its controller. A robot model can be useful on its own, even if the driver speaks a different protocol. The distinction between planning a path and executing it matters when choosing code to reuse.
 
 | Project | Connection and ROS version | Useful material |
 | --- | --- | --- |

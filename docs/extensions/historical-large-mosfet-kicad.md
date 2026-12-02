@@ -156,7 +156,7 @@ A first test on Smoothieboard V2 Prime with a small load or none, after identify
 <ol class="xb-steps">
   <li class="xb-step">
     <h3>Identify the transistor</h3>
-    <p>Read the part number and check its datasheet for on-resistance at the gate voltage your circuit can provide. The threshold is where it starts conducting. Use the specified on-resistance to check whether it can carry your load at that gate voltage.</p>
+    <p>Read the part fitted, compare its gate threshold with a 3.3 V logic signal, and check its datasheet for on-resistance at the gate voltage your circuit can provide. The threshold is where it starts conducting. Use the specified on-resistance to check whether it can carry your load at that gate voltage.</p>
   </li>
   <li class="xb-step">
     <h3>Wire it</h3>

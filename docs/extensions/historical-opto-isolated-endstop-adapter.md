@@ -72,7 +72,7 @@ Take the connector pin functions from the original schematic linked under <a hre
 
 <span id="smoothieware-use"></span>
 
-Check the output for both input states before wiring it to PB1. Once you know the levels are safe for the controller, use this example to read the signal with motion disabled. Send `M119` in both states. See [endstops](/endstops) to set it up for homing or travel limits. Syntax checked against firmware commit `2a21c0108b1d095ecd8b2b9358e94055f053c003`.
+This reads the output as a mechanical-contact-style input that does not limit motion. Check the output for both input states before wiring it to PB1. Once you know the levels are safe for the controller, use this example to read the signal with motion disabled. Send `M119` in both states. See [endstops](/endstops) to set it up for homing or travel limits. Syntax checked against firmware commit `2a21c0108b1d095ecd8b2b9358e94055f053c003`.
 
 ```ini
 [endstops]
@@ -85,7 +85,7 @@ opto_contact_observation.limit_enable = false
 
 ## How it works {#how-it-works}
 
-The field signal drives the LED inside the H11L1SM through the input resistors. The Schmitt-trigger output needs a power supply. Check the shared 5 V connection in the schematic when working out what isolation your wiring provides. See the [H11L1 datasheet](https://www.onsemi.com/pdf/datasheet/h11l1m-d.pdf).
+The field signal drives the LED inside the H11L1SM through the input resistors. The Schmitt-trigger output needs its own power supply: this is not a passive contact. Check the shared 5 V connection in the schematic when working out what isolation your wiring provides. See the [H11L1 datasheet](https://www.onsemi.com/pdf/datasheet/h11l1m-d.pdf).
 
 {::nomarkdown}
 <figure class="xb-fig">

@@ -19,3 +19,5 @@ Please perform the following steps on the computer with the driver difficulties:
 3. In the "System Information" application, press `Ctrl-S` or select "File", and "Save..." from the menu.
 4. Save the `.nfo` file somewhere you can find it, with a filename that includes your name or alias, the computer's name, and the date of export. Review the system information before sharing it.
 5. Email the file to [wolf.arthur@gmail.com](mailto:wolf.arthur@gmail.com). Say which Smoothieboard you have and what happens when you plug it in.
+
+Thank you for your help!

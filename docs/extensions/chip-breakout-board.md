@@ -39,7 +39,7 @@ permalink: /extensions/chip-breakout-board
 
 <sl-alert variant="warning" open>
   <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
-  Use this breakout with a C.H.I.P. v1.0 module. A similar-looking header can have a different pinout. Turn off both supplies and set the power selector before fitting the module. Keep external power off the controller rails.
+  Use this breakout with a C.H.I.P. v1.0 module. A similar-looking header can have a different pinout. Turn off both supplies and set the power selector before fitting the module. Never feed external voltage into the controller rails, and do not hot-plug anything.
 </sl-alert>
 
 ## Tech specs {#specs}
@@ -218,7 +218,7 @@ stop_bits = 1
 parity = none
 ```
 
-Channel 1 uses PB9 (send) and PH14 (receive) on Prime. Open a serial program on the C.H.I.P. to talk to that port ([console source](https://github.com/Smoothieware/SmoothieV2/blob/2a21c0108b1d095ecd8b2b9358e94055f053c003/Firmware/Hal/src/Uart.cpp)).
+Channel 1 uses PB9 (send) and PH14 (receive) on Prime. Open a serial program on the C.H.I.P. to talk to that port. The module needs no special driver in the controller, only a serial program ([console source](https://github.com/Smoothieware/SmoothieV2/blob/2a21c0108b1d095ecd8b2b9358e94055f053c003/Firmware/Hal/src/Uart.cpp)).
 
 ## How it works {#how-it-works}
 

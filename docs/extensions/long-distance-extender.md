@@ -244,7 +244,7 @@ This example sends one Smoothieboard V2 Prime output down channel 1.
 
 ### Setup {#config-main}
 
-Set the controller pin that drives the emitter as a digital output.
+Set the controller pin that drives the emitter as a digital output. The boards need no driver; any digital output works.
 
 ```ini
 [switch]

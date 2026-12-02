@@ -55,7 +55,7 @@ This guide is based on [Stephane Buisson’s SmoothK40 build log](/blue-box-guid
 {::nomarkdown}
 <sl-alert variant="danger" open>
   <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
-  <strong>Before you wire the board</strong>
+  <strong>Before you wire the board. Make sure you read this. Seriously. Not kidding. Do it. It's important.</strong>
   <ul>
     <li>Check the polarity of every power input, and check it again. Reversed polarity can damage or destroy all or part of your board. The 3.5mm and 5mm power connectors are inverted, so rely on the diagrams.</li>
     <li>Never connect or disconnect stepper motors while the board is powered.</li>

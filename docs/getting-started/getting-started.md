@@ -8,6 +8,10 @@ title: Getting Started with Smoothie
 <span id="getting-started-with-smoothieboard"></span>
 {:/nomarkdown}
 
+So you got your Smoothieboard and you want to get it running. Good news: it's not that complicated. Bad news: you still need to read stuff and do things in order.
+
+This guide will walk you through the whole process from plugging in the USB cable for the first time, to actually making your machine do things.
+
 Got your Smoothieboard? Start by getting it talking to your computer. Then use the guide for your machine to wire it and make the first moves.
 
 Work through the checks in order. It is much easier to find a wiring or configuration problem if you test one part at a time.
@@ -231,7 +235,7 @@ The SD card appears as a drive on your computer. You can copy files to it like a
 <sl-alert variant="danger" open>
   <sl-icon slot="icon" name="exclamation-octagon"></sl-icon>
   <strong>Power off!</strong><br>
-  Disconnect power before you connect or disconnect wires. Read the <a href="/how-to-wire">wiring guide</a> before you start.
+  Always disconnect power before wiring. Never connect or disconnect anything with power on. Seriously. Read the <a href="/how-to-wire">wiring guide</a> before you start.
 </sl-alert>
 {:/nomarkdown}
 
@@ -241,7 +245,7 @@ Your machine guide has the detailed wiring instructions. General order:
 2. Stepper motors - Connect each motor to a driver output (see [Stepper Motors](stepper-motors))
 3. Endstops - Wire limit switches to endstop inputs (see [Endstops](endstops))
 4. Sensors - Thermistors for 3D printers (see [Temperature Control](temperaturecontrol))
-5. Tools - Follow the guide for your [extruder](/extruder-guide), [laser](/laser), or [spindle](/spindle-module).
+5. Tools - Heaters, lasers, spindles, whatever your machine uses. Follow the guide for your [extruder](/extruder-guide), [laser](/laser), or [spindle](/spindle-module).
 
 **Test each component as you go.** Wire something, test it, then move on. If you wire everything at once and it doesn't work, you'll waste hours troubleshooting.
 

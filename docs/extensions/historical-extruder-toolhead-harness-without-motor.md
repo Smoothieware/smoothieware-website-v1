@@ -233,7 +233,7 @@ Trace each wire from the controller to the toolhead using the [pinout](#pinout).
 
 <span id="smoothieware-use"></span>
 
-Write down which controller pin goes to each signal on the harness. Use those pin names when you set up the [heater and thermistor](/temperaturecontrol), [probe](/zprobe), and other toolhead signals.
+This passive board needs no setting of its own. Write down which controller pin goes to each signal on the harness. Use those pin names when you set up the [heater and thermistor](/temperaturecontrol), [probe](/zprobe), and other toolhead signals.
 
 ## How it works {#how-it-works}
 

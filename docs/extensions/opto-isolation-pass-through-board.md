@@ -217,7 +217,7 @@ This first test switches one signal across the barrier and reads it on the isola
 
 ### Setup {#config-main}
 
-Use the Switch module to drive the controller pin for the channel you want to test.
+The isolators need no driver. Use the Switch module to drive the controller pin for the channel you want to test.
 
 ```ini
 [switch]

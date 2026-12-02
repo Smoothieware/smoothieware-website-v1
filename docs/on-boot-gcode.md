@@ -244,6 +244,14 @@ If only some commands execute:
 
 Connect a [console](/console-commands) and watch its output as the board starts. If you have motion or heater commands to test, run those separately while you are at the machine.
 
+Enable verbose output in your config to see detailed execution (this comes from the older wiki and has not been checked against the current firmware):
+
+```
+loglevel 4
+```
+
+Then watch the console during boot to see what's happening.
+
 You can also test your `on_boot.gcode` file manually by playing it:
 
 ```

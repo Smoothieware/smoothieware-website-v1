@@ -15,7 +15,7 @@ Now, with your G-code files on the SD card, there are a few options to run them 
 
 ### Serial terminal
 
-Connect to the board over [USB](/usb) with a serial terminal such as [CoolTerm](http://freeware.the-meiers.org) or [CuteCom](https://help.ubuntu.com/community/Cutecom). Once connected, send `help` for the [console commands](/console-commands), or send `play` with the full filename:
+Connect to the board over [USB](/usb) with a serial terminal such as [CoolTerm](http://freeware.the-meiers.org) (OSX, Windows, Linux) or [CuteCom](https://help.ubuntu.com/community/Cutecom) (OSX and Linux). Once connected, send `help` for the [console commands](/console-commands), or send `play` with the full filename:
 
 ```text
 play /sd/job.gcode

@@ -10,6 +10,12 @@
 {:/nomarkdown}
 ## Temperature Control PID
 
+{::nomarkdown}
+<a href="https://assets.smoothieware.org/images/temporary/joystick-generic.jpg">
+  <img src="https://assets.smoothieware.org/images/temporary/joystick-generic.jpg" alt="TemperatureControl" style="width: 430px; float: right; margin-left: 1rem;"/>
+</a>
+{:/nomarkdown}
+
 ### Why PID is Important
 
 Heat takes time to get from the heater to the sensor. If you run the heater flat out until the sensor reads the target, the temperature can keep climbing after the heater switches off. PID lets Smoothie back off the power as it approaches the target.
