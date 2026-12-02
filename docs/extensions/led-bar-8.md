@@ -11,7 +11,7 @@ permalink: /extensions/led-bar-8
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Controls and displays</p>
-    <h1 id="led-bar-8">LED bar, 8 lamps</h1>
+    <span id="led-bar-8"></span>
     <p class="xb-lead">A row of eight indicator LEDs. Seven follow seven controller pins, so each can be a status lamp switched by a G-code command. The eighth shows power unless you move a solder link to make it copy a pin or an external signal.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -32,23 +32,6 @@ permalink: /extensions/led-bar-8
   <div class="xb-stat"><b>2 sockets</b><span>type Y input and chain</span></div>
   <div class="xb-stat"><b>100 &times; 60</b><span>millimetres, four M3 holes</span></div>
 </div>
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#options">Solder links</a>
-  <a href="#chaining">Chaining</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-  <a href="#simulation">Simulation</a>
-  <a href="#datasheets">Datasheets</a>
-</nav>
 {:/nomarkdown}
 
 ## Tech specs {#specs}
@@ -183,16 +166,16 @@ Check contact numbering with the power removed before wiring by hand.
   </li>
   <li class="xb-step">
     <h3>Connect with the power off</h3>
-    <p>Plug J1 into header GF.</p>
-    <p class="xb-expect">On power up lamp 8 should light.</p>
+    <p>Connect J1 to header GF on the Prime with the power off. Check contact 1 at each end.</p>
+    <p class="xb-expect">With the factory link setting, lamp 8 should light when you power up.</p>
   </li>
   <li class="xb-step">
     <h3>Add the configuration</h3>
-    <p>Add one switch per lamp as below and restart.</p>
+    <p>Start with the switch entry below and restart Smoothie. Use a separate entry for each other lamp you want to drive.</p>
   </li>
   <li class="xb-step">
     <h3>Test</h3>
-    <p>Send M820, then M821.</p>
+    <p>Send M820 to turn lamp 1 on, then M821 to turn it off.</p>
     <p class="xb-expect">Lamp 1 should come on and go off.</p>
   </li>
 </ol>
@@ -204,7 +187,7 @@ Check contact numbering with the power removed before wiring by hand.
 <div class="xb-tablewrap"><table>
   <thead><tr><th>You want</th><th>Module</th><th>Example</th></tr></thead>
   <tbody>
-    <tr><td>Switch a lamp by command</td><td>Switch</td><td>The entry below</td></tr>
+    <tr><td>Switch a lamp by command</td><td><a href="/switch">Switch</a></td><td>The entry below</td></tr>
     <tr><td>Show a level or progress bar</td><td>None</td><td>Send the commands from your own script</td></tr>
   </tbody>
 </table></div>

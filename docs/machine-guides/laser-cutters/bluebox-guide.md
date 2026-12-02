@@ -45,7 +45,7 @@ Larger Chinese models have higher quality, and function on basically the same pr
 
 There is a more general guide: the [Laser Cutter Guide](/laser-cutter-guide). You should read it before you read this guide, as it contains much information you need to be familiar with to do things properly.
 
-This guide is based on Stephane BUISSON's blue box build log.
+This guide is based on [Stephane Buisson’s SmoothK40 build log](/blue-box-guide). That page has the original wiring variations and configuration example.
 
 ## Safety
 
@@ -55,7 +55,7 @@ This guide is based on Stephane BUISSON's blue box build log.
 {::nomarkdown}
 <sl-alert variant="danger" open>
   <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
-  <strong>Make sure you read this. Seriously. Not kidding. Do it. It's important.</strong>
+  <strong>Before you wire the board</strong>
   <ul>
     <li>Check the polarity of every power input, and check it again. Reversed polarity can damage or destroy all or part of your board. The 3.5mm and 5mm power connectors are inverted, so rely on the diagrams.</li>
     <li>Never connect or disconnect stepper motors while the board is powered.</li>
@@ -247,49 +247,22 @@ y.steps_per_mm = 157.575           # Steps per mm for Y axis
 </versioned>
 {:/nomarkdown}
 
-Once this is done, connect to the board via USB using software such as Pronterface or the web interface, power up the machine, and you should be able to move the stepper motors, and therefore the axes, using the controls in the software.
+Leave the laser supply off while you check motion. Connect over [USB](/usb) with a host program such as [Pronterface](/pronterface), or use the [web interface](/network) over Ethernet. Jog each axis a short distance and check the direction and the endstops before homing.
 
 ## Testing Laser Firing Safely
 
 {::nomarkdown}
 <sl-alert variant="danger" open>
   <sl-icon slot="icon" name="exclamation-octagon"></sl-icon>
-  <strong>Critical Safety Warning</strong><br/>
-  Before testing laser firing, ensure proper eye protection is worn by all persons in the area, the enclosure is closed, and the area is clear of flammable materials. Never look directly at the laser beam or reflections. Always have a fire extinguisher nearby.
+  Keep the enclosure closed and the interlocks working. Keep the area clear of flammable material and have a fire extinguisher nearby. Use eye protection rated for your laser's wavelength. Never look at the beam or its reflections.
 </sl-alert>
 {:/nomarkdown}
 
-After configuring your laser power control (see the [Laser Cutter Guide](/laser-cutter-guide) for detailed laser configuration), you can test laser firing using G-code commands:
-
-**Basic Test Commands:**
-
-```gcode
-M3 S0.1     # Turn laser on at 10% power (S value from 0.0 to 1.0)
-M5          # Turn laser off
-```
-
-**Testing Procedure:**
-
-1. Start with very low power settings (S0.05 to S0.1)
-2. Place a piece of dark material (cardboard or wood) in the cutting area
-3. Ensure enclosure is closed and all safety interlocks are engaged
-4. Send `M3 S0.1` to fire the laser at 10% power
-5. Observe the laser spot on the material (should see a visible dot)
-6. Send `M5` to turn the laser off immediately
-7. Gradually increase power in small increments (S0.1, S0.2, etc.) to verify power control
-
-{::nomarkdown}
-<sl-alert variant="primary" open>
-  <sl-icon slot="icon" name="info-circle"></sl-icon>
-  <strong>Tip:</strong> When testing, keep your finger on the emergency stop button and be ready to send <mcode>M5</mcode> or cut power immediately if anything appears abnormal. The laser should turn off instantly when <mcode>M5</mcode> is sent.
-</sl-alert>
-{:/nomarkdown}
+Check the [laser setup](/laser#configuration) and follow [the laser module's test procedure](/laser#testing) with the enclosure closed. Make sure the machine's hardware stop can cut power before switching on the laser supply. If the laser fires when it shouldn't, cut power at the hardware stop.
 
 ## LightBurn Integration
 
-LightBurn is a popular commercial laser cutting software that works excellently with Smoothieware-based laser cutters. It provides an intuitive interface for designing, importing, and cutting projects.
-
-**Setting up LightBurn with Smoothieboard:**
+Use the Smoothieware device profile in LightBurn. Measure the travel on your machine before you enter the work area.
 
 1. Download and install [LightBurn](https://lightburnsoftware.com/) (free trial available)
 2. Connect your Smoothieboard via USB
@@ -298,20 +271,6 @@ LightBurn is a popular commercial laser cutting software that works excellently 
 5. Choose **Smoothieware** as the device profile
 6. Configure your working area dimensions (approximately 300mm x 200mm for blue box machines)
 
-**Key LightBurn Features:**
-
-- Visual job preview and positioning
-- Layer-based power and speed control
-- Built-in design tools and image import
-- Real-time position feedback
-- Job time estimation
-- Support for multiple file formats (SVG, DXF, AI, PDF, images)
-
-**Recommended Settings:**
-
-- Set your maximum feed rate to match your configuration
-- Configure laser power range (0-100% mapped to your S value range)
-- Enable "Start from current position" for easier job alignment
-- Use the frame function to preview cut boundaries before firing
+Set the maximum feed rate and power range to match your [laser module settings](/laser). If you start from the current position, check where the job will fit on the bed first. Use the frame function with the laser disabled to check the outline.
 
 For detailed configuration instructions and advanced features, refer to the [LightBurn documentation](https://lightburnsoftware.github.io/NewDocs/) and the [Laser Cutter Guide](/laser-cutter-guide) on this site.

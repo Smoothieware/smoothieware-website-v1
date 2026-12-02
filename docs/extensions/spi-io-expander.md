@@ -11,7 +11,7 @@ permalink: /extensions/spi-io-expander
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Controls and displays</p>
-    <h1 id="spi-io-expander">64-pin SPI I/O expander</h1>
+    <span id="spi-io-expander"></span>
     <p class="xb-lead">Sixty-four extra 3.3&nbsp;V input or output lines on four headers, controlled over SPI with one chip select. Each line has a series resistor against wiring faults. Using it needs your own driver.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -32,23 +32,6 @@ permalink: /extensions/spi-io-expander
   <div class="xb-stat"><b>&lt; 100 mA</b><span>recommended total load</span></div>
   <div class="xb-stat"><b>100 &times; 80</b><span>millimetres, four M3 holes</span></div>
 </div>
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#options">Solder links</a>
-  <a href="#chaining">Chaining</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-  <a href="#simulation">Simulation</a>
-  <a href="#datasheets">Datasheets</a>
-</nav>
 <sl-alert variant="warning" open>
   <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
   Every signal line is 3.3&nbsp;V only. Do not apply 5&nbsp;V, 12&nbsp;V or 24&nbsp;V to a signal line: the resistors and generic-diode simulation do not establish overvoltage tolerance. Do not drive relays, motors or solenoids directly, and do not use these lines for safety inputs.
@@ -192,7 +175,7 @@ Check pin 1 of each header against the board printing before wiring.
   </li>
   <li class="xb-step">
     <h3>Connect with the power off</h3>
-    <p>Plug J1 into header GE.</p>
+    <p>With power off, connect J1 to header GE and check the contact 1 marks at both ends.</p>
   </li>
   <li class="xb-step">
     <h3>Enable hardware addressing</h3>
@@ -201,7 +184,7 @@ Check pin 1 of each header against the board printing before wiring.
   </li>
   <li class="xb-step">
     <h3>Test one line</h3>
-    <p>Set one line as output and toggle it while measuring the header pin.</p>
+    <p>Set one I/O line as an output. Measure its header pin while switching it high and low.</p>
     <p class="xb-expect">About 0 and 3.3&nbsp;V.</p>
   </li>
 </ol>
@@ -218,7 +201,7 @@ Check pin 1 of each header against the board printing before wiring.
 </table></div>
 {:/nomarkdown}
 
-There is nothing to add to `config.ini`.
+You need a driver for the expander before Smoothie can use the extra pins.
 
 ## How it works {#how-it-works}
 

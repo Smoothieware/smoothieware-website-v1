@@ -11,7 +11,7 @@ permalink: /extensions/historical-differential-spi-lvds-extender
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Signals</p>
-    <h1 id="historical-differential-spi-lvds-extender">Differential SPI LVDS extender</h1>
+    <span id="historical-differential-spi-lvds-extender"></span>
     <p class="xb-lead">Sends SPI clock, data and chip select over differential pairs to a distant peripheral and brings the reply back.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#pinout">Pinout</a>
@@ -34,19 +34,6 @@ permalink: /extensions/historical-differential-spi-lvds-extender
   <div class="xb-stat"><b>2</b><span>halves</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting dimensions</a>
-  <a href="#electrical">Electrical specifications</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -207,7 +194,7 @@ permalink: /extensions/historical-differential-spi-lvds-extender
 
 ## Get started {#get-started}
 
-The minimum wiring first, then the order to do it in. Facts about each contact are in the [pinout](#pinout).
+Use the [pinout](#pinout) to match the signals and supply at both ends before you connect the cable.
 
 {::nomarkdown}
 <figure class="xb-fig">
@@ -226,11 +213,11 @@ The minimum wiring first, then the order to do it in. Facts about each contact a
   </li>
   <li class="xb-step">
     <h3>Set up and check</h3>
-    <p>Supply 3.3 V on the net named 5V0.</p>
+    <p>The chips run on 3.3 V. Feed that voltage to the contact listed as <code>5V0</code> in the pinout. Check it with a meter before you connect the board.</p>
   </li>
   <li class="xb-step">
     <h3>Set up and check</h3>
-    <p>The link cable is not an Ethernet link.</p>
+    <p>Use the RJ45 cable only between the two matching ends of this extender. Keep both ends out of networking equipment.</p>
   </li>
   <li class="xb-step">
     <h3>Check with a meter</h3>
@@ -243,7 +230,7 @@ The minimum wiring first, then the order to do it in. Facts about each contact a
 
 <span id="smoothieware-use"></span>
 
-Smoothieware has no verified configuration for this board: not specified.
+If you need a Smoothie setup example, see the wiring and clock limits on the [later differential SPI extender](/extensions/differential-spi-signal-extender). They apply to that board. Setup for this revision still needs to be verified.
 
 ## How it works {#how-it-works}
 

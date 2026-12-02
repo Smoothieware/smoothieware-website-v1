@@ -21,20 +21,11 @@ For a programmable V2 button panel, see the [Button Box module](/button-box). Us
 </versioned>
 {:/nomarkdown}
 
-It is an incredibly versatile tool that allows you to setup a lot of on-off type systems. It listens to input pins and outputs custom G/M-codes or accepts custom G/M-codes and set outputs to GPIO pins.
-
-This allows you to do one of the following:
-- Make a G-code control an output GPIO pin
-- Make a GPIO input pin cause a G/M-code to be executed
-- Make a GPIO pin control another GPIO pin (this may not work anymore)
-
-You can create several different switch modules to fit your needs, within the same configuration file.
-
-If you come from the industry, the Switch module is Smoothie's implementation of a [Programmable Logic Controller](https://en.wikipedia.org/wiki/Programmable_logic_controller) feature.
+A Switch can run a command when an input changes, or set an output when it receives a command. You can have several switches, each with its own name in the config.
 
 ## Configuration
 
-Like [TemperatureControl](/temperaturecontrol), there can be multiple Switch modules. All you need to do is give each module its own name in the config file.
+Give each switch its own name, like you would for [Temperature Control](/temperaturecontrol). Replace the pin placeholders in the examples with the pins you wired. For V2 Prime, see the [pin reference](/stm32h7-pin-usage).
 
 {::nomarkdown}
 <versioned orientation="vertical">
@@ -52,7 +43,7 @@ etc ...
 
 switch.zplus10.enable                     true
 switch.zplus10.input_pin                  1.7
-switch.zplus10.output_on_command          G91G0Z10G90      # G90 and G91 switch to relative positioning then back to absolute
+switch.zplus10.output_on_command          G91G0Z10G90      # G91 switches to relative positioning and G90 switches back to absolute
 
 etc ...
 ```
@@ -65,16 +56,16 @@ etc ...
 ```ini
 [switch]
 fan1.enable = false
-fan1.output_pin = 2.7
+fan1.output_pin = <gpio>
 ; etc ...
 
 fan2.enable = false
-fan2.output_pin = 2.6
+fan2.output_pin = <gpio>
 ; etc ...
 
 zplus10.enable = true
-zplus10.input_pin = 1.7
-zplus10.output_on_command = G91G0Z10G90      # G90 and G91 switch to relative positioning then back to absolute
+zplus10.input_pin = <gpio>
+zplus10.output_on_command = G91G0Z10G90      # G91 switches to relative positioning and G90 switches back to absolute
 
 ; etc ...
 ```
@@ -86,7 +77,7 @@ zplus10.output_on_command = G91G0Z10G90      # G90 and G91 switch to relative po
 
 ### All options
 
-{% include modules/input-controls/switch-options-for-include.md %}
+Decide what should trigger the switch and what it should do. Use the pin settings below to wire an input or output. The [Switch options](/switch-options) page lists the supported settings for both firmware versions.
 
 ### Startup State
 
@@ -151,7 +142,7 @@ switch.fan1.input_pin_behavior            toggle
 
 ```ini
 [switch]
-fan1.input_pin = 1.7!
+fan1.input_pin = <gpio>!
 fan1.input_pin_behavior = toggle
 ```
 
@@ -182,7 +173,7 @@ switch.fan1.max_pwm                     255               # sets the max pwm for
 
 ```ini
 [switch]
-fan1.output_pin = 2.7
+fan1.output_pin = <gpio>
 fan1.output_type = pwm             # pwm output settable with S parameter on the on command
 fan1.max_pwm = 255                 # sets the max pwm for this pin
 ```
@@ -212,7 +203,7 @@ switch.psu.output_pin                      1.30o!          # set to open drain, 
 ```ini
 [switch]
 psu.output_type = digital           # just on or off
-psu.output_pin = 1.30o!             # set to open drain, inverted to control an ATX PSON signal
+psu.output_pin = <gpio>o!             # set to open drain, inverted to control an ATX PSON signal
 ```
 
 {::nomarkdown}
@@ -333,7 +324,7 @@ switch.fan.output_type                       pwm              # PWM output setta
 fan.enable = true                            # Enable this module
 fan.input_on_command = M106                  # This switch is turned on when M106 is sent
 fan.input_off_command = M107                 # This switch is turned off when M107 is sent
-fan.output_pin = 2.6                         # This pin is turned on when this switch is turned on, and vice-versa
+fan.output_pin = <gpio>                         # This pin is turned on when this switch is turned on, and vice-versa
 fan.output_type = pwm                        # PWM output settable with S parameter in the input_on_comand
 #fan.max_pwm = 255                           # Set max PWM for the pin default is 255
 ```
@@ -378,7 +369,7 @@ switch.servo.output_type                       swpwm            # Software pwm o
 servo.enable = true                            # Enable this module
 servo.input_on_command = M280                  # M280 S7.5 would be midway
 servo.input_off_command = M281                 # Same as M280 S0 0% duty cycle, effectively off
-servo.output_pin = 3.25                        # May be any spare pin
+servo.output_pin = <gpio>                        # May be any spare pin
 servo.output_type = swpwm                      # Software pwm output settable with S parameter in the input_on_command
 #servo.pwm_period_ms = 20                      # set period to 20ms (50Hz) default is 50Hz
 #servo.startup_state = false                   # false uses startup_value on boot true uses default_on_value
@@ -418,7 +409,7 @@ servo2.enable = true                           # Enable this module
 servo2.input_on_command = M280                 # M280.1 S7.5 would be midway
 servo2.input_off_command = M281                # Same as M280.1 S0 0% duty cycle, effectively off
 servo2.subcode = 1                             # M280.1 will trigger this switch
-servo2.output_pin = 3.26                       # Must be a PWM capable pin
+servo2.output_pin = <hardware_pwm_pin>                       # Must be a PWM capable pin
 servo2.output_type = hwpwm                     # H/W pwm output settable with S parameter in the input_on_command
 ```
 
@@ -434,6 +425,8 @@ To find a PWM-capable pins, see [Pinout](pinout)
 {% include _includes/chapter.md file="hardware/power/power-supply-control-for-include.md" anchor="power-supply-control" deeper="2" %}
 
 ### Pause when out of filament
+
+For the printer setup and what to do while the print is paused, see the [extruder guide](/extruder-guide) and [suspend](/player#suspend).
 
 This configuration allows you to use a pin to detect when the machine is out of filament. When the switch is hit by the filament not being present, the machine is put into pause. 
 
@@ -467,11 +460,11 @@ before_resume_gcode                      G91_G1E1_G90                          #
 ```ini
 [switch]
 filamentout.enable = true                     # Enable this module
-filamentout.input_pin = 1.30^                 # Pin where filament out button is connected
+filamentout.input_pin = <gpio>^                 # Pin where filament out button is connected
 filamentout.output_on_command = suspend       # Suspend command
 
 resume.enable = true                          # Enable this module
-resume.input_pin = 1.31^                      # Pin where resume button is connected
+resume.input_pin = <gpio>^                      # Pin where resume button is connected
 resume.output_on_command = resume             # Resume command
 
 after_suspend_gcode = G91_G0E-5_G0Z10_G90_G0X-50Y-50        # Gcode to run after suspend, retract then get head out of way
@@ -515,11 +508,11 @@ before_resume_gcode                  G91_G1E1_G90                          # Gco
 ```ini
 [switch]
 suspend.enable = true                         # Enable this module
-suspend.input_pin = 1.30^                     # Pin where pause button is connected
+suspend.input_pin = <gpio>^                     # Pin where pause button is connected
 suspend.output_on_command = suspend           # Suspend command
 
 resume.enable = true                          # Enable this module
-resume.input_pin = 1.31^                      # Pin where resume button is connected
+resume.input_pin = <gpio>^                      # Pin where resume button is connected
 resume.output_on_command = resume             # Resume command
 
 after_suspend_gcode = G91_G0E-5_G0Z10_G90_G0X-50Y-50        # Gcode to run after suspend, retract then get head out of way
@@ -533,7 +526,7 @@ before_resume_gcode = G91_G1E1_G90                          # Gcode to run after
 
 ### Stopping Smoothie
 
-A [switch](/switch) or a [button box](/button-box) can send stop commands for you : 
+You can use a Switch or a V2 [Button Box](/button-box) to send queued stop commands. For a button that cuts machine power, use a wired [emergency stop](/emergencystop).
 
 * {::nomarkdown}<mcode>M600</mcode>{:/nomarkdown} suspends the file, {::nomarkdown}<mcode>M601</mcode>{:/nomarkdown} resumes it
 * {::nomarkdown}<mcode>M112</mcode>{:/nomarkdown} halts everything : heaters are turned off, the position is lost, and you need {::nomarkdown}<mcode>M999</mcode>{:/nomarkdown} then homing
@@ -573,7 +566,7 @@ before_resume_gcode                  G91_G1E1_G90                          # Gco
 ```ini
 [switch]
 pause.enable = true                           # Enable this module
-pause.input_pin = 1.30^                       # Pin where pause button is connected
+pause.input_pin = <gpio>^                       # Pin where pause button is connected
 pause.output_on_command = suspend             # Suspend command
 pause.output_off_command = resume             # Resume command
 pause.input_pin_behavior = toggle             # This pin toggles between it's on and off states each time it is pressed and released
@@ -612,7 +605,7 @@ switch.spindle.input_pin_behavior    toggle                   # This pin toggles
 ```ini
 [switch]
 spindle.enable = true                         # Enable this module
-spindle.input_pin = 1.30^                     # Pin where pause button is connected
+spindle.input_pin = <gpio>^                     # Pin where pause button is connected
 spindle.output_on_command = M3                # Command to turn the spindle ON eg M3 S1000
 spindle.output_off_command = M5               # Command to turn the spindle OFF
 spindle.input_pin_behavior = toggle           # This pin toggles between it's on and off states each time it is pressed and released
@@ -625,7 +618,7 @@ spindle.input_pin_behavior = toggle           # This pin toggles between it's on
 
 ### Laser power supply
 
-For the enable ( TTL ) pin on a CO2 laser PSU, for power control use the [Laser](laser) module.
+For a CO₂ laser power supply with a TTL enable input, use the [Laser module](/laser) to control power. On a Smoothieboard V2 Prime, the [laser PSU adapter](/extensions/laser-psu-adapter-board) can gate the fire and power signals with normally closed lid and flow switches. Check its connector and output polarity against your supply.
 
 {::nomarkdown}
 <versioned orientation="vertical">
@@ -651,7 +644,7 @@ switch.laser.output_pin                        1.31             # Pin to control
 laser.enable = true                           # Enable this module
 laser.input_on_command = M106                 # Turn ON when M106 is sent
 laser.input_off_command = M107                # Turn OFF when M107 is sent
-laser.output_pin = 1.31                       # Pin to control, to be connected to the laser power supply's TTL input
+laser.output_pin = <gpio>                       # Pin to control, to be connected to the laser power supply's TTL input
 ```
 
 {::nomarkdown}
@@ -690,7 +683,7 @@ switch.reset.output_on_command     reset                    # Command to reset t
 ```ini
 [switch]
 reset.enable = true                           # Enable this module
-reset.input_pin = 1.30^                       # Pin where reset button is connected
+reset.input_pin = <gpio>^                       # Pin where reset button is connected
 reset.output_on_command = reset               # Command to reset the board
 ```
 
@@ -742,13 +735,13 @@ switch.z-2.output_pin                        1.30             # Pin to control e
 z-1.enable = true                             # Enable this module
 z-1.input_on_command = M1001                  # Turn ON
 z-1.input_off_command = M1011                 # Turn OFF
-z-1.output_pin = 1.31                         # Pin to control enable pin of driver
+z-1.output_pin = <gpio>                         # Pin to control enable pin of driver
 
 # Switch module for second Z stepper motor driver
 z-2.enable = true                             # Enable this module
 z-2.input_on_command = M1002                  # Turn ON
 z-2.input_off_command = M1012                 # Turn OFF
-z-2.output_pin = 1.30                         # Pin to control enable pin of driver
+z-2.output_pin = <gpio>                         # Pin to control enable pin of driver
 ```
 
 {::nomarkdown}

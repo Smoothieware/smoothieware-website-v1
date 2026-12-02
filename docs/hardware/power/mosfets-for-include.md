@@ -1,17 +1,6 @@
 ## MOSFETs
 
-{::nomarkdown}
-<a href="https://assets.smoothieware.org/images/temporary/mosfet-generic.jpg">
-  <img src="https://assets.smoothieware.org/images/temporary/mosfet-generic.jpg" alt="Warning" style="width: 100px; height: 100px; float: right; margin-left: 1rem;"/>
-</a>
-{:/nomarkdown}
-
-{::nomarkdown}
-<sl-alert variant="warning" open>
-  <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
-  <strong>Safety Warning:</strong> If it will burn your skin, don't touch it. Simple.
-</sl-alert>
-{:/nomarkdown}
+MOSFET outputs let Smoothie switch heaters, fans and other DC loads. Check the [wiring warning](/warning) and the [output ratings](/mosfets-table) before connecting a load.
 
 {::nomarkdown}
 <versioned orientation="vertical">
@@ -20,13 +9,13 @@
 
 Smoothie has up to 6 MOSFET controls (6 on 5X, 4 on 4X, and 2 on 3X).
 
-The MOSFETs act as switches to ground: loads must be connected between the power source and the MOSFET switched terminal.
+These outputs switch the ground side of the load. Connect the load between the supply and the switched terminal, and check the [output ratings](/mosfets-table) first.
 
 When the MOSFET is switched on, power will be applied to the load.
 
 When the MOSFET is switched off, power will be removed, because one load terminal will be essentially disconnected and current cannot flow.
 
-The exception being inductive load 'flyback' switching transients, discussed above.
+Motors and other inductive loads can produce a voltage spike when switched off. See the [DC spindle wiring notes](/spindle-mosfet-control) for an example.
 
 Connect your PSU to the power input connector for those FETs (providing power to the load), and connect your power-consuming element (be it heating element, spindle, etc.) between the power output terminal and the MOSFET terminal.
 
@@ -41,7 +30,7 @@ There are three main pairs of MOSFETs on the board:
 
 ## MOSFET Overview
 
-Smoothieboard v2 has a simplified and safer MOSFET architecture compared to v1:
+On Smoothieboard V2 Prime, the heaters and fans share the VFET supply. Here is what you can connect:
 
 | Output Type | Count | Current | Purpose |
 |-------------|-------|---------|---------|
@@ -57,7 +46,7 @@ All MOSFET outputs are powered from the **VFET** power input (2× XT30 connector
 <sl-alert variant="success" open>
   <sl-icon slot="icon" name="shield-check"></sl-icon>
   <strong>Enhanced Safety</strong><br>
-  The 4 low-current FETs share a common +VFET rail controlled by a high-side P-channel MOSFET (PFET) watchdog. The firmware can instantly kill power to all 4 outputs if a thermal runaway or fault is detected.
+  The 4 low-current FETs share a common +VFET rail controlled by a high-side P-channel MOSFET (PFET) watchdog. The board can cut power to these four outputs together. See the <a href="/smoothieboard-v2-schematic#5-mosfet-outputs">MOSFET schematic</a>.
 </sl-alert>
 {:/nomarkdown}
 
@@ -110,13 +99,10 @@ All MOSFET outputs are powered from the **VFET** power input (2× XT30 connector
 |---------------|-------|
 | **Outputs** | SSR1, SSR2 |
 | **Type** | Logic-level (3.3V or 5V signal) |
-| **Current** | Milliamps (for SSR coil drive) |
+| **Current** | Signal only |
 | **Use Cases** | Solid-state relay control, auxiliary outputs |
 
-Use SSR outputs to control external solid-state relays for:
-- High-power heated beds (>12A)
-- AC-powered heaters
-- Other high-current loads
+If a load needs its own power switch, check that the relay's control input works with the board output and that its load terminals are rated for the supply and load. See the [solid-state relay appendix](/general-appendixes#solidstaterelay).
 
 ### Power LED Indicators
 
@@ -170,7 +156,7 @@ MOSFETs list:
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
   <a href="https://assets.smoothieware.org/images/temporary/mosfet-generic.jpg">
-    <img src="https://assets.smoothieware.org/images/temporary/mosfet-generic.jpg" alt="MOSFET Input Output" style="min-width: 640px; max-width: 100%; height: auto;"/>
+    <img src="https://assets.smoothieware.org/images/temporary/mosfet-generic.jpg" alt="MOSFET Input Output" style="width: 640px; max-width: 100%; height: auto;"/>
   </a>
 </div>
 {:/nomarkdown}
@@ -192,7 +178,7 @@ Trying to power a 40W (or more) hotend cartridge heater at 12V with the small FE
 
 If you need to control more than 12 Amps, you cannot do it with one of the MOSFETS on board, however, you can use a Solid State Relay.
 
-For information see the [Solid State Relay Appendix on this page](general-appendixes#solidstaterelay).
+For information see the [Solid State Relay Appendix on this page](/general-appendixes#solidstaterelay).
 
 {::nomarkdown}
 <sl-alert variant="neutral" open>
@@ -239,8 +225,8 @@ All MOSFET outputs on Smoothieboard v2 are powered from the **VFET** power input
 
 **Wiring steps:**
 1. Connect your 12-24V power supply to the VFET XT30 connectors
-2. Connect your heaters/fans between the MOSFET output terminals and ground
-3. That's it - no jumpers or multiple power connections needed!
+2. Connect each heater or fan across the two terminals for its output. The positive terminal feeds the load and the MOSFET switches the return.
+3. For a fan, check the polarity on both the board and the fan before powering it up.
 
 ### MOSFET Output List
 
@@ -269,13 +255,7 @@ All MOSFET outputs on Smoothieboard v2 are powered from the **VFET** power input
 
 ### High-Current Loads (>12A)
 
-If you need to control more than 10-12A (the bed FET limit), use the SSR outputs to control an external Solid State Relay:
-
-- SSR1/SSR2 provide logic-level signals to drive SSR coils
-- Use a properly rated SSR for your load (e.g., 40A SSR for AC-powered heated beds)
-- SSRs are recommended for AC mains-powered heaters
-
-For information see the [Solid State Relay Appendix](general-appendixes#solidstaterelay).
+If the load exceeds the board output rating, use a separate switching device rated for your load and supply. SSR1 and SSR2 are control outputs. Check the [schematic](/smoothieboard-v2-schematic#5-mosfet-outputs) and the relay input specifications before connecting them. See the [solid-state relay appendix](/general-appendixes#solidstaterelay).
 
 {::nomarkdown}
 </v2>

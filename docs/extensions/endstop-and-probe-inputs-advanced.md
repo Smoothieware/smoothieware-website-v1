@@ -13,7 +13,7 @@ redirect_from:
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Inputs</p>
-    <h1 id="endstop-and-probe-inputs-advanced">Endstop and probe inputs (advanced)</h1>
+    <span id="endstop-and-probe-inputs-advanced"></span>
     <p class="xb-lead">Give your Smoothieboard seven more inputs: six for limit switches or 5&nbsp;V sensors, and one for a probe whose signal can be as high as 45&nbsp;V. One ribbon cable connects it, and the board powers your sensors itself.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -36,23 +36,6 @@ redirect_from:
   <div class="xb-stat"><b>96 × 70.5</b><span>millimetres, four M3 mounting holes</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#compare-endstop-boards">Compare boards</a>
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#sensors">Wiring switches and sensors</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#options">Options</a>
-  <a href="#chaining">Sharing the header</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-</nav>
 {:/nomarkdown}
 
 {% include _includes/endstop-board-comparison.html %}
@@ -264,7 +247,7 @@ Every input has the same three contacts. Their order depends on which connector 
 
 ## Get started {#get-started}
 
-These steps connect one limit switch to input 1 and show its state on the console. Nothing moves during the test.
+Start with one limit switch on input 1. Check its state at the console with motion disabled.
 
 {::nomarkdown}
 <figure class="xb-fig">
@@ -343,7 +326,7 @@ These steps connect one limit switch to input 1 and show its state on the consol
 
 ## Configuration {#configuration}
 
-The board needs no module of its own: each input is an ordinary pin of the controller, and you give that pin to whichever part of the firmware, called a module, should read it. The five most common uses:
+Choose what you want each switch or probe to do. Then give its controller pin to the module that handles that job. The five most common uses:
 
 {::nomarkdown}
 <div class="xb-tablewrap"><table>
@@ -353,7 +336,7 @@ The board needs no module of its own: each input is an ordinary pin of the contr
     <tr><td>Find the machine's zero position</td><td><a href="/endstops">Endstops</a>, as homing switches</td><td><a href="#config-homing">2. Homing switch</a></td></tr>
     <tr><td>Measure a surface or a tool with a probe</td><td><a href="/zprobe">Probe</a></td><td><a href="#config-probe">3. Probe</a></td></tr>
     <tr><td>Run a command when a contact opens or closes: a door, a button</td><td><a href="/switch">Switch</a>, with an input pin</td><td><a href="#config-input">4. Door switch</a></td></tr>
-    <tr><td>Stop everything with an emergency button</td><td><a href="/killbutton">Kill button</a></td><td><a href="#config-kill">5. Kill button</a></td></tr>
+    <tr><td>Halt the firmware with a button</td><td><a href="/killbutton">Kill button</a></td><td><a href="#config-kill">5. Kill button</a></td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}
@@ -436,7 +419,7 @@ The contact is closed while the door is shut. When it opens, the input reads 1 a
 
 ### 5. Kill button (Kill button module) {#config-kill}
 
-An emergency button on input 6. The module halts the machine when the pin reads 0, so use a button that closes its contact to ground when pressed:
+For a firmware halt button on input 6, use a switch that closes to ground when you press it. The Kill button module halts Smoothie when the pin reads 0.
 
 ```ini
 [kill button]
@@ -446,7 +429,7 @@ toggle_enable = false         # true for a latching button that stays pressed
 unkill_enable = true          # holding the button about 2 s clears the halt
 ```
 
-The firmware has one kill button only. It is polled five times a second and acts through the firmware: it is not a substitute for an emergency stop that cuts the power.
+Smoothie checks one halt button five times a second. If you need to cut machine power, use an independent [emergency stop circuit](/emergencystop).
 
 ### Commands
 

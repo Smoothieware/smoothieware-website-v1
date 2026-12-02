@@ -16,7 +16,7 @@ title: Installing the Web Interface
 
 You are here either because your SD card is [missing its web interface](missing-web-interface) or because you want to upgrade your currently installed web interface.
 
-This page explains how to grab the web interface off the internet, and then install it to your SD card.
+These steps install the Webif pack on a V1 board. Check that you can reach the board over the [network](/network) before you copy the files.
 
 The basic process is simply to [download it](https://github.com/Smoothieware/Webif-pack) then copy it to your SD card.
 

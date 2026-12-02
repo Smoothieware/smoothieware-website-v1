@@ -11,7 +11,7 @@ permalink: /extensions/ultrasonic-distance-sensor
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Sensors and inputs</p>
-    <h1 id="ultrasonic-distance-sensor">Ultrasonic distance sensor</h1>
+    <span id="ultrasonic-distance-sensor"></span>
     <p class="xb-lead">A carrier for the common HC-SR04 ultrasonic distance module. It powers the module from 5&nbsp;V and brings its echo signal down to a level the controller accepts. Measuring distance means timing a pulse, which needs your own driver.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -32,23 +32,6 @@ permalink: /extensions/ultrasonic-distance-sensor
   <div class="xb-stat"><b>2 sockets</b><span>type X input and chain</span></div>
   <div class="xb-stat"><b>60 &times; 50</b><span>millimetres, four M3 holes</span></div>
 </div>
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#options">Solder links</a>
-  <a href="#chaining">Chaining</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-  <a href="#simulation">Simulation</a>
-  <a href="#datasheets">Datasheets</a>
-</nav>
 <sl-alert variant="warning" open>
   <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
   Do not plug a module in or out while powered. This is not a safety or collision-protection sensor.
@@ -184,7 +167,7 @@ Check contact numbering and the module&rsquo;s pin order before applying power.
 <ol class="xb-steps">
   <li class="xb-step">
     <h3>Plug in the module</h3>
-    <p>With the power off, match 5V, TRIG, ECHO and GND to the printing.</p>
+    <p>Turn the power off. Check 5V, TRIG, ECHO and GND against the labels on the board before fitting the module.</p>
   </li>
   <li class="xb-step">
     <h3>Mount</h3>
@@ -192,12 +175,12 @@ Check contact numbering and the module&rsquo;s pin order before applying power.
   </li>
   <li class="xb-step">
     <h3>Connect and power</h3>
-    <p>Plug J1 into header GF.</p>
+    <p>With power off, connect J1 to header GF. Match contact 1 at each end.</p>
     <p class="xb-expect">The green LED should light.</p>
   </li>
   <li class="xb-step">
     <h3>Measure</h3>
-    <p>Pulse the trigger for at least 10&nbsp;&micro;s and time the echo pulse; wait 60&nbsp;ms or more between measurements.</p>
+    <p>Send a trigger pulse at least 10&nbsp;&micro;s long and measure how long the echo stays high. Leave at least 60&nbsp;ms between measurements.</p>
     <p class="xb-expect">By the module data sheet, the pulse width in microseconds divided by 58 gives the distance in centimetres.</p>
   </li>
 </ol>
@@ -214,7 +197,7 @@ Check contact numbering and the module&rsquo;s pin order before applying power.
 </table></div>
 {:/nomarkdown}
 
-There is nothing to add to `config.ini`.
+You need firmware that can trigger the range measurement and time the echo pulse.
 
 ## How it works {#how-it-works}
 

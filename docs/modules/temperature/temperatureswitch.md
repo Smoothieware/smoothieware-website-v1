@@ -7,17 +7,11 @@ permalink: /temperatureswitch
 <span id="temperatureswitch"></span>
 {:/nomarkdown}
 
-TemperatureSwitch is an optional module that automatically controls an output (typically to control one of the small MOSFETs) through a [Switch](switch) module, based on a configurable threshold temperature.
+Use TemperatureSwitch to turn a fan or pump on when a temperature goes above a limit. For example, you can have it cool the cold side of your [extruder hotend](/extruder-guide).
 
-It is commonly used to turn on/off a cooling fan or water pump to cool a 3D printer [extruder](extruder) hot end's cold zone.
+Set up a [Temperature Control module](/temperaturecontrol) to read the sensor and a [Switch module](/switch#output-pin) to drive the fan. TemperatureSwitch ties the two together. If several sensors share the selected designator, the fan turns on when any of them rises above the threshold and turns off when all are below it. You can set different polling intervals for heating up and cooling down.
 
-Simply, TemperatureSwitch turns on/off the `switch.xxx` where `xxx` is the user-defined `switch.xxx` = `fan` or `misc` in the default configuration files.
-
-If the printer has multiple hot ends, TemperatureSwitch will monitor all of them and if any one goes over the threshold, will turn on the switch. It will only turn the switch off if all of them are below the threshold temperature.
-
-Since hot ends heat up relatively quickly and cool off slowly, the polling interval for heatup and cooldown are independently configurable in the [configuration file](configuring-smoothie). This is done to minimize processor load during printing.
-
-Here's a description of the configurable parameters:
+## Configuration examples
 
 {::nomarkdown}
 <versioned orientation="vertical">
@@ -102,7 +96,8 @@ hotend.inverted = false                 # normal operation (fan on when hot)
 fan2.enable = true                      # enable
 fan2.input_on_command = M42             # gcode to turn on
 fan2.input_off_command = M43            # gcode to turn off
-fan2.output_pin = 2.4                   # pin that controls the fan
+fan2.output_type = digital              # switch the fan fully on or off
+fan2.output_pin = PE1                   # Prime Fan 1 output, if free
 ```
 
 Many temperatureswitch instances can be defined that monitor different temperatures and trigger different switches. For instance, one to turn a motor fan on and off. Also note that a readonly temperature control can be defined:
@@ -117,12 +112,13 @@ motor.designator = M                    #
 motorfan.enable = true                  # enable
 motorfan.input_on_command = M42         # gcode to turn on
 motorfan.input_off_command = M43        # gcode to turn off
-motorfan.output_pin = 2.4               # pin that controls the fan
+motorfan.output_type = digital          # switch the fan fully on or off
+motorfan.output_pin = PI11              # Prime Fan 2 output, if free
 
 [temperature control]
 # define a readonly temperaturecontrol for a motor
 motor.enable = true                     # Whether to activate this ( "hotend" ) module at all. All configuration is ignored if false.
-motor.thermistor_pin = 0.24             # Pin for the thermistor to read
+motor.thermistor_pin = ADC1_3            # Prime T3 input, if free
 motor.heater_pin = nc                   # set to nc to make it a readonly temperature control
 motor.thermistor = EPCOS100K            # thermistor name
 motor.designator = M                    # designator
@@ -161,7 +157,7 @@ psu_off.start_armed = false             # NEW IN V2: starts disarmed, must be ar
 
 ## All options
 
-{% include modules/temperature/temperatureswitch-options-for-include.md %}
+See [Temperature Switch options](/temperatureswitch-options) for settings, including arming and the different ways to trigger an output.
 
 {::nomarkdown}
 <sl-alert variant="neutral" open>

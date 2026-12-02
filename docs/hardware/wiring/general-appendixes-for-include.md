@@ -1,12 +1,21 @@
 
-{% include _includes/chapter.md file="modules/player/printing-from-sd-card-for-include.md" title="Printing, milling or cutting from the SD card" anchor="printing-milling-or-cutting-from-the-sd-card" %}
+## Printing, milling or cutting from the SD card {#printing-milling-or-cutting-from-the-sd-card}
+
+{::nomarkdown}
+<span id="running-files-from-the-sd-card"></span>
+<span id="serial-terminal"></span>
+<span id="web-interface"></span>
+<span id="panel"></span>
+{:/nomarkdown}
+
+Copy your G-code file to the SD card. When you are ready to start, send `play /sd/job.gcode` from the console, using the name of your file. See [running files from the SD card](/printing-from-sd-card) for terminal, web and panel options.
 
 ## Wiring
 <a name='wiring'></a>
 
 How well your machine is wired is going to determine how long it lives and how resistant it is to breakage.
 
-We have a great guide on different techniques and recommendations, please read the [how to wire page](how-to-wire).
+We have a great guide on different techniques and recommendations, please read the [how to wire page](/how-to-wire).
 
 ## Crimping connectors
 <a name='crimping-connectors'></a>
@@ -179,7 +188,7 @@ Most external drivers have both a + and - pin for each of EN, DIR, and STP. The 
   <sl-icon slot="icon" name="lightbulb"></sl-icon>
   While this example will show using the pins of one of the on-board drivers to control the external driver, you can use pretty much any free GPIO pin to control the step/direction/enable pins on your external driver.
   <br><br>
-  See <a href="pinout">pinout</a> and <a href="lpc1769-pin-usage">pin usage</a> to find free pins.
+  See <a href="/pinout">pinout</a> and <a href="/lpc1769-pin-usage">pin usage</a> to find free pins.
 </sl-alert>
 {:/nomarkdown}
 
@@ -357,7 +366,7 @@ You will need to connect GND on the Smoothieboard to the "-" connection on the I
 
 This example shows using P{::nomarkdown}<pin>1.30</pin>{:/nomarkdown}
 
-Then simply configure the module that will be using the SSR to use that pin, for example in the case of [Switch](switch):
+Then simply configure the module that will be using the SSR to use that pin, for example in the case of [Switch](/switch):
 
 {::nomarkdown}
 <versioned orientation="vertical">
@@ -536,8 +545,18 @@ Please note that the current control parameters do not get swapped: `alpha_curre
 
 ## Which pins are which
 
-{% include _includes/chapter.md file="hardware/pins/pinout-for-include.md" %}
+{::nomarkdown}
+<span id="pinout"></span>
+<span id="wiring-diagram"></span>
+<span id="pin-capabilities"></span>
+<span id="important-notes"></span>
+{:/nomarkdown}
+
+Follow the [pinout for your board](/pinout). Check the connector and what the pin can do before wiring it. The endstop inputs are for switches and sensors. Use a suitable output for a relay.
 
 ## Protecting a power input with a fuse
 
-{% include _includes/chapter.md file="hardware/power/fuse-protection-for-include.md" %}
+<span id="fuse-protection"></span>
+<span id="example-fuse-installation"></span>
+
+Put a fuse between the power supply and the Smoothieboard input. Choose a fuse that can carry the normal current and still protect the wires and connectors. See [fuse protection](/fuse-protection) for how to choose the fuse and where it goes.

@@ -11,7 +11,7 @@ permalink: /extensions/historical-spi-pt100
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Temperature</p>
-    <h1 id="historical-spi-pt100">SPI PT100 interface</h1>
+    <span id="historical-spi-pt100"></span>
     <p class="xb-lead">Reads a platinum resistance sensor over SPI with a MAX31865 converter.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#pinout">Pinout</a>
@@ -34,19 +34,6 @@ permalink: /extensions/historical-spi-pt100
   <div class="xb-stat"><b>4</b><span>mounting holes</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting dimensions</a>
-  <a href="#electrical">Electrical specifications</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -141,7 +128,7 @@ P4 is wired in parallel with P1. Probe terminals: P3.1 FORCE+, P3.2 RTDIN+, P2.1
 
 ## Get started {#get-started}
 
-The minimum wiring first, then the order to do it in. Facts about each contact are in the [pinout](#pinout).
+Check the fitted links and the [pinout](#pinout) before wiring the probe. The steps below use the listed two-wire population.
 
 {::nomarkdown}
 <figure class="xb-fig">
@@ -160,11 +147,11 @@ The minimum wiring first, then the order to do it in. Facts about each contact a
   </li>
   <li class="xb-step">
     <h3>Set up and check</h3>
-    <p>Connect the other probe lead to P2: contact 1 is RTDIN− and contact 2 FORCE−.</p>
+    <p>Connect one probe lead to P3 contact 2 (RTDIN+) and the other to P2 contact 1 (RTDIN−). Leave the other probe terminals empty for this setup.</p>
   </li>
   <li class="xb-step">
     <h3>Set up and check</h3>
-    <p>Give the board its own chip-select pin.</p>
+    <p>Use a chip-select pin that belongs to this board. It can share the SPI clock and data wires with other devices on the bus.</p>
   </li>
   <li class="xb-step">
     <h3>Check with a meter</h3>
@@ -177,7 +164,7 @@ The minimum wiring first, then the order to do it in. Facts about each contact a
 
 <span id="smoothieware-use"></span>
 
-Smoothieware V2 support for the MAX31865 on this board: not specified. A MAX31855 thermocouple setting cannot read it.
+Look for a MAX31865 driver in the firmware you intend to use. Smoothieware V2 support for this board still needs to be verified. The MAX31855 setting in [Temperature control](/temperaturecontrol) is for a thermocouple converter.
 
 ## How it works {#how-it-works}
 

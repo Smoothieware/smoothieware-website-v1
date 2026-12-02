@@ -11,11 +11,11 @@ This page is currently under development.
 
 ## Quick Start
 
-For a comprehensive tutorial on using Fusion 360 with CNC machines, watch this video:
+This video shows the Fusion 360 workflow. See the [CNC mill guide](/cnc-mill-guide) to set up Smoothie for the machine that will run your G-code.
 
 {::nomarkdown}
 <div style="text-align:center;margin:20px 0;">
-  <iframe width="560" height="315" src="https://www.youtube.com/embed/A5bc9c3S12g" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  <iframe title="Using Fusion 360 with a CNC mill" style="width: 100%; max-width: 560px; height: auto; aspect-ratio: 16 / 9;" width="560" height="315" src="https://www.youtube.com/embed/A5bc9c3S12g" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 </div>
 {:/nomarkdown}
 

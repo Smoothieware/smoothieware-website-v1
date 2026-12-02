@@ -13,17 +13,11 @@ permalink: /octoprint
 </a>
 {:/nomarkdown}
 
-[Octoprint](http://octoprint.org) is a popular web interface for 3D printers that provides remote control and monitoring capabilities.
-
-There are 3 different ways to connect Octoprint to Smoothie:
-
-- Ethernet - Network connection via socat
-- USB - Direct USB serial connection
-- UART pins - Serial connection via UART pins
+[OctoPrint](https://octoprint.org) talks to Smoothie through a serial port. Start with [USB](/connecting-smoothie) if the printer and the OctoPrint host are next to each other. You can also use a [hardware serial connection](/uart) or make a serial port on the host that forwards to Smoothie over Ethernet.
 
 ## Connecting via Ethernet
 
-Octoprint can't connect via network natively, so we'll use `socat` (a fork of famous `netcat`) to create a local pipe to route traffic to Smoothie.
+Use `socat` to make a local serial device for OctoPrint. First set up [Ethernet](/network) and enable the V1 Telnet server or the V2 network shell. The examples below use port 23. Keep the board and OctoPrint host on your machine network.
 
 ### Step 1: Install socat
 
@@ -41,7 +35,7 @@ Now try this command (replace `SMOOTHIE_IP` with your Smoothieboard address, lik
 sudo socat pty,wait-slave,link=/dev/ttySmoothie,perm=0660,group=tty tcp:SMOOTHIE_IP:23
 ```
 
-You'll see no output (that's ok). Leave the command running. We'll finalize that later.
+Leave this running while you try the connection in OctoPrint.
 
 ### Step 3: Configure Octoprint
 
@@ -57,11 +51,11 @@ Go to **OctoPrint Settings** → **Serial Connection**:
 
 ### Step 4: Test the connection
 
-Now try to connect to the printer. If it connects, we should finalize the configuration and add `socat` to system startup.
+Connect to the printer from OctoPrint. If it works, you can have `socat` start with the host.
 
 ### Step 5: Make socat persistent
 
-Open `/etc/rc.local`:
+On an OctoPi installation that runs `/etc/rc.local` at boot, open that file:
 
 ```bash
 sudo nano /etc/rc.local
@@ -77,38 +71,22 @@ socat pty,wait-slave,link=/dev/ttySmoothie,perm=0660,group=tty tcp:SMOOTHIE_IP:2
 
 Save & exit: `Ctrl+O`, `Enter`, `Ctrl+X`.
 
-Reboot and check if it works.
+After the next boot, check that OctoPrint can still connect.
 
 ### Performance Note: Ethernet Can Be Slow
 
-{::nomarkdown}
-<sl-alert variant="warning" open>
-  <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
-  <strong>Performance Warning:</strong> Try to print (stream) some file from Octoprint (not from Smoothie's SD card). You may notice that it streams gcode <strong>awkwardly slow</strong> even on a fast network connection. This is a known issue for some users, which means you should prefer USB to Ethernet connection for best performance.
-</sl-alert>
-{:/nomarkdown}
-
-It might be working for you. Please leave a note somewhere if the speed is fine via `socat`.
-
-Still, you can upload to SD (slow too: 1 MB/min for some users) and use Octoprint to start/stop jobs and control printer status.
+Try streaming a small file before using this setup for a long print. Some users have seen pauses or slow transfers over `socat`. If this happens, try USB or copy the file to the board's SD card and [start it from there](/printing-from-sd-card).
 
 ## Connecting via USB / UART
 
-{::nomarkdown}
-<sl-alert variant="primary" open>
-  <sl-icon slot="icon" name="lightbulb"></sl-icon>
-  <strong>Recommended Method:</strong> USB connection is generally faster and more reliable than Ethernet for Octoprint.
-</sl-alert>
-{:/nomarkdown}
-
-Detailed instructions are described on Octoprint wiki at [Setup OctoPrint with Smoothie](https://github.com/foosel/OctoPrint/wiki/Setup-OctoPrint-with-Smoothie).
+Connect the USB cable and select the serial port that appears on the OctoPrint host. If you are wiring directly to a UART, check the board's [serial pinout and signal voltage](/uart) first. See the [OctoPrint Smoothie setup guide](https://github.com/foosel/OctoPrint/wiki/Setup-OctoPrint-with-Smoothie) for the OctoPrint screens.
 
 ### Important Setting
 
-Set the **"Ignore any unhandled errors from the firmware"** setting in Octoprint to ensure smooth operation with Smoothie.
+Leave firmware error reporting enabled while you set up the printer. If OctoPrint stops on an error, read the full firmware message in its Terminal tab. See [Troubleshooting](/troubleshooting) before changing how OctoPrint responds to that error.
 
 ## Additional Resources
 
-- [Octoprint Official Website](http://octoprint.org)
+- [OctoPrint](https://octoprint.org)
 - [OctoPi Downloads](https://octopi.octoprint.org)
-- [Smoothie Network Documentation](network)
+- [Smoothie Ethernet setup](/network)

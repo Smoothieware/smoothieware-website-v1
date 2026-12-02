@@ -3,47 +3,26 @@
 <span id="printing-milling-or-cutting-from-the-sd-card"></span>
 {:/nomarkdown}
 
-Printing, milling or cutting from the SD card on Smoothieboard is easy.
-
-First, you transfer your gcode files to the card. You can do this by moving the SD card to your computer and copying the files to it or simply copy the files to the card when it mounts on your desktop.
-
-If it isn't mounting automatically, you are probably running Linux and have automount disabled. You can change that or manually mount it.
-
-The other option is to use the built-in [Web Server](network) if you have installed the RJ45 connector and an ethernet connection to the board. You can upload files to the SD card with this convenient Web interface.
+Copy your G-code file to the [SD card](/sd-card) first. Use a card reader, or copy it to the drive if your board shows the card as a USB drive. Eject the drive when the copy is done.
 
 ## Running files from the SD card
 
-Now, with your gcode files on the SD card, there are a few options to run it from there:
+Check that the machine is ready to move before you start the file.
 
 ### Serial terminal
 
-<sl-alert variant="neutral" open>
-  <sl-icon slot="icon" name="info-circle"></sl-icon>
-  <strong>Using a Serial Terminal</strong><br><br>
+Connect to the board over [USB](/usb) with a serial terminal such as [CoolTerm](http://freeware.the-meiers.org) or [CuteCom](https://help.ubuntu.com/community/Cutecom). Send `help` for the [console commands](/console-commands), or send `play` with the full filename:
 
-  You can use a serial port terminal application like <a href="http://freeware.the-meiers.org">CoolTerm</a> (it supports OSX, Windows, Linux) or <a href="https://help.ubuntu.com/community/Cutecom">Cutecom</a> (OSX and Linux). Once connected, enter <code>help</code> to get a list of <a href="console-commands">supported console commands</a>.<br><br>
+```text
+play /sd/job.gcode
+```
 
-  If you use <a href="http://www.pronterface.com">Pronterface</a> with your 3D printer, you can use its built-in serial terminal feature - just prefix serial commands with an "@". So, once connected to smoothie send <code>@help</code> and it will list all of the available commands.<br><br>
-
-  You can find more information about using the <code>play</code> command <a href="player">here</a>.<br><br>
-
-  You can also use the <mcode>M24</mcode> G-code to play files from the SD card, see <a href="supported-g-codes">Supported G-codes</a>.
-</sl-alert>
+In [Pronterface](/pronterface), add an `@` before a console command. For example, send `@help` or `@play /sd/job.gcode`. You can also select a file with `M23 job.gcode` and start it with `M24`. See [Player](/player) for checking progress, pausing and ending the job.
 
 ### Web interface
 
-<sl-alert variant="neutral" open>
-  <sl-icon slot="icon" name="info-circle"></sl-icon>
-  <strong>Using the Web Interface</strong><br><br>
-
-  Another option is to use the <a href="network">Web interface</a> to control playback from your SD card.
-</sl-alert>
+If you have the Ethernet connection set up, you can transfer files and control playback over it. Follow the [network setup for your board](/network) to choose the right web interface or file transfer method. On Smoothieboard V1, do not reload the web page while a file is running.
 
 ### Panel
 
-<sl-alert variant="neutral" open>
-  <sl-icon slot="icon" name="info-circle"></sl-icon>
-  <strong>Using a Panel</strong><br><br>
-
-  If you have a <a href="panel">panel</a> (like the <a href="http://reprap.org/wiki/RepRapDiscount_Full_Graphic_Smart_Controller">RepRapDiscount GLCD</a>) you can use the panel menus to run/pause/stop printing your gcode files.
-</sl-alert>
+On Smoothie V1 with a [supported panel](/panel), you can choose and start a file with the panel menus. Pause or stop it there if your panel has those controls.

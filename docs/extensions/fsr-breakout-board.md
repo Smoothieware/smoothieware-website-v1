@@ -11,7 +11,7 @@ permalink: /extensions/fsr-breakout-board
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Probes</p>
-    <h1 id="fsr-breakout-board">FSR breakout board</h1>
+    <span id="fsr-breakout-board"></span>
     <p class="xb-lead">Connects up to three force-sensitive resistors and turns them into one digital, endstop-style signal. Each sensor has its own adjustable trigger point; any one reaching it changes the output. It is not three independent force measurements and gives no calibrated force value.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -34,19 +34,6 @@ permalink: /extensions/fsr-breakout-board
   <div class="xb-stat"><b>42 × 40</b><span>millimetres, two M3 holes and two cable-tie holes</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -177,6 +164,8 @@ Contact 1 is at the left, next to the S in the tour. The larger lands on top and
 
 ## Get started {#get-started}
 
+Check the output with motion disabled before you use it for probing. For examples of how to mount the sensors, see [Using FSRs](/using-fsrs).
+
 {::nomarkdown}
 <figure class="xb-fig">
   <div class="xb-fig-scroll" tabindex="0" role="region" aria-label="Wiring">
@@ -189,7 +178,7 @@ Contact 1 is at the left, next to the S in the tour. The larger lands on top and
 {::nomarkdown}
 <ol class="xb-steps">
   <li class="xb-step">
-    <h3>Decide how SJ1 will be</h3>
+    <h3>Choose the signal pull-up</h3>
     <p>The output is open drain, so something must pull it up. With SJ1 bridged the board does it with 47&nbsp;k&Omega; to its own supply. If the host provides the pull-up, open SJ1. Check which state your board has before wiring.</p>
   </li>
   <li class="xb-step">
@@ -203,7 +192,7 @@ Contact 1 is at the left, next to the S in the tour. The larger lands on top and
   </li>
   <li class="xb-step">
     <h3>Fit the sensors and set the thresholds</h3>
-    <p>Fit each sensor with its real mounting and preload, then turn its trimmer until the light just changes on the contact you want. The trigger point depends on the sensor and mechanics and cannot be read from the board.</p>
+    <p>Fit each sensor with its real mounting and preload, then turn its trimmer until the light just changes on the contact you want. Set the trimmer with the sensor mounted as it will be used. The trigger point changes with the sensor, mount and preload.</p>
   </li>
 </ol>
 {:/nomarkdown}
@@ -214,7 +203,7 @@ Contact 1 is at the left, next to the S in the tour. The larger lands on top and
 <div class="xb-tablewrap"><table>
   <thead><tr><th>You want</th><th>Module</th><th>Example</th></tr></thead>
   <tbody>
-    <tr><td>Read the combined output</td><td>Endstops (V2)</td><td>The diagnostic entry below</td></tr>
+    <tr><td>Read the combined output</td><td><a href="/endstops">Endstops</a> (V2)</td><td>The diagnostic entry below</td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}
@@ -230,7 +219,7 @@ fsr_state_diagnostic.homing_direction = none
 fsr_state_diagnostic.limit_enable = false
 ```
 
-The `^` enables the host pull-up and nothing is inverted. Homing and limit action stay disabled. Send `M119` and find `(X)PB1^:0` or `(X)PB1^:1`. The output is normally closed in style; compare readings with a sensor pressed and released to find its level at idle and at a trigger. This entry follows the [SmoothieV2 source](https://github.com/Smoothieware/SmoothieV2/tree/2a21c0108b1d095ecd8b2b9358e94055f053c003/Firmware/src).
+The `^` enables the host pull-up and nothing is inverted. Homing and limit action stay disabled. Send `M119` and find `(X)PB1^:0` or `(X)PB1^:1`. Read the input with the sensor released, then press the sensor by hand and read it again. Check both readings before assigning the input to a probe. This entry follows the [SmoothieV2 source](https://github.com/Smoothieware/SmoothieV2/tree/2a21c0108b1d095ecd8b2b9358e94055f053c003/Firmware/src).
 
 ## How it works {#how-it-works}
 

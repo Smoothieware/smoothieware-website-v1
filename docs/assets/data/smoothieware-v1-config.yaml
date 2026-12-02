@@ -1,7 +1,7 @@
 metadata:
   version: v1
-  total_settings: 396
-  total_modules: 11
+  total_settings: 401
+  total_modules: 12
   last_updated: 2025-11-06
   firmware_repo: Smoothieware/Smoothieware
   source_file: src/docs/smoothieware-v1-config.md
@@ -4334,10 +4334,10 @@ modules:
     defined_in: modules/tools/temperaturecontrol/TemperatureControl.cpp:205
     corresponding_v1: temperature_control.{name}.max_pwm
     corresponding_v2: temperature control.{name}.max_pwm
-    description: Limits the maximum power delivered to the heater by capping the PWM duty cycle. Useful when running a 12V
-      heater from 24V supply, or to limit maximum power draw.
+    description: Limits the maximum power delivered to the heater by capping the PWM duty cycle. Use it to limit average
+      power with a heater rated for your supply voltage.
     description_bullets:
-    - 'For 12V heater on 24V supply: use max_pwm 64 (25% = 6W instead of 24W)'
+    - 'PWM limits duty cycle. Each pulse still applies the full supply voltage to the heater.'
     - Also limits PID output maximum
     - Set i_max to similar value to prevent integral windup
     related_settings:
@@ -4350,7 +4350,6 @@ modules:
     - temperaturecontrol-fine-tuning
     examples:
     - 'temperature_control.hotend.max_pwm 255  # Full power (12V heater on 12V supply)'
-    - 'temperature_control.bed.max_pwm 64  # 25% power (12V heater on 24V supply)'
   - name: temperature_control.{name}.bang_bang
     type: bool
     default: false
@@ -11465,7 +11464,6 @@ modules:
     context: Global module setting
     defined_in: src/modules/utils/panel/Panel.cpp:110
     corresponding_v1: panel.enable
-    corresponding_v2: display.enable
     description: Enables the panel interface module. Panels provide a screen, an encoder wheel and/or a set of buttons, used
       to control your machine without requiring a computer connection. When enabled, the panel module initializes the LCD
       driver, configures input devices, and registers for system events to display machine status and accept user input.
@@ -11540,7 +11538,6 @@ modules:
     context: Global module setting
     defined_in: src/modules/utils/panel/panels/ReprapDiscountGLCD.cpp:35
     corresponding_v1: panel.spi_cs_pin
-    corresponding_v2: PD3
     description: Specifies the CS (Chip Select) pin used to select the panel device on the SPI bus. CS allows multiple devices
       to share the same SPI port by activating only the selected device. When CS is low (active), the panel responds to SPI
       commands; when high (inactive), the panel ignores SPI traffic.
@@ -13641,3 +13638,57 @@ modules:
     examples:
     - 'theta_current -1    # Disabled (default)'
     - 'theta_current 1.5   # Enable external driver current control (MCP4451 ONLY)'
+- name: Player
+  description: SD card playback, startup files, suspend and resume
+  setting_count: 5
+  settings:
+  - name: on_boot_gcode_enable
+    type: bool
+    default: true
+    module: root
+    defined_in: src/modules/utils/player/Player.cpp:70
+    corresponding_v1: on_boot_gcode_enable
+    corresponding_v2: player.on_boot_gcode_enable
+    description: Runs the startup G-code file if it is present. Turn this off if you do not want Smoothie to play a file at startup.
+    related_pages:
+    - on-boot-gcode
+  - name: on_boot_gcode
+    type: string
+    default: "/sd/on_boot.gcode"
+    module: root
+    defined_in: src/modules/utils/player/Player.cpp:69
+    corresponding_v1: on_boot_gcode
+    corresponding_v2: player.on_boot_gcode
+    description: Path to the G-code file that Smoothie plays at startup when startup playback is enabled.
+    related_pages:
+    - on-boot-gcode
+  - name: after_suspend_gcode
+    type: string
+    default: ""
+    module: root
+    defined_in: src/modules/utils/player/Player.cpp:72
+    corresponding_v1: after_suspend_gcode
+    corresponding_v2: player.after_suspend_gcode
+    description: Runs this command after the motion queue has emptied and the job state has been saved. Use underscores in place of spaces.
+    related_pages:
+    - player
+  - name: before_resume_gcode
+    type: string
+    default: ""
+    module: root
+    defined_in: src/modules/utils/player/Player.cpp:73
+    corresponding_v1: before_resume_gcode
+    corresponding_v2: player.before_resume_gcode
+    description: Runs this command while resuming, before Smoothie returns to the saved position. Use underscores in place of spaces.
+    related_pages:
+    - player
+  - name: leave_heaters_on_suspend
+    type: bool
+    default: false
+    module: root
+    defined_in: src/modules/utils/player/Player.cpp:76
+    corresponding_v1: leave_heaters_on_suspend
+    corresponding_v2: player.leave_heaters_on_suspend
+    description: Keeps the heaters on when you suspend a job. By default Smoothie turns the heaters off and restores the targets when you resume.
+    related_pages:
+    - player

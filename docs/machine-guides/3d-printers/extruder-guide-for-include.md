@@ -181,7 +181,7 @@ These can be set differently for each extruder defined.
 
 ### Pins
 
-As all stepper motors, the extruder stepper motor needs 3 pins to be controlled: **step**, **direction**, and **enable** (See [Pin Reference](/lpc1769-pin-usage) and [Pinout](pinout)):
+As all stepper motors, the extruder stepper motor needs 3 pins to be controlled: **step**, **direction**, and **enable** (See [Pin Reference](/lpc1769-pin-usage) and [Pinout](/pinout)):
 
 **1st Extruder** (delta, or M4)
 
@@ -266,16 +266,16 @@ extruder.hotend2.en_pin                         4.29
 
 <sl-alert variant="primary" open>
   <sl-icon slot="icon" name="lightbulb"></sl-icon>
-  You can do special things to Smoothie pins, for example, you can invert them, which is useful to revert the direction of your extruder if it is wired the wrong way around on your board, see <a href="pin-configuration">Pin Configuration</a>.
+  You can do special things to Smoothie pins, for example, you can invert them, which is useful to revert the direction of your extruder if it is wired the wrong way around on your board, see <a href="/pin-configuration">Pin Configuration</a>.
   <br><br>
-  You can make your extruder module use any other stepper motor driver, or even an external stepper motor driver, simply by providing the adequate pins for that driver, see <a href="pinout">Pinout</a>.
+  You can make your extruder module use any other stepper motor driver, or even an external stepper motor driver, simply by providing the adequate pins for that driver, see <a href="/pinout">Pinout</a>.
 </sl-alert>
 
 ### Current
 
 On boards which feature current control of the stepper motor drivers (Smoothieboard or 4pi), you have to set that value for the extruder too.
 
-This is handled by the [Currentcontrol](currentcontrol) module, but usually, the line for the configuration of a given stepper motor is written along with its pins, for clarity.
+This is handled by the [Currentcontrol](/currentcontrol) module, but usually, the line for the configuration of a given stepper motor is written along with its pins, for clarity.
 
 {::nomarkdown}
 <versioned orientation="vertical">
@@ -318,11 +318,11 @@ Here is an example of a common configuration and wiring of an extruder with a Sm
 
 This example setup is of an extruder (stepper motor) connected to the M4 stepper motor driver.
 
-If your machine has multiple extruders, you also want to look at [multiple-extruders](multiple-extruders).
+If your machine has multiple extruders, you also want to look at [multiple-extruders](/multiple-extruders).
 
 ### Configuration
 
-The default Smoothie [configuration example](configuring-smoothie) contains an example extruder section, this means you do not need to create a new one, but you can just re-use the sample one.
+The default Smoothie [configuration example](/configuring-smoothie) contains an example extruder section, this means you do not need to create a new one, but you can just re-use the sample one.
 
 The configuration looks like this:
 

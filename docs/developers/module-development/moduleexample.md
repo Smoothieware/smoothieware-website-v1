@@ -7,16 +7,7 @@ permalink: /moduleexample
 <span id="module-example"></span>
 {:/nomarkdown}
 
-{::nomarkdown}
-<sl-alert variant="primary" open>
-  <sl-icon slot="icon" name="code-square"></sl-icon>
-  <strong>Developer Guide:</strong> This guide provides a step-by-step overview of how to create a basic module for use with Smoothie.
-</sl-alert>
-{:/nomarkdown}
-
-The aim of this guide is to provide a step-by-step overview of how to create a basic module for use with Smoothie.
-
-The example here will be a laser control module.
+Here is how a module connects to Smoothie, using the laser module as an example. Check the source for your firmware version before you use an example in a build.
 
 {::nomarkdown}
 
@@ -30,18 +21,8 @@ The example here will be a laser control module.
 <p>The main idea is to be able to add these additional functionalities in the simplest way possible, without having to edit the core, just connect to/call events.</p>
 </v1>
 <v2>
-<h2>What is a module</h2>
-<p>In Smoothieware V2, modules are configuration-driven components that register themselves and communicate via a request/response system.</p>
-<p>A <strong>module</strong> is a piece of code (an object/class) that:</p>
-<ul>
-<li>Registers itself during startup via the <code>REGISTER_MODULE</code> macro</li>
-<li>Processes its configuration section from the config file</li>
-<li>Communicates with other modules through explicit lookup and request calls</li>
-<li>Optionally handles M-codes and custom commands via the Dispatcher system</li>
-<li>Can use timer callbacks (SlowTicker/FastTicker) for periodic operations</li>
-</ul>
-<p>The core of Smoothieware V2 (serial communication, motion planning, stepping) is divided into modules, and <strong>you</strong> can write modules for additional tasks like controlling a laser, temperature control, or custom hardware.</p>
-<p>The main idea is to add functionality without editing the core, through explicit configuration and direct module communication.</p>
+<h2 id="what-is-a-module-1">What is a module</h2>
+<p>A module is a piece of code that Smoothie can load at startup. It reads its settings from the configuration file and can register commands with the Dispatcher. Other modules can find it by name with <code>Module::lookup()</code> and send it a <code>request()</code>.</p>
 </v2>
 </versioned>
 
@@ -52,23 +33,16 @@ The example here will be a laser control module.
 <versioned>
 <v1>
 <h2>About this example</h2>
+<p>This is the old V1 laser example. The example uses <code>ON_GCODE_EXECUTE</code> and <code>ON_SPEED_CHANGE</code> from an older event API. For events in the current V1 source, see the <a href="/listofevents">event list</a>.</p>
 <p>For the example, we'll create a simple module that turns the laser on and off depending on received G codes.</p>
 <p>PWM adjusts the laser power to the robot's speed so that it plays nicely with look-ahead acceleration management.</p>
-<p>This should actually be sufficient to do basic laser cutting.</p>
+
 <p>Also, there'll be a lot of explaining here, but if you landed on this page, you will probably understand everything just by looking at the code; it's not that complicated.</p>
 <p>Good examples of existing modules are in <code>/modules/communication/</code> and <code>/modules/robot/</code>.</p>
 </v1>
 <v2>
-<h2>About this example</h2>
-<p>For the example, we'll create a simple module that controls laser power based on motion.</p>
-<p>The module will:</p>
-<ul>
-<li>Register itself with the module system using a static create method</li>
-<li>Read configuration from the config file (pin, power settings)</li>
-<li>Handle M-codes via the Dispatcher system (e.g., <mcode>M221</mcode> for power scaling)</li>
-<li>Use a timer callback to continuously adjust PWM based on motion speed</li>
-</ul>
-<p>Good examples of existing V2 modules are in the <code>src/modules/</code> directory, particularly <code>Laser</code>, <code>TemperatureControl</code>, and <code>Extruder</code>.</p>
+<h2 id="about-this-example-1">About this example</h2>
+<p>Read the <a href="https://github.com/Smoothieware/SmoothieV2/blob/2a21c0108b1d095ecd8b2b9358e94055f053c003/Firmware/src/modules/tools/laser/Laser.cpp">V2 laser module source</a> alongside this page. Start with <code>create()</code> and <code>configure()</code> to see how Smoothie loads the module and checks its settings.</p>
 </v2>
 </versioned>
 
@@ -80,7 +54,7 @@ For this example, we'll put all of the function code within the class definition
 
 ## Our base module
 
-So here is what your basic module skeleton looks like:
+Here is the skeleton used by the old V1 example.
 
 ```cpp
 // Basic laser control module
@@ -107,38 +81,8 @@ kernel-&gt;add_module(&amp;laser);</code></pre>
 <p>Once the module is added, <code>on_module_loaded()</code> is called so that you can register for events.</p>
 </v1>
 <v2>
-<h2>About the Module Registry</h2>
-<p>In V2, modules don't use a global kernel. Instead, they use:</p>
-<ol>
-<li><strong>Module Registry</strong>: A map-based system that manages all modules by group/instance name</li>
-<li><strong>REGISTER_MODULE macro</strong>: Registers a static create function that's called at startup</li>
-<li><strong>Configuration-driven loading</strong>: Modules are instantiated and configured based on the config file</li>
-</ol>
-<p>Your module registers itself through a static create method:</p>
-<pre><code class="language-cpp">// In Laser.cpp
-REGISTER_MODULE(Laser, Laser::create)
-
-bool Laser::create(ConfigReader&amp; cr)
-{
-    Laser *laser = new Laser();
-    if(!laser-&gt;configure(cr)) {
-        delete laser;
-        return false;
-    }
-    return true;
-}
-
-Laser::Laser() : Module("laser")
-{
-    // Initialize member variables
-    laser_on = false;
-}</code></pre>
-<p>The <code>REGISTER_MODULE</code> macro places the create function pointer in a special linker section, so it's automatically called during firmware startup. The config file controls whether the module is enabled:</p>
-<pre><code>[laser]
-enable = true
-pwm_pin = 2.4
-maximum_power = 1.0
-minimum_power = 0.0</code></pre>
+<h2 id="about-the-module-registry">About the module registry</h2>
+<p><code>REGISTER_MODULE(Laser, Laser::create)</code> makes the create function available at startup. The callback constructs the module, calls <code>configure()</code> and deletes it if it cannot be configured. In this example the constructor passes the group name <code>laser</code> to the base class.</p>
 </v2>
 </versioned>
 
@@ -160,23 +104,8 @@ minimum_power = 0.0</code></pre>
 <p>The one that's of interest to us now is <code>on_gcode_execute</code>.</p>
 </v1>
 <v2>
-<h2>On motion and laser power</h2>
-<p>In V2, laser power control works differently than V1. Instead of registering for G-code events, the laser module uses a <strong>timer-based approach</strong>:</p>
-<ol>
-<li><gcode>G1</gcode>/<gcode>G2</gcode>/<gcode>G3</gcode> moves include an S-value (power) that's stored in the motion block</li>
-<li>A timer callback runs periodically (up to 1kHz) to check the current motion block</li>
-<li>The callback reads the block's S-value and current speed ratio to calculate proportional power</li>
-<li>PWM output is adjusted in real-time as the motion accelerates/decelerates</li>
-</ol>
-<p>This design allows the laser to respond to speed changes during motion without requiring explicit event broadcasts.</p>
-<p>For M-codes and custom commands (like manual fire), modules register handlers with the Dispatcher:</p>
-<pre><code class="language-cpp">// Register M221 handler for power scaling
-THEDISPATCHER-&gt;add_handler(Dispatcher::MCODE_HANDLER, 221,
-    std::bind(&amp;Laser::handle_M221, this, _1, _2));
-
-// Register custom "fire" command
-THEDISPATCHER-&gt;add_handler("fire",
-    std::bind(&amp;Laser::handle_fire_cmd, this, _1, _2));</code></pre>
+<h2 id="on-motion-and-laser-power">Motion and laser power</h2>
+<p>Commands can arrive before their moves are executed. The laser module reads the move that is actually running, with its stored power and current speed. See the <a href="/laser">laser guide</a> for configuration and testing on a machine.</p>
 </v2>
 </versioned>
 
@@ -202,46 +131,11 @@ THEDISPATCHER-&gt;add_handler("fire",
 };</code></pre>
 <p>So now, whenever a module calls the <code>on_gcode_execute</code> event, this callback function will be called. In this case, the Stepper module calls this upon deleting a move it has just finished stepping.</p>
 <p>Because of the way C++ works, arguments to events here must be passed as void pointers and then manually cast in the callback function. You can see how that's done: here we cast a Gcode object.</p>
-<p>You can find more information about the different events in <a href="listofevents">ListOfEvents</a>.</p>
+<p>You can find more information about the different events in <a href="/listofevents">ListOfEvents</a>.</p>
 </v1>
 <v2>
-<h2>Registering timer callbacks and handlers</h2>
-<p>In V2, we use timer callbacks for continuous operations and the Dispatcher for commands:</p>
-<pre><code class="language-cpp">bool Laser::configure(ConfigReader&amp; cr)
-{
-    ConfigReader::section_map_t m;
-    if(!cr.get_section("laser", m)) return false;
-
-    // Check if enabled in config
-    if(!cr.get_bool(m, "enable", false)) {
-        return false;
-    }
-
-    // Read pin configuration
-    pwm_pin = new Pwm(cr.get_string(m, "pwm_pin", "nc"));
-    if(!pwm_pin-&gt;is_valid()) {
-        delete pwm_pin;
-        return false;
-    }
-
-    // Read power settings
-    laser_maximum_power = cr.get_float(m, "maximum_power", 1.0f);
-    laser_minimum_power = cr.get_float(m, "minimum_power", 0.0f);
-
-    // Register M-code handler
-    using std::placeholders::_1;
-    using std::placeholders::_2;
-    THEDISPATCHER-&gt;add_handler(Dispatcher::MCODE_HANDLER, 221,
-        std::bind(&amp;Laser::handle_M221, this, _1, _2));
-
-    // Register timer callback for proportional power
-    uint32_t freq = std::min(1000UL, pwm_pin-&gt;get_frequency());
-    SlowTicker::getInstance()-&gt;attach(freq,
-        std::bind(&amp;Laser::set_proportional_power, this));
-
-    return true;
-}</code></pre>
-<p>Handlers are type-safe - they receive <code>GCode&amp;</code> and <code>OutputStream&amp;</code> references directly, no casting needed. The Dispatcher calls only registered handlers, which is more efficient than V1's broadcast model.</p>
+<h2 id="registering-timer-callbacks-and-handlers">Registering timer callbacks and handlers</h2>
+<p>In <code>configure()</code>, the laser module registers its command handlers with the Dispatcher. For example, the <code>M221</code> handler receives a <code>GCode&amp;</code> and an <code>OutputStream&amp;</code>. The module attaches <code>set_proportional_power()</code> to either FastTicker or SlowTicker, depending on the update frequency.</p>
 </v2>
 </versioned>
 
@@ -295,49 +189,8 @@ THEDISPATCHER-&gt;add_handler("fire",
 <p>So we need to have a laser power that is proportional to the instant speed of the robot. That's the kind of thing the <code>on_speed_change</code> event is for.</p>
 </v1>
 <v2>
-<h2>Doing something useful</h2>
-<p>In V2, proportional laser power is handled by a timer callback that reads from the current motion block:</p>
-<pre><code class="language-cpp">// Called periodically by SlowTicker (up to 1kHz)
-void Laser::set_proportional_power()
-{
-    // Get the currently executing motion block
-    const Block *block = StepTicker::getInstance()-&gt;get_current_block();
-
-    // Check if we have a valid block that's a <gcode>G1</gcode>/<gcode>G2</gcode>/<gcode>G3</gcode> move
-    if(block != nullptr &amp;&amp; block-&gt;is_ready &amp;&amp; block-&gt;is_g123) {
-        // Get requested power from the block's S-value
-        float requested_power = block-&gt;s_value / laser_maximum_s_value;
-
-        // Calculate current speed ratio (0 to 1)
-        float ratio = current_speed_ratio(block);
-
-        // Apply proportional power
-        float power = requested_power * ratio * scale;
-        set_laser_power(power);
-    }
-    else if(laser_on) {
-        // No motion block - turn laser off
-        set_laser_power(0);
-    }
-}
-
-// Calculate speed ratio based on trapezoid position
-float Laser::current_speed_ratio(const Block *block) const
-{
-    // Find primary axis (most steps)
-    size_t pm = 0;
-    uint32_t max_steps = 0;
-    for (size_t i = 0; i &lt; Robot::getInstance()-&gt;get_number_registered_motors(); i++) {
-        if(block-&gt;steps[i] &gt; max_steps) {
-            max_steps = block-&gt;steps[i];
-            pm = i;
-        }
-    }
-
-    // Return ratio of current rate to nominal rate
-    return block-&gt;get_trapezoid_rate(pm) / block-&gt;nominal_rate;
-}</code></pre>
-<p>The key difference from V1 is that V2 <strong>polls</strong> the motion system rather than receiving events. This allows real-time power adjustment as the motion accelerates and decelerates through the trapezoid profile.</p>
+<h2 id="doing-something-useful-1">Reading the active move</h2>
+<p>Follow <code>set_proportional_power()</code> in the source. It checks that the current block is ready and is a cutting move before using its power. The stored S value is fixed-point, so the code converts it before applying the speed ratio. Keep the firmware's startup and stop behavior when you work on the module.</p>
 </v2>
 </versioned>
 
@@ -351,16 +204,8 @@ float Laser::current_speed_ratio(const Block *block) const
 <p>As you can see here, we have added functionality to Smoothie without having to modify the core, which is the whole point of the modular design.</p>
 </v1>
 <v2>
-<h2>Conclusion</h2>
-<p>As you can see, V2's module architecture is significantly different from V1. The key differences are:</p>
-<ul>
-<li><strong>Configuration-driven</strong>: Modules use <code>REGISTER_MODULE</code> macro with a static create method, instantiated from config files</li>
-<li><strong>Timer-based updates</strong>: Continuous operations (like laser power) use SlowTicker/FastTicker callbacks instead of events</li>
-<li><strong>Dispatcher for commands</strong>: M-codes and custom commands register handlers with <code>THEDISPATCHER</code></li>
-<li><strong>Direct block access</strong>: Modules can read from the current motion block via <code>StepTicker::getInstance()-&gt;get_current_block()</code></li>
-<li><strong>Type-safe handlers</strong>: No void pointer casting - handlers receive typed references</li>
-</ul>
-<p>Despite these architectural changes, the fundamental principle remains: add functionality without modifying the core firmware, through a well-defined module interface.</p>
+<h2 id="conclusion-1">Other modules</h2>
+<p>For more examples, see the <a href="/module-name">named module instances</a> page and the modules under <code>Firmware/src/modules/</code> in the firmware source.</p>
 </v2>
 </versioned>
 

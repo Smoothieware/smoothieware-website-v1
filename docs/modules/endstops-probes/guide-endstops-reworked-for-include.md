@@ -50,7 +50,7 @@ End-stops can also be used as limit switches which prevent the machine from atte
 <sl-alert variant="warning" open>
   <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
   Smoothie does not allow you to use a Z probe as an endstop. An endstop must be dedicated to being an endstop and cannot be used as a Z probe and vice versa.<br><br>
-  This does not mean <em>ANY</em> kind of feature is missing, you can still do everything you expect, this is just a subtility in vocabulary and in how configuration is organized, that new users are generally fine with, <em>except</em> if they come from another system which has a different paradigm. See the <a href="zprobe">Z probe page</a> for probe configuration.
+  This does not mean <em>ANY</em> kind of feature is missing, you can still do everything you expect, this is just a subtility in vocabulary and in how configuration is organized, that new users are generally fine with, <em>except</em> if they come from another system which has a different paradigm. See the <a href="/zprobe">Z probe page</a> for probe configuration.
 </sl-alert>
 {:/nomarkdown}
 
@@ -130,7 +130,7 @@ On a Smoothieboard V1, the six endstop inputs map like this:
 | Config value | `alpha_min` | `alpha_max` | `beta_min` | `beta_max` | `gamma_min` | `gamma_max` |
 | Pin name | {::nomarkdown}<pin>1.24</pin>{:/nomarkdown} | {::nomarkdown}<pin>1.25</pin>{:/nomarkdown} | {::nomarkdown}<pin>1.26</pin>{:/nomarkdown} | {::nomarkdown}<pin>1.27</pin>{:/nomarkdown} | {::nomarkdown}<pin>1.28</pin>{:/nomarkdown} | {::nomarkdown}<pin>1.29</pin>{:/nomarkdown} |
 
-See the [Smoothieboard V1 pinout](pinout) for the connectors themselves.
+See the [Smoothieboard V1 pinout](/pinout) for the connectors themselves.
 
 {::nomarkdown}
 </v1>
@@ -146,7 +146,7 @@ V2 uses these configuration names:
 
 The bundled Smoothieboard V2 configurations currently use `PD0`, `PI1`, and `PI0` for X min, Y min, and Z min respectively; check the configuration supplied with your board rather than treating that set as universal.
 
-An older version of this guide showed `PG10`, `PG9`, `PG11`, `PG12`, `PG13`, and `PG14` as if they were the V2 equivalent of the six V1 inputs. That was not safe as a general V2 pin table. Use the [Smoothieboard V2 Prime board page](smoothieboard-v2-prime) and [STM32H7 pin-use reference](stm32h7-pin-usage) for the board in front of you.
+An older version of this guide showed `PG10`, `PG9`, `PG11`, `PG12`, `PG13`, and `PG14` as if they were the V2 equivalent of the six V1 inputs. That was not safe as a general V2 pin table. Use the [Smoothieboard V2 Prime board page](/smoothieboard-v2-prime) and [STM32H7 pin-use reference](/stm32h7-pin-usage) for the board in front of you.
 
 {::nomarkdown}
 </v2>
@@ -160,7 +160,7 @@ An older version of this guide showed `PG10`, `PG9`, `PG11`, `PG12`, `PG13`, and
 
 The default configuration most probably already has everything you need: the pins are already correct and the default speeds are reasonable. Still, test the electrical input before asking the machine to move.
 
-Reset your Smoothieboard, then connect to it using host software like [Pronterface](pronterface) or the [web interface](network). For this first electrical test, keep motor power off.
+Reset your Smoothieboard, then connect to it using host software like [Pronterface](/pronterface) or the [web interface](/network). For this first electrical test, keep motor power off.
 
 Use the {::nomarkdown}<mcode>M119</mcode>{:/nomarkdown} command once with the switch released, then once while pressing it by hand.
 

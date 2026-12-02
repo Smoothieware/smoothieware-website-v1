@@ -22,7 +22,7 @@ Your board needs two sorts of power to work:
 
 ## Three Ways to Provide 5V Power
 
-There are three ways to provide 5V power to the board:
+Use the options for your board below. See [main power input](/main-power-input) for the supply that powers your motors and loads.
 
 ### 1. Via USB cable
 
@@ -32,7 +32,7 @@ This is the simplest method and works well for testing and setup.
 
 ### 2. Via voltage regulator
 
-By soldering a [voltage regulator](voltageregulator) to the board (and providing 12+24V, which the voltage regulator then turns into 5V).
+By soldering a [voltage regulator](/voltageregulator) to the board (and providing 12+24V, which the voltage regulator then turns into 5V).
 
 This allows the board to be powered from your main power supply.
 

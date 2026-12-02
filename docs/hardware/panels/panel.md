@@ -13,23 +13,20 @@ They are used to control your machine without having to use a host computer and 
 
 To use a Panel, you need to wire it to your Smoothieboard, and to set it up in your configuration file. 
 
-This page describes the wiring and configuration for the currently supported panel types.
+The wiring and settings below are for Smoothie V1. If you have a V2 Prime, see the [GLCD breakout](/extensions/glcd-breakout#configuration) for setting up the stop button, encoder button and buzzer. Smoothie V2 does not have the Panel driver for the display, menu, jog wheel or SD slot.
 
 ## Supported Panels
 
 The following panels are currently supported by Smoothie :
 
 - [ReprapDiscount GLCD](http://reprap.org/wiki/RepRapDiscount_Full_Graphic_Smart_Controller)
-- [Universal Panel Adapter](https://github.com/wolfmanjm/universal-panel-adapter)
+- [Universal Panel Adapter](/extensions/universal-panel-adapter#config-v1)
 - Viki2 and Miniviki2, from [panucatt](http://www.panucatt.com/)
 - SSD1306 based OLED displays
 
 Supported SPI chips:-  ST7565, ST7920, SSD1306
 
-<sl-alert variant="neutral" open>
-  <sl-icon slot="icon" name="info-circle"></sl-icon>
-  I2C and parallel panels are not supported directly, however using a cheap Arduino Mini Pro, Uno or Nano you can use the following I2C panels or a regular Reprap style Parallel style LCD using the universal panel adapter <a href="https://github.com/wolfmanjm/universal-panel-adapter">universal panel adapter</a> and the <code>universal_adapter</code> driver : - old Viki lcd I2C - Most reprap style parallel LCD - Parallel - Panelolu2 probably works but not tested - I2C
-</sl-alert>
+For an older I2C Viki or a parallel RepRap LCD, use the [Universal Panel Adapter](/extensions/universal-panel-adapter#config-v1) with the `universal_adapter` driver. You can also build one with an Arduino Mini Pro, Uno or Nano. The [adapter firmware is on GitHub](https://github.com/wolfmanjm/universal-panel-adapter). The I2C Panelolu2 may also work, but hasn't been tested.
 
 ## Configuration
 
@@ -78,33 +75,7 @@ custom_menu.filament_change_r.command              M24               #
 <v2>
 {:/nomarkdown}
 
-**V2 Configuration:**
-
-```ini
-[custom_menu.power_on]
-enable = true
-name = Power_on
-command = M80
-
-[custom_menu.power_off]
-enable = true
-name = Power_off
-command = M81
-```
-
-Another example for filament change:
-
-```ini
-[custom_menu.filament_change_c]
-enable = true
-name = Change Filament
-command = G91|G1_Z0.6_F12000|G90|G1_X0_Y0|G91|G1_Z-0.6|G90|M25
-
-[custom_menu.filament_change_r]
-enable = true
-name = Resume
-command = M24
-```
+The Panel menu settings are only available in Smoothie V1.
 
 {::nomarkdown}
 </v2>
@@ -229,28 +200,7 @@ panel.external_sd.sdcd_pin            0.27!^            # sd detect signal (set 
 <v2>
 {:/nomarkdown}
 
-**V2 Configuration:**
-
-```ini
-[panel]
-enable = true
-lcd = reprap_discount_glcd
-spi_channel = 0
-spi_cs_pin = PG7
-encoder_a_pin = PJ3
-encoder_b_pin = PJ4
-click_button_pin = PJ5
-buzz_pin = PJ6
-back_button_pin = PJ7
-
-[panel.external_sd]
-enable = true
-spi_channel = 1
-spi_cs_pin = PC1
-sdcd_pin = PC0
-```
-
-Note: V2 uses STM32 pin naming (e.g., PG7 instead of 0.16).
+For V2 Prime wiring and the controls you can use, see the [GLCD breakout guide](/extensions/glcd-breakout#get-started).
 
 {::nomarkdown}
 </v2>

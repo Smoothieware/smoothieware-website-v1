@@ -14,7 +14,7 @@ redirect_from:
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Power outputs</p>
-    <h1 id="single-channel-small-mosfet-basic-output">Single-channel small MOSFET basic output</h1>
+    <span id="single-channel-small-mosfet-basic-output"></span>
     <p class="xb-lead">Switch one small 12&nbsp;V load, such as a fan or a solenoid, from a 3.3&nbsp;V signal on the three-pin header or the ribbon socket. One controller socket can drive seven boards in a chain.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -37,20 +37,6 @@ redirect_from:
   <div class="xb-stat"><b>41 × 32</b><span>millimetres</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#chaining">Chaining</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -195,11 +181,11 @@ This switches a load from pin PB1 of Smoothieboard V2 Prime.
   </li>
   <li class="xb-step">
     <h3>Connect the command</h3>
-    <p>Ribbon from the controller&rsquo;s G_F (J37) socket to Y IN, or controller ground to pin 1 and the command to pin 3.</p>
+    <p>With the power off, connect the ribbon from G_F (J37) to Y IN if you selected the ribbon input. If you selected the three-pin input, connect controller ground to pin 1 and the command wire to pin 3.</p>
   </li>
   <li class="xb-step">
     <h3>Connect supply and load</h3>
-    <p>Supply to EXT+ and GND, load to LOAD+ and LOAD&minus;.</p>
+    <p>Connect the supply to EXT+ and GND. Connect the load to LOAD+ and LOAD&minus;.</p>
   </li>
   <li class="xb-step">
     <h3>Configure</h3>
@@ -207,7 +193,7 @@ This switches a load from pin PB1 of Smoothieboard V2 Prime.
   </li>
   <li class="xb-step">
     <h3>Test</h3>
-    <p>Power up and send <code>M64</code>, then <code>M65</code>.</p>
+    <p>Power up and send <code>M64</code> to turn the output on. Check the load, then send <code>M65</code> to turn it off.</p>
     <p class="xb-expect">The load and the ON light switch on, then off.</p>
   </li>
 </ol>
@@ -219,7 +205,7 @@ This switches a load from pin PB1 of Smoothieboard V2 Prime.
 <div class="xb-tablewrap"><table>
   <thead><tr><th>You want</th><th>Module</th><th>Example</th></tr></thead>
   <tbody>
-    <tr><td>To switch the load from G-code</td><td>Switch, output</td><td><a href="#config-load">1</a></td></tr>
+    <tr><td>To switch the load from G-code</td><td><a href="/switch">Switch</a>, output</td><td><a href="#config-load">1</a></td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}

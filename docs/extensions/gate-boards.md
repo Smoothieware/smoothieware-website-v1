@@ -11,8 +11,8 @@ permalink: /extensions/gate-boards
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Logic</p>
-    <h1 id="gate-boards">Gate boards</h1>
-    <p class="xb-lead">Combine two signals with a hardware AND gate. The output goes high only when both inputs are high, and it is a switched 5&nbsp;V line that can drive a small load or be read by the controller.</p>
+    <span id="gate-boards"></span>
+    <p class="xb-lead">Use this board when you want an output to come on only while two signals are high. An AND gate on the board does the switching. The output switches 5&nbsp;V to a small load or a compatible controller input.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
       <a class="xb-btn" href="#pinout">Pinout</a>
@@ -34,19 +34,6 @@ permalink: /extensions/gate-boards
   <div class="xb-stat"><b>48 × 40</b><span>millimetres, four M3 mounting holes</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="danger" open>
@@ -231,7 +218,7 @@ The truth table, printed on the board:
 
 ## Configuration {#configuration}
 
-Smoothieware has no setting called &ldquo;gate board&rdquo;: the board is plain logic. The controller can drive its inputs, and it can read the output as an ordinary input pin. The lines go into the configuration file on the controller&rsquo;s SD card.
+Use the [Switch module](/switch) if you want Smoothie to drive either input or read the output. Add the examples you need to the configuration file on your SD card.
 
 {::nomarkdown}
 <div class="xb-tablewrap"><table>
@@ -275,7 +262,7 @@ If your file already has a `[switch]` section, add the lines to it. The command 
 3. `M65.1` then `M66.1`: A low, B high. Output 0&nbsp;V.
 4. `M64.1`: both high. Output about 5&nbsp;V, and the green output light is on.
 
-The board holds nothing at start-up: with the inputs not driven it reads them as HIGH. Check what your controller pins do during reset and boot.
+An unconnected input reads HIGH. Until the controller starts driving the inputs, the output depends on the gate and on what the controller pins do at boot. Check what your controller pins do during reset and boot.
 
 ### 2. Read the output (Switch module with an input pin) {#config-read}
 
@@ -284,7 +271,7 @@ The board holds nothing at start-up: with the inputs not driven it reads them as
   <strong>Check the input level first.</strong> The output is 5&nbsp;V. Do not assume that a controller input accepts 5&nbsp;V. Read the input&rsquo;s rating in the <a href="/smoothieboard-v2-prime">controller&rsquo;s documentation</a>, and if it is not 5&nbsp;V tolerant, bring the level down with a resistor divider you build yourself. Do not connect the output to a controller pin until you have done this.
 </sl-alert>
 
-With a level you have checked, the Switch module can run a command when the pin changes. The pin name below is an example: use any free input pin you have checked.
+Once you have checked the voltage, choose a free input pin. The Switch module can run a command when the input changes. Replace PJ3 below if you chose a different pin.
 
 ```ini
 [switch]
@@ -295,7 +282,7 @@ gate.output_on_command  = M600       # output high: pause
 gate.output_off_command = M601       # output low again: resume
 ```
 
-The board is not a safety circuit, so do not make a pause or a stop the only protection against a hazard.
+Use this example to pause a job. If you need the machine to stop safely, use a separate [emergency stop circuit](/emergencystop).
 
 ## How it works {#how-it-works}
 

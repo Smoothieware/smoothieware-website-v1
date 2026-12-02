@@ -12,70 +12,39 @@
 </figure>
 {:/nomarkdown}
 
-Smoothie allows you to use a probe to do a variety of tasks that improve precision and automation in your CNC operations.
+## What the probe does {#what-is-a-z-probe}
 
-## What is a Z-Probe?
+A probe is a switch, much like an endstop. Smoothie moves until the probe triggers and uses that position to find where a surface is. Some probes trigger just before they touch.
 
-A Z-probe is a sensor that detects when the tool (or nozzle) makes contact with a surface.
+## Common uses
 
-This allows the machine to automatically determine positions and heights without manual measurement.
+### Machine calibration
 
-## Common Uses
+If you have a [delta printer](/delta), you can measure the bed at several points and use the readings to calibrate the machine geometry.
 
-### Machine Calibration
+### Bed leveling
 
-Calibrate machine geometry, particularly important for [delta machines](delta) where precise geometry is critical for accurate printing.
+On a Cartesian printer, use [three points](/three-point-strategy-options) to measure the tilt of the bed, or use a [grid](/rectangular-grid-calibration-options) to measure the height at more points.
 
-### Bed Leveling
+### Tool height detection
 
-Automatically level un-even or non-level surfaces using either:
+On a mill, you can find where the tool meets the workpiece. On a printer, use the probe to find the bed and check [the nozzle height](/gamma-max) for the first layer.
 
-- Grid method - Probes multiple points across the surface to create a height map
-- Three-point method - Probes three points to determine the plane of the surface
+### Tool length detection
 
-### Tool Height Detection
+If you change cutters, probe a fixed reference to find the new tool's length before you run the next cut.
 
-Automatically find the distance between the tool and either the workpiece or the build surface.
+## Types of probes
 
-This is essential for:
+A touch probe triggers on contact. An inductive probe needs metal to sense, and a capacitive probe can sense other materials. A deployable pin probe, such as a BLTouch, also needs a control signal to extend and retract the pin.
 
-- Setting Z-zero accurately
-- Compensating for different tool lengths
-- Ensuring proper first layer height in 3D printing
+## Getting started
 
-### Tool Length Detection
+Start with the [Z-probe configuration and wiring](/zprobe#configuration). Test the input with the tool clear of the bed before you run the first probing move.
 
-Automatically detect tool lengths when using multiple tools or when tools are changed.
+If you have a V2 Prime and a probe that drives a positive signal between 3 and 45 V, the [advanced endstop and probe board](/extensions/endstop-and-probe-inputs-advanced#options) has a dedicated input for that signal. Check the probe's output and the board's pull-up link before you connect it.
 
-## Types of Probes
+## Related documentation
 
-Common probe types include:
-
-- Touch probes - Physical contact sensors
-- Inductive probes - Detect metal surfaces without contact
-- Capacitive probes - Can detect various materials
-- BLTouch/servo probes - Deployable mechanical probes
-
-## Getting Started
-
-{::nomarkdown}
-<sl-alert variant="primary" open>
-  <sl-icon slot="icon" name="lightbulb"></sl-icon>
-  <strong>Full Documentation:</strong> For complete information about configuring and using probes with Smoothie, read the <a href="zprobe">ZProbe module documentation</a>.
-</sl-alert>
-{:/nomarkdown}
-
-The ZProbe documentation covers:
-
-- Hardware connection and wiring
-- Configuration options
-- Calibration procedures
-- G-code commands for probing
-- Troubleshooting tips
-
-## Related Documentation
-
-- [ZProbe Module](zprobe) - Complete probe configuration guide
-- [Endstops](endstops) - Related to homing operations
-- [Delta](delta) - Delta printer calibration using probes
-- [Gamma Max](gamma-max) - Setting Z-height with and without probes
+- [Z-probe commands and leveling strategies](/zprobe)
+- [Endstops and homing](/endstops)

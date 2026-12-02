@@ -19,49 +19,27 @@ This module is not available in Smoothieware V1. See the [Switch module](/switch
 <v2>
 {:/nomarkdown}
 
-{::nomarkdown}
-<sl-alert variant="primary" open>
-  <sl-icon slot="icon" name="info-circle"></sl-icon>
-  <strong>Button Box inputs:</strong> Configure each input to run G-code or a built-in action when pressed or released.
-</sl-alert>
-{:/nomarkdown}
-
-> Need general-purpose input/output control, or support for Smoothieware V1? See the [Switch module](/switch). Button Box is the V2-focused choice for programmable button panels.
-
-The Button Box module allows you to create programmable button panels for your CNC machine. Each button can execute G-code commands, M-codes, or special actions when pressed or released. This is ideal for:
-
-- Jogging controls - Buttons for X+, X-, Y+, Y-, Z+, Z-
-- Machine control - Start, stop, pause, resume buttons
-- Macro execution - Custom operation sequences
-- Tool changes - Pre-programmed tool change routines
-- Spindle control - Start/stop spindle with preset speeds
-
 ## Overview
 
-A button box is simply a panel with multiple buttons, each wired to GPIO pins on the Smoothieboard. When a button is pressed or released, the configured command is executed. This provides a simple, reliable way to control your machine without needing a computer keyboard or touch screen.
+Wire a push button to a spare input and tell Smoothie what to do when you press it, release it, or both. For example, you can start a [jog](/jogger) when you press a button and stop it when you let go. You can also run G-code to start a spindle or move to a tool change position.
+
+For an output, use the [Switch module](/switch).
 
 ## Hardware
 
 ### Button Types
 
-Any momentary push button can be used:
-
-| Type | Description | Typical Use |
-|------|-------------|-------------|
-| Momentary push button | Returns to off when released | Jog, commands |
-| Illuminated button | Push button with built-in LED | Status indication |
-| E-stop button (latching) | Stays engaged until reset | Emergency stop |
+Use a momentary button for jogging or sending a command. An illuminated button works the same way, but its lamp needs separate wiring. A button read by this module is a software control. Keep the machine’s hard-wired emergency stop separate.
 
 ### Wiring
 
-Connect buttons between a GPIO pin and ground (GND):
+Connect one contact of a normally open button to the input pin and the other to ground.
 
-```
-Button ──┬── GPIO Pin (with pull-up)
-         └── GND
+```text
+GPIO pin ─── normally open button ─── GND
 ```
 
-Use the `^` suffix in configuration to enable the internal pull-up resistor, which is required for this wiring scheme.
+Add `^` to the input pin in the configuration to turn on its pull-up. The input reads low when you press the button.
 
 ## Configuration
 
@@ -294,7 +272,7 @@ The Button Box module differs from the [Switch module](/switch):
 | Feature | Button Box | Switch |
 |---------|------------|--------|
 | V2 only | Yes | V1 and V2 |
-| Multiple buttons | Yes, unlimited | Yes, multiple instances |
+| Multiple buttons | Yes | Yes, multiple instances |
 | Output control | No | Yes (PWM, digital) |
 | Special actions | `$J STOP`, `KILL`, `FAULT`, `SUSPEND` | Limited |
 | Matrix keypads | Not implemented in checked source | No |

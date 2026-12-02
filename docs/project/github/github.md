@@ -3,7 +3,7 @@ title: "Github"
 permalink: /github
 ---
 
-Smoothie is a community effort, and any help is very welcome.
+You can send fixes to the firmware or the wiki on GitHub. See [editing the wiki](/editing-the-wiki) if you want to fix one of these pages.
 
 {::nomarkdown}
 <sl-alert variant="primary" open>

@@ -11,7 +11,7 @@ permalink: /extensions/seven-channel-ac-mechanical-relay
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Relay output</p>
-    <h1 id="seven-channel-ac-mechanical-relay">Seven-channel AC mechanical relay</h1>
+    <span id="seven-channel-ac-mechanical-relay"></span>
     <p class="xb-lead">Switch seven mains-powered devices from G-code: lights, pumps, a vacuum, dust extraction, coolant. One ribbon cable to your Smoothieboard, one 12&nbsp;V supply, and each device gets its own isolated relay.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -34,22 +34,6 @@ permalink: /extensions/seven-channel-ac-mechanical-relay
   <div class="xb-stat"><b>220 × 100</b><span>millimetres, four M3 mounting holes</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#loads">Wiring loads</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#options">Power options</a>
-  <a href="#chaining">Chaining</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="danger" open>
@@ -359,7 +343,7 @@ These steps take you from an unconnected board to a relay that clicks on command
 <ol class="xb-steps">
   <li class="xb-step">
     <h3>Switch everything off</h3>
-    <p>Power down the Smoothieboard and unplug the 12&nbsp;V supply. Nothing should be connected to the load terminals yet.</p>
+    <p>Turn off the Smoothieboard and unplug the 12&nbsp;V supply. Leave the load terminals empty throughout the bench test.</p>
   </li>
   <li class="xb-step">
     <h3>Set the two selectors</h3>
@@ -372,7 +356,7 @@ These steps take you from an unconnected board to a relay that clicks on command
   </li>
   <li class="xb-step">
     <h3>Connect the ribbon cable</h3>
-    <p>Plug one end into the header labelled <b>G_F</b> on the Smoothieboard V2 Prime and the other into <b>HOST Y</b>. Pin 1 must go to pin 1: follow the red edge of the cable.</p>
+    <p>Plug one end into the header labelled <b>G_F</b> on the Smoothieboard V2 Prime and the other into <b>HOST Y</b>. Follow the red edge of the cable and check that it goes to pin 1 at each end.</p>
   </li>
   <li class="xb-step">
     <h3>Connect the 12&nbsp;V supply</h3>
@@ -388,7 +372,7 @@ These steps take you from an unconnected board to a relay that clicks on command
     <p>Power the Smoothieboard, plug in the 12&nbsp;V supply, and send from your host software or console:</p>
     <pre><code>M64.1</code></pre>
     <p class="xb-expect"><b>You should see and hear:</b> relay 1 clicks and its green LED lights. Send <code>M65.1</code>: it clicks again and the LED goes out. Repeat with <code>.2</code> to <code>.7</code> for the other relays.</p>
-    <p>If you have a multimeter, set it to continuity and check relay 1 with nothing else connected: <b>C</b> to <b>NO</b> beeps while the relay is on, <b>C</b> to <b>NC</b> while it is off.</p>
+    <p>With the load terminals still empty, set your meter to continuity. On relay 1, check <b>C</b> to <b>NO</b> with the relay on and <b>C</b> to <b>NC</b> with it off. The meter should beep in each of those two checks.</p>
     <p>If nothing happens, go to <a href="#troubleshooting">troubleshooting</a> before going any further.</p>
   </li>
   <li class="xb-step">
@@ -401,7 +385,7 @@ These steps take you from an unconnected board to a relay that clicks on command
 
 ## Configuration {#configuration}
 
-Smoothieware has no setting called "relay board". Each relay follows one output pin of the controller, and several parts of the firmware, called modules, can drive an output pin. Pick, for each relay, the module that matches what its device has to do:
+Each relay follows one output pin. Choose a firmware module for each pin based on what you are switching.
 
 {::nomarkdown}
 <div class="xb-tablewrap"><table>

@@ -3,4 +3,4 @@ title: "Drilling cycles options"
 permalink: /drillingcycles-options
 ---
 
-{% include_relative drillingcycles-options-for-include.md %}
+See [Drilling Cycles configuration](/drillingcycles#configuration) for the enable switch and dwell units.

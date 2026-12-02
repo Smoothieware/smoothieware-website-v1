@@ -11,8 +11,8 @@ permalink: /extensions/bltouch-like-probe
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Probes</p>
-    <h1 id="bltouch-like-probe">BLTouch-like probe</h1>
-    <p class="xb-lead">A board for a deployable, solenoid-driven probe. A small microcontroller is meant to deploy and retract the plunger, sense it with a Hall sensor and report a trigger on a separate open-drain output. It comes without firmware or a pulse protocol, and it is not a drop-in replacement for a commercial BLTouch.</p>
+    <span id="bltouch-like-probe"></span>
+    <p class="xb-lead">This is a controller design for a probe with a solenoid and a Hall sensor. You supply the plunger, the solenoid and the firmware that moves it.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
       <a class="xb-btn" href="#pinout">Pinout</a>
@@ -34,25 +34,14 @@ permalink: /extensions/bltouch-like-probe
   <div class="xb-stat"><b>46 × 34</b><span>millimetres, two M3 mounting holes</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="danger" open>
   <sl-icon slot="icon" name="exclamation-octagon"></sl-icon>
   <strong>This board does not work as a probe on its own.</strong> It comes with no microcontroller firmware, pulse protocol, solenoid, plunger mechanics or repeatability figure. A matching connector shape does not make it a BLTouch replacement. Do not use it as the only protection against a collision.
 </sl-alert>
+
+For a probe that is ready to connect, start with the [Z Probe guide](/zprobe).
 
 ## Tech specs {#specs}
 
@@ -74,7 +63,7 @@ permalink: /extensions/bltouch-like-probe
 </table></div>
 {:/nomarkdown}
 
-Every figure with its basis is in the [electrical specifications](#electrical) appendix; hole positions are in the [mounting dimensions](#mounting) appendix.
+Check the [electrical specifications](#electrical) before choosing a supply or a solenoid. See the [hole positions](#mounting) if you are making a mount.
 
 ## Board tour {#tour}
 
@@ -199,7 +188,7 @@ J1 contact 7 and J2 contact 3 are the same signal. Do not drive both at once.
 
 ## Get started {#get-started}
 
-This board has no ready-made deploy-and-probe procedure, because it comes without firmware or a pulse protocol. In order:
+This is a board for building your own probe. You have to write the firmware and decide what pulses tell the probe to deploy and retract. Test that on the bench before you connect it to a machine.
 
 {::nomarkdown}
 <figure class="xb-fig">
@@ -218,7 +207,7 @@ This board has no ready-made deploy-and-probe procedure, because it comes withou
   </li>
   <li class="xb-step">
     <h3>Wire control and return separately</h3>
-    <p>Only after polarity and pin assignment are confirmed. A servo-style cable alone is not the whole interface: the probe output on J3 or J1 contact 3 must also reach a host input.</p>
+    <p>Check the pin numbers and polarity before wiring. The servo-style cable carries the command. Run the separate probe signal from J3 or J1 contact 3 to an input on your controller.</p>
   </li>
   <li class="xb-step">
     <h3>Bench-check with motion disabled</h3>
@@ -243,7 +232,7 @@ This board has no ready-made deploy-and-probe procedure, because it comes withou
 </table></div>
 {:/nomarkdown}
 
-After the power, output levels and numbering have been checked on a bench, with motion and probing disabled, a raw observation of the two outputs can be added. Prime header G_F (J37) contact 3 (PB1) carries PROBE_OUT and contact 6 (PG0) carries ALARM_HOST; leave CTRL_RAW unconnected for this test. An existing valid X actuator and exclusive use of the two pins are needed.
+Check the supply, signal voltages and connector numbering on the bench first. Leave motion and probing disabled. This [Endstops](/endstops) example only lets you read the probe and alarm signals. Prime header G_F (J37) contact 3 (PB1) carries PROBE_OUT and contact 6 (PG0) carries ALARM_HOST; leave CTRL_RAW unconnected for this test. An existing valid X actuator and exclusive use of the two pins are needed.
 
 ```ini
 [endstops]

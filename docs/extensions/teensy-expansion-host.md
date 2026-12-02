@@ -14,7 +14,7 @@ redirect_from:
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Host adapters</p>
-    <h1 id="teensy-expansion-host">Teensy 4.1 expansion host</h1>
+    <span id="teensy-expansion-host"></span>
     <p class="xb-lead">Make a Teensy 4.1 the controller for small modules: six ten-contact sockets (Y, A, S, U, I and P) and an I&sup2;C connector. The program on the Teensy does the work.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -37,20 +37,6 @@ redirect_from:
   <div class="xb-stat"><b>76 × 56</b><span>millimetres</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-  <a href="#datasheets">Datasheets</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -176,15 +162,15 @@ This example sounds the [Buzzer breakout](/extensions/buzzer-breakout).
 <ol class="xb-steps">
   <li class="xb-step">
     <h3>Seat the Teensy</h3>
-    <p>Power off, USB end at the marked end.</p>
+    <p>Turn the power off. Fit the Teensy with its USB port at the marked end.</p>
   </li>
   <li class="xb-step">
     <h3>Prepare the module</h3>
-    <p>Bridge its JP1 pads 1&ndash;2 only.</p>
+    <p>On the module, bridge JP1 pads 1&ndash;2. Leave the other pair open.</p>
   </li>
   <li class="xb-step">
     <h3>Cable</h3>
-    <p>Join host J1 to the module&rsquo;s J1.</p>
+    <p>With power off, connect host J1 to J1 on the module. Check contact 1 at each end.</p>
   </li>
   <li class="xb-step">
     <h3>Upload</h3>
@@ -200,7 +186,7 @@ This example sounds the [Buzzer breakout](/extensions/buzzer-breakout).
 <div class="xb-tablewrap"><table>
   <thead><tr><th>You want</th><th>Module</th><th>Example</th></tr></thead>
   <tbody>
-    <tr><td>Use a module from the Teensy</td><td>Your Teensy program; not a Smoothieboard module</td><td><a href="#config-main">Setup</a></td></tr>
+    <tr><td>Use a module from the Teensy</td><td>The program you run on the Teensy</td><td><a href="#config-main">Setup</a></td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}

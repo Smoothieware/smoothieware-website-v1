@@ -286,11 +286,7 @@ Firmware didn't get flashed, you need to flash it and also make sure you uploade
 ### Burning smell
 {: id="it-smells-like-something-is-burning"}
 
-It smells like something is burning!
-
-Whaaaaa! Unplug everything! Get a fire extinguisher!
-
-Now, try to remember exactly what you were doing with your board, and contact whomever sold it to you.
+Cut power if you can do so safely. Leave the machine off while you work out what burned. Note which output was running and what was wired to it, then contact your seller.
 
 ### Mosfets never turn on
 {: id="mosfets-are-never-turning-on"}
@@ -330,24 +326,12 @@ You need to remove the `#` character and Smoothie will now take the line into ac
 ### G32 strategy error
 {: id="--no-strategy-found-to-handle-g32-"}
 
-If you try to run bed leveling or calibration, and the board answers something like «  No strategy found to handle <gcode>G32</gcode> », please do the following : 
-
-- Flash the very latest [firmware](flashing-smoothie-firmware)
-- Start your configuration fresh from the very latest [example configuration file](configuring-smoothie)
-- Enable the calibration strategy by following the exact instructions at [zprobe](zprobe)
-
-This error message most of the time means your config and firmware aren't up to date with each other. Upgrading everything solves the issue.
+If Smoothie says it has no strategy for `G32`, first check that the [Z probe](/zprobe) and the calibration strategy are enabled. Compare your config with the [example for your firmware version](/configuring-smoothie). If your firmware predates the strategy, [update it](/flashing-smoothie-firmware).
 
 ### Bed leveling has no effect
 {: id="bed-leveling-seems-to-have-no-effect"}
 
-If you try to run bed leveling or calibration, and it seems to have no effect at all, please do the following : 
-
-- Flash the very latest [firmware](flashing-smoothie-firmware)
-- Start your configuration fresh from the very latest [example configuration file](configuring-smoothie)
-- Enable the calibration strategy by following the exact instructions at [zprobe](zprobe)
-
-This symptom most of the time means your config and firmware aren't up to date with each other. Upgrading everything solves the issue.
+Check that the probe actually triggers and that the [strategy setup](/zprobe) matches your machine. On a delta, check [gamma_max](/gamma-max) if the nozzle still stops at the wrong height after homing. If the strategy isn't available in your firmware, use the update steps above.
 
 {::nomarkdown}
 <span id="disable-msd"></span>
@@ -399,7 +383,7 @@ Try asking it to move at a much lower speed ( for example `G0 Z100 F100` ).
 
 It's also possible you are trying to home, or to probe too fast. See the corresponding modules for how to modify the default speeds.
 
-If you are using external stepper motor drivers (driven by ENn, Stn and DIRn pins) check polarity, voltage and timings of signals to your driver. Also consider increasing {::nomarkdown}<setting v1="microseconds_per_step_pulse" v2="system.step_pulse_us"></setting>{:/nomarkdown} slightly if the default 1us pulse width is too narrow for your driver or cable lengths.
+If you are using [external stepper motor drivers](/stepper-motors#external-stepper-driver) check polarity, voltage and timings of signals to your driver. Also consider increasing {::nomarkdown}<setting v1="microseconds_per_step_pulse" v2="system.step_pulse_us"></setting>{:/nomarkdown} slightly if the default 1us pulse width is too narrow for your driver or cable lengths.
 
 ### Motor does not turn
 {: id="my-stepper-motor-does-not-turn-at-all"}
@@ -408,6 +392,6 @@ Your stepper motor does not turn at all, and it does not present any resistance/
 
 This means the stepper motor driver is maybe not able to power the stepper motor. 
 
-Try wiring a different motor to that driver and try again. If the new motor works on this driver, then the motor is the problem. Otherwise the driver is probably the problem.
+Turn the machine off before moving motor wires. Try another motor on that driver, then turn it back on and test. If the new motor works on this driver, then the motor is the problem. Otherwise the driver is probably the problem.
 
 If you changed any of the stepper

@@ -11,8 +11,8 @@ permalink: /extensions/filament-progress-sensor
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Sensors</p>
-    <h1 id="filament-progress-sensor">Filament progress sensor</h1>
-    <p class="xb-lead">An optical motion sensor looks at the surface of moving filament, with no contact encoder wheel. It reports motion counts that must be read from its registers; a motion line tells the controller that data is waiting. It is not a two-wire quadrature encoder, and no firmware module is supplied for it.</p>
+    <span id="filament-progress-sensor"></span>
+    <p class="xb-lead">This sensor watches the surface of the filament to see if it moves. Its motion pin tells the controller when to read the counts from its registers. It needs a driver of its own to read those counts. The motion pin is a data-ready signal. If you want to use Smoothie’s <a href="/filament-detector">Filament detector</a>, see the <a href="/extensions/filament-encoder-board">Filament encoder board</a>.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
       <a class="xb-btn" href="#pinout">Pinout</a>
@@ -34,19 +34,6 @@ permalink: /extensions/filament-progress-sensor
   <div class="xb-stat"><b>36 × 26</b><span>millimetres, two M3 mounting holes</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -228,7 +215,9 @@ With the links as delivered, a board on the chain socket receives clock and data
 </table></div>
 {:/nomarkdown}
 
-There is no configuration to give. The SmoothieV2 source (commit [2a21c0108b1d095ecd8b2b9358e94055f053c003](https://github.com/Smoothieware/SmoothieV2/tree/2a21c0108b1d095ecd8b2b9358e94055f053c003/Firmware/src)) has no driver for this sensor, and the existing filament detector counts pulses on one input, which this sensor does not produce. A configuration here would be invented. The motion line (J1 contact 3) is an interrupt that says data are waiting; the movement itself has to be read from the sensor&rsquo;s registers.
+The motion line on J1 contact 3 tells the controller that a reading is ready. To get the distance, a driver has to read the sensor's registers. [SmoothieV2](https://github.com/Smoothieware/SmoothieV2/tree/2a21c0108b1d095ecd8b2b9358e94055f053c003/Firmware/src) has no driver for this sensor.
+
+If you want to use the Filament Detector module today, use a pulse-output sensor such as the [filament encoder board](/extensions/filament-encoder-board). The module counts one input's pulses and cannot read distance from this optical sensor.
 
 ## How it works {#how-it-works}
 
@@ -251,7 +240,7 @@ There is no configuration to give. The SmoothieV2 source (commit [2a21c0108b1d09
 </figure>
 {:/nomarkdown}
 
-The sensor reports where the filament surface has moved, so a host can in principle compare measured movement with commanded extrusion. Because it uses a single bidirectional data line, the exchange is a three-wire transaction with a turnaround between sending the address and reading the data. The 3.3&nbsp;k&Omega; resistor lets the host drive the line while the buffer, enabled by chip select, returns it as MISO. The motion line goes low to tell the host that data are waiting.
+The sensor watches the surface of the filament. A driver could compare how far the filament moved with how far the extruder was told to move. Because it uses a single bidirectional data line, the exchange is a three-wire transaction with a turnaround between sending the address and reading the data. The 3.3&nbsp;k&Omega; resistor lets the host drive the line while the buffer, enabled by chip select, returns it as MISO. The motion line goes low to tell the host that data are waiting.
 
 Counts per millimetre, resolution and maximum filament speed depend on the fixture.
 

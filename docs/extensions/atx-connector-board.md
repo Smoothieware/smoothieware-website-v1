@@ -11,8 +11,8 @@ permalink: /extensions/atx-connector-board
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Power</p>
-    <h1 id="atx-connector-board">ATX connector board</h1>
-    <p class="xb-lead">Use a standard ATX computer power supply as the power source of a machine. The board takes the supply&rsquo;s 24-pin plug, lets the Smoothieboard switch the supply on and off, shows when the supply reports its outputs good, and brings the 12&nbsp;V, 5&nbsp;V and 5&nbsp;V standby rails out to connectors.</p>
+    <span id="atx-connector-board"></span>
+    <p class="xb-lead">If your machine can run from a 12 V ATX supply, this board takes its 24-pin plug and lets a Smoothieboard V2 Prime turn it on and off. It brings out 12 V, 5 V and 5 V standby.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
       <a class="xb-btn" href="#pinout">Pinout</a>
@@ -34,25 +34,14 @@ permalink: /extensions/atx-connector-board
   <div class="xb-stat"><b>74 × 49.5</b><span>millimetres, four M3 mounting holes</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="danger" open>
   <sl-icon slot="icon" name="lightning-charge"></sl-icon>
   <strong>Mains power is inside the supply, and the board is not hot-plug.</strong> The board is printed &ldquo;NO HOT-PLUG: UNPLUG MAINS&rdquo; and &ldquo;STANDARD ATX 24-PIN ONLY, NOT ATX12VO / NOT OEM PSU&rdquo;. Unplug the supply from the mains before you connect or disconnect anything. Switching the supply off from the controller does not isolate it: the 5&nbsp;V standby rail stays live and the mains stays connected.
 </sl-alert>
+
+Check the [main power input guide](/main-power-input) before using the 12 V output. Your motors and drivers have to work at that voltage.
 
 ## Tech specs {#specs}
 
@@ -270,7 +259,7 @@ These steps check the control side with no load connected. The controller must n
 
 ## Configuration {#configuration}
 
-Smoothieware has no setting called &ldquo;ATX board&rdquo;. The request is an output pin the Switch module can drive, and power good is an input pin the Endstops module can report. The lines go into the configuration file on the controller&rsquo;s SD card.
+Use the Switch module to ask the supply to turn on and the Endstops module to read back its power-good signal. Put these examples in the configuration file on your SD card.
 
 {::nomarkdown}
 <div class="xb-tablewrap"><table>
@@ -297,7 +286,7 @@ atx_bench_enable.halt_set_to       = false      # off when the machine halts
 atx_bench_enable.ignore_on_halt    = false
 ```
 
-If your file already has a `[switch]` section, add the lines to it. The command numbers and the subcode are yours to choose; reserve `PB1` for this entry. Off at start-up and on halt applies once the firmware has loaded the configuration; during reset and boot, a pull-up on the supply side keeps the start line high (supply off) while nothing drives the request.
+If your file already has a `[switch]` section, add the lines to it. The command numbers and the subcode are yours to choose; reserve `PB1` for this entry. Once Smoothieware loads the config, it starts with the request off and turns it off on halt. Before the config loads, the pull-up on the supply side keeps the start line high so the supply stays off.
 
 ### 2. Read power good (Endstops module) {#config-good}
 
@@ -310,7 +299,7 @@ atx_power_good_observation.homing_direction = none    # read only
 atx_power_good_observation.limit_enable     = false
 ```
 
-`M119` then lists `(X)PJ4:0` or `(X)PJ4:1`. This only reports the line: it does not wait for power good, stop a move or run any start-up sequence.
+`M119` then lists `(X)PJ4:0` or `(X)PJ4:1`. Use this reading to check the supply on the bench. These settings report the pin state only. The machine can still move with power good low, so do not treat this example as an interlock.
 
 ## How it works {#how-it-works}
 
@@ -439,7 +428,7 @@ For drilling a mounting plate or designing an enclosure. Positions are hole cent
 
 ## Appendix: electrical specifications {#electrical}
 
-Every figure below is a design value, a value calculated from the design or a value from a part number, as the last column says. A dash means the figure does not apply.
+The last column shows where each value comes from. Use the supply and connector limits when checking what you can power.
 
 {::nomarkdown}
 <div class="xb-tablewrap"><table class="xb-elec">

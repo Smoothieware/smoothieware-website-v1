@@ -11,7 +11,7 @@ permalink: /extensions/sixteen-key-keypad
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Controls and displays</p>
-    <h1 id="sixteen-key-keypad">16-key keypad</h1>
+    <span id="sixteen-key-keypad"></span>
     <p class="xb-lead">Sixteen push buttons marked like a telephone keypad plus A to D, read through two I2C wires. Each key has its own diode, so several keys can be told apart when held together. Reading it needs your own driver.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -32,23 +32,6 @@ permalink: /extensions/sixteen-key-keypad
   <div class="xb-stat"><b>I2C + Qwiic</b><span>3.3&nbsp;V</span></div>
   <div class="xb-stat"><b>90 &times; 120</b><span>millimetres, four M3 holes</span></div>
 </div>
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#options">Solder links</a>
-  <a href="#chaining">Chaining</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-  <a href="#simulation">Simulation</a>
-  <a href="#datasheets">Datasheets</a>
-</nav>
 {:/nomarkdown}
 
 ## Tech specs {#specs}
@@ -182,15 +165,15 @@ A pressed key connects its row to its column.
 <ol class="xb-steps">
   <li class="xb-step">
     <h3>Mount the board</h3>
-    <p>Use all four holes: pressing keys loads the board.</p>
+    <p>Fasten the board through all four holes so it stays put when you press a key.</p>
   </li>
   <li class="xb-step">
     <h3>Connect with the power off</h3>
-    <p>Use J1 or Qwiic.</p>
+    <p>With power off, connect J1 to the host header or use the Qwiic socket.</p>
   </li>
   <li class="xb-step">
     <h3>Scan the keys</h3>
-    <p>Write ones to P4 to P7, drive one row low at a time (write 0xFE, 0xFD, 0xFB, 0xF7) and read the byte.</p>
+    <p>Write ones to P4 through P7 so you can read the columns. Select one row at a time by writing 0xFE, 0xFD, 0xFB and 0xF7 in order. Read the byte after each write.</p>
     <p class="xb-expect">A pressed key in the driven row reads as a zero in its column bit.</p>
   </li>
 </ol>
@@ -207,7 +190,7 @@ A pressed key connects its row to its column.
 </table></div>
 {:/nomarkdown}
 
-There is nothing to add to `config.ini`.
+You need a driver for the keypad expander before you can configure it in SmoothieV2.
 
 ## How it works {#how-it-works}
 

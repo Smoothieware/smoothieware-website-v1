@@ -7,7 +7,7 @@ permalink: /getting-help-community
 <span id="getting-help-from-the-community"></span>
 {:/nomarkdown}
 
-The Smoothieware community is active and helpful. There are several channels where you can get support, ask questions, and discuss the project.
+If you are stuck with your machine, tell us which board and firmware you are using and what happens when you try it. Pick one of the places below to ask.
 
 ## Communication Channels
 

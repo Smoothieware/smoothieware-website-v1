@@ -15,7 +15,7 @@ title: How to Edit Pages
 </sl-alert>
 {:/nomarkdown}
 
-If you want to edit pages on this site, you'll need to work with the GitHub repository.
+Edit the Markdown in the website repository. See [editing the wiki](/editing-the-wiki) for the tags used for settings, firmware versions, and commands.
 
 ## Creating Links
 

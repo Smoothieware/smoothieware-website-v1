@@ -7,47 +7,21 @@ permalink: /third-party-branches
 <span id="third-party-branches"></span>
 {:/nomarkdown}
 
-This page lists community-maintained branches and forks of Smoothie firmware that provide additional features or optimizations for specific use cases.
+Most of the branches here were made for V1. Check which board and firmware a branch was built for before trying it on your machine. If you have a V2, start with the [V2 ports](#smoothiev2-and-v2-ports).
 
-{::nomarkdown}
-<versioned orientation="vertical">
-<v1>
-{:/nomarkdown}
-
-The branches and ports listed here are primarily for **Smoothieware V1**. If you're using V1, you can explore community features below.
-
-{::nomarkdown}
-</v1>
-<v2>
-{:/nomarkdown}
-
-**Important**: Most branches listed here are for Smoothieware V1 only and are **not compatible with V2**.
-
-V2 has a significantly different codebase and architecture. If you're looking for V2-specific features or branches, see the [SmoothieV2 section](#smoothiev2-and-v2-ports) below.
-
-{::nomarkdown}
-</v2>
-</versioned>
-{:/nomarkdown}
-
-{::nomarkdown}
-<sl-alert variant="neutral" open>
-  <sl-icon slot="icon" name="info-circle"></sl-icon>
-  <strong>Note to developers</strong>: Please add links to branches of the Smoothie firmware that others may be interested in.
-</sl-alert>
-{:/nomarkdown}
+If you've made a branch other Smoothie users might want to try, add a link and say what machine or board you've used it on.
 
 ## Available Branches
 
-- [Simulated annealing](https://github.com/626Pilot/Smoothieware): Simulated annealing (AI) auto-calibration for Deltas, plus depth-map Z correction & probe calibration ([discussion](http://forum.seemecnc.com/viewtopic.php?f=82&t=7640&p=62978)).
+- [Simulated annealing](https://github.com/626Pilot/Smoothieware): Simulated annealing auto-calibration for [delta printers](/delta), plus depth-map Z correction & probe calibration ([discussion](http://forum.seemecnc.com/viewtopic.php?f=82&t=7640&p=62978)).
 - [Least squares levelling](https://github.com/purplefabr/SmoothiewareLSQ): Another auto-calibration method, originally by DC42 in ReprapFirmware.
 - [OpenTrons](https://github.com/OpenTrons/SmoothiewareOT): A custom fork that supports 6-axis movement ( but is not yet stable ) and some opentron-specific features
 - [Multiple Grids](https://github.com/pyjamasam/Smoothieware): Allows use of multiple grids for grid levelling
 - [Reprap Morgan](https://github.com/RepRapMorgan/Smoothieware): A fork with features optimized for the Reprap Morgan architecture
-- [Ditto Printing](https://github.com/RTimothyEdwards/Smoothieware): A fork with branch features/ditto-printing to enable one or more secondary extruders to duplicate the movements of the primary, using RepRap gcode "{::nomarkdown}<mcode>M605</mcode>{:/nomarkdown} S2"
+- [Ditto Printing](https://github.com/RTimothyEdwards/Smoothieware): A fork with branch features/ditto-printing to enable one or more [secondary extruders](/multiple-extruders) to duplicate the movements of the primary, using RepRap gcode "{::nomarkdown}<mcode>M605</mcode>{:/nomarkdown} S2"
 - [Joystick Jogging](https://groups.google.com/forum/#!topic/smoothie-dev/fWqX3zo7EPo): A new module to allow jogging with a joystick. Needs testing, so if you are interested by this feature, please help.
 - [Dual X, Y, Z, E](https://github.com/3DMS/Smoothieware): Mimics the Dual X, Y or Dual Z feature of Marlin. You will need to add new parameters into your configuration file in order to make it work.
-- [Dual motor AND Endstops for homing](https://github.com/Smoothieware/Smoothieware/pull/1431): Much like the above, but allows you to add a second endstop that stops the second motor independently to square the two motors during the homing operation.
+- [Dual motor AND Endstops for homing](https://github.com/Smoothieware/Smoothieware/pull/1431): Much like the above, but allows you to add a second endstop that stops the second motor independently to square the two motors during homing. If you have a V2, see [actuator slaving](/actuator-slaving).
 - [FTP server](https://github.com/DavidJRobertson/Smoothieware/tree/ftp-server): allows the use of a commodity FTP client (e.g. Filezilla) to manage files on the SD card
 - [Motor branch](https://github.com/Smoothieware/Smoothieware/tree/feature/motor): Adds a new module that allows controlling DC motors with cw/ccw pins, and both homing and "tick count" movement. Useful for some automated tool changers, some powder printing wipers, and some pick and place head mechanisms.
 - [Spindle reverse rotation](https://github.com/Smoothieware/Smoothieware/tree/feature/slaveswitch): Adds M4 to the Spindle module to allow counter rotation.
@@ -185,4 +159,9 @@ This branch adds the "motor" module, that lets you control a DC motor, including
 
 If you have an ATC CNC mill and want to use this module, contact wolf.arthur@gmail.com for help setting it up/showing interest in documentation being written for it.
 
-{% include firmware/builds/builds-feature-motor-for-include.md %}
+{::nomarkdown}
+<span id="featuremotor-branch-builds"></span>
+<span id="recent-builds"></span>
+{:/nomarkdown}
+
+See the [archived Motor branch builds](/builds-feature-motor) for the old downloads.

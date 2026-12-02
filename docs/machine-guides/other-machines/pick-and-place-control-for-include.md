@@ -9,42 +9,21 @@
 </a>
 {:/nomarkdown}
 
-The Pick and Place machine's main effectors are the vacuum nozzles that pick up components and place them on PCBs.
+A vacuum nozzle holds the part while the head moves. The valve controls suction, and a sensor can tell you whether the part is still there.
 
-Unlike a CNC mill with a spindle, a Pick and Place machine uses:
-- Vacuum systems to grip components
-- Servos or stepper motors to control nozzle height (Z axis)
-- Multiple nozzles for different component sizes
+## Vacuum system {#vacuum-system-overview}
 
-This section covers how to configure and control these systems with Smoothieboard.
-
-## Vacuum System Overview
-
-Pick and Place machines use vacuum to pick up and hold components during placement.
-
-The vacuum system typically consists of:
-- A vacuum pump or venturi system
-- Solenoid valves to control vacuum to each nozzle
-- Vacuum sensors to detect when a component is picked up or lost
+You need a pump or venturi, a valve for each nozzle you want to switch separately, and a sensor if you want to measure suction.
 
 ## Vacuum Sensor Configuration
 
-Many Pick and Place machines use vacuum sensors to detect whether a component has been successfully picked up.
+On V1, you can use [Temperature Control](/temperaturecontrol) to read a voltage from an analog vacuum sensor. Use a build that includes that module. The AD8495 reader reports the result on its temperature scale, so take readings with the nozzle open and with a part held before choosing a cutoff.
 
-These sensors read vacuum pressure through ADCs (Analog to Digital Converters) on the Smoothieboard.
-
-To read vacuum sensors, you can use the [Temperature Control](temperaturecontrol) module configured to read ADC values directly, bypassing the thermistor math for linear reading.
-
-{::nomarkdown}
-<sl-alert variant="primary" open>
-  <sl-icon slot="icon" name="lightbulb"></sl-icon>
-  <strong>Firmware Requirement:</strong> Using vacuum sensors requires the Temperature Control module, which is not included by default in the CNC build. See the firmware compilation section earlier in this guide for instructions on how to include it.
-</sl-alert>
-{:/nomarkdown}
+On V2 Prime, the [pressure sensor extension board](/extensions/pressure-sensor) can supply an analog vacuum signal in the input's voltage range. It still needs firmware to read the input and decide whether the part was picked up.
 
 ### Example Configuration
 
-Here is an example vacuum sensor configuration for a dual-nozzle setup:
+Here is a V1 example for two nozzles. Pick unused report codes if your machine already uses these.
 
 ```plaintext
 # VACUUM SENSING
@@ -57,9 +36,8 @@ temperature_control.vac_n1.ad8495_pin             0.23             # Pin for the
 temperature_control.vac_n1.ad8495_offset          0                #
 temperature_control.vac_n1.heater_pin             nc               # Pin to controls the heater, nc if a read only thermistor.
 temperature_control.vac_n1.readings_per_second    500              # How many times per second to read temperature from the sensor.
-temperature_control.vac_n1.get_m_code             104              # Calling this M-code will return the current temperature.
+temperature_control.vac_n1.get_m_code             740              # Report the left sensor.
 temperature_control.vac_n1.designator             VAC              # Designator letter for this module
-temperature_control.vac_n1.rt_curve               20.0,220,120,6000,220,120000
 
 # RIGHT Nozzle Vacuum configuration
 
@@ -69,32 +47,29 @@ temperature_control.vac_n2.ad8495_pin             0.24             # Pin for the
 temperature_control.vac_n2.ad8495_offset          0                #
 temperature_control.vac_n2.heater_pin             nc               # Pin to controls the heater, nc if a read only thermistor.
 temperature_control.vac_n2.readings_per_second    500              # How many times per second to read temperature from the sensor.
-temperature_control.vac_n2.get_m_code             105              # Calling this M-code will return the current temperature.
+temperature_control.vac_n2.get_m_code             741              # Report the right sensor.
 temperature_control.vac_n2.designator             VAC              # Designator letter for this module
-temperature_control.vac_n2.rt_curve               20.0,220,120,6000,220,120000
 ```
 
 ### Wiring Vacuum Sensors
 
-Connect your vacuum sensor to one of the thermistor inputs on the Smoothieboard (T0-T3).
+Check the sensor supply and the ADC voltage limit first. If you reuse a thermistor input, account for its pull-up when you check the sensor reading.
 
 In the example above:
 - Left nozzle sensor connects to T0 (pin {::nomarkdown}<pin>0.23</pin>{:/nomarkdown})
 - Right nozzle sensor connects to T1 (pin {::nomarkdown}<pin>0.24</pin>{:/nomarkdown})
 
-You can then read the vacuum level using the configured M-codes ({::nomarkdown}<mcode>M104</mcode>{:/nomarkdown} for left nozzle, {::nomarkdown}<mcode>M105</mcode>{:/nomarkdown} for right nozzle in this example).
+You can then read the vacuum level using the configured M-codes ({::nomarkdown}<mcode>M740</mcode>{:/nomarkdown} for left nozzle, {::nomarkdown}<mcode>M741</mcode>{:/nomarkdown} for right nozzle in this example).
 
 ## Vacuum Solenoid Control
 
-To control vacuum solenoids that turn vacuum on and off to each nozzle, you can use the [Switch](switch) module.
-
-Here's an example configuration for controlling vacuum solenoids:
+Use one [Switch](/switch) output for each valve. This V1 example uses a separate pair of commands for each nozzle. Use pins and commands that are free on your machine.
 
 ```plaintext
 # Left nozzle vacuum solenoid
 switch.vacuum_left.enable                        true             #
-switch.vacuum_left.input_on_command              M42              # M42 with S parameter to control
-switch.vacuum_left.input_off_command             M43              # Or use M42 S0
+switch.vacuum_left.input_on_command              M42              # Open the valve
+switch.vacuum_left.input_off_command             M43              # Close the valve
 switch.vacuum_left.output_pin                    2.4              # Small mosfet output pin
 switch.vacuum_left.output_type                   digital          # Digital on/off control
 
@@ -102,17 +77,19 @@ switch.vacuum_left.output_type                   digital          # Digital on/o
 switch.vacuum_right.enable                       true             #
 switch.vacuum_right.input_on_command             M44              #
 switch.vacuum_right.input_off_command            M45              #
-switch.vacuum_right.output_pin                   2.5              # Small mosfet output pin
+switch.vacuum_right.output_pin                   2.5              # Check the MOSFET rating for your board
 switch.vacuum_right.output_type                  digital          #
 ```
 
-Wire your solenoid valve to one of the small mosfet outputs on the Smoothieboard. Make sure to respect polarity and add a protection diode if not already present on newer boards.
+Use a [MOSFET output](/mosfets-table) that can handle the voltage and current of your valve. Use flyback protection appropriate for the valve and observe polarity if it has a built-in diode.
+
+If you need an extra output on a V2 Prime for a 5–24 V DC solenoid, the [small MOSFET output board](/extensions/single-channel-small-mosfet-advanced-output#config-load) can switch up to 4 A and has a flyback diode. Use a separate load supply and check the valve current and polarity before connecting it.
 
 ## Nozzle Height Control with Servos
 
 On some Pick and Place machines, the nozzle head (Z axis) is controlled by a hobby servo motor rather than a stepper motor.
 
-By default in Smoothie, hobby servos are controlled via the [Switch](switch) module using M-codes such as `M280`.
+By default in Smoothie, hobby servos are controlled via the [Switch](/switch) module using M-codes such as `M280`.
 
 This works, but that's not how you usually address a Z axis.
 
@@ -133,7 +110,7 @@ Once you compile this branch, you will be able to use your hobby servo as a Z ax
 
 ### Standard Servo Control
 
-For standard servo control using M-codes, configure as follows:
+Here is a V1 example for a servo with a 20 ms period. Pick a hardware PWM pin that is free and power the servo from a supply rated for it. If you also use the example above, move one of the outputs off pin 2.5.
 
 ```plaintext
 # Servo control for nozzle Z axis
@@ -144,28 +121,18 @@ switch.servo_z.output_type                       hwpwm            # Hardware PWM
 switch.servo_z.pwm_period_ms                     20               # 20ms period for standard servos
 ```
 
-Use `M280 S90` to set the servo to 90 degrees, for example.
+Here the `S` value is the PWM duty cycle in percent. Start with the pulse widths specified for your servo. For example, `M280 S7.5` gives a 1.5 ms pulse with a 20 ms period. Check travel before you connect the servo to the nozzle mechanism.
 
 ## Multiple Nozzles
 
-If your Pick and Place machine has multiple nozzles, you'll need to configure:
-- Multiple vacuum sensors (one per nozzle)
-- Multiple vacuum solenoids (one per nozzle)
-- Possibly multiple Z axes or a nozzle changer mechanism
-
-Use the Switch module's ability to create multiple named instances to control each nozzle independently.
+Give each nozzle its own valve and Switch commands. If you measure suction for each nozzle, give each sensor its own report command, too. Your machine may also need another Z axis or a nozzle changer.
 
 ## Testing Your Pick and Place Tools
 
-Once configured, test your vacuum system:
-
-1. Test vacuum sensors: Use the configured M-codes to read vacuum levels with and without a component on the nozzle
-2. Test solenoids: Turn vacuum on and off using the configured commands
-3. Test servos: Move servos through their full range of motion
-4. Test pick operation: Attempt to pick up a component and verify the vacuum sensor detects it
-5. Test place operation: Place a component and verify vacuum releases properly
-
-Always test carefully with low-value components first before running production jobs.
+1. Read each vacuum sensor with the nozzle open, then again with a part held. Check that the host can tell the difference.
+2. Open and close each valve by hand using its commands. Check that it operates the nozzle you intended.
+3. Check servo travel before attaching the nozzle mechanism.
+4. Pick up and release a cheap part before you run a job. Check that the vacuum reading follows the part and that it lets go where you expect.
 
 {::nomarkdown}
 <sl-alert variant="warning" open>

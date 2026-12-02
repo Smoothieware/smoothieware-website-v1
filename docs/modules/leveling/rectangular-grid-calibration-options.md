@@ -17,19 +17,9 @@ permalink: /rectangular-grid-calibration-options
 </figure>
 {:/nomarkdown}
 
-This page documents all configuration options for the rectangular grid leveling strategy in Smoothie.
-
-The rectangular grid strategy allows you to probe multiple points on your bed in a grid pattern to compensate for uneven bed surfaces.
-
-This is particularly useful for:
-
-- 3D printing on warped beds
-- PCB milling on uneven surfaces
-- Any application requiring precise Z-axis compensation
+With a [Z probe](/zprobe), Smoothie can measure the height of the bed at several points and adjust Z as the tool moves between them. Use this on a [printer with a warped bed](/3d-printer-guide) or when [milling a PCB](/pcb-milling).
 
 ## Configuration Options
-
-The following table lists all available configuration options for the rectangular grid leveling strategy:
 
 | Option | Value | Description |
 | ------ | :-----: | ----------- |
@@ -43,7 +33,7 @@ The following table lists all available configuration options for the rectangula
 | <setting v1="leveling-strategy.rectangular-grid.save" v2="cartesian grid leveling strategy.save"></setting> | {::nomarkdown}<raw>`false`</raw>{:/nomarkdown} | If the saved grid is to be loaded on boot then this must be set to true. |
 | <setting v1="leveling-strategy.rectangular-grid.initial_height" v2="cartesian grid leveling strategy.initial_height"></setting> | {::nomarkdown}<raw>`10`</raw>{:/nomarkdown} | The initial_height (in mm) tells the initial probe where to move to in Z before it probes, this should be around 5-10mm above the bed. |
 | <setting v1="leveling-strategy.rectangular-grid.human_readable" v2="cartesian grid leveling strategy.human_readable"></setting> | {::nomarkdown}<raw>`true`</raw>{:/nomarkdown} | Human readable formatting of probe table. |
-| <setting v1="leveling-strategy.rectangular-grid.only_by_two_corners" v2="cartesian grid leveling strategy.only_by_two_corners"></setting> | {::nomarkdown}<raw>`true`</raw>{:/nomarkdown} | {::nomarkdown}<gcode>G29</gcode>{:/nomarkdown}/{::nomarkdown}<gcode>G31</gcode>{:/nomarkdown}/{::nomarkdown}<gcode>G32</gcode>{:/nomarkdown} will not work without providing XYAB parameters: XY - start point, AB rectangle size from starting point. "Two corners" not absolutely correct name for this mode, because it uses only one corner and rectangle size. This mode is designed for PCB milling when you work with board size different from bed size. More about this mode in [PCB milling](pcb-milling). |
+| <setting v1="leveling-strategy.rectangular-grid.only_by_two_corners" v2="cartesian grid leveling strategy.only_by_two_corners"></setting> | {::nomarkdown}<raw>`true`</raw>{:/nomarkdown} | {::nomarkdown}<gcode>G29</gcode>{:/nomarkdown}/{::nomarkdown}<gcode>G31</gcode>{:/nomarkdown}/{::nomarkdown}<gcode>G32</gcode>{:/nomarkdown} will not work without providing XYAB parameters: XY - start point, AB rectangle size from starting point. "Two corners" not absolutely correct name for this mode, because it uses only one corner and rectangle size. This mode is designed for PCB milling when you work with board size different from bed size. More about this mode in [PCB milling](/pcb-milling). |
 | <setting v1="leveling-strategy.rectangular-grid.dampening_start" v2="cartesian grid leveling strategy.dampening_start"></setting> | {::nomarkdown}<raw>`0.5`</raw>{:/nomarkdown} | Compensation normally is applied for all heights, with full power. If you set this setting to a height, the compensation will start to be applied less and less (linearly) until "height_limit" is reached. Any height before this setting will still be compensated fully. |
 | <setting v1="leveling-strategy.rectangular-grid.height_limit" v2="cartesian grid leveling strategy.height_limit"></setting> | {::nomarkdown}<raw>`1`</raw>{:/nomarkdown} | The compensation algorithm will stop working after this limit, starting from the "dampening_start" parameter. After the height goes through this limit, no more compensation will be applied. |
 | <setting v1="leveling-strategy.rectangular-grid.before_probe_gcode" v2="zprobe.before_probe_gcode"></setting> | <mcode>M280</mcode> | Automatically deploy a bltouch probe before the probing. |
@@ -84,8 +74,6 @@ For more information about leveling and probing, see:
 <v1>
 {:/nomarkdown}
 
-**V1 Configuration:**
-
 ```plaintext
 # Enable rectangular grid leveling
 leveling-strategy.rectangular-grid.enable         true
@@ -114,8 +102,6 @@ leveling-strategy.rectangular-grid.human_readable true
 </v1>
 <v2>
 {:/nomarkdown}
-
-**V2 Configuration:**
 
 ```ini
 [zprobe]

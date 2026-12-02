@@ -11,7 +11,7 @@ permalink: /extensions/historical-six-axis-breakout
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Motion</p>
-    <h1 id="historical-six-axis-breakout">Historical six-axis interface board</h1>
+    <span id="historical-six-axis-breakout"></span>
     <p class="xb-lead">Six STEP/DIR outputs, A, B and C min/max endstops, four small MOSFET outputs, a UART and a 40-contact harness connector.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#pinout">Pinout</a>
@@ -34,19 +34,6 @@ permalink: /extensions/historical-six-axis-breakout
   <div class="xb-stat"><b>4</b><span>host headers</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting dimensions</a>
-  <a href="#electrical">Electrical specifications</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -281,7 +268,7 @@ J7–J12 are the X, Y, Z, A, B and C drive connectors: 1 5 V, 2 STEP, 3 DIR, 4 e
 
 ## Get started {#get-started}
 
-The minimum wiring first, then the order to do it in. Facts about each contact are in the [pinout](#pinout).
+Check the [pinout](#pinout) for the raw and buffered signals before you connect the host. For the input test below, use the buffered A-min output on J2.7.
 
 {::nomarkdown}
 <figure class="xb-fig">
@@ -300,7 +287,7 @@ The minimum wiring first, then the order to do it in. Facts about each contact a
   </li>
   <li class="xb-step">
     <h3>Set up and check</h3>
-    <p>Check the jumpers and logic levels with a meter.</p>
+    <p>Check the jumper positions, then use a meter to verify the logic levels before connecting the controller. Check the raw side and the buffered side separately.</p>
   </li>
   <li class="xb-step">
     <h3>Configure and power up</h3>
@@ -313,9 +300,9 @@ The minimum wiring first, then the order to do it in. Facts about each contact a
 
 <span id="smoothieware-use"></span>
 
-Reading the buffered A-min signal on PB1. The output side needs a pull-up suited to your controller.
+Use this [Endstops](/endstops) example to read the buffered A-min signal on PB1. The output side needs a pull-up suited to your controller.
 
-A mechanical contact read as an input that does not limit motion. See [endstops](/endstops). Syntax checked against firmware commit `2a21c0108b1d095ecd8b2b9358e94055f053c003`.
+With motion disabled, send `M119` with the switch open and again with it closed. This example leaves homing and travel limits disabled. See [endstops](/endstops) when you are ready to set those up. Syntax checked against firmware commit `2a21c0108b1d095ecd8b2b9358e94055f053c003`.
 
 ```ini
 [endstops]

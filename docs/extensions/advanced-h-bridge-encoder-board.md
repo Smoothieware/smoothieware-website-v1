@@ -11,7 +11,7 @@ permalink: /extensions/advanced-h-bridge-encoder-board
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Motors</p>
-    <h1 id="advanced-h-bridge-encoder-board">Advanced H-bridge encoder board</h1>
+    <span id="advanced-h-bridge-encoder-board"></span>
     <p class="xb-lead">A brushed-DC motor driver on a VNH5019A-E H-bridge, with quadrature encoder inputs, a current and supply monitor and a hardware overcurrent latch. It suits one motor axis that needs direction control and feedback. It does not by itself make a DC motor a supported closed-loop axis, because SmoothieV2 has no controller for it.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>

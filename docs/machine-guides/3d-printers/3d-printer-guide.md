@@ -38,6 +38,7 @@ On a typical 3D printer setup, installing a Smoothieboard will mean you do the f
 * Connect motors to the stepper motor driver outputs
 * Edit your configuration to match your motors
 * Test the motors, and admire your accomplishment for hours
+* Configure the [extruder](/extruder) that pushes the filament
 * Connect [Endstops](endstops) to the endstop inputs
 * Edit your configuration to match your endstops
 * Test your endstops by homing the machine
@@ -102,7 +103,9 @@ Some users have hand-translated this page. Note that this translated version is 
 </a>
 {:/nomarkdown}
 
-A hotend contains a thermistor and a heating element in its heating block.
+The [extruder module](/extruder) controls the motor that pushes the filament. [Temperature control](/temperaturecontrol) takes care of the thermistor and heater in the hotend.
+
+If you use a Smoothieboard V2 Prime and want to catch a jam or a break while printing, see the [filament encoder board](/extensions/filament-encoder-board#configuration). You will need a wheel that turns with the filament and a magnet for the encoder to read. The [filament detector](/filament-detector) counts the pulses while the extruder runs.
 
 ## Temperature control
 
@@ -397,17 +400,33 @@ Good diodes to use are: 1N5819 or SS14.
 
 {% include _includes/chapter.md file="modules/endstops-probes/z-probe-guide-for-include.md" title="Z-Probe Guide" anchor="z-probe-guide" %}
 
-{% include _includes/chapter.md file="hardware/panels/panel-guide-for-include.md" title="Panel Guide" anchor="panel-guide" %}
+## Panel guide {#panel-guide}
+
+{::nomarkdown}
+<span id="what-can-you-do-with-a-panel"></span>
+<span id="supported-panel-types"></span>
+<span id="reprapdiscount-glcd"></span>
+<span id="viki2"></span>
+<span id="reprapdiscount-full-graphic-smart-controller"></span>
+<span id="universal-panel-adapter"></span>
+<span id="getting-started-1"></span>
+<span id="next-steps"></span>
+<span id="alternative-touchscreen-control"></span>
+<span id="related-documentation-1"></span>
+{:/nomarkdown}
+
+If you want to jog the printer or start a file from its SD card without a computer, you can fit a panel. See the [panel guide](/panel-guide) for the supported panels and [wiring and settings](/panel).
+
 
 ## Automation and Startup
 
-Once you have your printer fully configured and working, you might want to automate certain startup tasks.
+Get the printer working before you have it run any commands on its own.
 
 ### Automatic Homing on Boot
 
-A common automation is to have your printer automatically home all axes when it boots up. This ensures your printer is always in a known state when you start using it.
+If you want the printer to home when you turn it on, test homing by hand first. With this setup the printer will move as soon as it starts, so make sure the axes are clear before you turn it on or reset it.
 
-To set this up, create a file called `on_boot.gcode` in the root of your SD card with:
+On Smoothieware V1, put a file called `on_boot.gcode` at the top level of the [SD card](/sd-card). Here is an example. Check that the moves after homing are inside your printer’s travel.
 
 ```gcode
 G28  ; Home all axes
@@ -415,14 +434,14 @@ G0 Z10  ; Raise Z to safe height
 G0 X10 Y10  ; Move to safe position
 ```
 
-Then enable it in your config:
+Then enable the file in your config.
 
 ```
 on_boot_gcode_enable true
 on_boot_gcode /sd/on_boot.gcode
 ```
 
-For more information and advanced examples, see the [on_boot.gcode documentation](/on-boot-gcode).
+See [on_boot.gcode](/on-boot-gcode) for more examples.
 
 ## Appendixes
 
@@ -441,7 +460,7 @@ The appendixes cover the practical wiring work you may need along the way :
 
 ## Troubleshooting
 
-If something does not work, the troubleshooting page lists the steps to follow and the most common power, configuration, web interface and movement problems.
+If the printer doesn’t move, or if you can’t connect to it, start with the checks on the troubleshooting page. It also covers power, configuration and the web interface.
 
 {::nomarkdown}
 <sl-button variant="primary" size="large" href="/troubleshooting">Go to the troubleshooting page</sl-button>

@@ -11,8 +11,8 @@ permalink: /extensions/beaglebone-breakout
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Host adapters</p>
-    <h1 id="beaglebone-breakout">BeagleBone breakout</h1>
-    <p class="xb-lead">A small board that plugs into BeagleBone Black P9 contacts 1 to 14 and carries a buffered serial link to a controller UART, so a Linux computer can act as a command host.</p>
+    <span id="beaglebone-breakout"></span>
+    <p class="xb-lead">Use this breakout when a BeagleBone Black is the computer sending commands to Smoothie. It plugs into P9 and brings out a buffered UART connection.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
       <a class="xb-btn" href="#pinout">Pinout</a>
@@ -34,26 +34,14 @@ permalink: /extensions/beaglebone-breakout
   <div class="xb-stat"><b>22 × 24</b><span>millimetres</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-  <a href="#datasheets">Datasheets</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
   <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
   Do not power this board from a controller and a BeagleBone without your own defined power and reset sequence: the board&rsquo;s buffer enables do not guarantee safe behaviour during start-up, shutdown or brown-out. Never join the two 3.3&nbsp;V supplies, and never apply RS-232 levels.
 </sl-alert>
+
+See [UART](/uart) for the console setup on the Smoothie side.
 
 ## Tech specs {#specs}
 
@@ -71,7 +59,7 @@ permalink: /extensions/beaglebone-breakout
 </table></div>
 {:/nomarkdown}
 
-Every figure with its basis is in the [electrical specifications](#electrical) appendix; hole positions are in the [mounting dimensions](#mounting) appendix.
+Check the [electrical specifications](#electrical) before choosing the two supplies. See [board dimensions](#mounting) if you are checking clearance.
 
 ## Board tour {#tour}
 
@@ -151,7 +139,7 @@ The numbers on the drawing match the list below it.
 
 ## Get started {#get-started}
 
-Prepare the wiring and the software with all power off.
+Turn off both boards before you plug in the breakout or change the wiring. Once the cable is in place, set up the serial console on both boards.
 
 {::nomarkdown}
 <figure class="xb-fig">
@@ -182,7 +170,7 @@ Prepare the wiring and the software with all power off.
   </li>
   <li class="xb-step">
     <h3>Test with outputs disabled</h3>
-    <p>Under your power and reset procedure, send <code>version</code>; never test with motion commands.</p>
+    <p>Keep the machine outputs disabled. Once both boards have booted, send <code>version</code> from the BeagleBone to check the connection without moving the machine.</p>
     <p class="xb-expect">The build information is returned.</p>
   </li>
 </ol>
@@ -216,7 +204,7 @@ With <code>console = true</code> the UART starts after the controller has finish
 
 ## How it works {#how-it-works}
 
-Each direction passes through a buffer powered from the receiving side. The buffers are enabled according to the BeagleBone reset line and the presence of controller power. The two grounds are common.
+Each board powers the buffer that feeds its receive pin. The BeagleBone reset line and the presence of controller power determine when the buffers turn on. The boards share ground.
 
 {::nomarkdown}
 <figure class="xb-fig">

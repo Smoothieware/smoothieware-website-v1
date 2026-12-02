@@ -29,7 +29,9 @@ This G-code is specific to Reprap and does not conform to the normal G-code stan
 
 ## Format
 
-The command is used as such:
+Set up the [endstops](/endstops) before running these moves.
+
+In RepRap mode, send the command on its own to home all axes with homing configured:
 
 ```plaintext
 G28 X10 Y10

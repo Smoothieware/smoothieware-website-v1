@@ -40,9 +40,7 @@ There are two ways to connect to Smoothie using Pronterface, via USB, or via Eth
 
 ### USB Connection
 
-Everybody has USB, and Smoothie does too.
-
-Smoothie uses serial over USB (ACM), allowing Pronterface to send commands and G-codes for execution, and even to upload files.
+Plug in the [USB cable](/usb). Smoothie shows up as a serial port, which Pronterface uses to send commands and upload files.
 
 <sl-alert variant="warning" open>
   <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
@@ -76,7 +74,7 @@ Smoothieboard has an ethernet connector, it exposes a web interface, but also a 
 
 You can use that interface to connect to Smoothieboard over Ethernet, using Pronterface.
 
-First of all, set up your Smoothieboard to activate Ethernet: see the [Network](network) page.
+First of all, set up your Smoothieboard to activate Ethernet: see the [network setup for your board](/network) page.
 
 <sl-alert variant="warning" open>
   <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
@@ -115,13 +113,13 @@ In addition to all of the nice buttons and controls the Pronterface interface of
 
 Sending G-codes requires no special treatment at all, simply input the G-code into the `Send` input box (lower right), and hit the `Send` button.
 
-You can [find a list of useful G-codes here](supported-g-codes).
+You can [look up a G-code](/supported-g-codes).
 
 ### Commands
 
 In addition to G-codes, Smoothie understands a set of commands.
 
-You can [find a list of useful commands here](console-commands).
+You can [look up console commands](/console-commands).
 
 However, sending commands is not as trivial as sending G-codes.
 
@@ -133,11 +131,7 @@ For example, to send the `version` command, you need to actually send `@version`
 
 ## Sending files
 
-Smoothieboard has an SD card, which is used to store [configuration](configuring-smoothie), but also G-code files.
-
-You can use Pronterface to send G-code files to the Smoothieboard, which are then stored, and which you can then play as you wish.
-
-This is useful in particular if you have problems with USB connection errors, or insufficient USB speed (both extremely rare problems).
+You can use Pronterface to copy a G-code file to the [SD card](/sd-card). Then you can [start it from the card](/printing-from-sd-card) without having Pronterface stream each move.
 
 To send a G-code file to your Smoothieboard, follow this procedure:
 

@@ -2,17 +2,6 @@
 <span id="help-guidelines"></span>
 {:/nomarkdown}
 
-General advice when asking for help from the Smoothieware community.
-
-{::nomarkdown}
-<sl-alert variant="primary" open>
-  <sl-icon slot="icon" name="lightbulb"></sl-icon>
-  <strong>Read These Guidelines Before Asking for Help</strong>
-  <br><br>
-  Following these guidelines will help you get faster and better answers to your questions. It shows respect for the volunteers who help support the project.
-</sl-alert>
-{:/nomarkdown}
-
 {::nomarkdown}
 <div id="be-nice-container" style="position: relative; margin-top: 20px;">
   <sl-alert id="be-nice-alert" variant="success" open>
@@ -29,7 +18,7 @@ General advice when asking for help from the Smoothieware community.
 
 ## Before You Ask
 
-- Please read the [Troubleshooting](troubleshooting) section before you ask for help, in case your question is answered there.
+- Please read the [Troubleshooting](/troubleshooting) section before you ask for help, in case your question is answered there.
 
 - A lot of questions have already been asked in the past. It might be worth it searching the forum for an answer to your question. The wiki may also have the answer you are searching for.
 
@@ -41,9 +30,9 @@ General advice when asking for help from the Smoothieware community.
 
 - Always include your configuration file. It's likely if you don't post your configuration file, you will be asked for it, so save everyone (including you) some time and just post your config file right away with your first post.
 
-- **NEVER paste the config directly in the forum.** Instead, paste it to [Pastebin](http://pastebin.com), and share the link in the forum. This keeps posts clean and readable.
+- If the file is long, share a link from [Pastebin](https://pastebin.com) or put it in a collapsed details block. Take out any passwords before posting it.
 
-- If your problem has anything to do with files or config not being taken into account, please format your [SD card](sd-card), start with a fresh config file example and most recent firmware and port your config over, then try again.
+- If your problem has anything to do with files or config not being taken into account, copy any files you need off the [SD card](/sd-card) before formatting it. Start with a fresh example for your firmware and carry your settings over, then try again.
 
 {::nomarkdown}
 <sl-alert variant="warning" open>

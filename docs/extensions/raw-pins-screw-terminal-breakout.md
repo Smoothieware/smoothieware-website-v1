@@ -12,7 +12,7 @@ permalink: /extensions/raw-pins-screw-terminal-breakout
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Breakouts</p>
-    <h1 id="raw-pins-screw-terminal-breakout">Raw pins screw terminal breakout</h1>
+    <span id="raw-pins-screw-terminal-breakout"></span>
     <p class="xb-lead">Put all ten contacts of one controller port on screw terminals: connect one ribbon cable, then wire buttons, switches and 3.3&nbsp;V modules with a screwdriver.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -35,20 +35,6 @@ permalink: /extensions/raw-pins-screw-terminal-breakout
   <div class="xb-stat"><b>46 × 32</b><span>millimetres</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#chaining">Chaining</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -180,11 +166,11 @@ This test reads one button on PB1 of Smoothieboard V2 Prime.
   </li>
   <li class="xb-step">
     <h3>Connect the cable</h3>
-    <p>Controller G_F (J37) contact n to board J1 contact n, for all ten. Check every contact with a meter.</p>
+    <p>Match each of the ten contacts on G_F (J37) to the same contact number on J1. Check the cable contact by contact with a meter before plugging it in.</p>
   </li>
   <li class="xb-step">
     <h3>Wire the button</h3>
-    <p>One lead to terminal 3 (P3), the other to terminal 10 (GND). Insulate unused wires.</p>
+    <p>Connect one button lead to terminal 3 (P3) and the other to terminal 10 (GND). Insulate unused wires.</p>
   </li>
   <li class="xb-step">
     <h3>Configure</h3>
@@ -192,7 +178,7 @@ This test reads one button on PB1 of Smoothieboard V2 Prime.
   </li>
   <li class="xb-step">
     <h3>Test</h3>
-    <p>Power up and press the button.</p>
+    <p>Keep the machine loads disconnected. Power up, then press the button and check that Smoothie reports a firmware halt.</p>
     <p class="xb-expect">The controller halts. Releasing the button does not resume it.</p>
   </li>
 </ol>
@@ -204,8 +190,8 @@ This test reads one button on PB1 of Smoothieboard V2 Prime.
 <div class="xb-tablewrap"><table>
   <thead><tr><th>You want</th><th>Module</th><th>Example</th></tr></thead>
   <tbody>
-    <tr><td>A halt button</td><td>Button box</td><td><a href="#config-kill">1</a></td></tr>
-    <tr><td>To read a contact</td><td>Switch, input</td><td><a href="#config-input">2</a></td></tr>
+    <tr><td>A halt button</td><td><a href="/button-box">Button Box</a></td><td><a href="#config-kill">1</a></td></tr>
+    <tr><td>To read a contact</td><td><a href="/switch">Switch</a>, input</td><td><a href="#config-input">2</a></td></tr>
     <tr><td>To drive a logic input</td><td>Switch, output</td><td><a href="#config-output">3</a></td></tr>
     <tr><td>To check an endstop</td><td>Endstops</td><td><a href="#config-endstop">4</a></td></tr>
   </tbody>

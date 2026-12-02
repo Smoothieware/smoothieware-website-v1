@@ -11,7 +11,7 @@ permalink: /extensions/laser-emitter-board
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Outputs and power</p>
-    <h1 id="laser-emitter-board">Laser light emitter</h1>
+    <span id="laser-emitter-board"></span>
     <p class="xb-lead">A switch for a finished, low-power red laser dot module used as a pointer. The laser is off unless the controller drives its pin high and the interlock contact on the board is closed. This is not a cutting or engraving laser output.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -32,23 +32,6 @@ permalink: /extensions/laser-emitter-board
   <div class="xb-stat"><b>Interlock</b><span>J3 must be closed</span></div>
   <div class="xb-stat"><b>60 &times; 55</b><span>millimetres, four M3 holes</span></div>
 </div>
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#options">Solder links</a>
-  <a href="#chaining">Chaining</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-  <a href="#simulation">Simulation</a>
-  <a href="#datasheets">Datasheets</a>
-</nav>
 <sl-alert variant="danger" open>
   <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
   Laser radiation: do not stare into the beam or view it with optical instruments. Fit only a Class 2 (Class II) module with its own driver. Never fit a bare laser diode or a higher-class module.
@@ -196,7 +179,7 @@ Check header numbering and lead colours before applying power.
 <ol class="xb-steps">
   <li class="xb-step">
     <h3>Mount board and module</h3>
-    <p>Aim the module at a matt surface, away from eye level, in an insulating holder.</p>
+    <p>Fit the module in an insulating holder. Aim it at a matt surface below eye level and keep reflective objects out of the beam path.</p>
   </li>
   <li class="xb-step">
     <h3>Wire J4 and J3 with the power off</h3>
@@ -204,12 +187,12 @@ Check header numbering and lead colours before applying power.
   </li>
   <li class="xb-step">
     <h3>Add the configuration</h3>
-    <p>Use the entry below. Connect J1 to header GF and power up.</p>
+    <p>Add the configuration below. With the power off, connect J1 to header GF. Then power up and check that the laser stays off.</p>
     <p class="xb-expect">By design the laser stays off at power up.</p>
   </li>
   <li class="xb-step">
     <h3>Switch it</h3>
-    <p>Close the interlock, send M810, then M811.</p>
+    <p>Close the interlock. Send M810 and check for the dot on the target, then send M811 to turn it off.</p>
     <p class="xb-expect">The dot and the red LED should come on and go off. Opening the interlock should put them out at once.</p>
   </li>
 </ol>
@@ -221,7 +204,7 @@ Check header numbering and lead colours before applying power.
 <div class="xb-tablewrap"><table>
   <thead><tr><th>You want</th><th>Module</th><th>Example</th></tr></thead>
   <tbody>
-    <tr><td>Switch the pointer by command</td><td>Switch</td><td>The entry below</td></tr>
+    <tr><td>Switch the pointer by command</td><td><a href="/switch">Switch</a></td><td>The entry below</td></tr>
     <tr><td>Use as a cutting laser output</td><td>Not suitable</td><td>The module is on/off only</td></tr>
   </tbody>
 </table></div>

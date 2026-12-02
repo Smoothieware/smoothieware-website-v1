@@ -11,7 +11,7 @@ permalink: /extensions/dc-ssr-board
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Solid-state DC output</p>
-    <h1 id="dc-ssr-board">DC SSR board</h1>
+    <span id="dc-ssr-board"></span>
     <p class="xb-lead">Switch one low-voltage DC load silently, from one Gadgeteer output: a heater, for example. Two MOSFETs wired back to back do the switching, and an isolated driver carries the command across.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -34,30 +34,16 @@ permalink: /extensions/dc-ssr-board
   <div class="xb-stat"><b>65 × 50</b><span>millimetres, four M3 mounting holes</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#loads">Wiring the load</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="danger" open>
   <sl-icon slot="icon" name="lightning-charge"></sl-icon>
-  <strong>DC only, and not for mains.</strong> The board is printed &ldquo;DC functional only, no mains, no hipot&rdquo;. Never connect an AC or mains circuit to it: a triac SSR such as the <a href="/extensions/ac-ssr-board">AC SSR board</a> is the AC part. Its isolation is functional and not tested to any safety standard.
+  <strong>DC only, and not for mains.</strong> The board is printed &ldquo;DC functional only, no mains, no hipot&rdquo;. Keep AC and mains away from this board. Its isolation keeps the control and switched circuits separate during normal operation and has no safety qualification. The <a href="/extensions/ac-ssr-board">AC SSR study</a> shows how a triac circuit differs and is also unqualified for mains.
 </sl-alert>
 
 <sl-alert variant="warning" open>
   <sl-icon slot="icon" name="cone-striped"></sl-icon>
-<strong>This board has no load current rating.</strong> It is not suitable for AC loads, and the load must be given adequate heat sinking.
+<strong>This board has no load current rating.</strong> Check the temperature of the switching transistors and their heat sink before increasing the DC load on the bench.
 </sl-alert>
 
 ## Tech specs {#specs}
@@ -253,7 +239,7 @@ These steps check the control side first, with no load connected.
 
 ## Configuration {#configuration}
 
-Smoothieware has no setting called &ldquo;DC SSR board&rdquo;. The board follows one output pin of the controller, and the Switch module or the Temperature control module can drive it. The lines go into the configuration file on the controller&rsquo;s SD card.
+The board follows the state of one output pin. Use Switch to turn a load on and off yourself. Use Temperature control if you want Smoothie to hold a heater at a set temperature. Put the matching example in the configuration file on your SD card.
 
 {::nomarkdown}
 <div class="xb-tablewrap"><table>
@@ -265,7 +251,7 @@ Smoothieware has no setting called &ldquo;DC SSR board&rdquo;. The board follows
 </table></div>
 {:/nomarkdown}
 
-A pin can be claimed by one entry only, so a pin that moves to example 2 loses its entry from example 1.
+Pick one example. Both use the same output pin. Remove the first example before adding the second.
 
 ### 1. On and off (Switch module) {#config-onoff}
 
@@ -307,7 +293,7 @@ chamber.hysteresis          = 2           # degrees C either side of the target
 
 - **Remove the `dcssr` lines from `[switch]`** when you do this: the pin can belong to one entry only.
 - **The name `chamber` and the codes `M141` and `M191` are examples.** A heater with a name of your own would otherwise answer to `M140` and `M190`, the same codes as the heated bed.
-- **The firmware watches the sensor** and halts with an alarm when the reading leaves its limits. That is a help, not a safety device: a failed transistor can leave the heater on.
+- **The firmware watches the sensor** and halts with an alarm when the reading leaves its limits. A failed transistor can still leave the heater on. Use independent protection that cuts heater power.
 - **Slow PWM and PID regulation are not specified for this board.** Use on/off regulation until they have been tested.
 
 ## Wiring the load {#loads}
@@ -463,7 +449,7 @@ For drilling a mounting plate or designing an enclosure. Positions are hole cent
 
 ## Appendix: electrical specifications {#electrical}
 
-The last column gives the source or condition of each figure. A dash means the figure does not apply or is not specified.
+Use the last column to see where each value came from and under what conditions it applies. A dash means there is no value for that entry.
 
 {::nomarkdown}
 <div class="xb-tablewrap"><table class="xb-elec">

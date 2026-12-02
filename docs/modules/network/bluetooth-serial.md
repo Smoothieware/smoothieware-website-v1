@@ -11,7 +11,7 @@ If you wish to make your SmoothieBoard wireless, you can easily add a cheap Blue
 
 ## Introduction
 
-The Bluetooth SPP module on a breakout board makes for an easily configured wireless connection for the SmoothieBoard and other motion-control units. 
+This example uses an HC-05 on the board’s hardware serial port. See [Communication](/communication) for the other ways to connect to Smoothie.
 
 ## Bluetooth Module
 
@@ -163,7 +163,7 @@ The BT SPP link itself is capable of upwards of 3Mb/s, given perfect radio condi
 
 In my experience, going over 230400 doesn't really give you anything except the likelihood of more errors.
 
-Stick with 115,200 or 230,400 as UART speeds - this is set in the config file:
+Stick with 115,200 or 230,400. Set the same rate on the HC-05 and in the [Smoothie configuration file](/configuring-smoothie):
 
 {::nomarkdown}
 <versioned orientation="vertical">

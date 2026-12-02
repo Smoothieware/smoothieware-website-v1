@@ -11,8 +11,8 @@ permalink: /extensions/character-lcd-display
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Controls and displays</p>
-    <h1 id="character-lcd-display">Character LCD display</h1>
-    <p class="xb-lead">A carrier that puts a standard 16-character, two-line LCD on two I2C wires, with backlight switching and a contrast trimmer. Text appears only when your own driver sends it.</p>
+    <span id="character-lcd-display"></span>
+    <p class="xb-lead">Use this board to connect a 16-character, two-line LCD over I2C. You can adjust the contrast and switch the backlight. To display text you’ll need to write a driver for this board.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
       <a class="xb-btn" href="#pinout">Pinout</a>
@@ -32,23 +32,6 @@ permalink: /extensions/character-lcd-display
   <div class="xb-stat"><b>&asymp; 80 mA</b><span>estimated backlight current</span></div>
   <div class="xb-stat"><b>110 &times; 70</b><span>millimetres, four M3 holes</span></div>
 </div>
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#options">Solder links</a>
-  <a href="#chaining">Chaining</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-  <a href="#simulation">Simulation</a>
-  <a href="#datasheets">Datasheets</a>
-</nav>
 {:/nomarkdown}
 
 ## Tech specs {#specs}
@@ -211,7 +194,7 @@ Check contact numbering, and the module&rsquo;s pin 1 position, before applying 
 </table></div>
 {:/nomarkdown}
 
-There is nothing to add to `config.ini`.
+To put text on the display, you need a driver that sends commands to the PCF8574. Smoothieware has no driver for this backpack. Start with the address set by the solder links below.
 
 ## How it works {#how-it-works}
 
@@ -237,7 +220,7 @@ A character display wants parallel signals. The expander turns I2C bytes into th
 
 ## Solder links {#options}
 
-Choose a free address when other PCF8574 devices, such as a keypad, share the bus.
+The display starts at address 0x27. If you connect a [16-key keypad](/extensions/sixteen-key-keypad) or another PCF8574 device on the same bus, check that its address is different. Change the links with the power off.
 
 {::nomarkdown}
 <figure class="xb-fig">
@@ -282,7 +265,7 @@ Choose a free address when other PCF8574 devices, such as a keypad, share the bu
 
 ## Chaining {#chaining}
 
-Further I2C devices can follow on J2, each with its own address.
+Plug the next I2C device into J2. Give each device its own address, and check the pull-ups and supply before adding it.
 
 {::nomarkdown}
 {% include _includes/extension-chain-figure.html id="xb-lcd" board="character LCD board" in_label="I IN" chain_label="CHAIN" lane1="pin 7, free" lane2="pin 8, SDA" lane3="pin 9, SCL" s1="closed" s2="closed" s3="closed" caption="All three continue to the next board; pin 7 is wired straight through." %}

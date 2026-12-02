@@ -12,7 +12,7 @@ permalink: /extensions/wireless-series-master
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Wireless</p>
-    <h1 id="wireless-series-master">Wireless series master</h1>
+    <span id="wireless-series-master"></span>
     <p class="xb-lead">The controller-side end of a radio link: an ATSAMD21 microcontroller and an <a href="https://assets.smoothieware.org/datasheets/4dc3ed775dc49cd3/nrf24l01p.pdf">nRF24L01+</a> radio module on one ten-contact socket, with status lights, a pairing button and a programming header.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -35,20 +35,6 @@ permalink: /extensions/wireless-series-master
   <div class="xb-stat"><b>46.8 × 31.3</b><span>millimetres</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-  <a href="#datasheets">Datasheets</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -202,15 +188,15 @@ Bring the board up on the bench before connecting it to a machine.
   </li>
   <li class="xb-step">
     <h3>Wire with the power off</h3>
-    <p>Connect supply, ground and only the contacts your firmware uses.</p>
+    <p>With power off, connect the supply and ground. Wire only the signal contacts your firmware uses.</p>
   </li>
   <li class="xb-step">
     <h3>Load firmware</h3>
-    <p>Through J2, at both ends.</p>
+    <p>Use J2 to program the board at each end of the link.</p>
   </li>
   <li class="xb-step">
     <h3>Test failures</h3>
-    <p>Remove the other node, add interference and reset each side, and check that outputs go to the state you intend.</p>
+    <p>Leave loads disconnected for this test. Check the output state with the other node absent, with interference, and during a reset at each end.</p>
     <p class="xb-expect">The link and fault lights follow your firmware.</p>
   </li>
 </ol>
@@ -222,7 +208,7 @@ Bring the board up on the bench before connecting it to a machine.
 <div class="xb-tablewrap"><table>
   <thead><tr><th>You want</th><th>Module</th><th>Example</th></tr></thead>
   <tbody>
-    <tr><td>Use the radio link</td><td>Your own firmware; no Smoothieware module</td><td><a href="#config-main">Setup</a></td></tr>
+    <tr><td>Use the radio link</td><td>Your firmware for the radio link</td><td><a href="#config-main">Setup</a></td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}

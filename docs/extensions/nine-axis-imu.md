@@ -11,7 +11,7 @@ permalink: /extensions/nine-axis-imu
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Sensors and inputs</p>
-    <h1 id="nine-axis-imu">9-axis IMU</h1>
+    <span id="nine-axis-imu"></span>
     <p class="xb-lead">An orientation sensor board: accelerometer, gyroscope and magnetometer in one chip that can compute heading and tilt itself. It connects to an I2C socket or a Qwiic cable. Reading it needs your own driver.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -32,23 +32,6 @@ permalink: /extensions/nine-axis-imu
   <div class="xb-stat"><b>25 mA</b><span>supply allowance</span></div>
   <div class="xb-stat"><b>40 &times; 40</b><span>millimetres, four M3 holes</span></div>
 </div>
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#options">Solder links</a>
-  <a href="#chaining">Chaining</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-  <a href="#simulation">Simulation</a>
-  <a href="#datasheets">Datasheets</a>
-</nav>
 {:/nomarkdown}
 
 ## Tech specs {#specs}
@@ -182,15 +165,15 @@ Everything on this board is 3.3&nbsp;V. Check contact numbering with the power r
 <ol class="xb-steps">
   <li class="xb-step">
     <h3>Mount the board</h3>
-    <p>Away from motors, magnets and steel, with the orientation you need.</p>
+    <p>Mount the sensor in the orientation you need. Keep it clear of motors, magnets and steel so they do not throw off the heading.</p>
   </li>
   <li class="xb-step">
     <h3>Connect with the power off</h3>
-    <p>Use J1 or Qwiic.</p>
+    <p>With power off, connect J1 to the host header or use the Qwiic socket. Check that the bus uses 3.3&nbsp;V.</p>
   </li>
   <li class="xb-step">
     <h3>Find the device</h3>
-    <p>Wait for start-up, then read the chip identity register (0x00).</p>
+    <p>Give the sensor time to start, then have your driver read the chip ID from register 0x00.</p>
     <p class="xb-expect">By the data sheet the device answers at 0x28 and the register reads 0xA0.</p>
   </li>
   <li class="xb-step">
@@ -211,7 +194,7 @@ Everything on this board is 3.3&nbsp;V. Check contact numbering with the power r
 </table></div>
 {:/nomarkdown}
 
-There is nothing to add to `config.ini`.
+To read orientation from this board, you need firmware with a driver for the sensor.
 
 ## How it works {#how-it-works}
 

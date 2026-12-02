@@ -8,44 +8,28 @@ title: Community
 <span id="community"></span>
 {:/nomarkdown}
 
-Join the Smoothieware community to get help, share your projects, and connect with other users and developers.
-
 ## Communication Channels
 
-We have several ways to connect with the community:
+If you need a hand getting your machine going, start with the [help guidelines](/help-guidelines). Include your board model, firmware version and the part of your configuration that goes with the question.
+
+- [Maker Forums: Smoothie](https://forum.makerforums.info/c/controllers/smoothie/101) for questions and build logs.
+- [Discord](https://discord.gg/Ne3B8Fd) for chat.
+- [IRC](/irc) for chat on Libera.Chat. Use `#smoothieware` for general questions and `#smoothiedev` for development.
+- [Support mailing list](http://groups.google.com/group/smoothieware-support) and [development mailing list](http://groups.google.com/group/smoothie-dev).
 
 {::nomarkdown}
 <versioned orientation="vertical">
 <v1>
 {:/nomarkdown}
 
-- [IRC](/irc) - Real-time chat in #smoothieware on irc.libera.chat
-- [Maker Forums: Smoothie](https://forum.makerforums.info/c/controllers/smoothie/101) - Threaded support and project discussions
-- [GitHub Discussions (V1)](https://github.com/Smoothieware/Smoothieware/discussions) - Questions and ideas for Smoothieware V1
-- [Support Mailing list](http://groups.google.com/group/smoothieware-support) - Email-based support and discussions
-- [Dev Mailing list](http://groups.google.com/group/smoothie-dev) - Development discussions and contributions
-
-<sl-alert variant="primary" open>
-  <sl-icon slot="icon" name="chat-dots"></sl-icon>
-  Join #smoothieware on irc.libera.chat for general chat, or #smoothiedev for development discussion. Include your board model and firmware version when asking for help.
-</sl-alert>
+- [GitHub Discussions](https://github.com/Smoothieware/Smoothieware/discussions) for this firmware.
 
 {::nomarkdown}
 </v1>
 <v2>
 {:/nomarkdown}
 
-- [Maker Forums: Smoothie](https://forum.makerforums.info/c/controllers/smoothie/101) - Threaded support and project discussions
-- [GitHub Discussions (V2)](https://github.com/Smoothieware/SmoothieV2/discussions) - Questions and ideas for Smoothieware V2
-- [Discord](https://discord.gg/Ne3B8Fd) - Smoothieware and Smoothieboard community chat
-- [Support Mailing list](http://groups.google.com/group/smoothieware-support) - Email-based support and discussions
-- [Dev Mailing list](http://groups.google.com/group/smoothie-dev) - Development discussions and contributions
-- [IRC](/irc) - #smoothieware on irc.libera.chat; #smoothiedev for development
-
-<sl-alert variant="primary" open>
-  <sl-icon slot="icon" name="chat-dots"></sl-icon>
-  For V2 questions, include your board model, firmware version and relevant config.ini settings. Use the V2 GitHub Discussions link for version-specific discussion.
-</sl-alert>
+- [GitHub Discussions](https://github.com/Smoothieware/SmoothieV2/discussions) for this firmware.
 
 {::nomarkdown}
 </v2>

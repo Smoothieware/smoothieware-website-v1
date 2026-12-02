@@ -75,7 +75,7 @@ in Smoothie, things are much more modular, and you configure extruders by creati
 
 If you have one extruder, you create one extruder module, if you have three, you create three extruder modules.
 
-For details see [Extruder](extruder) and [Multiple extruders](multiple-extruders).
+See the [extruder guide](/extruder-guide) to wire and calibrate a drive, and [multiple extruders](/multiple-extruders) to set up more than one.
 
 ## Single nozzle
 

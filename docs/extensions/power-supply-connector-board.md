@@ -11,7 +11,7 @@ permalink: /extensions/power-supply-connector-board
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Power</p>
-    <h1 id="power-supply-connector-board">Power supply connector board</h1>
+    <span id="power-supply-connector-board"></span>
     <p class="xb-lead">Turn a bare enclosed power supply into a tidy machine supply. The board sits on the supply's screw-terminal strip, brings mains in through a standard appliance inlet with two fuses, and gives you two outputs: a 5&nbsp;V output that is always on, and a main output that your Smoothieboard switches on and off from G-code.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -34,23 +34,6 @@ permalink: /extensions/power-supply-connector-board
   <div class="xb-stat"><b>102 × 72</b><span>millimetres, four M3 mounting holes</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#fit">Fitting</a>
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#outputs">Using the outputs</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#options">Options</a>
-  <a href="#chaining">Chaining</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="danger" open>
@@ -354,7 +337,7 @@ These steps bring the board up in stages: the low-voltage side first, the comman
 <ol class="xb-steps">
   <li class="xb-step">
     <h3>Unplug everything</h3>
-    <p>The mains cord must be out of the wall and out of the board. Power down the Smoothieboard. If the supply was running, give it a few minutes to discharge.</p>
+    <p>Unplug the mains cord at the wall and at the board. Turn off the Smoothieboard as well. If the supply was running, wait a few minutes for it to discharge before working on it.</p>
   </li>
   <li class="xb-step">
     <h3>Check the supply against the board</h3>
@@ -371,11 +354,11 @@ These steps bring the board up in stages: the low-voltage side first, the comman
   </li>
   <li class="xb-step">
     <h3>Connect the ribbon cable and add the configuration</h3>
-    <p>Plug one end into the header labelled <b>G_F</b> on the Smoothieboard V2 Prime and the other into <b>X IN</b>. Pin 1 must go to pin 1: follow the red edge of the cable. Then copy the <a href="#configuration">configuration</a> below into the configuration file on the Smoothieboard's SD card.</p>
+    <p>Plug one end into the header labelled <b>G_F</b> on the Smoothieboard V2 Prime and the other into <b>X IN</b>. Follow the red edge of the cable and check that it goes to pin 1 at both ends. Then copy the <a href="#configuration">configuration</a> below into the configuration file on the Smoothieboard's SD card.</p>
   </li>
   <li class="xb-step">
     <h3>Close the enclosure, then plug in the mains cord</h3>
-    <p>The status lights must be visible with the enclosure closed, through a window or an opening; do not open it to look. Power the Smoothieboard as well. It cannot switch the main output on unless it has power of its own.</p>
+    <p>Arrange the status lights so you can see them with the enclosure closed. Keep it closed for this test. Power the Smoothieboard from its own supply so it can switch the main output on.</p>
     <p class="xb-expect"><b>You should see:</b> the <b>VIN</b> and <b>5V</b> LEDs light. <b>EN</b> and <b>GOOD</b> stay dark: the main output is off.</p>
   </li>
   <li class="xb-step">
@@ -394,7 +377,7 @@ These steps bring the board up in stages: the low-voltage side first, the comman
 
 ## Configuration {#configuration}
 
-Smoothieware V2 has no module for power supplies. The enable pin is an ordinary output pin, and the part of the firmware that drives it is the [Switch module](/switch). Three set-ups cover what this board can do; fewer than on other boards, because it has one control input and two indicator lights:
+Use the [Switch module](/switch) to drive the power enable pin or either of the two spare lights. Pick the example that matches what you wired.
 
 {::nomarkdown}
 <div class="xb-tablewrap"><table>

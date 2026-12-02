@@ -15,7 +15,7 @@ A bit of theory:
 
 Because they work by steps, and you can accurately control how many steps you move in each direction, stepper motors are a very practical way of moving things to a desired position. This makes them great for most CNC applications.
 
-Smoothie comes with stepper motor drivers designed for bipolar stepper motors, with a maximum current rating of 2 Amps.
+Smoothieboards have drivers for bipolar stepper motors. Check the driver current range for your board in the [v1 specifications](/smoothieboard-v1-specifications) or [v2 Prime driver guide](/smoothieboard-v2-prime#stepper-drivers).
 
 {::nomarkdown}
 <sl-alert variant="warning" open>
@@ -63,7 +63,7 @@ Now to connect the wires to the Smoothieboard. Let's call one coil A, and the ot
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
   <a href="/images/smoothieboard-steppers-wiring.png">
-    <img src="/images/smoothieboard-steppers-wiring.png" alt="How to properly connect stepper motors" style="min-width: 640px; width: 640px; max-width: 100%; height: auto;"/>
+    <img src="/images/smoothieboard-steppers-wiring.png" alt="How to properly connect stepper motors" style="width: 640px; max-width: 100%; height: auto;"/>
   </a>
   <p style="font-style: italic; margin-top: 0.5rem;">If you don't get it right, it won't work properly</p>
 </div>
@@ -74,7 +74,7 @@ Once your stepper motor is properly connected to your Smoothieboard, it is ready
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
   <a href="/images/stepper-basic.png">
-    <img src="/images/stepper-basic.png" alt="Wiring a stepper motor to a stepper motor driver" style="min-width: 640px; width: 640px; max-width: 100%; height: auto;"/>
+    <img src="/images/stepper-basic.png" alt="Wiring a stepper motor to a stepper motor driver" style="width: 640px; max-width: 100%; height: auto;"/>
   </a>
   <p style="font-style: italic; margin-top: 0.5rem;">In this example, a stepper motor is connected to the M1 driver, and power is provided to VBB (the main power input).</p>
 </div>
@@ -82,9 +82,9 @@ Once your stepper motor is properly connected to your Smoothieboard, it is ready
 
 ### External Stepper driver
 
-If you want to use larger stepper motors than the Smoothieboard's drivers can handle (2A max), you need to use external stepper drivers.
+Use an external driver if the motor is outside your on-board driver's range or if you need another motor channel.
 
-You can find detailed information on how to wire an external stepper motor driver to a Smoothieboard in the [External driver appendix](/general-appendixes#external-drivers).
+Use the [external driver appendix](/general-appendixes#external-drivers) for step, direction, and enable wiring. If you have a Prime with a free Gadgeteer header and need one more channel, the [Allegro stepper driver breakout](/extensions/stepper-driver-breakout-allegro#what-you-need) takes those signals and a separate 12–24 V motor supply. Check the breakout’s current range against the motor before using it.
 
 ## Configuring
 
@@ -109,8 +109,8 @@ Smoothie has a funny way of naming stepper motor drivers. Instead of naming them
 | M1 | **X** (left-right) | α (alpha) | <setting v1="alpha_current" v2="current control.alpha.current"></setting> |
 | M2 | **Y** (front-back) | β (beta) | <setting v1="beta_current" v2="current control.beta.current"></setting> |
 | M3 | **Z** (up-down) | γ (gamma) | <setting v1="gamma_current" v2="current control.gamma.current"></setting> |
-| M4 | **E0**: First extruder | δ (delta) | <setting v1="delta_current" v2="current control.delta.current"></setting> |
-| M5 | **E1**: Second extruder | ε (epsilon) | <setting v1="epsilon_current" v2="current control.epsilon.current"></setting> |
+| M4 | **E0**: [First extruder](/extruder-guide) | δ (delta) | <setting v1="delta_current" v2="current control.delta.current"></setting> |
+| M5 | **E1**: [Second extruder](/multiple-extruders) | ε (epsilon) | <setting v1="epsilon_current" v2="current control.epsilon.current"></setting> |
 
 Now, as described in the "Unboxing" paragraph, connect the board to your computer, open the "config" file with a text editor, and change the configuration value for each stepper motor driver to the correct value.
 

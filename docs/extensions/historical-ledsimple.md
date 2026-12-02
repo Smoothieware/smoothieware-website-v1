@@ -11,7 +11,7 @@ permalink: /extensions/historical-ledsimple
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Indicators</p>
-    <h1 id="historical-ledsimple">LedSimple</h1>
+    <span id="historical-ledsimple"></span>
     <p class="xb-lead">Seven LEDs, one per header signal, to watch digital outputs during a bench test.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#pinout">Pinout</a>
@@ -34,19 +34,6 @@ permalink: /extensions/historical-ledsimple
   <div class="xb-stat"><b>2</b><span>mounting holes</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting dimensions</a>
-  <a href="#electrical">Electrical specifications</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -148,7 +135,7 @@ permalink: /extensions/historical-ledsimple
 
 ## Get started {#get-started}
 
-A one-channel test on Smoothieboard V2 Prime.
+Start with one LED on a Smoothieboard V2 Prime. You only need the signal wire and ground for this test.
 
 {::nomarkdown}
 <figure class="xb-fig">
@@ -182,7 +169,7 @@ A one-channel test on Smoothieboard V2 Prime.
 
 <span id="smoothieware-use"></span>
 
-A switch that drives PB1 from G-code. See [switch](/switch). Syntax checked against firmware commit `2a21c0108b1d095ecd8b2b9358e94055f053c003`.
+Set up the [Switch module](/switch) to toggle PB1. The LED lets you see whether Smoothie is turning that output on and off. Syntax checked against firmware commit `2a21c0108b1d095ecd8b2b9358e94055f053c003`.
 
 ```ini
 [switch]
@@ -198,7 +185,7 @@ board_test.halt_set_to = false
 
 ## How it works {#how-it-works}
 
-Each signal contact drives one LED to ground through its own 330 Ω resistor, so a high level lights the LED. The current comes from the host pin: check that your host can supply it on every lit pin at once.
+Each signal lights its LED through a 330 Ω resistor when the signal goes high. The host pin supplies the current. Before wiring more LEDs, check both the current allowed on each pin and the total allowed with all of them lit.
 
 {::nomarkdown}
 <figure class="xb-fig">

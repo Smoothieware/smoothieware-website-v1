@@ -1,9 +1,7 @@
 
 ## MOSFETs Table
 
-This page documents the MOSFET outputs available on Smoothieboard and their specifications.
-
-MOSFETs are used to control high-power devices like heated beds, hotends, fans, and other accessories.
+Check the rating of the output you plan to use before you connect the load. See [MOSFET wiring](/mosfets) for how the outputs switch.
 
 ### MOSFET Specifications
 
@@ -12,14 +10,14 @@ MOSFETs are used to control high-power devices like heated beds, hotends, fans, 
 <v1>
 {:/nomarkdown}
 
-| MOSFET Pair         | Big MOSFETS        | Small MOSFETS      | Mixed MOSFETS         |
-|---------------------|--------------------|--------------------|-----------------------|
-| Label on diagram    | **P<pin>2.7</pin>**           | **P<pin>2.5</pin>**           | **P<pin>2.4</pin>**              | **P<pin>2.6</pin>**           | **P<pin>1.23</pin>** | **P<pin>1.22</pin>** |
-| Digital output pin  | <pin>2.7</pin>              | <pin>2.5</pin>              | <pin>2.4</pin>                 | <pin>2.6</pin>              | <pin>1.23</pin>    | <pin>1.22</pin>    |
-| Power Input         | Between P<pin>2.7</pin> and P<pin>2.5</pin> | Between P<pin>2.6</pin> and P<pin>1.23</pin> | Taken from **VBB**    |
-| Size                | Big                | Big                | Small                 | Small              | Big       | Small     |
-| Maximum current     | 12A                | 12A                | 3A                    | 3A                 | 12A       | 3A        |
-| Used by default for | Heated bed         |                    | Hotend 0              | Fan                | Hotend 1  |           |
+| Pair | Pin | Output | Supply | Current limit | Common use |
+| --- | --- | --- | --- | --- | --- |
+| Big | <pin>2.7</pin> | X15 | X13 | 12 A | Heated bed |
+| Big | <pin>2.5</pin> | X10 | X13 | 12 A | |
+| Small | <pin>2.4</pin> | X7 | X6 | 3 A | Hotend |
+| Small | <pin>2.6</pin> | X8 | X6 | 3 A | Fan |
+| Mixed | <pin>1.23</pin> | X16 | VBB | 12 A | Second hotend |
+| Mixed | <pin>1.22</pin> | X9 | VBB | 3 A | Accessories |
 
 ### Understanding MOSFET Pairs
 
@@ -63,7 +61,7 @@ Smoothieboard has three MOSFET pairs:
 
 ### Understanding MOSFET Outputs
 
-Smoothieboard v2 has a simplified MOSFET architecture:
+These are the output groups on V2 Prime.
 
 #### Low-Current FETs (Hotend A, Hotend B, Fan 1, Fan 2)
 
@@ -77,11 +75,11 @@ Smoothieboard v2 has a simplified MOSFET architecture:
 - Current capacity: ~10-12A (dual parallel MOSFETs)
 - Power input: Direct from VFET (not through PFET watchdog)
 - Typical use: Heated bed
-- Note: Independent of safety watchdog for bed stability
+- Note: The cutoff for the four fan and hotend outputs does not cut this rail
 
 #### SSR Outputs
 
-- Current capacity: Milliamps (logic level signals)
+- Current capacity: Control signals only
 - Use: Control external solid-state relays for high-power loads
 
 {::nomarkdown}
@@ -107,7 +105,7 @@ Smoothieboard v2 has a simplified MOSFET architecture:
 
 ### Configuration
 
-To configure a MOSFET output in your config file, use the appropriate pin number from the "Digital output pin" row.
+Check the pin for the output and board revision you are using before editing the configuration.
 
 {::nomarkdown}
 <versioned orientation="vertical">
@@ -131,19 +129,7 @@ temperature_control.hotend.heater_pin  2.4
 <v2>
 {:/nomarkdown}
 
-Example for configuring a heated bed on P{::nomarkdown}<pin>2.7</pin>{:/nomarkdown}:
-
-```ini
-[temperature_control.bed]
-heater_pin = 2.7
-```
-
-Example for configuring a hotend on P{::nomarkdown}<pin>2.4</pin>{:/nomarkdown}:
-
-```ini
-[temperature_control.hotend]
-heater_pin = 2.4
-```
+Start with the configuration for your board revision. Pin assignments can differ between revisions. Check your board's schematic and config sample before setting a heater pin. See [setting up a heater](/temperaturecontrol) for the other settings in `[temperature control]`.
 
 {::nomarkdown}
 </v2>
@@ -152,7 +138,7 @@ heater_pin = 2.4
 
 ### Related Documentation
 
-- [Smoothieboard](smoothieboard) - Main board documentation
-- [Temperature Control](temperaturecontrol) - Configuring heaters
-- [Pinout](pinout) - Complete pinout diagram
-- [How to Wire](how-to-wire) - Wiring tutorials and best practices
+- [Smoothieboard](/smoothieboards) - Main board documentation
+- [Temperature Control](/temperaturecontrol) - Configuring heaters
+- [Pinout](/pinout) - Complete pinout diagram
+- [How to Wire](/how-to-wire) - Wiring tutorials and best practices

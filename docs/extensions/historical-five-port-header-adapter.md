@@ -13,7 +13,7 @@ redirect_from:
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Wiring</p>
-    <h1 id="historical-five-port-header-adapter">Five-port expansion header adapter</h1>
+    <span id="historical-five-port-header-adapter"></span>
     <p class="xb-lead">Brings the signals of five ten-contact ports out to socket rows, with shared power breakouts.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#pinout">Pinout</a>
@@ -36,19 +36,6 @@ redirect_from:
   <div class="xb-stat"><b>0</b><span>active parts</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting dimensions</a>
-  <a href="#electrical">Electrical specifications</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -196,7 +183,7 @@ J2–J5 and J9, J11–J13 follow the same pattern.
 
 ## Get started {#get-started}
 
-The minimum wiring first, then the order to do it in. Facts about each contact are in the [pinout](#pinout).
+Pick the port you want to use, then find its seven-contact row in the [pinout](#pinout).
 
 {::nomarkdown}
 <figure class="xb-fig">
@@ -215,11 +202,11 @@ The minimum wiring first, then the order to do it in. Facts about each contact a
   </li>
   <li class="xb-step">
     <h3>Set up and check</h3>
-    <p>Verify the cable contact by contact.</p>
+    <p>Check each signal from the host connector to its contact on the row. The row carries only contacts 3–9.</p>
   </li>
   <li class="xb-step">
     <h3>Check with a meter</h3>
-    <p>Check continuity and the rail voltages with a meter before connecting anything else.</p>
+    <p>Check continuity with the power off. Measure both supply rails before plugging in any devices.</p>
   </li>
 </ol>
 {:/nomarkdown}
@@ -228,7 +215,7 @@ The minimum wiring first, then the order to do it in. Facts about each contact a
 
 <span id="smoothieware-use"></span>
 
-This passive board needs no setting of its own. Configure the pin each signal comes from as you would without the board.
+Look up which controller pin goes to the contact you wired. Use that pin name in the module which uses the signal. See [pin configuration](/pin-configuration).
 
 ## How it works {#how-it-works}
 

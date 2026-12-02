@@ -11,7 +11,7 @@ permalink: /extensions/leadshine-like-external-servo-drivers
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Motors</p>
-    <h1 id="leadshine-like-external-servo-drivers">Leadshine-like external servo drivers</h1>
+    <span id="leadshine-like-external-servo-drivers"></span>
     <p class="xb-lead">A three-phase servo drive for a brushless motor. A Trinamic TMC4671 performs the servo control and a TMC6100 drives six power transistors, with current sensing, differential encoder and Hall inputs, a brake-resistor output and a 12 to 28&nbsp;V motor supply. It is a complete drive architecture of its own, not an adapter for a commercial Leadshine drive, and Smoothieware has no setup support for it.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -34,19 +34,6 @@ permalink: /extensions/leadshine-like-external-servo-drivers
   <div class="xb-stat"><b>102 × 125</b><span>millimetres, four M3 holes</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -225,20 +212,20 @@ Motor bus, logic ground, shield and braking energy need a complete grounding pla
 <ol class="xb-steps">
   <li class="xb-step">
     <h3>Choose the motor, encoder and supply</h3>
-    <p>Select a named motor and encoder and a current-limited supply, and determine the phase order and the feedback polarity on paper.</p>
+    <p>Choose the motor and encoder you will use and a current-limited supply. Look up the motor phase order and encoder polarity before wiring.</p>
   </li>
   <li class="xb-step">
     <h3>Decide how the drive is configured</h3>
-    <p>The TMC4671 needs its registers set before any step or direction request means anything. Smoothieware has no such setup, so a separate configuration source is needed; see Configuration.</p>
+    <p>Set up the TMC4671 for your motor and encoder before sending step or direction signals. See Configuration for why this board needs a separate setup tool.</p>
     <p class="xb-expect">Do not assume the step and direction inputs configure this board.</p>
   </li>
   <li class="xb-step">
     <h3>Check the links</h3>
-    <p>JP1 chooses the logic 5&nbsp;V source and JP3 bonds the shield; both need a grounding plan.</p>
+    <p>Work out how the drive, controller and cable shield will be grounded. JP1 selects the 5&nbsp;V logic supply and JP3 makes the shield bond.</p>
   </li>
   <li class="xb-step">
     <h3>Commission restrained, only after the power stage is checked</h3>
-    <p>Use a no-load, restrained test appropriate to the motor, and only after the power stage has been independently checked. Switch the motor supply off when wiring the motor.</p>
+    <p>Switch off the motor supply before wiring. Once the power stage has been checked independently, secure the motor, disconnect the load and follow a test procedure appropriate to that motor.</p>
   </li>
 </ol>
 {:/nomarkdown}
@@ -250,7 +237,7 @@ Motor bus, logic ground, shield and braking energy need a complete grounding pla
   <thead><tr><th>You want</th><th>Module</th><th>Example</th></tr></thead>
   <tbody>
     <tr><td>A servo axis through this board</td><td>None in Smoothieware</td><td>Not supported</td></tr>
-    <tr><td>Step and direction on a stepper driver</td><td>Actuator with a stepper driver type</td><td>Does not apply: the step and direction inputs do not configure this board</td></tr>
+    <tr><td>Step and direction on a stepper driver</td><td>Actuator with a <a href="/stepper-motors">stepper driver</a></td><td>Does not apply: the step and direction inputs do not configure this board</td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}

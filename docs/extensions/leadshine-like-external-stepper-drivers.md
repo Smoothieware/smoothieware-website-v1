@@ -11,7 +11,7 @@ permalink: /extensions/leadshine-like-external-stepper-drivers
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Motors</p>
-    <h1 id="leadshine-like-external-stepper-drivers">Leadshine-like external stepper drivers</h1>
+    <span id="leadshine-like-external-stepper-drivers"></span>
     <p class="xb-lead">An external stepper power stage built around a Trinamic TMC2590 driving four AO4611 transistor packages, with the host signals separated from the motor side by digital isolators. It takes STEP, DIR, enable and SPI from the host and a separate 18 to 32&nbsp;V motor supply. It is a board of its own design, not a terminal adapter for any commercial drive with a similar name.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -34,19 +34,6 @@ permalink: /extensions/leadshine-like-external-stepper-drivers
   <div class="xb-stat"><b>80 × 118</b><span>millimetres, four M3 holes</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -225,20 +212,20 @@ Take host-side measurements against the host ground and motor-side measurements 
 <ol class="xb-steps">
   <li class="xb-step">
     <h3>Wire the motor</h3>
-    <p>With all power removed, find the two coil pairs and connect each pair to J3: one pair to contacts 1 and 2, the other to 3 and 4.</p>
+    <p>Turn off all power. Identify the two coil pairs, then connect one pair to J3 contacts 1 and 2 and the other to contacts 3 and 4.</p>
   </li>
   <li class="xb-step">
     <h3>Connect the host side</h3>
-    <p>Motion lines come from one Prime socket and SPI lines from another, as individual conductors, not a same-numbered ribbon. Verify the headers, the rail positions and the cable orientation with the power removed.</p>
+    <p>Wire the motion signals from one Prime socket and the SPI signals from the other. Run individual wires and check the header, supply contacts and cable orientation with the power off.</p>
     <p class="xb-expect">Allocate every contact against your own Prime board. Keep the host ground and the motor ground separate.</p>
   </li>
   <li class="xb-step">
     <h3>Provide the motor supply separately</h3>
-    <p>The motor supply enters on J2 from its own source. The Prime&rsquo;s own motor-voltage monitor must also read a finite value of at least 6&nbsp;V, because the firmware checks that monitor before it enables any TMC driver; the supply on J2 alone does not satisfy it.</p>
+    <p>Feed J2 from the separate motor supply. Smoothie also checks the Prime&rsquo;s own motor-voltage monitor before enabling a TMC driver. That monitor must report a valid reading of at least 6&nbsp;V even when the supply at J2 is already on.</p>
   </li>
   <li class="xb-step">
     <h3>Initialize the driver first</h3>
-    <p>Configure the driver over SPI with the external enable inactive, and verify the enable polarity and the disabled start-up with the motor unloaded, before applying motor power.</p>
+    <p>Keep the external enable inactive while you configure the driver over SPI. Verify the enable polarity and check that the driver starts disabled before applying motor power. Leave the motor unloaded for the first test.</p>
   </li>
 </ol>
 {:/nomarkdown}
@@ -250,7 +237,7 @@ Take host-side measurements against the host ground and motor-side measurements 
   <thead><tr><th>You want</th><th>Module</th><th>Example</th></tr></thead>
   <tbody>
     <tr><td>One stepper axis on this TMC2590 board</td><td>Actuator with the tmc2590 driver type, and the tmc2590 section</td><td>The block below</td></tr>
-    <tr><td>The external enable line</td><td>Switch, one digital output</td><td>The same block</td></tr>
+    <tr><td>The external enable line</td><td><a href="/switch">Switch</a>, one digital output</td><td>The same block</td></tr>
     <tr><td>Supply and fault supervision</td><td>None</td><td>Not provided: this example is not a fault interlock</td></tr>
   </tbody>
 </table></div>

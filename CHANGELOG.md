@@ -8,6 +8,14 @@ History: see CHANGELOG.archive.md.
 
 ### Changed
 
+- Review the documentation page by page, improve links between guides, and replace whole-article embeds with local instructions where useful. Update the wiki editing guide for generated titles, headings and contents navigation.
+
+### Fixed
+
+- Repair broken internal links and missing images, preserve old addresses and anchors, and fix Markdown rendering in the compilation guides.
+
+### Changed
+
 - Bring ten extension-board guides into alignment with shared mounting, wiring and configuration examples.
 
 ### Changed

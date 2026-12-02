@@ -7,9 +7,7 @@ permalink: /lpc1769-pin-usage-1-5
 <span id="lpc1769-pin-usage-15"></span>
 {:/nomarkdown}
 
-This page documents the pin assignments for the LPC1769 microcontroller on Smoothieboard version 1.5.
-
-It includes comparisons with version 1.0, as well as Edison and FPGA pin configurations.
+These were the proposed pin changes for Smoothieboard 1.5, including the Edison and FPGA connections. For wiring a production board, start with the [Smoothieboard V1 pinout](/pinout).
 
 ## Smoothieboard 1.0 vs 1.5
 

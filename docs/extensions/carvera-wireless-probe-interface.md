@@ -11,7 +11,7 @@ permalink: /extensions/carvera-wireless-probe-interface
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Probing</p>
-    <h1 id="carvera-wireless-probe-interface">Carvera wireless-probe interface</h1>
+    <span id="carvera-wireless-probe-interface"></span>
     <p class="xb-lead">An interface meant to let a Smoothieboard V2 use a Makera Carvera wireless Z probe.</p>
   </div>
 </div>
@@ -23,13 +23,6 @@ permalink: /extensions/carvera-wireless-probe-interface
   <div class="xb-stat"><b>1</b><span>fault signal</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#references">References</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -56,6 +49,8 @@ permalink: /extensions/carvera-wireless-probe-interface
 
 ## Pinout {#pinout}
 
+These are proposed connector assignments. They have not been verified on a host.
+
 {::nomarkdown}
 <div class="xb-table-scroll" tabindex="0">
 <table>
@@ -78,11 +73,13 @@ Never apply 5 V to 3.3 V logic. The approximately 3 A host 5 V budget is shared 
 
 ## Configuration {#configuration}
 
-Smoothieware has no receiver driver, contact or fault input integration, probing configuration or command for this interface. A generic probe setting cannot supply those functions.
+Smoothieware cannot use this receiver yet. If you want to set up a wired probe, use the [Z probe guide](/zprobe).
 
 ## How it works {#how-it-works}
 
-The receiver checks the paired probe and each radio frame, latches a valid contact before answering, and drives two separate host inputs: contact, and readiness or fault. A serial link carries management data and is not the stop path. A lost, stale, malformed or reordered message must not clear a contact or allow a probing move; the host firmware must stop in a bounded way on contact or loss of readiness and discard the measurement on a fault.
+The proposed receiver would check that a radio message came from the paired probe, then latch a valid contact before sending an answer. One wire to Smoothie would report contact. Another would report whether the probe is ready or has a fault. The serial link would carry setup and status messages.
+
+The machine would need to stop within a known distance on contact or loss of readiness. A late, missing or invalid message must never clear a contact or let probing continue, and any measurement taken during a fault must be thrown away.
 
 ## References {#references}
 

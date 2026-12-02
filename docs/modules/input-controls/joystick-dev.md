@@ -7,6 +7,8 @@ permalink: /joystick-dev
 <span id="joystick-developer-documentation"></span>
 {:/nomarkdown}
 
+See [joystick setup](/joystick) if you are configuring an existing module.
+
 ## Basic Usage
 
 To use [joystick](joystick) readings in your module, you will first need to import the headers which are used for requesting public data from other modules.

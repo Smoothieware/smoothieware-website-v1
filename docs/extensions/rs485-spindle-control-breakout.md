@@ -13,7 +13,7 @@ redirect_from:
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Spindle</p>
-    <h1 id="rs485-spindle-control-breakout">RS485/SPINDLE CONTROL BREAKOUT (bouni)</h1>
+    <span id="rs485-spindle-control-breakout"></span>
     <p class="xb-lead">An isolated RS-485 serial interface between the controller and a variable-frequency drive.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#pinout">Pinout</a>
@@ -36,20 +36,6 @@ redirect_from:
   <div class="xb-stat"><b>UART</b><span>host side</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#chaining">Chaining</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting dimensions</a>
-  <a href="#electrical">Electrical specifications</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -186,15 +172,15 @@ An unpowered check of the board before it meets a controller or a drive.
 <ol class="xb-steps">
   <li class="xb-step">
     <h3>Set the bus ends</h3>
-    <p>With all power off, close SJ1 only if this board sits at an end of the RS-485 bus; otherwise leave it open.</p>
+    <p>Turn all power off. Close SJ1 if this board is at an end of the RS-485 bus. Leave it open anywhere else.</p>
   </li>
   <li class="xb-step">
     <h3>Check the pass-through</h3>
-    <p>With a meter, check continuity from J1 to J2 on contact 1 (3.3 V), contact 2 (5 V) and contact 10 (ground), and no short between any of them.</p>
+    <p>Use a meter to check each pass-through contact from J1 to J2: contact 1 (3.3 V), contact 2 (5 V) and contact 10 (ground). Check for shorts between those three contacts.</p>
   </li>
   <li class="xb-step">
     <h3>Identify the bus wires</h3>
-    <p>Compare J3 contact 1 (BUS_P), contact 2 (BUS_N) and contact 3 (isolated ground) with the terminal names in the drive manual before connecting anything.</p>
+    <p>Look up the drive’s bus pinout before connecting it. Match BUS_P on J3 contact 1, BUS_N on contact 2 and isolated ground on contact 3 by function.</p>
   </li>
 </ol>
 {:/nomarkdown}
@@ -203,7 +189,7 @@ An unpowered check of the board before it meets a controller or a drive.
 
 <span id="smoothieware-use"></span>
 
-SmoothieV2 contains no Modbus or drive-command application: no configuration applies. The UART console does not control the bus direction. Syntax checked against firmware commit `2a21c0108b1d095ecd8b2b9358e94055f053c003`.
+To send commands to a drive you need host software that speaks its protocol and switches the bus between sending and receiving. SmoothieV2 has no Modbus or drive-command module, and its UART console leaves bus direction unmanaged. Syntax checked against firmware commit `2a21c0108b1d095ecd8b2b9358e94055f053c003`.
 
 ## How it works {#how-it-works}
 

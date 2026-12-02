@@ -10,54 +10,39 @@
 {:/nomarkdown}
 ## PID Autotuning
 
-Smoothie can automatically tune (find) your P, I, and D factors using a process described [here](http://brettbeauregard.com/blog/2012/01/arduino-pid-autotune-library/).
-
-Here is an example of the G-code command used to launch PID autotune:
-
-{::nomarkdown}<mcode>M303</mcode>{:/nomarkdown} E0 S190
-
-- {::nomarkdown}<raw>E0</raw>{:/nomarkdown} is the number of the heater or bed temperature control module, determined by the order that they appear in the config file. Here it would be 0 for the hotend, and 1 for the bed.
-- {::nomarkdown}<raw>S190</raw>{:/nomarkdown} is the temperature to autotune for. Use the temperature you will be using your heater at in real life. For a hotend here we use 190°C.
-
-When you run the command, tuning begins:
-
-```
-Target: 190.0
-Start PID tune, command is M303 E0 S190
-T: Starting PID Autotune, M304 aborts
-ok
-T:  21.3/190.0 @80 1 0/8
-T:  22.0/190.0 @80 1 0/8
-T:  22.3/190.0 @80 1 0/8
-T:  22.1/190.0 @80 1 0/8
-Etc...
-```
-
-It continues for 3 to 8 cycles, heating up, cooling down. Then:
-
-```
-Cycle 4: max: 246.189, min: 227.627, avg separation: 0.418274
-	Ku: 34.9838, Pu: 39.85
-	Trying:
-	Kp:  21.0
-	Ki: 1.053
-	Kd:   105
-PID Autotune Complete! The settings above have been loaded into memory, but not written to your config file.
-```
-
-Now edit your configuration to use those three values ({::nomarkdown}<raw>Kp</raw>{:/nomarkdown} is {::nomarkdown}<raw>p_factor</raw>{:/nomarkdown}, {::nomarkdown}<raw>Ki</raw>{:/nomarkdown} is {::nomarkdown}<raw>i_factor</raw>{:/nomarkdown}, {::nomarkdown}<raw>Kd</raw>{:/nomarkdown} is {::nomarkdown}<raw>d_factor</raw>{:/nomarkdown}), reset, and temperature control should work much better. (Also {::nomarkdown}<mcode>M301</mcode>{:/nomarkdown} can be used to set the PID values and saved with {::nomarkdown}<mcode>M500</mcode>{:/nomarkdown})
-
-Alternatively, you can also enter the following G-code:
-
-{::nomarkdown}<mcode>M500</mcode>{:/nomarkdown}
-
-Which will save the configuration values automatically in a configuration override file.
-
-Learn more about configuration overrides [here](configuring-smoothie).
+You can have Smoothie find the P, I and D values for your heater. It heats and cools the assembly several times and measures how it responds. Run this from a [serial terminal](/connecting-smoothie), with the heater and its sensor installed as you will use them. Stay with the machine while it runs.
 
 {::nomarkdown}
-<sl-alert variant="warning" open>
-  <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
-  Do not send <mcode>M303</mcode> over the web interface, use Telnet, Pronterface, or any other serial terminal.<br><br>If sent over the web, the answers will accumulate in Smoothie's RAM and may crash it.
-</sl-alert>
+<versioned orientation="vertical">
+<v1>
 {:/nomarkdown}
+
+Send `M301` by itself to list the controllers and find the one you want to tune. If your hotend is controller 0 and you normally print at 190 °C, send:
+
+```text
+M303 E0 S190
+```
+
+`E0` selects controller 0 and `S190` is the target temperature. To stop the tune, send `M304`. Use a serial terminal or Telnet for this command. On V1 the web interface can run out of memory while it collects the output.
+
+{::nomarkdown}
+</v1>
+<v2>
+{:/nomarkdown}
+
+Send `M303` by itself to see the tool IDs, then select the heater with `P`. For tool 0 at 190 °C, send:
+
+```text
+M303 P0 S190
+```
+
+Wait for the tune before sending more commands. To stop it, send Control-X from the terminal.
+
+{::nomarkdown}
+</v2>
+</versioned>
+{:/nomarkdown}
+
+Use a temperature you actually run at, within the limits of your heater assembly. When the tune finishes, Smoothie prints `Kp`, `Ki` and `Kd` and starts using them. Put those numbers in `p_factor`, `i_factor` and `d_factor` in your configuration, respectively. You can also use `M500` to save the settings to the [configuration override file](/configuring-smoothie#config-overrides).
+
+Heat it up again and watch how it settles. If it still goes too far past the target, see [fine-tuning temperature control](/temperaturecontrol-fine-tuning).

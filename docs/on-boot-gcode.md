@@ -8,29 +8,15 @@ title: on_boot.gcode - Startup G-code File
 <span id="on_bootgcode---startup-g-code-file"></span>
 {:/nomarkdown}
 
-The `on_boot.gcode` file is a special G-code file that Smoothieware automatically executes when the board boots up. This feature allows you to run initialization commands, homing sequences, or startup configurations without manual intervention.
-
-{::nomarkdown}
-<sl-alert variant="primary" open>
-  <sl-icon slot="icon" name="info-circle"></sl-icon>
-  <strong>Key Feature:</strong> The on_boot.gcode file executes automatically every time your Smoothieboard powers up or resets, making it ideal for machine initialization and startup routines.
-</sl-alert>
-{:/nomarkdown}
+If you put an `on_boot.gcode` file on the Smoothieboard SD card, Smoothie can play it after startup. Start with a file that sets things such as units or positioning mode. Smoothie can run it again after a reset, even if you are in the middle of setting up the machine.
 
 ## What is on_boot.gcode?
 
-`on_boot.gcode` is a standard G-code file stored on your Smoothieboard's SD card that runs automatically after the board completes its boot sequence. Think of it as a startup script for your CNC machine, 3D printer, laser cutter, or other Smoothie-controlled device.
+It's a regular G-code file. The [Player module](/player) looks for it on startup when the option is enabled.
 
 ### Common Use Cases
 
-- Automatic homing on power-up
-- Setting default temperatures for hotends or heated beds
-- Initializing tool positions or offsets
-- Loading saved settings or profiles
-- Running calibration routines
-- Setting default speeds and acceleration values
-- Enabling/disabling specific features for your workflow
-- Moving to a safe parking position after boot
+Use it for settings you want to start with each time, such as units, positioning mode or acceleration. Keep homing, heating and other operations that need a person at the machine in a separate file you can run when ready.
 
 ## Location and File Format
 
@@ -67,49 +53,50 @@ The `on_boot.gcode` feature is controlled by two configuration options in your `
 
 | Option | Default Value | Description |
 | ------ | ------------- | ----------- |
-| <setting v1="on_boot_gcode_enable"></setting> | `true` | Enable or disable automatic execution of the on_boot.gcode file |
-| <setting v1="on_boot_gcode"></setting> | `/sd/on_boot.gcode` | Path to the G-code file to execute on boot |
+| <setting v1="on_boot_gcode_enable" v2="player.on_boot_gcode_enable"></setting> | `true` | Enable or disable automatic execution of the on_boot.gcode file |
+| <setting v1="on_boot_gcode" v2="player.on_boot_gcode"></setting> | `/sd/on_boot.gcode` | Path to the G-code file to execute on boot |
 
 ### Enabling on_boot.gcode
 
-Add these lines to your `config` file:
+The Player enables this by default and looks for `/sd/on_boot.gcode`. To set the path explicitly, use the example for your firmware.
 
-```
+{::nomarkdown}
+<versioned orientation="vertical">
+<v1>
+{:/nomarkdown}
+
+```text
 on_boot_gcode_enable true
 on_boot_gcode /sd/on_boot.gcode
 ```
 
+{::nomarkdown}
+</v1>
+<v2>
+{:/nomarkdown}
+
+```ini
+[player]
+on_boot_gcode_enable = true
+on_boot_gcode = /sd/on_boot.gcode
+```
+
+{::nomarkdown}
+</v2>
+</versioned>
+{:/nomarkdown}
+
 ### Disabling on_boot.gcode
 
-To temporarily disable the feature without deleting the file:
-
-```
-on_boot_gcode_enable false
-```
-
-Or simply comment out the line:
-
-```
-# on_boot_gcode_enable true
-```
+Set `on_boot_gcode_enable` to `false` in the same place. Keep that line in the config. Removing it puts Smoothie back on the default of `true`.
 
 ## Execution Timing
 
-The `on_boot.gcode` file executes:
-
-- After the board completes booting (typically 2-3 seconds after power-on)
-- After the configuration file is loaded
-- Before any other commands from the console or host software
-- On every reset or power cycle (not just cold boots)
-
-{::nomarkdown}
-<sl-alert variant="warning" open>
-  <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
-  <strong>Important:</strong> The on_boot.gcode file runs on EVERY boot, including resets and watchdog timer resets. Ensure your commands are safe to run repeatedly.
-</sl-alert>
-{:/nomarkdown}
+The Player starts the file after the configuration loads. Watch the console on the first reset and check the machine before sending any more commands.
 
 ## Practical Examples
+
+Run the homing and motion examples below by hand on a machine you have checked. Keep them out of the startup file.
 
 ### Example 1: Simple Homing on Startup
 
@@ -207,8 +194,8 @@ If your `on_boot.gcode` file is not running on boot:
 
 1. Check the filename: Must be exactly `on_boot.gcode` (case may matter on some systems)
 2. Verify location: File must be in the root directory of the SD card (`/sd/on_boot.gcode`)
-3. Check configuration: Ensure `on_boot_gcode_enable true` is in your config file
-4. Verify the path: Confirm `on_boot_gcode /sd/on_boot.gcode` matches your file location
+3. Check configuration: Check that `on_boot_gcode_enable` is true in the configuration for your firmware.
+4. Verify the path: Check that the configured path matches the file on the card.
 5. Check file format: Ensure the file is plain text, not a Word document or other format
 6. Look for errors: Connect via console and watch for error messages during boot
 
@@ -233,13 +220,7 @@ If only some commands execute:
 
 ### Debugging Tips
 
-Enable verbose output in your config to see detailed execution:
-
-```
-loglevel 4
-```
-
-Then watch the console during boot to see what's happening.
+Connect a [console](/console-commands) and watch its output as the board starts. If you have motion or heater commands to test, run those separately while you are at the machine.
 
 You can also test your `on_boot.gcode` file manually by playing it:
 
@@ -265,7 +246,7 @@ The `on_boot.gcode` feature is fully supported in Smoothieware v1 with the confi
 
 ### Smoothieware v2
 
-Smoothieware v2 also supports boot-time G-code execution. While the exact implementation may vary slightly, the core concept remains the same. Consult the v2 documentation for specific configuration details.
+Both versions use the same file path by default. Put the startup settings under `[player]` on V2.
 
 {::nomarkdown}
 </v2>
@@ -277,7 +258,7 @@ Smoothieware v2 also supports boot-time G-code execution. While the exact implem
 ### config-override
 
 {::nomarkdown}
-The <a href="/configuring-smoothie#config-overrides">config-override</a> file is created when you use the <mcode>M500</mcode> command to save settings. You can load these saved settings in your `on_boot.gcode`:
+The <a href="/configuring-smoothie#config-overrides">config-override</a> file is created when you use the <mcode>M500</mcode> command to save settings. To load it explicitly from <code>on_boot.gcode</code>, use:
 {:/nomarkdown}
 
 ```gcode
@@ -304,12 +285,4 @@ See [Player Options](player-options) for details.
 
 ## Summary
 
-The `on_boot.gcode` file provides a powerful way to automate your machine's startup sequence:
-
-- Simple setup: Just create a G-code file on your SD card
-- Automatic execution: Runs every time the board boots
-- Flexible configuration: Enable/disable and customize the file path
-- Standard G-code: Use familiar G-code commands
-- Safety first: Design startup sequences with safety in mind
-
-Whether you're running a 3D printer, CNC mill, laser cutter, or other machine, `on_boot.gcode` can save time and ensure consistent initialization every time you power on your Smoothieboard.
+Check your SD card for `on_boot.gcode` when you take over a machine or change its config. To keep the file without running it, set `on_boot_gcode_enable` to `false`.

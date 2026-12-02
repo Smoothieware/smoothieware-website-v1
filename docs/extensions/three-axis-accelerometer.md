@@ -11,7 +11,7 @@ permalink: /extensions/three-axis-accelerometer
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Sensors and inputs</p>
-    <h1 id="three-axis-accelerometer">3-axis accelerometer</h1>
+    <span id="three-axis-accelerometer"></span>
     <p class="xb-lead">A small board that measures acceleration along three axes, for tilt, taps and machine vibration. It connects to an I2C socket or a Qwiic cable. Reading it needs your own driver.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -32,23 +32,6 @@ permalink: /extensions/three-axis-accelerometer
   <div class="xb-stat"><b>I2C + Qwiic</b><span>3.3&nbsp;V only</span></div>
   <div class="xb-stat"><b>40 &times; 40</b><span>millimetres, four M3 holes</span></div>
 </div>
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#options">Solder links</a>
-  <a href="#chaining">Chaining</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-  <a href="#simulation">Simulation</a>
-  <a href="#datasheets">Datasheets</a>
-</nav>
 {:/nomarkdown}
 
 ## Tech specs {#specs}
@@ -182,15 +165,15 @@ Everything on this board is 3.3&nbsp;V. Check contact numbering with the power r
 <ol class="xb-steps">
   <li class="xb-step">
     <h3>Mount the board</h3>
-    <p>Fix it rigidly to the part to be measured and note which way it faces.</p>
+    <p>Fasten the board to the part you want to measure so they move together. Write down which way its axes point.</p>
   </li>
   <li class="xb-step">
     <h3>Connect with the power off</h3>
-    <p>Use J1 or the Qwiic connector, not both to different hosts.</p>
+    <p>With power off, connect one host through J1 or the Qwiic connector. Keep a second host off the bus.</p>
   </li>
   <li class="xb-step">
     <h3>Find the device</h3>
-    <p>With your driver or a host I2C scan tool, read the WHO_AM_I register (0x0F).</p>
+    <p>Use your driver or an I2C tool that can read registers. Read WHO_AM_I at register 0x0F to identify the chip.</p>
     <p class="xb-expect">By the data sheet the device answers at 0x18 and the register reads 0x33.</p>
   </li>
 </ol>
@@ -207,7 +190,7 @@ Everything on this board is 3.3&nbsp;V. Check contact numbering with the power r
 </table></div>
 {:/nomarkdown}
 
-There is nothing to add to `config.ini`.
+You need a driver for the sensor to read acceleration.
 
 ## How it works {#how-it-works}
 

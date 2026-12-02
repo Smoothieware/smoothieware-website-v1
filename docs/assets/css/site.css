@@ -159,6 +159,8 @@ h1.page-title { margin: .4rem 0 2rem; text-align: center; text-transform: upperc
 /* Figures are centred; their size limits are below. The viewer shows them full screen. */
 .zoomable { cursor: zoom-in; }
 .xb-fig-scroll { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: #171717; }
+.xb-fig-scroll.xb-fig-wide { overflow-x: auto; }
+.xb-fig-wide > svg { min-width: 42rem; }
 .xb-fig svg, .xb-jumper svg { display: block; width: 100%; height: auto; font-family: Montserrat, Arial, sans-serif; }
 .extension-board-render-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1rem; }
 

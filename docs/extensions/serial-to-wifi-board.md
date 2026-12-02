@@ -11,7 +11,7 @@ permalink: /extensions/serial-to-wifi-board
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Wireless</p>
-    <h1 id="serial-to-wifi-board">Serial to Wi-Fi board</h1>
+    <span id="serial-to-wifi-board"></span>
     <p class="xb-lead">An <a href="https://assets.smoothieware.org/datasheets/b53790a43866afb4/esp32c3mini.pdf">ESP32-C3</a> Wi-Fi module wired to a controller serial port, with its own regulator, programming header, reset button, status light and chain socket.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -34,20 +34,6 @@ permalink: /extensions/serial-to-wifi-board
   <div class="xb-stat"><b>34 × 38</b><span>millimetres</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-  <a href="#datasheets">Datasheets</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -184,7 +170,7 @@ Load the module first, then wire it to Smoothieboard V2 Prime GB/J33.
 <ol class="xb-steps">
   <li class="xb-step">
     <h3>Load firmware</h3>
-    <p>Through J3. The bridge must use GPIO6 and GPIO5; the programming port uses different pins (GPIO20 and 21).</p>
+    <p>Use J3 for programming. Set the bridge firmware to use GPIO6 and GPIO5 for the controller link. The programming port uses GPIO20 and GPIO21.</p>
   </li>
   <li class="xb-step">
     <h3>Disconnect power and wire</h3>
@@ -196,7 +182,7 @@ Load the module first, then wire it to Smoothieboard V2 Prime GB/J33.
   </li>
   <li class="xb-step">
     <h3>Test</h3>
-    <p>Power up, join the network as your firmware describes and send <code>version</code>.</p>
+    <p>Power up and follow your bridge firmware’s instructions to join the network. Open its console connection and send <code>version</code> to check that Smoothie replies.</p>
     <p class="xb-expect">The controller&rsquo;s build information comes back over the network.</p>
   </li>
 </ol>
@@ -208,7 +194,7 @@ Load the module first, then wire it to Smoothieboard V2 Prime GB/J33.
 <div class="xb-tablewrap"><table>
   <thead><tr><th>You want</th><th>Module</th><th>Example</th></tr></thead>
   <tbody>
-    <tr><td>A console over Wi-Fi</td><td>UART console</td><td><a href="#config-main">Setup</a></td></tr>
+    <tr><td>A console over Wi-Fi</td><td><a href="/uart">UART console</a></td><td><a href="#config-main">Setup</a></td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}

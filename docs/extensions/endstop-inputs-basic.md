@@ -11,7 +11,7 @@ permalink: /extensions/endstop-inputs-basic
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Inputs</p>
-    <h1 id="endstop-inputs-basic">Endstop inputs (basic)</h1>
+    <span id="endstop-inputs-basic"></span>
     <p class="xb-lead">Connect seven limit or homing switches to your controller through one ten-way cable. Each input has a three-pin connector, a red light that shows its state and a simple filter. A resettable fuse and protection diodes guard the wires that leave the board.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -34,26 +34,6 @@ permalink: /extensions/endstop-inputs-basic
   <div class="xb-stat"><b>77 × 27</b><span>millimetres, two layers</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#compare-endstop-boards">Compare boards</a>
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#sensors">Wiring switches</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#leds">Lights</a>
-  <a href="#options">Options</a>
-  <a href="#chaining">Chaining</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-  <a href="#simulation">Simulation</a>
-  <a href="#historical">Historical page</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -219,6 +199,8 @@ Check the order of any ready-made switch cable against the printed **+ − S** b
 
 ## Get started {#get-started}
 
+Start with one normally closed switch on INP0. Check that Smoothie sees it change before you try to home an axis.
+
 {::nomarkdown}
 <figure class="xb-fig">
   <div class="xb-fig-scroll" tabindex="0" role="region" aria-label="Minimal wiring">
@@ -257,7 +239,7 @@ Check the order of any ready-made switch cable against the printed **+ − S** b
 
 ## Configuration {#configuration}
 
-The board needs no module of its own: each input is an ordinary controller pin, given to the firmware module that should read it.
+Set each pin in the firmware module that should read it. For example, put the pins for your homing switches in the Endstops section.
 
 {::nomarkdown}
 <div class="xb-tablewrap"><table>
@@ -356,7 +338,7 @@ toggle_enable = false         # true for a latching button
 unkill_enable = true          # holding the button about 2 s clears the halt
 ```
 
-This button acts through the firmware. It does not replace an emergency stop that cuts the power.
+This button halts Smoothie in firmware. If you need to cut machine power, use an independent [emergency stop circuit](/emergencystop).
 
 ### Commands
 
@@ -391,7 +373,7 @@ This button acts through the firmware. It does not replace an emergency stop tha
 </figure>
 {:/nomarkdown}
 
-Use the normally closed contact for limits and homing: a broken switch wire then reads as triggered.
+For a limit or homing switch, use the normally closed contact and set the input so an open contact reads as triggered. That way a broken switch wire reads as triggered too.
 
 **Electronic sensors need the `-` pin setting.** The signal passes through a diode before it reaches the controller, so the sensor must pull S close to ground while sinking about 5&nbsp;mA. With `-` (no pull resistor) it must get below about 0.50&nbsp;V down to &minus;10&nbsp;&deg;C with a worst-case diode, or 0.61&nbsp;V with a typical one. With the pull-up (`^`) the limit shrinks to about 0.06&nbsp;V worst case, or 0.17&nbsp;V typical, which most sensors cannot guarantee (all simulated). Check the sensor&rsquo;s datasheet. A 5&nbsp;V sensor can be powered with the cap on **5V**, and its output may drive S up to 5&nbsp;V. For sensors that need more than 5&nbsp;V, use the [Endstop and probe inputs (advanced)](/extensions/endstop-and-probe-inputs-advanced) board within its stated range.
 
@@ -566,7 +548,7 @@ One channel; the seven channels are identical.
 
 ### Component stress limits
 
-These are limits of parts and not operating conditions.
+These limits apply to the individual parts. Use the operating values in the table above when wiring the board.
 
 {::nomarkdown}
 <div class="xb-tablewrap"><table>

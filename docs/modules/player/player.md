@@ -13,15 +13,11 @@ Files are read one line at a time, and each line is executed as if it had been r
 
 ## Important Notes
 
-Mac users beware: it appears that the play function does not accept files that have a space in their name.
-
-Files on sdcard **MUST** be line terminated by `\n` **ONLY**, not `\r` (Note for MAC users).
-
-On the very latest version of smoothieware it will tolerate `\r\n` terminated lines.
+Save the G-code as plain text with LF line endings. If your host has trouble sending the file name, try a short name without spaces. See [setting up the SD card](/sd-card) if Smoothie cannot open the file.
 
 ## Configuration
 
-Here are all the available options for the Player module:
+Use these settings for [running a file at startup](/on-boot-gcode) or for commands you want to run when you suspend or resume.
 
 {% include modules/player/player-options-for-include.md %}
 
@@ -71,45 +67,16 @@ You can also use the `abort` command to stop the execution of the file.
 
 ### `suspend`
 
-Can be used for either sd card playing or when streaming from Pronterface or Octoprint.
+Use `suspend` to pause a job you want to come back to. When playing from the SD card, Smoothie stops reading the file. If you are streaming, the host has to respond to the pause request.
 
-Will suspend a print in progress. It does the following:
+1. Smoothie waits for the motion queue to empty.
+2. It saves the position, extruder position and heater targets.
+3. It turns the heaters off unless you set {::nomarkdown}<setting v1="leave_heaters_on_suspend" v2="player.leave_heaters_on_suspend"></setting>{:/nomarkdown} or use `M600.1`.
+4. It runs the configured after-suspend command, if you set one.
 
-1. Send pause to upstream host, or pause if printing from sd
-2. Wait for empty queue
-3. Save the current position, extruder position, temperatures - any state that would need to be restored
-4. --retract by specified amount either on command line or in config-- - not implemented yet
-5. Turn off heaters (unless the config has <setting v1="leave_heaters_on_suspend"></setting> `true`)
-6. Optionally run after_suspend gcode (set in config defines gcode to run eg. `after_suspend G91G0E20G90`)
+You can now jog or [change filament](/extruder-guide). The [Switch module](/switch) can also trigger a suspend, for example when it detects that you have run out of filament.
 
-User may jog or remove and insert filament at this point, extruding or retracting as needed.
-
-This could be triggered by a Switch module to setup a simple out of filament detector.
-
-<sl-alert variant="warning" open>
-  <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
-  <strong>NOTE:</strong> Issuing a home after a suspend will cancel the suspend and you will not be able to resume.
-</sl-alert>
-
-<sl-alert variant="neutral" open>
-  <sl-icon slot="icon" name="info-circle"></sl-icon>
-  <strong>Performance Note:</strong> The queue must drain before it will suspend. If you need to have the system suspend quicker the only way to do it is to set the config variable <setting v1="mm_per_line_segment" v2="motion control.mm_per_line_segment"></setting> to <code>1</code>. This will mean it will stop within 32mm, but there is a performance penalty for segmenting when you do not need to.
-</sl-alert>
-
-## Stopping Smoothie
-
-There are several ways to stop a file being played : 
-
-* {::nomarkdown}<mcode>M26</mcode>{:/nomarkdown} ( abort ) stops the print, heaters stay as they are, and the file must be restarted from the beginning
-* {::nomarkdown}<mcode>M600</mcode>{:/nomarkdown} ( suspend ) stops once the movement queue is empty and turns heaters off by default, you resume with resume or {::nomarkdown}<mcode>M601</mcode>{:/nomarkdown}
-* {::nomarkdown}<mcode>M112</mcode>{:/nomarkdown} or the kill button is the emergency stop : heaters are turned off, the position is lost, and you need {::nomarkdown}<mcode>M999</mcode>{:/nomarkdown} then homing
-
-{::nomarkdown}
-<sl-alert variant="primary" open>
-  <sl-icon slot="icon" name="book"></sl-icon>
-  <strong>Learn more:</strong> <a href="/stopping-smoothie">Stopping Smoothie</a>
-</sl-alert>
-{:/nomarkdown}
+Wait for the suspend message before doing anything at the machine. Homing cancels the saved suspend state, so you won't be able to resume.
 
 ### `resume`
 
@@ -120,6 +87,21 @@ Will resume a suspended print. It does the following:
 3. Restore the position it was at and E and any other saved state
 4. Resume sd print or send resume upstream
 
+## Stopping Smoothie
+
+There are several ways to stop a file being played : 
+
+* Use `abort` to end an SD job. It leaves heater settings as they are. `M26` resets the file on V1 and can restart it from the beginning on V2.
+* {::nomarkdown}<mcode>M600</mcode>{:/nomarkdown} ( suspend ) stops once the movement queue is empty and turns heaters off by default, you resume with resume or {::nomarkdown}<mcode>M601</mcode>{:/nomarkdown}
+* {::nomarkdown}<mcode>M112</mcode>{:/nomarkdown} or the kill button halts the firmware. For a stop that cuts machine power, use an [emergency-stop circuit](/emergencystop). After a firmware halt, clear it with {::nomarkdown}<mcode>M999</mcode>{:/nomarkdown} and home again
+
+{::nomarkdown}
+<sl-alert variant="primary" open>
+  <sl-icon slot="icon" name="book"></sl-icon>
+  <strong>Learn more:</strong> <a href="/stopping-smoothie">Stopping Smoothie</a>
+</sl-alert>
+{:/nomarkdown}
+
 ## G-codes
 
 The following G-codes are supported by the Player module:
@@ -128,7 +110,7 @@ The following G-codes are supported by the Player module:
 - {::nomarkdown}<mcode>M23</mcode>{:/nomarkdown} : Select a file, for example : {::nomarkdown}<mcode>M23</mcode>{:/nomarkdown} file.gcode
 - {::nomarkdown}<mcode>M24</mcode>{:/nomarkdown} : Start or resume SD card print
 - {::nomarkdown}<mcode>M25</mcode>{:/nomarkdown} : Pause SD card print
-- {::nomarkdown}<mcode>M26</mcode>{:/nomarkdown} : Abort a SD card print
+- {::nomarkdown}<mcode>M26</mcode>{:/nomarkdown} : Reset the SD print to the beginning. On V2 this can start the file again. Use `abort` to end the job.
 - {::nomarkdown}<mcode>M27</mcode>{:/nomarkdown} : Report print progress
 - {::nomarkdown}<mcode>M32</mcode>{:/nomarkdown} : Select a file, and start playing it, for example : {::nomarkdown}<mcode>M32</mcode>{:/nomarkdown} file.gcode
 - {::nomarkdown}<mcode>M600</mcode>{:/nomarkdown} : Suspend print in progress (use console command resume or {::nomarkdown}<mcode>M601</mcode>{:/nomarkdown} to continue)

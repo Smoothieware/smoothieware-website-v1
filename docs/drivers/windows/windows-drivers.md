@@ -7,61 +7,20 @@ permalink: /windows-drivers
 <span id="smoothie-drivers-for-windows"></span>
 {:/nomarkdown}
 
-{::nomarkdown}
-<sl-alert variant="danger" open>
-  <sl-icon slot="icon" name="exclamation-octagon"></sl-icon>
-  <strong>Important:</strong> Since Windows 10 (released in 2015), USB serial drivers are built into the operating system and work automatically. If you are running Windows 10 or later, you almost certainly do NOT need to install any drivers. The information below is only relevant for users running Windows 8.1 or earlier.
-</sl-alert>
-{:/nomarkdown}
-
-{::nomarkdown}
-
-<p>If you run Windows, you may need to install drivers to use the virtual serial over USB interface. Driver requirements depend on both your Windows version and which Smoothieware version you're using.</p>
-
-<versioned orientation="vertical">
-<v1>
-<p><strong>Smoothieware V1</strong> uses a standard virtual serial port (CDC/ACM) over USB. Continue reading to determine the correct drivers for your Windows version and v1 hardware.</p>
-</v1>
-<v2>
-<p><strong>Smoothieware V2</strong> also uses a standard virtual serial port (CDC/ACM) over USB, and uses the same driver compatibility as V1. Windows 10 and later automatically recognize V2's composite USB device without additional drivers.</p>
-</v2>
-</versioned>
-
-{:/nomarkdown}
-
 ## Windows 10 and Later
 
-{::nomarkdown}
-<sl-alert variant="primary" open>
-  <sl-icon slot="icon" name="info-circle"></sl-icon>
-  <strong>Good News:</strong> There is no need to install drivers on Windows 10 or later. It should all work out of the box.
-</sl-alert>
-{:/nomarkdown}
+Plug Smoothieboard into your computer. Windows should [load its own USB serial driver](https://learn.microsoft.com/en-us/windows-hardware/drivers/usbcon/usb-driver-installation-based-on-compatible-ids). Open Device Manager and look under **Ports (COM & LPT)** for the port. Use that port in your [host program](/software).
 
-{::nomarkdown}
-<sl-alert variant="warning" open>
-  <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
-  In fact, installing the drivers on Windows 10 may cause trouble. Only install drivers if you're using Windows 8.1 or earlier.
-</sl-alert>
-{:/nomarkdown}
+If the port doesn't appear, make sure your cable carries data and try another USB port. See the [USB guide](/usb) for more checks. The downloads below are for older Windows versions and V1 boards.
 
 {::nomarkdown}
 <versioned orientation="vertical">
 <v1>
 {:/nomarkdown}
 
-<h2>Installers Windows 2000 through Windows 8</h2>
+## Installers Windows 2000 through Windows 8
 
-<ul>
-<li><strong>Windows 2000/Vista/7/8 (64bit/32bit)</strong>: <a href="/images/windows-drivers/smoothieware-usb-driver-v1.1.exe">smoothieware-usb-driver-v1.1.exe</a></li>
-</ul>
-
-<sl-alert variant="neutral" open>
-  <sl-icon slot="icon" name="info-circle"></sl-icon>
-  <strong>Note:</strong> Windows 8.1 is known to not like the new driver. Please use the v1.0 driver found below with Windows 8.1 for now.
-</sl-alert>
-
-<p>These drivers are for <strong>Smoothieware V1</strong> hardware only.</p>
+For Windows 2000, Vista, 7 or 8 (32-bit or 64-bit), download [smoothieware-usb-driver-v1.1.exe](/images/windows-drivers/smoothieware-usb-driver-v1.1.exe). If you are using Windows 8.1, use the v1.0 ZIP below and install it by hand.
 
 ## Using the Installers
 
@@ -105,13 +64,13 @@ Here is an example of what you might see on recent firmware:
 
 {::nomarkdown}
 <a href="https://assets.smoothieware.org/images/windows-drivers/cp.jpg">
-  <img src="https://assets.smoothieware.org/images/windows-drivers/cp.jpg" alt="Control Panel" style="width: 640px; height: auto; display: block; margin: 2rem auto;"/>
+  <img src="https://assets.smoothieware.org/images/windows-drivers/cp.jpg" alt="Control Panel" style="width: 640px; max-width: 100%; height: auto; display: block; margin: 2rem auto;"/>
 </a>
 {:/nomarkdown}
 
 {::nomarkdown}
 <a href="https://assets.smoothieware.org/images/windows-drivers/dm.jpg">
-  <img src="https://assets.smoothieware.org/images/windows-drivers/dm.jpg" alt="Device Manager" style="width: 640px; height: auto; display: block; margin: 2rem auto;"/>
+  <img src="https://assets.smoothieware.org/images/windows-drivers/dm.jpg" alt="Device Manager" style="width: 640px; max-width: 100%; height: auto; display: block; margin: 2rem auto;"/>
 </a>
 {:/nomarkdown}
 
@@ -121,7 +80,7 @@ Right-click the first one and select "Update Driver Software"
 
 {::nomarkdown}
 <a href="https://assets.smoothieware.org/images/windows-drivers/uds.jpg">
-  <img src="https://assets.smoothieware.org/images/windows-drivers/uds.jpg" alt="Update Driver Software" style="width: 640px; height: auto; display: block; margin: 2rem auto;"/>
+  <img src="https://assets.smoothieware.org/images/windows-drivers/uds.jpg" alt="Update Driver Software" style="width: 640px; max-width: 100%; height: auto; display: block; margin: 2rem auto;"/>
 </a>
 {:/nomarkdown}
 
@@ -131,7 +90,7 @@ Find where you unzipped the driver to
 
 {::nomarkdown}
 <a href="https://assets.smoothieware.org/images/windows-drivers/findthedriver.jpg">
-  <img src="https://assets.smoothieware.org/images/windows-drivers/findthedriver.jpg" alt="Find the Driver" style="width: 640px; height: auto; display: block; margin: 2rem auto;"/>
+  <img src="https://assets.smoothieware.org/images/windows-drivers/findthedriver.jpg" alt="Find the Driver" style="width: 640px; max-width: 100%; height: auto; display: block; margin: 2rem auto;"/>
 </a>
 {:/nomarkdown}
 
@@ -147,7 +106,7 @@ Also, note that "smoothie DFU" is still unrecognized. This is fine. You can igno
 
 {::nomarkdown}
 <a href="https://assets.smoothieware.org/images/windows-drivers/done.jpg">
-  <img src="https://assets.smoothieware.org/images/windows-drivers/done.jpg" alt="Driver Installed" style="width: 640px; height: auto; display: block; margin: 2rem auto;"/>
+  <img src="https://assets.smoothieware.org/images/windows-drivers/done.jpg" alt="Driver Installed" style="width: 640px; max-width: 100%; height: auto; display: block; margin: 2rem auto;"/>
 </a>
 {:/nomarkdown}
 
@@ -156,7 +115,7 @@ Also, note that "smoothie DFU" is still unrecognized. This is fine. You can igno
 <v2>
 {:/nomarkdown}
 
-V2 normally uses Windows built-in USB drivers. On older Windows versions, see the legacy driver notes above; compatibility with these V1 driver packages is not guaranteed.
+Use the built-in serial driver on Windows 10 or later. These legacy packages were made for V1 boards.
 
 {::nomarkdown}
 </v2>
@@ -169,6 +128,6 @@ There are some Windows machines that do not seem to like any of these drivers. T
 
 In order to find the cause, we would appreciate submissions of hardware information from affected machines.
 
-If you have a machine that does not like these drivers, please complete the steps found on the [How to submit Windows System Information](windows-systeminfo) page.
+If the port still fails to show up, follow [How to submit Windows system information](/windows-systeminfo) so we can see what Windows detected.
 
 Hopefully, this will help us identify a pattern to the problem which could help us come up with a solution.

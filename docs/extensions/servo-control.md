@@ -11,7 +11,7 @@ permalink: /extensions/servo-control
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Motors</p>
-    <h1 id="servo-control">Servo control</h1>
+    <span id="servo-control"></span>
     <p class="xb-lead">A controller board for a brushless servo axis. A Trinamic TMC4671 performs the servo control from step, direction and enable signals plus SPI, reads an encoder and Hall sensors, and talks to a separately specified power stage through a 20-contact header. It carries no motor current itself and is not a hobby-servo pulse distributor.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -34,19 +34,6 @@ permalink: /extensions/servo-control
   <div class="xb-stat"><b>56 × 50</b><span>millimetres, four M3 holes</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -219,11 +206,11 @@ Closing a chain link joins the host and chain signals; it does not create a sepa
 <ol class="xb-steps">
   <li class="xb-step">
     <h3>Define the whole system first</h3>
-    <p>Choose the motor, encoder, power stage and supply together. This board only controls; the stage and the motor decide what can be done safely.</p>
+    <p>Choose a motor, encoder, power stage and supply that work together. Use the motor and power-stage ratings to set the limits for the test. This board provides the control signals.</p>
   </li>
   <li class="xb-step">
     <h3>Connect with the power removed</h3>
-    <p>Join J1 to the host, J3 to the power stage and J4 to the encoder and Hall sensors, checking numbered continuity and pin one on each.</p>
+    <p>With power off, connect the host to J1, the power stage to J3 and the encoder and Hall sensors to J4. Check pin 1 at each plug and use a meter to check the numbered contacts.</p>
     <p class="xb-expect">No motor or bus voltage ever goes on J3.</p>
   </li>
   <li class="xb-step">
@@ -232,7 +219,7 @@ Closing a chain link joins the host and chain signals; it does not create a sepa
   </li>
   <li class="xb-step">
     <h3>Commission restrained</h3>
-    <p>Set up the controller from a source that supports it, with the motor unloaded and restrained, and only after the power stage has been independently cleared.</p>
+    <p>Have the power stage checked independently before testing the motor. Use a setup tool that supports this controller, and secure the motor with the load disconnected for the test.</p>
   </li>
 </ol>
 {:/nomarkdown}
@@ -244,7 +231,7 @@ Closing a chain link joins the host and chain signals; it does not create a sepa
   <thead><tr><th>You want</th><th>Module</th><th>Example</th></tr></thead>
   <tbody>
     <tr><td>A servo axis through this board</td><td>None in the checked firmware</td><td>Not supported</td></tr>
-    <tr><td>Step and direction on a stepper driver</td><td>Actuator with a stepper driver type</td><td>Does not apply: the step and direction inputs do not configure this board</td></tr>
+    <tr><td>Step and direction on a stepper driver</td><td>Actuator with a <a href="/stepper-motors">stepper driver</a></td><td>Does not apply: the step and direction inputs do not configure this board</td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}

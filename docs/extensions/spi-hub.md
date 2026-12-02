@@ -12,7 +12,7 @@ permalink: /extensions/spi-hub
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Signal interfaces</p>
-    <h1 id="spi-hub">SPI Hub</h1>
+    <span id="spi-hub"></span>
     <p class="xb-lead">Share one SPI bus between four peripherals. Each socket has its own chip select, and a bus switch connects that socket&rsquo;s clock and data lines only while it is selected.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -35,20 +35,6 @@ permalink: /extensions/spi-hub
   <div class="xb-stat"><b>88 × 52</b><span>millimetres, four M3 holes</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-  <a href="#datasheets">Datasheets</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -190,7 +176,7 @@ Connect one peripheral first, then add the others.
 <ol class="xb-steps">
   <li class="xb-step">
     <h3>Set the clock idle level</h3>
-    <p>With the power off, set the link of each socket you use: L for SPI mode 0 or 1, H for mode 2 or 3.</p>
+    <p>Turn the power off and check the SPI mode in each peripheral’s datasheet. Set its socket link to L for mode 0 or 1, or H for mode 2 or 3.</p>
   </li>
   <li class="xb-step">
     <h3>Wire the host</h3>
@@ -198,11 +184,11 @@ Connect one peripheral first, then add the others.
   </li>
   <li class="xb-step">
     <h3>Connect one peripheral</h3>
-    <p>Plug it into OUT1 and check which rails and contacts it needs.</p>
+    <p>Check the peripheral’s supply and pinout against OUT1 before plugging it in.</p>
   </li>
   <li class="xb-step">
     <h3>Talk to it</h3>
-    <p>Select only CS1 and use the peripheral&rsquo;s driver.</p>
+    <p>Run the peripheral&rsquo;s driver on the shared bus with CS1 as its select. Keep the other devices deselected for this check.</p>
     <p class="xb-expect">Light D1 shows activity on CS1; the peripheral answers.</p>
   </li>
 </ol>
@@ -214,7 +200,7 @@ Connect one peripheral first, then add the others.
 <div class="xb-tablewrap"><table>
   <thead><tr><th>You want</th><th>Module</th><th>Example</th></tr></thead>
   <tbody>
-    <tr><td>Use several SPI peripherals</td><td>The attached device&rsquo;s own module</td><td><a href="#config-main">Setup</a></td></tr>
+    <tr><td>Use several SPI peripherals</td><td>The firmware module for each device</td><td><a href="#config-main">Setup</a></td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}

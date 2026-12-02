@@ -11,7 +11,7 @@ permalink: /extensions/historical-mechanical-endstop
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Inputs</p>
-    <h1 id="historical-mechanical-endstop">Mechanical endstop</h1>
+    <span id="historical-mechanical-endstop"></span>
     <p class="xb-lead">A microswitch on a small board with an indicator LED, a pull-up and a filter capacitor.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#pinout">Pinout</a>
@@ -34,19 +34,6 @@ permalink: /extensions/historical-mechanical-endstop
   <div class="xb-stat"><b>2</b><span>mounting holes</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting dimensions</a>
-  <a href="#electrical">Electrical specifications</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -154,7 +141,7 @@ permalink: /extensions/historical-mechanical-endstop
 
 ## Get started {#get-started}
 
-A bench test on Smoothieboard V2 Prime with machine loads disabled.
+Disable machine loads and keep the axis still while you check the switch on Smoothieboard V2 Prime.
 
 {::nomarkdown}
 <figure class="xb-fig">
@@ -177,8 +164,8 @@ A bench test on Smoothieboard V2 Prime with machine loads disabled.
   </li>
   <li class="xb-step">
     <h3>Press the switch</h3>
-    <p>Read the endstop state with <code>M119</code> before and while pressing.</p>
-    <p class="xb-expect">The reading changes.</p>
+    <p>Send <code>M119</code> with the switch released. Hold it down and send the command again, then release it and check once more.</p>
+    <p class="xb-expect">The input should change when pressed and return to its original state when released.</p>
   </li>
 </ol>
 {:/nomarkdown}
@@ -187,7 +174,7 @@ A bench test on Smoothieboard V2 Prime with machine loads disabled.
 
 <span id="smoothieware-use"></span>
 
-A mechanical contact read as an input that does not limit motion. See [endstops](/endstops). Syntax checked against firmware commit `2a21c0108b1d095ecd8b2b9358e94055f053c003`.
+Use this example to read the microswitch on the bench with homing and travel limits disabled. See [endstops](/endstops) when you are ready to set up those functions. Syntax checked against firmware commit `2a21c0108b1d095ecd8b2b9358e94055f053c003`.
 
 ```ini
 [endstops]
@@ -200,7 +187,7 @@ extension_test.limit_enable = false
 
 ## How it works {#how-it-works}
 
-The switch connects the signal to ground or to VCC depending on its position, with a 10 kΩ pull-up and a 100 nF capacitor on the signal. Because the pull-up is on the board, a firmware pull-down does not remove it.
+The switch connects the signal to ground or to VCC depending on its position, with a 10 kΩ pull-up and a 100 nF capacitor on the signal. The 10 kΩ pull-up is a physical resistor on the board. Changing the host pin pull setting leaves that resistor connected.
 
 {::nomarkdown}
 <figure class="xb-fig">

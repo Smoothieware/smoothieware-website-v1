@@ -11,7 +11,7 @@ permalink: /extensions/single-channel-ac-mechanical-relay
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Relay output</p>
-    <h1 id="single-channel-ac-mechanical-relay">Single-channel AC mechanical relay</h1>
+    <span id="single-channel-ac-mechanical-relay"></span>
     <p class="xb-lead">Switch one mains-powered device from G-code: a light, a pump, a vacuum, a heater. Three wires to your controller, one 12&nbsp;V supply, and the device is switched by an isolated relay.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -34,22 +34,6 @@ permalink: /extensions/single-channel-ac-mechanical-relay
   <div class="xb-stat"><b>80 × 80</b><span>millimetres, four M3 mounting holes</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#loads">Wiring the load</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#options">Power options</a>
-  <a href="#chaining">Several boards</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="danger" open>
@@ -197,7 +181,7 @@ The polarity of the XT30 contacts is taken from the board's design files and the
 
 ## Get started {#get-started}
 
-These steps take you from an unconnected board to a relay that clicks on command, without any mains wiring. Connect your load only after step 6 works.
+Leave the load terminal empty for this test. Check that the relay follows both commands in step 6 before you wire a load.
 
 {::nomarkdown}
 <figure class="xb-fig">
@@ -213,14 +197,14 @@ These steps take you from an unconnected board to a relay that clicks on command
 3. **Check the coil source selector** (marker 10): it must be on external 12&nbsp;V, as delivered, and the host power link (marker 11) must be open.
 4. **Wire the controller.** Connect ground, 5&nbsp;V and the command pin as in the [pinout](#pinout).
 5. **Connect the 12&nbsp;V supply**, then power the controller. Leave the load terminal empty.
-6. **Add the configuration** from [example 1](#config-onoff) and type `switch relay1 on`. You should hear the relay click and see the green LED light. `switch relay1 off` releases it.
+6. **Add the configuration** from [example 1](#config-onoff) and type `switch relay1 on`. Listen for the relay to click and check that the green LED comes on. `switch relay1 off` should release the relay and turn the LED off.
 
 If the relay does not click, go to [troubleshooting](#troubleshooting).
 
 
 ## Configuration {#configuration}
 
-Smoothieware has no setting called "relay board". The relay follows one output pin of the controller, and several parts of the firmware, called modules, can drive an output pin. Pick the module that matches what the device has to do:
+The relay follows one output pin. Choose the firmware module based on what you are switching.
 
 {::nomarkdown}
 <div class="xb-tablewrap"><table>

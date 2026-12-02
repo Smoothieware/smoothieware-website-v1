@@ -180,92 +180,61 @@ If you want Smoothie to die if no config value is set in the config file, you ca
 <v2>
 {:/nomarkdown}
 
-### V2: Python Configuration System
+{::nomarkdown}
+<span id="v2-python-configuration-system"></span>
+<span id="yaml-configuration-format"></span>
+{:/nomarkdown}
 
-**Language:** Python
+### Reading settings with ConfigReader
 
 #### Reading Configuration
 
-In Smoothieware V2, modules are written in Python and configuration is handled differently than V1.
+Modules are written in C++. Read the section you need from `config.ini` in the module’s setup code. If the section is optional, check whether it exists before using it.
 
-V2 reads configuration from YAML-formatted configuration files. Unlike V1's checksum-based string system, V2 configuration access is direct through the module's `config` object.
+#### INI configuration
 
-Configuration is typically read in the module's initialization or during module loading phases:
+For example, the file can contain a section like this:
 
-```python
-class MyModule:
-    def __init__(self):
-        # Configuration can be accessed directly from config
-        self.maximum_power = self.config.get("maximum_power", 100)
-```
-
-#### YAML Configuration Format
-
-V2 uses YAML configuration instead of flat key-value pairs:
-
-```yaml
-my_module:
-  maximum_power: 100000000000
-  enable: true
-  motor_type: stepper
+```ini
+[my module]
+enable = true
+maximum_power = 100
+motor_type = stepper
+step_pin = PG0
 ```
 
 #### Configuration Access Patterns
 
-Unlike V1's `ConfigValue` objects and checksums, V2 provides straightforward Python dictionary-like access:
+```cpp
+ConfigReader::section_map_t settings;
+if (!cr.get_section("my module", settings)) {
+    return false;
+}
+
+const bool enabled = cr.get_bool(settings, "enable", false);
+const float power = cr.get_float(settings, "maximum_power", 100.0F);
+const std::string motor = cr.get_string(settings, "motor_type", "stepper");
+```
 
 ##### String Values
 
-```python
-self.option_value = self.config.get("option_name", "default_string")
-```
+`get_string` gives you the text of the value. Copy it to a string if you need to keep it after the section map goes away.
 
 ##### Numeric Values
 
-```python
-self.power = float(self.config.get("maximum_power", 100))
-self.rate = int(self.config.get("step_rate", 3000))
-```
+Use `get_float` or `get_int` for numbers. Check the range your module can accept before using the value.
 
 ##### Boolean Values
 
-```python
-if self.config.get("module_enable", False):
-    # Module initialization code
-    pass
-```
-
-V2 interprets: `true`, `yes`, `1` as truthy, and `false`, `no`, `0` as falsy.
+`get_bool` treats `true`, `t` and `1` as true.
 
 ##### Pin Configuration
 
-Pin definitions in V2 are YAML-formatted and include port and pin number directly:
-
-```yaml
-my_module:
-  step_pin: "PG0"
-  dir_pin: "PG1"
-  enable_pin: "PJ2"
-```
-
-Accessing pins from Python:
-
-```python
-self.step_pin = self.config.get("step_pin", "1.0")
-```
-
-V2 pin syntax uses STM32 naming conventions (e.g., PG0, PJ2) instead of V1's numeric format (e.g., 2.0, 0.5).
+Read the pin as a string, then pass it to the firmware’s pin handling code. See [Pin Configuration](/pin-configuration) for names such as `PG0` and for the suffixes.
 
 #### Configuration Defaults
 
-Set default values directly in the `config.get()` method:
-
-```python
-self.acceleration = float(self.config.get("acceleration", 1.0))
-self.step_pin = self.config.get("step_pin", "1.22")
-```
-
-No special methods required - defaults are simple Python function arguments.
+Pass a default to the getter for a missing key. See the [firmware configuration reader](https://github.com/Smoothieware/SmoothieV2/blob/master/Firmware/src/ConfigReader.cpp) for the other getters.
 
 {::nomarkdown}
 </v2>

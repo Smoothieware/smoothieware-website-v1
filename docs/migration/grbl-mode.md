@@ -80,6 +80,8 @@ Then Smoothie will interpret the G-code you send to it the same way Reprap-type 
 
 ## Key Differences
 
+See [G28](/g28) for how homing and stored-position moves differ between firmware versions and modes.
+
 Typical differences between 3D mode and CNC mode are:
 
 1. Error messages are different

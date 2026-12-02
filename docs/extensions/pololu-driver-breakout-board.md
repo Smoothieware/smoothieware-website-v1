@@ -11,7 +11,7 @@ permalink: /extensions/pololu-driver-breakout-board
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Motors</p>
-    <h1 id="pololu-driver-breakout-board">Pololu driver breakout board</h1>
+    <span id="pololu-driver-breakout-board"></span>
     <p class="xb-lead">A carrier for up to three genuine Pololu 2128 A4988 Black Edition stepper modules. Each module takes STEP and DIR from the host, with one enable shared by all three. Motor power comes from its own XT30 connector and goes to three screw terminals, so motor current does not flow through the controller.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -34,20 +34,6 @@ permalink: /extensions/pololu-driver-breakout-board
   <div class="xb-stat"><b>100 × 60</b><span>millimetres, four M3 holes</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-  <a href="#datasheets">Datasheets</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -210,11 +196,11 @@ This example uses one module in socket A1. The four motor lead colors distinguis
 <ol class="xb-steps">
   <li class="xb-step">
     <h3>Identify the motor windings</h3>
-    <p>With all power removed, find the two winding pairs and wire them to J4 contacts 1 and 2 and 3 and 4.</p>
+    <p>Turn all power off and identify the two winding pairs. Connect one pair to J4 contacts 1 and 2, and the other to contacts 3 and 4.</p>
   </li>
   <li class="xb-step">
     <h3>Fit one module and set its current</h3>
-    <p>Check the module orientation against the motor-supply and logic pin markings. Set the current limit with the module&rsquo;s own procedure before any motor test. The board does not set it.</p>
+    <p>Match the motor-supply and logic pin markings before seating the module. Follow the module&rsquo;s instructions to set its current limit before testing the motor. The breakout leaves that setting to the module.</p>
   </li>
   <li class="xb-step">
     <h3>Connect the host</h3>
@@ -223,7 +209,7 @@ This example uses one module in socket A1. The four motor lead colors distinguis
   </li>
   <li class="xb-step">
     <h3>Leave the other sockets empty</h3>
-    <p>The enable is shared, so the board cannot disable one module on its own. For a single-motor test, leave the other two sockets empty and their motor terminals unconnected.</p>
+    <p>The three sockets share one enable line. To test one motor, fit only its driver and leave the other two sets of motor terminals empty.</p>
   </li>
   <li class="xb-step">
     <h3>Power the motors last</h3>
@@ -242,7 +228,7 @@ This example uses one module in socket A1. The four motor lead colors distinguis
 | Keep the controller axes and add extruders | Extruder and actuator | [Independent extruders](#config-extruders) |
 | Move two motors together | Actuator and a shared harness | [Parallel signals](#config-parallel) |
 
-Use one example at a time. Reserve the seven G_F control signals for this board. All populated channels share one active-low enable.
+Use one example at a time. Reserve the seven G_F control signals for this board. All populated channels share one active-low enable. See [stepper motors](/stepper-motors) for driver and motor wiring.
 
 ### 1. X, Y and Z on this board {#config-xyz}
 

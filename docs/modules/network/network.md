@@ -7,35 +7,23 @@ permalink: /network
 <span id="network-interface"></span>
 {:/nomarkdown}
 
-Smoothieboard has an RJ45 connector, which can be used to connect the board to your local Ethernet network and communicate with it over TCP/IP.
-
-This works similarly to how you would access your 2D printer or other network devices.
+You can talk to Smoothie over your local network if your board has Ethernet. If you are setting up for the first time, it can be easier to [connect by USB](/connecting-smoothie) first so you can check the address from the console.
 
 ## Settings
 
-Smoothie supports Ethernet access, which must be enabled in the [configuration file](configuring-smoothie).
-
-To enable the network, set <setting v1="network.enable" v2="network.enable"></setting> to `true`.
-
-The IP address can be set statically or set to use DHCP.
-
-However, due to buffer size limitations, some DHCP servers are not supported.
-
-Here is an example of a setup using DHCP (meaning that the router automatically assigns an IP address to the Smoothieboard):
+Enable Ethernet in your [configuration file](/configuring-smoothie). Start with DHCP if your router gives out addresses. You can also set an address yourself, as shown below. In either case, enable only the services you plan to use.
 
 {::nomarkdown}
 <versioned orientation="vertical">
 <v1>
 {:/nomarkdown}
 
-**V1 Configuration (flat namespace):**
-
 ```plaintext
 # network settings
 network.enable                               true            # enable the ethernet network services
 network.webserver.enable                     false            # enable the webserver
 network.telnet.enable                        false            # enable the telnet server
-network.plan9.enable                         true             # enable the plan9 network filesystem
+network.plan9.enable                         false             # enable Plan 9 only if included in your build
 network.ip_address                           auto             # use dhcp to get ip address
 ```
 
@@ -43,8 +31,6 @@ network.ip_address                           auto             # use dhcp to get 
 </v1>
 <v2>
 {:/nomarkdown}
-
-**V2 Configuration (INI sections):**
 
 ```ini
 [network]
@@ -68,14 +54,12 @@ And an example of how to set up with a static IP:
 <v1>
 {:/nomarkdown}
 
-**V1 Configuration (flat namespace):**
-
 ```plaintext
 # network settings
 network.enable                               true             # enable the ethernet network services
 network.webserver.enable                     false            # enable the webserver
 network.telnet.enable                        false            # enable the telnet server
-network.plan9.enable                         true             # enable the plan9 network filesystem
+network.plan9.enable                         false             # enable Plan 9 only if included in your build
 network.ip_address                           192.168.3.222    # the IP address
 network.ip_mask                              255.255.255.0    # the ip mask
 network.ip_gateway                           192.168.3.1      # the gateway address
@@ -85,8 +69,6 @@ network.ip_gateway                           192.168.3.1      # the gateway addr
 </v1>
 <v2>
 {:/nomarkdown}
-
-**V2 Configuration (INI sections):**
 
 ```ini
 [network]
@@ -107,27 +89,15 @@ ip_gateway = 192.168.3.1      # the gateway address
 
 The basic network configuration options appear in the V1 [configuration sample](https://github.com/Smoothieware/Smoothieware/blob/edge/ConfigSamples/Smoothieboard/config) and the V2 [CNC sample](https://github.com/Smoothieware/SmoothieV2/blob/master/ConfigSamples/config-cnc.ini).
 
-If your configuration file does not contain the network section, it probably means the version of Smoothie that shipped with your board is too old.
-
-You need to use the latest edge firmware and use the latest configuration file.
-
-See [Flashing Smoothie Firmware](flashing-smoothie-firmware) and [Configuring Smoothie](configuring-smoothie).
+If your config has no Ethernet settings, compare it with the sample for your firmware and board. See [flashing Smoothie firmware](/flashing-smoothie-firmware) if you need to change the firmware.
 
 ### All Options
 
-| Option | Example Value | Explanation |
-| ------ | ------------- | ----------- |
 {% include modules/network/network-options-for-include.md %}
 
 ### Wiring
 
-To access your Smoothieboard, you need to connect it to your network by plugging an Ethernet cable into the Smoothieboard at one end and into your Ethernet router at the other end.
-
-Please note that you can't connect a Smoothieboard directly to your computer unless you use a special type of cable and configuration on your computer.
-
-You want to use a router for this.
-
-Once configured and plugged in, reset the Smoothieboard and wait for it to connect to the network.
+Plug the Ethernet cable into the board and into a router or switch on your machine network. Save your settings and reset Smoothie so it reads the config again.
 
 ## Accessing Smoothie
 
@@ -144,7 +114,7 @@ To access Smoothie over the network, you first need to know its IP address. If y
 <v1>
 {:/nomarkdown}
 
-V2 uses a different set of network services. See [V1 network services](#v1-network-services) below.
+See [V1 network services](#v1-network-services) for the V1 ports and commands.
 
 {::nomarkdown}
 </v1>
@@ -343,7 +313,7 @@ This only works from the computer you edit the hosts file on and requires Smooth
 
 ## Hardware Requirements
 
-To use the network capabilities of the Smoothieboard (4X and 5X, note the 3X board does not have Ethernet capabilities), an RJ45 Magnetic Modular Jacks aka RJ45 network transformer like the Hanrun HR911105A needs to be soldered onto the board.
+On V1, the 4X and 5X boards support Ethernet. Early boards may need the magnetic RJ45 jack fitted. The 3X has no Ethernet. For the V2 connector, see the [Smoothieboard V2 Prime guide](/smoothieboard-v2-prime).
 
 They are available from various electronics suppliers (search for "HR911105A" or "RJ45 magnetic modular jack").
 
@@ -370,8 +340,6 @@ You can configure a hostname for the DHCP server as such:
 <v1>
 {:/nomarkdown}
 
-**V1 Configuration:**
-
 ```plaintext
 network.ip_address  auto          # use dhcp to get IP address
 network.hostname   smoothie1   # optionally set this hostname for dhcp
@@ -381,8 +349,6 @@ network.hostname   smoothie1   # optionally set this hostname for dhcp
 </v1>
 <v2>
 {:/nomarkdown}
-
-**V2 Configuration:**
 
 ```ini
 [network]

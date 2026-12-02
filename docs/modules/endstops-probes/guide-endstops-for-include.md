@@ -33,7 +33,7 @@ It is quite convenient as it saves you the hassle of actually moving the machine
 
 However, end-stops are not necessary, you could do without them. They are just so convenient that most machines use them.
 
-End-stops can also be used as limit switches which prevent the machine from attempting to move beyond the physical limits of the axis (by pausing/stopping movement when triggered), see the [Endstops page](endstops) for details about configuring Smoothie to use End Stops as limit switches.
+End-stops can also be used as limit switches which prevent the machine from attempting to move beyond the physical limits of the axis (by pausing/stopping movement when triggered), see the [Endstops page](/endstops) for details about configuring Smoothie to use End Stops as limit switches.
 
 {::nomarkdown}
 <sl-alert variant="neutral" open>
@@ -157,7 +157,7 @@ alpha_min_endstop                            1.28v
 
 In some very rare cases, the endstop reading circuit on the Smoothieboard will not be adequate for your endstop type. In this case, you should use a "free" GPIO pin on the Smoothieboard that nothing else uses to connect your endstop to.
 
-See [Pinout](pinout) to find adequate pins.
+See [Pinout](/pinout) to find adequate pins.
 
 ## Testing
 
@@ -165,7 +165,7 @@ The default configuration most probably already has everything you need: the pin
 
 Once they are wired, you can test your end-stops.
 
-To do this, reset your Smoothieboard, then connect to it using host software like Pronterface or the [web interface](network).
+To do this, reset your Smoothieboard, then connect to it using host software like Pronterface or the [web interface](/network).
 
 Now connect to your Smoothieboard over the serial interface. Power your machine on by plugging the PSU into the wall.
 
@@ -244,7 +244,7 @@ Here is the exact mapping of pin names to inputs on the board:
 <v1>
 {:/nomarkdown}
 
-For complete pinout information, see the [Smoothieboard Pinout documentation](pinout).
+For complete pinout information, see the [Smoothieboard Pinout documentation](/pinout).
 
 {::nomarkdown}
 </v1>
@@ -259,4 +259,4 @@ For complete pinout information, see your board's pinout documentation:
 </versioned>
 {:/nomarkdown}
 
-More information can be found [here](endstops).
+More information can be found [here](/endstops).

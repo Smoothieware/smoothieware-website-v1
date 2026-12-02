@@ -5,58 +5,19 @@ permalink: /spindle-module
 
 ## Basics
 
-The Spindle is the main effector on your CNC Mill/Router.
+The spindle turns the cutter. If you want Smoothie to control it, start with [choosing a control method](/spindle-control). That depends on what your drive takes as an input.
 
-It holds the end mill or drill bit, makes it turn and remove material.
-
-While manual control is sometimes fine (turn it on before starting your G-code, off when you are done), it is so much neater to have G-codes to control it automatically.
-
-Simply put an ON G-code at the beginning of your G-code file, and an off G-code at the end of your G-code file, and you don't have to think about it anymore.
-
-The spindle module supports different types of spindles which are described in the following subsections.
-
-{::nomarkdown}
-<sl-alert variant="warning" open>
-  <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
-  The spindle module is NOT compiled into the normal smoothie build, you need to use the CNC build.
-</sl-alert>
-{:/nomarkdown}
+This page is for the spindle module in the Smoothieware V1 CNC build. Smoothieware V2 does not use these spindle settings. If you're wiring a V2 Prime to a drive with a 0–10 V speed input and a separate run input, see the [Analog Spindle Control Breakout setup](/extensions/analog-spindle-control-breakout#configuration).
 
 ### General
 
 The spindle module has an option which lets you enable or disable the entire module:
-
-{::nomarkdown}
-<versioned orientation="vertical">
-<v1>
-{:/nomarkdown}
-
-**V1 Configuration (flat namespace):**
 
 ```markdown
 spindle.enable                                   true   # set this to false to disable the spindle module
 spindle.ignore_on_halt                           false  # set to false to turn off spindle during HALT (safe, recommended)
                                                         # set to true to keep spindle running during emergency stop/limit hit (use with extreme caution)
 ```
-
-{::nomarkdown}
-</v1>
-<v2>
-{:/nomarkdown}
-
-**V2 Configuration (INI sections):**
-
-```ini
-[spindle]
-enable = true                # set this to false to disable the spindle module
-ignore_on_halt = false       # set to false to turn off spindle during HALT (safe, recommended)
-                             # set to true to keep spindle running during emergency stop/limit hit (use with extreme caution)
-```
-
-{::nomarkdown}
-</v2>
-</versioned>
-{:/nomarkdown}
 
 ### G-code
 
@@ -80,13 +41,6 @@ Available G-code commands:
 
 #### Example config options
 
-{::nomarkdown}
-<versioned orientation="vertical">
-<v1>
-{:/nomarkdown}
-
-**V1 Configuration (flat namespace):**
-
 ```markdown
 spindle.type                                 pwm               # sets the spindle module to PWM mode
 spindle.pwm_pin                              2.5               # Big Mosfet Q7. Pin must be hardware PWM capable.
@@ -102,35 +56,6 @@ spindle.control_I                            0.1               # default 0.0001.
 spindle.control_D                            0.1               # default 0.0001. D value for the PID controller
 spindle.control_smoothing                    0.1               # default 0.1. This value is low pass filter time constant in seconds.
 ```
-
-{::nomarkdown}
-</v1>
-<v2>
-{:/nomarkdown}
-
-**V2 Configuration (INI sections):**
-
-```ini
-[spindle]
-type = pwm                   # sets the spindle module to PWM mode
-pwm_pin = 2.5                # Big Mosfet Q7. Pin must be hardware PWM capable.
-pwm_period = 1000            # default 1000, sets the PWM frequency
-max_pwm = 1.0                # maximum PWM duty cycle (0.0 to 1.0)
-                             # limits power to protect motor from overcurrent
-                             # set lower if motor runs too hot at full power
-feedback_pin = 2.7           # Pin must be interrupt capable.
-pulses_per_rev = 1.0         # default 1. Defines the number of pulses occur for each rotation
-default_rpm = 5000           # default 5000. Defines a default RPM value in case no RPM value is provided.
-control_P = 0.1              # default 0.0001. P value for the PID controller
-control_I = 0.1              # default 0.0001. I value for the PID controller
-control_D = 0.1              # default 0.0001. D value for the PID controller
-control_smoothing = 0.1      # default 0.1. This value is low pass filter time constant in seconds.
-```
-
-{::nomarkdown}
-</v2>
-</versioned>
-{:/nomarkdown}
 
 {::nomarkdown}
 <sl-alert variant="neutral" open>
@@ -155,13 +80,6 @@ control_smoothing = 0.1      # default 0.1. This value is low pass filter time c
 </sl-alert>
 {:/nomarkdown}
 
-{::nomarkdown}
-<versioned orientation="vertical">
-<v1>
-{:/nomarkdown}
-
-**V1 Configuration (flat namespace):**
-
 ```markdown
 switch.servo.enable                          true
 switch.servo.input_on_command                M3
@@ -173,31 +91,6 @@ switch.servo.startup_value                   7.5
 switch.servo.default_on_value                7.5
 switch.servo.failsafe_set_to                 0
 ```
-
-{::nomarkdown}
-</v1>
-<v2>
-{:/nomarkdown}
-
-**V2 Configuration (INI sections):**
-
-```ini
-[switch]
-servo.enable = true
-servo.input_on_command = M3
-servo.input_off_command = M5
-servo.output_pin = 1.23o!
-servo.output_type = hwpwm
-servo.startup_state = true
-servo.startup_value = 7.5
-servo.default_on_value = 7.5
-servo.failsafe_set_to = 0
-```
-
-{::nomarkdown}
-</v2>
-</versioned>
-{:/nomarkdown}
 
 {::nomarkdown}
 <sl-alert variant="neutral" open>
@@ -227,13 +120,6 @@ It is also the mode of choice if you run a brushless motor spindle driven by an 
 
 #### Example config options
 
-{::nomarkdown}
-<versioned orientation="vertical">
-<v1>
-{:/nomarkdown}
-
-**V1 Configuration (flat namespace):**
-
 ```markdown
 spindle.type                                     analog   # set the spindle type to analog, can also be used for ESC spindles controlled by a PWM
 spindle.max_rpm                                  24000    # set the max spindle speed that is achieved at 100% PWM
@@ -245,31 +131,6 @@ spindle.pwm_pin                                  2.4      # the pin which emits 
 spindle.pwm_period                               1000     # the PWM frequency
 spindle.switch_on_pin                            2.6      # the pin which is used to enable the VFD (optional)
 ```
-
-{::nomarkdown}
-</v1>
-<v2>
-{:/nomarkdown}
-
-**V2 Configuration (INI sections):**
-
-```ini
-[spindle]
-type = analog                # set the spindle type to analog, can also be used for ESC spindles controlled by a PWM
-max_rpm = 24000              # set the max spindle speed that is achieved at 100% PWM
-min_rpm = 100                # minimum spindle speed in RPM
-                             # prevents unstable low-speed operation
-                             # RPM below this (but > 0) are clamped to min_rpm
-                             # M5 or S0 still turns spindle completely off
-pwm_pin = 2.4                # the pin which emits the PWM signal
-pwm_period = 1000            # the PWM frequency
-switch_on_pin = 2.6          # the pin which is used to enable the VFD (optional)
-```
-
-{::nomarkdown}
-</v2>
-</versioned>
-{:/nomarkdown}
 
 #### PWM to analog converter circuit
 
@@ -331,6 +192,8 @@ This example shows how to wire the Smoothieboard to a Huanyang VFD using the PCB
 
 ### Modbus Spindle
 
+The [RS485 Spindle Control Breakout](/extensions/rs485-spindle-control-breakout) provides an electrical interface for Prime. Smoothieware V2 does not provide the Modbus drive commands for it. The settings below are for V1.
+
 This module is used to control a [VFD](http://en.wikipedia.org/wiki/Variable-frequency_drive) using an [RS485](http://en.wikipedia.org/wiki/RS-485) communication bus.
 
 It provides a Modbus implementation and is easily extendable to support a wide range of [Modbus](http://en.wikipedia.org/wiki/Modbus) compliant VFDs.
@@ -348,13 +211,6 @@ But it also can support VFDs that are not compliant with the Modbus standard suc
 
 #### Example config options
 
-{::nomarkdown}
-<versioned orientation="vertical">
-<v1>
-{:/nomarkdown}
-
-**V1 Configuration (flat namespace):**
-
 ```markdown
 spindle.type                                     modbus   # set the spindle type to modbus/RS485
 spindle.vfd_type                                 huanyang # set the VFD type, this is necessary because each inverter uses its own commands
@@ -362,27 +218,6 @@ spindle.rx_pin                                   2.6      # RX pin for the soft 
 spindle.tx_pin                                   2.4      # TX pin for the soft serial
 spindle.dir_pin                                  2.5      # RS485 is only half-duplex, so we need a pin to switch between sending and receiving
 ```
-
-{::nomarkdown}
-</v1>
-<v2>
-{:/nomarkdown}
-
-**V2 Configuration (INI sections):**
-
-```ini
-[spindle]
-type = modbus                # set the spindle type to modbus/RS485
-vfd_type = huanyang          # set the VFD type, this is necessary because each inverter uses its own commands
-rx_pin = 2.6                 # RX pin for the soft serial
-tx_pin = 2.4                 # TX pin for the soft serial
-dir_pin = 2.5                # RS485 is only half-duplex, so we need a pin to switch between sending and receiving
-```
-
-{::nomarkdown}
-</v2>
-</versioned>
-{:/nomarkdown}
 
 #### Huanyang VFD Modbus Parameters
 

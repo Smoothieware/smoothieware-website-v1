@@ -13,17 +13,11 @@ permalink: /configuring-smoothie
 </a>
 {:/nomarkdown}
 
-One of the really appreciated features of the Smoothie firmware is that it doesn't require editing source code, compiling, or flashing in order to edit the configuration.
-
-Instead, Smoothie is configured simply by editing a configuration file on its SD card.
-
-This makes Smoothie incredibly user-friendly and accessible, even for beginners.
+Smoothie reads its settings from a file on the [SD card](/sd-card). You can change the settings without rebuilding the firmware.
 
 ## How to Edit Configuration
 
-Simply edit the configuration file, **unmount/safely eject** the SD card from the host (in your operating system's menus, not physically), and reset the board (press the reset button, unplug the USB cable, or issue the `reset` command).
-
-The configuration changes will be applied immediately after the board resets.
+Edit and save the file, then eject the SD card in your operating system so the changes are written to the card. Leave the card in the board and press reset, or send [`reset`](/console-commands) from your console. Smoothie reads the file again when it starts.
 
 {::nomarkdown}
 <versioned orientation="vertical">
@@ -128,7 +122,7 @@ This structured format makes the configuration organized and hierarchical, with 
 
 You can find a complete list of possible configuration options [here](configuration-options).
 
-{% include project/donate-for-include.md %}
+{% include _includes/donate.md %}
 
 {::nomarkdown}
 <sl-alert variant="success" open>
@@ -450,15 +444,7 @@ Some pins have hardware on the board forcing a given configuration, for example 
 
 ### Startup Automation
 
-Beyond the main configuration file, Smoothie also supports startup automation through the [on_boot.gcode](/on-boot-gcode) file. This allows you to automatically execute G-code commands every time your board boots up.
-
-This is useful for:
-- Automatically homing axes on startup
-- Setting default temperatures or speeds
-- Initializing machine state
-- Running calibration routines
-
-See the [on_boot.gcode documentation](/on-boot-gcode) for details on how to set this up.
+To run G-code when the board starts, see [on_boot.gcode](/on-boot-gcode). Check what the machine will do before leaving a startup file on the card, especially if it moves an axis or turns on a heater.
 
 ### SD Card Files
 

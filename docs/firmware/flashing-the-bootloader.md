@@ -97,7 +97,7 @@ If you have an LPCXpresso1769, you want to look at [Smoothie On A Breadboard](sm
 <v2>
 {:/nomarkdown}
 
-(V2 content would go here - see [firmware flashing guide](/flashing-smoothie-firmware))
+For a Prime board that cannot start its firmware, follow the [DFU recovery steps](/flashing-smoothie-firmware#recovery).
 
 {::nomarkdown}
 </v2>

@@ -7,32 +7,20 @@ permalink: /laserweb
 <span id="laserweb"></span>
 {:/nomarkdown}
 
-LaserWeb is a web-based interface for controlling laser cutters and engravers, including machines running Smoothieware.
+[LaserWeb](https://github.com/LaserWeb/LaserWeb4) can take a drawing, turn it into a job, and send it to Smoothie.
 
-<sl-alert variant="neutral" open>
-  <sl-icon slot="icon" name="info-circle"></sl-icon>
-  <strong><a href="mailto:wolf.arthur@gmail.com">Coming soon</a></strong>
-  <br><br>
-  Documentation for using LaserWeb with Smoothieware is currently being prepared. This page will be updated with detailed setup and usage instructions.
-</sl-alert>
+[Coming soon](mailto:wolf.arthur@gmail.com) — a guide to setting up LaserWeb with Smoothie.
 
 ## Quick Overview
 
-LaserWeb provides a modern, browser-based interface for:
-
-- Loading and previewing design files
-- Setting laser parameters
-- Controlling your laser cutter or engraver
-- Monitoring job progress
+Open your drawing in LaserWeb, set the cutting or engraving parameters, and check the preview before sending the job. See the [LaserWeb wiki](https://github.com/LaserWeb/LaserWeb4/wiki) for help with the program.
 
 ## Resources
 
-While this documentation is being completed, you can find more information at:
-
-- [LaserWeb GitHub Repository](https://github.com/LaserWeb/LaserWeb4)
-- [LaserWeb Documentation](https://github.com/LaserWeb/LaserWeb4/wiki)
+- [LaserWeb downloads and source](https://github.com/LaserWeb/LaserWeb4)
 
 ## Related Documentation
 
-- [Laser Module](laser) - Smoothieware laser control configuration
-- [Laser Cutter Guide](laser-cutter-guide) - Complete guide to setting up a laser cutter with Smoothieware
+- [Laser Cutter Guide](/laser-cutter-guide) for setting up the machine.
+- [Laser module](/laser) for wiring and configuration.
+- [Laser safety](/laser-warning) before you run the laser.

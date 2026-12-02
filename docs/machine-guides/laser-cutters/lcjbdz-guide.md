@@ -11,7 +11,7 @@ This is an in-progress guide/log of my conversion of a 60W Liaocheng city Dongch
 
 {::nomarkdown}
 <a href="https://assets.smoothieware.org/images/temporary/laser-cutter-generic.jpg">
-  <img src="https://assets.smoothieware.org/images/temporary/laser-cutter-generic.jpg" alt="LCJBDZ Laser Cutter" style="display: block; margin: 2rem auto; min-width: 640px; max-width: 800px; width: 100%; height: auto;"/>
+  <img src="https://assets.smoothieware.org/images/temporary/laser-cutter-generic.jpg" alt="LCJBDZ Laser Cutter" style="display: block; margin: 2rem auto; max-width: 800px; width: 100%; height: auto;"/>
 </a>
 {:/nomarkdown}
 
@@ -19,7 +19,7 @@ This is an in-progress guide/log of my conversion of a 60W Liaocheng city Dongch
 
 The electronics and software that come with it are generally considered barely usable, and are at the very least very limited.
 
-However, the machine itself, while cutting costs at all corners, and not being of the best quality, is a good option for anybody looking at getting started with laser cutting or looking to upgrade from a [bluebox-guide](bluebox-guide).
+However, the machine itself, while cutting costs at all corners, and not being of the best quality, is a good option for anybody looking at getting started with laser cutting or looking to upgrade from a [blue box machine](/bluebox-guide).
 
 These machines can be found for $2300 or even sometimes less on eBay, and have become more and more popular as people have started replacing the internal electronics, first with Arduino-based boards, and now with Smoothieboard. This allows for easier use, more software options, and makes for an overall much better machine.
 
@@ -39,6 +39,8 @@ There is a more general guide: the [Laser Cutter Guide](/laser-cutter-guide). Yo
 This guide is based on M@ Dunlap's red box build log... okay, let's call it what it is, this guide **is** my red box build log...
 
 ## Safety
+
+Read the [laser safety guide](/laser-warning) before you start.
 
 Lasers will make you blind. In an instant. In the blink of what used to be an eye, quite literally. 
 
@@ -75,7 +77,7 @@ Also, the seams around the door aren't protected and there's a set of vent holes
 
 The red box laser uses Fotek PL-05N inductive endstops only at the rear-right corner of the laser bed. This is problematic because it means that if the machine skips steps it can slam **mirror first** into the frame of the machine without passing over an endstop. Given that additional endstops are readily available and $6 each as part of this build, I'm going to be adding at least one endstop in addition to the two it shipped with.
 
-![PL-05N Endstop](http://hk1.image4.pushauction.com/350/350/34eec82d-57d6-4488-948a-dc634d16b445/2c3b081a-b758-cec2-9fb3-60d428cf3d4e.jpg)
+See the [endstop guide](/guide-endstops) for wiring and configuration. Check the sensor supply voltage and output type before connecting it to Smoothieboard.
 
 ### Important Note
 The PL-05N uses the black wire as a signal wire NOT as ground. Ground is blue... for reasons. Don't mess this up or you could (probably, although I haven't tested this) fry your Smoothieboard.

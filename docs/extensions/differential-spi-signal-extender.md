@@ -12,8 +12,8 @@ permalink: /extensions/differential-spi-signal-extender
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Signal interfaces</p>
-    <h1 id="differential-spi-signal-extender">Differential SPI signal extender</h1>
-    <p class="xb-lead">Put one low-speed SPI peripheral far from the controller. Clock, data and chip select each travel on their own differential pair, and a separate 12&nbsp;V lead powers the far end.</p>
+    <span id="differential-spi-signal-extender"></span>
+    <p class="xb-lead">Use these boards when you need to run an SPI device away from the controller and can set its clock to 500&nbsp;kHz or less. Clock, data and chip select travel on differential pairs. Run a separate 12&nbsp;V supply lead to the far end.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
       <a class="xb-btn" href="#pinout">Pinout</a>
@@ -35,20 +35,6 @@ permalink: /extensions/differential-spi-signal-extender
   <div class="xb-stat"><b>50 × 50</b><span>millimetres, each board</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-  <a href="#datasheets">Datasheets</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -74,7 +60,7 @@ permalink: /extensions/differential-spi-signal-extender
 </table></div>
 {:/nomarkdown}
 
-Every figure with its basis is in the [electrical specifications](#electrical) appendix; hole positions are in the [mounting dimensions](#mounting) appendix.
+Check the [electrical specifications](#electrical) before choosing a supply or a cable. See the [hole positions](#mounting) if you are making a mount.
 
 ## Board tour {#tour}
 
@@ -184,7 +170,7 @@ The host board sits by the controller, the remote board by the peripheral.
 </table></div>
 {:/nomarkdown}
 
-The cable carries no power or ground: the 12&nbsp;V lead and its return are needed too.
+The link cable carries the SPI signals. Run a separate pair of wires for 12&nbsp;V and its return.
 
 ### Solder links
 
@@ -260,11 +246,11 @@ Wire everything with the power off.
 
 ### Setup {#config-main}
 
-The pair needs no driver. Configure the peripheral&rsquo;s own driver on the SPI channel you wired, and make sure it clocks at 500&nbsp;kHz or less. Smoothieware&rsquo;s [MAX31855 thermocouple driver](https://github.com/Smoothieware/SmoothieV2/blob/2a21c0108b1d095ecd8b2b9358e94055f053c003/Firmware/src/modules/tools/temperaturecontrol/max31855.cpp#L25-L68) clocks at a fixed 1&nbsp;MHz, which is above this link&rsquo;s limit: do not use it through these boards.
+Set up the driver for the device at the far end. Use the SPI channel you wired and a clock of 500&nbsp;kHz or less. The extender needs no settings of its own. Smoothieware&rsquo;s [MAX31855 thermocouple driver](https://github.com/Smoothieware/SmoothieV2/blob/2a21c0108b1d095ecd8b2b9358e94055f053c003/Firmware/src/modules/tools/temperaturecontrol/max31855.cpp#L25-L68) clocks at a fixed 1&nbsp;MHz, which is above this link&rsquo;s limit: do not use it through these boards.
 
 ## How it works {#how-it-works}
 
-Each SPI line is converted to a differential pair and back. The clock is delayed on the way out and the reply is delayed on the way back, which is why the clock rate is limited. The host buffer drives MISO only while chip select is low; the remote board holds its return pair high while chip select is high.
+The boards send each SPI signal over a pair of wires. The clock takes time to reach the remote board, and the reply takes time to get back. A slower clock gives the reply time to reach the controller before it reads the next bit. The host buffer drives MISO only while chip select is low; the remote board holds its return pair high while chip select is high.
 
 {% include _includes/extender-board-comparison.html %}
 

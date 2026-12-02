@@ -12,7 +12,7 @@ permalink: /extensions/button-boards
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Panels and inputs</p>
-    <h1 id="button-boards">Button board</h1>
+    <span id="button-boards"></span>
     <p class="xb-lead">Add seven push buttons to your controller with one ribbon cable. Each button has its own pin, a pull-up and a filter, so pressing it reads low.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -35,20 +35,6 @@ permalink: /extensions/button-boards
   <div class="xb-stat"><b>33 × 41.5</b><span>millimetres</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#chaining">Chaining</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -73,7 +59,7 @@ permalink: /extensions/button-boards
 </table></div>
 {:/nomarkdown}
 
-Every figure with its basis is in the [electrical specifications](#electrical) appendix; hole positions are in the [mounting dimensions](#mounting) appendix.
+See the [electrical specifications](#electrical) for the supply and signal values. If you are making a mount, see the [hole positions](#mounting).
 
 ## Board tour {#tour}
 
@@ -186,16 +172,16 @@ This test reads button 1 on Smoothieboard V2 Prime.
 <div class="xb-tablewrap"><table>
   <thead><tr><th>You want</th><th>Module</th><th>Example</th></tr></thead>
   <tbody>
-    <tr><td>A halt button</td><td>Button box</td><td><a href="#config-kill">1</a></td></tr>
-    <tr><td>A command per button</td><td>Button box</td><td><a href="#config-all">2</a></td></tr>
-    <tr><td>To read a button</td><td>Switch, input</td><td><a href="#config-input">3</a></td></tr>
+    <tr><td>A halt button</td><td><a href="/button-box">Button Box</a></td><td><a href="#config-kill">1</a></td></tr>
+    <tr><td>A command per button</td><td><a href="/button-box">Button Box</a></td><td><a href="#config-all">2</a></td></tr>
+    <tr><td>To read a button</td><td><a href="/switch">Switch</a>, input</td><td><a href="#config-input">3</a></td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}
 
 ### 1. Halt button (button box) {#config-kill}
 
-Button 1, on PB1. Pressing it halts the controller; releasing it does not resume.
+This makes button 1 halt Smoothie when you press it. Letting go leaves Smoothie halted.
 
 ```ini
 [button box]
@@ -204,7 +190,7 @@ raw_button.pin = PB1!^
 raw_button.press = KILL
 ```
 
-<code>^</code> enables the internal pull-up and <code>!</code> inverts the input. A button already held at start-up can trigger at once. This is a software halt, not an emergency stop ([button box source](https://github.com/Smoothieware/SmoothieV2/blob/2a21c0108b1d095ecd8b2b9358e94055f053c003/Firmware/src/modules/utils/buttonbox/buttonbox.cpp)).
+<code>^</code> enables the internal pull-up and <code>!</code> inverts the input. A button already held at start-up can trigger at once. This halts the firmware. See [Emergency Stop](/emergencystop) for a separate circuit that cuts power. See the [button box source](https://github.com/Smoothieware/SmoothieV2/blob/2a21c0108b1d095ecd8b2b9358e94055f053c003/Firmware/src/modules/utils/buttonbox/buttonbox.cpp).
 
 ### 2. A command on each button (button box) {#config-all}
 
@@ -244,7 +230,7 @@ button_7.press = echo Button 7
 
 ### 3. Input that you can read (switch module) {#config-input}
 
-Reads button 1 without doing anything else. This entry replaces the button box entry for PB1: one pin can be claimed by one entry only.
+Use this if you want to check button 1 from the console without running a command when you press it. Remove the Button Box entry for PB1 before adding the Switch entry.
 
 ```ini
 [switch]
@@ -277,7 +263,7 @@ A released button leaves its input pulled to 3.3&nbsp;V through 10&nbsp;k&Omega;
 {% include _includes/extension-chain-figure.html id="xb-bb" board="button board" in_label="IN" chain_label="CHAIN" lane1="pin 3" lane2="pin 4" lane3="pin 5" s1="open" s2="open" s3="open" caption="As delivered every link is open: no button signal continues. Bridge a link to share that button." %}
 {:/nomarkdown}
 
-Supply rails and ground pass to the chain socket directly. A bridged button signal is shared with the next board, so nothing there may drive it high. To free a pin completely for another board, remove that button&rsquo;s two resistors and capacitor, then bridge its link (printed on the board).
+The next board gets power and ground through the chain socket. Leave a button link open unless you want the next board to read that button. If you bridge the link, do not set that pin to an output on the next board. To free a pin completely for another board, remove that button&rsquo;s two resistors and capacitor, then bridge its link (printed on the board).
 
 ## Troubleshooting {#troubleshooting}
 

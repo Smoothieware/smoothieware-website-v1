@@ -9,7 +9,7 @@ permalink: /endstops
 
 ### Quick Migration Guide
 
-Here's a quick reference for migrating endstop configuration from V1 to V2 format:
+The examples below home X, Y and Z to their minimum switches. Use the pin names for your board, then check the switches with M119 before homing.
 
 {::nomarkdown}
 <versioned orientation="vertical">
@@ -74,11 +74,13 @@ max_travel = 500
 
 ### Configuration Options
 
-The config settings for Endstops are as follows:
+For the settings on their own, see the [endstop configuration reference](/endstops-options).
 
 {% include modules/endstops-probes/endstops-options-for-include.md %}
 
 ## Reading
+
+If you need extra switch inputs on a V2 Prime, the [advanced endstop and probe board](/extensions/endstop-and-probe-inputs-advanced) uses the G_F header. Inputs 1 to 6 take switches or signals up to 5 V. Use input 7 for a sensor whose output reaches 12 or 24 V. Check the sensor’s output before connecting it.
 
 You can use the {::nomarkdown}<mcode>M119</mcode>{:/nomarkdown} command to show the status of the configured endstops.
 
@@ -318,7 +320,7 @@ By default, the machine will home, and set the current position as configured, b
 
 ## Types of endstops
 
-{% include modules/temperature/sensor-types-for-include.md %}
+{% include _includes/chapter.md file="modules/temperature/sensor-types-for-include.md" %}
 
 ## External resources
 

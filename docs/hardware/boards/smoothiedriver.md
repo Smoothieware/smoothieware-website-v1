@@ -7,14 +7,7 @@ permalink: /smoothiedriver
 <span id="smoothiedriver"></span>
 {:/nomarkdown}
 
-{::nomarkdown}
-<sl-alert variant="neutral" open>
-  <sl-icon slot="icon" name="info-circle"></sl-icon>
-  <strong>Development Project:</strong> Smoothiedriver is a series of motor driver PCBs currently in development for use with future "no-driver" Smoothieboard variants.
-</sl-alert>
-{:/nomarkdown}
-
-Smoothiedriver is a series of motor driver PCBs that are designed to connect to the no-driver series of Smoothieboard ({::nomarkdown}<a href="mailto:wolf.arthur@gmail.com">coming soon</a>{:/nomarkdown}).
+Smoothiedriver was a project to make motor driver boards for a Smoothieboard without on-board drivers. This page records the prototype and the proposed interface. For a machine you're wiring now, see [external driver wiring](/stepper-motors). For questions about the original project, [email Arthur](mailto:wolf.arthur@gmail.com).
 
 At the core of the system is the 3 pin parallel stepper system used on modern repraps: Enable, Direction, Step.
 
@@ -23,16 +16,16 @@ All Smoothiedrivers support at least this basic interface which is compatible wi
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
   <a href="https://assets.smoothieware.org/images/recovered/smoothiedriver-gamma-no-connectors-small.jpg">
-    <img src="https://assets.smoothieware.org/images/recovered/smoothiedriver-gamma-no-connectors-small.jpg" alt="Smoothiedriver gamma board" style="min-width: 640px; width: 80%; height: auto;"/>
+    <img src="https://assets.smoothieware.org/images/recovered/smoothiedriver-gamma-no-connectors-small.jpg" alt="Smoothiedriver gamma board" style="width: 80%; max-width: 640px; height: auto;"/>
   </a>
 </div>
 {:/nomarkdown}
 
 The first Smoothiedriver is a DC motor controller with encoder feedback, implemented as a full H-bridge driven by an ARM Cortex-M0 microcontroller.
 
-The current prototype is a triple channel controller that can drive 3.5A per channel.
+The project described a three-channel prototype rated at 3.5 A per channel.
 
-More drivers are planned and are in development from stepper drivers that can handle over 2A with 64x microstepping to BLDC controllers!
+The other designs proposed at the time included stepper drivers above 2 A with 64× microstepping and brushless DC motor controllers.
 
 ## Board Layout
 
@@ -41,15 +34,15 @@ This image shows the board layout of the Smoothiedriver interface:
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
   <a href="https://assets.smoothieware.org/images/recovered/smoothie-driver-port.png">
-    <img src="https://assets.smoothieware.org/images/recovered/smoothie-driver-port.png" alt="SmoothieDriver Port Layout" style="min-width: 640px; width: 80%; height: auto;"/>
+    <img src="https://assets.smoothieware.org/images/recovered/smoothie-driver-port.png" alt="SmoothieDriver Port Layout" style="width: 80%; max-width: 640px; height: auto;"/>
   </a>
 </div>
 {:/nomarkdown}
 
-You can download the eagle files for that image to check sizing here:
+The original page listed these Eagle filenames for the layout:
 
-- SmoothieDriverPort.sch
-- SmoothieDriverPort.brd
+- `SmoothieDriverPort.sch`
+- `SmoothieDriverPort.brd`
 
 ## Smoothiedriver Levels of Compliance
 
@@ -75,12 +68,8 @@ The Pololu A4988 breakout boards commonly used in RAMPS boards and the CW4050 ar
   - All requirements of Class 2
   - Hardware I2C bus fully supports the Smoothie Accessory Protocol
 
-The first true Smoothiedriver will probably be the Smoothiedriver DC.
-
-It will begin as a Class 2 Smoothiedriver until firmware for full Class 1 support has been completed on both sides (Smoothieware and Smoothieware Mini).
+The plan was for Smoothiedriver DC to start at Class 2. Class 1 would also need firmware support for the [Smoothie Accessory Protocol](/smoothie-accessory-protocol).
 
 ## Status
 
-The first Smoothiedriver DC-2 prototype had firmware but it was using a different MCU than is currently being targeted so the firmware will have to be rewritten.
-
-On the bright side, [mbed](https://www.mbed.org) just went open source so now the same libraries can be used for both [Smoothieware](/) and [Smoothieware Mini](accessory)!
+The first DC-2 prototype had firmware for its original microcontroller. The follow-up design called for a different microcontroller and a firmware rewrite.

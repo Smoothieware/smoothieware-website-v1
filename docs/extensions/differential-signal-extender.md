@@ -12,7 +12,7 @@ permalink: /extensions/differential-signal-extender
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Signal interfaces</p>
-    <h1 id="differential-signal-extender">Differential signal extender</h1>
+    <span id="differential-signal-extender"></span>
     <p class="xb-lead">Send one logic output to a distant logic input. The emitter turns the signal into a differential pair and sends 5&nbsp;V along the same cable; the receiver turns it back into a 5&nbsp;V logic signal.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -35,25 +35,11 @@ permalink: /extensions/differential-signal-extender
   <div class="xb-stat"><b>No isolation</b><span>grounds are common</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-  <a href="#datasheets">Datasheets</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
   <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
-  The cable jacks are not Ethernet and not PoE. One direction only: this does not return a sensor signal. The output is logic, never a valve or motor coil. Do not hot-plug, and never feed 5&nbsp;V into the receiver&rsquo;s output header.
+  The cable jacks are not Ethernet and not PoE. The signal goes from the controller to the receiver only. Use its output to drive a logic input. Use a separate driver for a valve or motor coil. Do not hot-plug, and never feed 5&nbsp;V into the receiver&rsquo;s output header.
 </sl-alert>
 
 ## Tech specs {#specs}
@@ -74,7 +60,7 @@ permalink: /extensions/differential-signal-extender
 </table></div>
 {:/nomarkdown}
 
-Every figure with its basis is in the [electrical specifications](#electrical) appendix; hole positions are in the [mounting dimensions](#mounting) appendix.
+Check the [electrical specifications](#electrical) before wiring both boards. If you are making a mount, see the [hole positions](#mounting).
 
 ## Board tour {#tour}
 
@@ -201,7 +187,7 @@ The emitter is at the controller end, the receiver at the load end.
 
 ## Get started {#get-started}
 
-This example drives the input from a Smoothieboard V2 Prime output.
+Start with one output on a Smoothieboard V2 Prime. Check at the receiver before plugging in the device it will drive.
 
 {::nomarkdown}
 <figure class="xb-fig">
@@ -248,7 +234,7 @@ This example drives the input from a Smoothieboard V2 Prime output.
 
 ### Setup {#config-main}
 
-The boards need no driver; any digital output works.
+Use the [Switch module](/switch) to set up the Prime pin as a digital output. Check that the device accepts 5&nbsp;V logic before you wire it to the receiver.
 
 ```ini
 [switch]

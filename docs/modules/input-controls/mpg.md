@@ -20,12 +20,7 @@ title: MPG (Manual Pulse Generator)
 </sl-alert>
 {:/nomarkdown}
 
-The MPG (Manual Pulse Generator) module allows you to use rotary encoders (hand wheels) to manually jog machine axes. This provides precise manual control similar to professional CNC machines, making it ideal for:
-
-- Tool positioning - Precisely position tools before operations
-- Touch-off procedures - Manually approach workpiece surfaces
-- Manual machining - Fine control during manual operations
-- Setup and alignment - Accurately position workpieces
+A manual pulse generator (MPG) is a handwheel you can use to jog an axis. Turn it a little to bring the tool up to a part or to line it up before a job.
 
 ## Overview
 
@@ -50,7 +45,7 @@ Each encoder pulse translates to a small step movement on the configured axis, a
 {::nomarkdown}
 <sl-alert variant="warning" open>
   <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
-  <strong>Pin Requirements:</strong> The encoder A and B pins must be interrupt-capable pins, and each must use a unique EXTI line number (the last digit of the pin). For example, PF10 and PF6 use lines 10 and 6 (both unique).
+  <strong>Pin Requirements:</strong> The encoder A and B pins must be interrupt-capable pins, and each must use a unused EXTI line number (the number after the port letter). For example, PF10 and PF6 use lines 10 and 6 (both unique).
 </sl-alert>
 {:/nomarkdown}
 
@@ -65,11 +60,11 @@ Connect the encoder to the Smoothieboard:
 | VCC | 3.3V or 5V (depending on encoder) |
 | GND | Ground |
 
-If using 5V encoders, level shifting may be required for the signal pins.
+Check the encoder outputs before connecting them. If you have a 5 V handwheel, the [rotary encoder handwheel interface](/extensions/rotary-encoder-handwheel-interface#pinout) accepts differential, push-pull and open-collector signals and gives Smoothieboard V2 Prime 3.3 V signals. Use a socket with two free interrupt lines for A and B.
 
 ## Configuration
 
-Configure one MPG per axis, or configure one `shared` MPG and select its active axis with `M922`. Do not mix shared and per-axis instances.
+Configure one MPG per axis, or configure one `shared` MPG and select its active axis with `M922`. Do not mix shared and per-axis instances. The examples below use the firmware that names the instances by axis. Older builds used a named instance with a numeric `axis` setting. Check the source or config sample for the firmware you are running before copying an example.
 
 ### Basic Single-Axis Configuration
 
@@ -215,7 +210,7 @@ disable_mpg.press = M922
 
 The pins you specified don't support interrupts or share the same EXTI line:
 - Choose different pins with unique line numbers
-- EXTI line = last digit of pin number (<pin>PA10</pin> and <pin>PB10</pin> conflict - both line 10)
+- The number after the port letter gives the EXTI line (<pin>PA10</pin> and <pin>PB10</pin> conflict - both line 10)
 
 ## Example Complete Setup
 

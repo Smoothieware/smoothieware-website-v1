@@ -18,7 +18,7 @@ permalink: /azteeg-x5
 - Micro SD card (2 or 4 GB cards are known to work well)
 - USB cable (mini B)
 
-The Azteeg X5 mini comes pre-flashed with a bootloader, so you're ready to get started quickly.
+The Azteeg X5 Mini comes with its bootloader already installed.
 
 ## Installation Steps
 
@@ -28,9 +28,9 @@ The Azteeg X5 mini comes pre-flashed with a bootloader, so you're ready to get s
    - [AzteegX5Mini](https://github.com/Smoothieware/Smoothieware/tree/edge/ConfigSamples/AzteegX5Mini) for Cartesian machines
    - [AzteegX5Mini.delta](https://github.com/Smoothieware/Smoothieware/tree/edge/ConfigSamples/AzteegX5Mini.delta) for Delta machines
 
-3. Copy files to SD card: Copy both `firmware.bin` and the config file to your SD card, then safely remove the card from your computer.
+3. Copy `firmware.bin` and the config file to your [SD card](/sd-card), then eject the card on your computer.
 
-4. Insert and power on: Insert the SD card into the Azteeg X5 mini card slot and plug in your USB cable.
+4. Put the card in the board and plug in the USB cable.
 
    {::nomarkdown}
    <sl-alert variant="warning" open>
@@ -39,9 +39,9 @@ The Azteeg X5 mini comes pre-flashed with a bootloader, so you're ready to get s
    </sl-alert>
    {:/nomarkdown}
 
-5. Watch the boot sequence: The X5 mini will boot and read the files on the card looking for new firmware. LEDs will count up and then start flashing to indicate that Smoothieware is now running.
+5. Watch the LEDs. The X5 Mini checks the card for firmware when it starts. The LEDs count up and then start flashing when Smoothie is running.
 
-6. Connect to Smoothie: You may now connect to Smoothie with [Pronterface](pronterface) or Repetier Host at any baud rate.
+6. Connect with [Pronterface](/pronterface) or Repetier Host. Any baud rate works over USB.
 
    If using **Windows**, you will need to install an inf serial driver for it to recognize the "Smoothie-serial" showing up on your PC. See [Windows Drivers](/windows-drivers).
 
@@ -60,7 +60,7 @@ The Azteeg X5 mini comes pre-flashed with a bootloader, so you're ready to get s
 
 You can also connect to the X5 with any serial console program, which should be set to local echo and Linefeed line endings.
 
-Typing `help` will show a list of console commands available. Useful commands include:
+Type `help` for the list of [console commands](/console-commands). Here are some you can try.
 
 - `version` - Shows the current Smoothie version
 - `ls /sd` - Lists the files on the SD card

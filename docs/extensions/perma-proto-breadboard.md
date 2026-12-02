@@ -14,7 +14,7 @@ redirect_from:
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Prototyping</p>
-    <h1 id="perma-proto-breadboard">Perma-proto breadboard</h1>
+    <span id="perma-proto-breadboard"></span>
     <p class="xb-lead">Solder your own circuit onto a breadboard-style board that plugs into seven controller pins with one ribbon cable.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -37,21 +37,6 @@ redirect_from:
   <div class="xb-stat"><b>110 × 60 mm</b><span>board size</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#projects">Example projects</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-  <a href="#datasheets">Datasheets</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -183,15 +168,15 @@ Start with the simplest circuit, one button between a signal and ground, to prov
   </li>
   <li class="xb-step">
     <h3 id="step-meter">Check with a meter</h3>
-    <p>Connector pin 3 and pin 10 must be open with the button released and connected with it pressed.</p>
+    <p>Measure between connector pins 3 and 10. The meter should show an open circuit with the button released and continuity while you hold it down.</p>
   </li>
   <li class="xb-step">
     <h3 id="step-cable">Check the cable</h3>
-    <p>Use only a cable whose pin numbering you have confirmed at both ends with a continuity test. Connect with the power off.</p>
+    <p>Check continuity through the cable to confirm the pin numbers at both ends. Turn the power off before plugging it in.</p>
   </li>
   <li class="xb-step">
     <h3 id="step-configure">Configure and test</h3>
-    <p>Add the setting below, power up with the button released, and keep machine loads disabled for the test.</p>
+    <p>Add the setting below and disable the machine loads. Leave the button released when you power up for the test.</p>
     <p class="xb-expect">Pressing the button halts the controller. Releasing it does not clear the halt.</p>
   </li>
 </ol>
@@ -203,7 +188,7 @@ Start with the simplest circuit, one button between a signal and ground, to prov
 <div class="xb-tablewrap"><table>
   <thead><tr><th>You want</th><th>Module</th><th>Example</th></tr></thead>
   <tbody>
-    <tr><td>A button that halts</td><td>Button box</td><td><a href="#config-main">Setup</a></td></tr>
+    <tr><td>A button that halts</td><td><a href="/button-box">Button Box</a></td><td><a href="#config-main">Setup</a></td></tr>
     <tr><td>A touch switch</td><td>Switch</td><td><a href="#project-touch">Setup</a></td></tr>
     <tr><td>A solenoid that taps while on</td><td>Switch</td><td><a href="#project-tapper">Setup</a></td></tr>
     <tr><td>A hand-turned jog wheel</td><td>MPG</td><td><a href="#project-wheel">Setup</a></td></tr>

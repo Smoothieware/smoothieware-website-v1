@@ -11,7 +11,7 @@ permalink: /extensions/historical-external-stepper-signal-breakout
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Motion</p>
-    <h1 id="historical-external-stepper-signal-breakout">External STEP/DIR signal breakout</h1>
+    <span id="historical-external-stepper-signal-breakout"></span>
     <p class="xb-lead">Splits one control header into three STEP, DIR and ENABLE connectors for separately powered external drivers.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#pinout">Pinout</a>

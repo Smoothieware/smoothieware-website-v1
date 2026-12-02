@@ -132,6 +132,8 @@ This is better than a simple switch as it only triggers if the filament was actu
 
 It will not trigger if there was no extrusion.
 
+On Smoothieboard V2 Prime, the [filament encoder board](/extensions/filament-encoder-board#configuration) can supply the pulses from a magnet on a wheel that turns with the filament. Check the supported connection and measure pulses per millimeter for your wheel.
+
 ### Encoder Wheel Specifications
 
 Typical encoder wheels used for filament detection have the following specifications:

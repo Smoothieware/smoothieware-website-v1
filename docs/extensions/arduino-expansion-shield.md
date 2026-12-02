@@ -14,8 +14,8 @@ redirect_from:
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Host adapters</p>
-    <h1 id="arduino-expansion-shield">Arduino expansion shield</h1>
-    <p class="xb-lead">Turn an Arduino Due into a host for small modules: six ten-contact sockets (Y, A, P, S, U and I) and a Qwiic port, with current-limited rails and signals that stay disconnected until the board is armed.</p>
+    <span id="arduino-expansion-shield"></span>
+    <p class="xb-lead">Put this shield on an Arduino Due to use the Due as a host for Gadgeteer modules. The sockets use 3.3 V signals and stay disconnected until you arm the board.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
       <a class="xb-btn" href="#pinout">Pinout</a>
@@ -37,26 +37,16 @@ redirect_from:
   <div class="xb-stat"><b>Due</b><span>only</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-  <a href="#datasheets">Datasheets</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
   <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
   For the Arduino Due only: 3.3&nbsp;V signals. The sockets are outputs of the Due, so never cable one to another powered controller. Keep each exported supply within 80&nbsp;mA.
 </sl-alert>
+
+The drawing, steps and downloads here show the v23 shield. Check the revision printed on your board before using the pinout.
+
+If you want to plug an Arduino Uno-format shield into a controller instead, see the [Arduino adapter](/extensions/arduino-adapter).
 
 ## Tech specs {#specs}
 
@@ -76,7 +66,7 @@ redirect_from:
 </table></div>
 {:/nomarkdown}
 
-Every figure with its basis is in the [electrical specifications](#electrical) appendix; hole positions are in the [mounting dimensions](#mounting) appendix.
+See the [electrical specifications](#electrical) for the supply limits and the [hole positions](#mounting) if you are making a mount.
 
 ## Board tour {#tour}
 
@@ -182,7 +172,7 @@ Start with the shield disarmed.
   </li>
   <li class="xb-step">
     <h3>Load a sketch</h3>
-    <p>Set safe pin modes first.</p>
+    <p>Set the input and output modes for the module in your Due sketch before you fit JP1.</p>
   </li>
   <li class="xb-step">
     <h3>Connect one module</h3>
@@ -209,11 +199,11 @@ Start with the shield disarmed.
 
 ### Setup {#config-main}
 
-Smoothieware does not run on the Arduino Due, so there is no Smoothieware configuration. The Due sketch sets up each pin and protocol.
+Set the pin modes and start the bus you need in your Arduino Due sketch. Use the [socket pinout](#pinout) to find which Due pins your module is wired to.
 
 ## How it works {#how-it-works}
 
-Supervisors watch the arming jumper and both limited rails. Only when all are good are the <a href="https://assets.smoothieware.org/datasheets/04291b41a68347fe/tmux1511.pdf">TMUX1511</a> switches enabled, connecting Due pins to the sockets.
+JP1 asks the shield to connect the signals. Both protected supplies must also be up before the <a href="https://assets.smoothieware.org/datasheets/04291b41a68347fe/tmux1511.pdf">TMUX1511</a> switches connect the Due pins to the sockets.
 
 {::nomarkdown}
 <figure class="xb-fig">

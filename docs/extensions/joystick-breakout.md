@@ -11,7 +11,7 @@ permalink: /extensions/joystick-breakout
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Sensors and inputs</p>
-    <h1 id="joystick-breakout">Thumb joystick breakout</h1>
+    <span id="joystick-breakout"></span>
     <p class="xb-lead">A console-style thumb joystick on a chainable analogue board: two potentiometers give the X and Y position as voltages, and pressing the stick closes a switch. The controller firmware can act on the switch today; reading the two axes needs a driver that does not exist yet.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -32,23 +32,6 @@ permalink: /extensions/joystick-breakout
   <div class="xb-stat"><b>2 sockets</b><span>type A input and chain</span></div>
   <div class="xb-stat"><b>50 &times; 40</b><span>millimetres, four M3 holes</span></div>
 </div>
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#options">Solder links</a>
-  <a href="#chaining">Chaining</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-  <a href="#simulation">Simulation</a>
-  <a href="#datasheets">Datasheets</a>
-</nav>
 {:/nomarkdown}
 
 ## Tech specs {#specs}
@@ -185,16 +168,16 @@ Contacts keep their numbers. Contacts 1, 2, 5, 7, 8, 9 and 10 are joined straigh
   </li>
   <li class="xb-step">
     <h3>Connect with the power off</h3>
-    <p>Plug J1 into header GH. Never connect the element supply or a signal to 5&nbsp;V.</p>
+    <p>Connect J1 to header GH with the power off. Use the 3.3&nbsp;V supply for the joystick. Keep 5&nbsp;V off the joystick supply and signal contacts.</p>
   </li>
   <li class="xb-step">
     <h3>Check the voltages</h3>
-    <p>Power up and measure between ground and test points X and Y with the stick released.</p>
+    <p>Power up and let the stick spring back to centre. Measure X and Y at the test points, using ground as your reference.</p>
     <p class="xb-expect">By the joystick data sheet each axis rests between 41&nbsp;% and 59&nbsp;% of 3.3&nbsp;V, about 1.35 to 1.95&nbsp;V; at full tilt it goes below 26&nbsp;% or above 74&nbsp;%.</p>
   </li>
   <li class="xb-step">
     <h3>Add the switch to the configuration</h3>
-    <p>Use the button box entry in the next section, restart, and press the stick while watching a terminal.</p>
+    <p>Add the button box entry below and restart Smoothie. Open a terminal, then press the stick to check the switch.</p>
     <p class="xb-expect">The configured command should run once per press. Which direction raises X or Y is not given by the files: note it on your board and swap it in your own code if needed.</p>
   </li>
 </ol>
@@ -206,7 +189,7 @@ Contacts keep their numbers. Contacts 1, 2, 5, 7, 8, 9 and 10 are joined straigh
 <div class="xb-tablewrap"><table>
   <thead><tr><th>You want</th><th>Module</th><th>Example</th></tr></thead>
   <tbody>
-    <tr><td>Act on a press of the stick</td><td>Button box</td><td>The entry below</td></tr>
+    <tr><td>Act on a press of the stick</td><td><a href="/button-box">Button Box</a></td><td>The entry below</td></tr>
     <tr><td>Read the X and Y position</td><td>None</td><td>No firmware module reads a joystick</td></tr>
     <tr><td>Jog axes with the stick</td><td>None</td><td>No analogue jogging exists</td></tr>
   </tbody>
@@ -287,7 +270,7 @@ Three links keep the joystick&rsquo;s own signals off the chain. Leave them open
 
 ## Chaining {#chaining}
 
-A second board plugged into A CHAIN can use contacts 5, 7, 8 and 9. Contacts 3, 4 and 6 belong to the joystick. The chain does not create new controller pins.
+If you plug a second board into A CHAIN, use contacts 5, 7, 8 and 9 for its signals. The joystick already uses contacts 3, 4 and 6 on the controller.
 
 {::nomarkdown}
 {% include _includes/extension-chain-figure.html id="xb-joy" board="thumb joystick board" in_label="A IN" chain_label="A CHAIN" lane1="pin 3, X axis" lane2="pin 4, Y axis" lane3="pin 5, free" s1="open" s2="open" s3="closed" caption="Pins 3 and 4 stop at this board; pin 5 is wired straight through." %}
