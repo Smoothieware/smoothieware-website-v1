@@ -13,11 +13,15 @@ permalink: /octoprint
 </a>
 {:/nomarkdown}
 
+[Octoprint](http://octoprint.org) is a popular web interface for 3D printers that provides remote control and monitoring capabilities.
+
+There are 3 different ways to connect Octoprint to Smoothie: Ethernet (network connection via socat), USB (direct USB serial connection) and UART pins (serial connection via the UART pins).
+
 [OctoPrint](https://octoprint.org) talks to Smoothie through a serial port. Start with [USB](/connecting-smoothie) if the printer and the OctoPrint host are next to each other. You can also use a [hardware serial connection](/uart) or make a serial port on the host that forwards to Smoothie over Ethernet.
 
 ## Connecting via Ethernet
 
-Use `socat` to make a local serial device for OctoPrint. First set up [Ethernet](/network) and enable the V1 Telnet server or the V2 network shell. The examples below use port 23. Keep the board and OctoPrint host on your machine network.
+Octoprint can't connect via network natively, so we use `socat` (a fork of the famous `netcat`) to create a local pipe that routes traffic to Smoothie. Use it to make a local serial device for OctoPrint. First set up [Ethernet](/network) and enable the V1 Telnet server or the V2 network shell. The examples below use port 23. Keep the board and OctoPrint host on your machine network.
 
 ### Step 1: Install socat
 

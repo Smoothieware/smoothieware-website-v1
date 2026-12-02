@@ -13,7 +13,7 @@ title: Lathe Module
 <v2>
 {:/nomarkdown}
 
-The Lathe module enables spindle-synchronized turning operations on CNC lathes. It uses a quadrature encoder attached to the spindle to track its rotation, and the carriage movement (typically the Z axis) is then synchronized to the spindle position. With a spindle encoder, Smoothie can move the carriage along Z as the spindle turns. This allows:
+Lathe module: configure spindle synchronization and threading for a CNC lathe. The Lathe module enables spindle-synchronized turning operations on CNC lathes. It uses a quadrature encoder attached to the spindle to track its rotation, and the carriage movement (typically the Z axis) is then synchronized to the spindle position. With a spindle encoder, Smoothie can move the carriage along Z as the spindle turns. This allows:
 
 - Threading operations: cut threads at a specified pitch (mm per revolution)
 - Spindle-synchronized feeds: move the tool at a rate proportional to spindle speed

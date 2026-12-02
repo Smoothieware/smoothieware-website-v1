@@ -9,6 +9,8 @@ permalink: /utils
 
 Utils are miscellaneous utility modules in Smoothieware that provide helpful functionality but do not represent physical [Tools](/tools) like extruders or lasers. Use these modules to play files, set motor current, change settings, or control the machine from buttons or a panel. For things like [extruders](/extruder) and [lasers](/laser), see [Tools](/tools).
 
+These modules handle system-level features like file playback, current control, configuration management, and user interface elements.
+
 ## Available Utility Modules
 
 ### File Management

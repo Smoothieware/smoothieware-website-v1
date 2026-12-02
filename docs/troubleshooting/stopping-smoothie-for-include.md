@@ -39,19 +39,19 @@ Feed hold preserves the active move. It does not clear a halt, stop continuous j
 
 ### Abort Command (`abort`)
 
-Use `abort` to stop playing a file from the SD card. Smoothie completes the current G-code, stops right after it, discards the rest of the queued commands and attempts to keep the correct position. The heaters stay as they are. Use it for a quick stop of a print job while keeping position and heaters on. Give Smoothie time to finish the abort and clear the queue. Turn the heaters off yourself if you are done printing. To run the file again, start from the beginning.
+Use `abort` to stop the execution of a file being played from SDCARD. It stops the SDCARD print immediately. Smoothie completes the current G-code, stops right after it, discards the rest of the queued commands and attempts to keep the correct position. The heaters stay as they are. Use it for a quick stop of a print job while keeping position and heaters on. Give Smoothie time to finish the abort and clear the queue. Turn the heaters off yourself if you are done printing. To run the file again, start from the beginning.
 
 On V1, `M26` reloads the file at the beginning. On V2, it can start playing that file again. Use `abort` when you want the job to stay stopped. See the [Player module](/player#abort).
 
 ### Suspend Command (suspend / `M600`)
 
-Wait for Smoothie to finish the queued moves and say that it has suspended. All the state is saved, and jogging and extruding are allowed during the suspension. This suits a mid-print filament change or filament-out detection, and it is fully recoverable with the position kept. You can then jog or [change filament](/extruder-guide). Use `resume` or `M601` to continue. To keep the heaters on during the pause, see the options under [suspend](/player#suspend).
+Suspend suspends the execution of a file being played from SDCARD or being streamed from a host. Wait for Smoothie to finish the queued moves and say that it has suspended. All the state is saved, and jogging and extruding are allowed during the suspension. This suits a mid-print filament change or filament-out detection, and it is fully recoverable with the position kept. You can then jog or [change filament](/extruder-guide). Use `resume` or `M601` to continue. To keep the heaters on during the pause, see the options under [suspend](/player#suspend).
 
-If you are streaming the job, your host has to pause sending commands. Check your sender before relying on suspend. Pronterface and OctoPrint can handle the pause request. Other hosts need to be paused manually. See the [Player module](/player).
+If you are streaming the job, your host has to pause sending commands. Check your sender before relying on suspend. Suspend requires upstream support: currently Pronterface and OctoPrint support it. Other hosts need to be manually paused. See the [Player module](/player).
 
 ### Kill Button / `M112`
 
-The kill button is the emergency stop: it instantly halts all operations. A [kill button](/killbutton) can halt Smoothie without waiting for the host to send another command. If the receive buffer is full, an `M112` sent by the host has to wait for room. A halt turns off the heaters and aborts file playback. Assume that the machine has lost its position and home again before continuing. The system stays in the Halt state until `M999` is sent. See also [Supported G-codes](/supported-g-codes).
+The kill button is the emergency stop: it instantly halts all operations. A [kill button](/killbutton) can halt Smoothie without waiting for the host to send another command. If the receive buffer is full, an `M112` sent by the host has to wait for room. A halt turns off the heaters and aborts file playback. Recovery: no, position is lost. Homing will be required. Assume that the machine has lost its position and home again before continuing. The system stays in the Halt state until `M999` is sent. See also [Supported G-codes](/supported-g-codes).
 
 {::nomarkdown}
 <sl-alert variant="danger" open>
@@ -62,7 +62,7 @@ The kill button is the emergency stop: it instantly halts all operations. A [kil
 
 ### Control-X
 
-Send Control-X from the console to stop Smoothie instantly. It works at any time, even when streaming, and has the same effect as the kill button: the heaters are turned off, file playing is aborted, the position is lost, and Smoothie stays in the Halt state until `M999` or `$X` is sent. Use it as an emergency stop from a terminal while streaming G-code. See the [console commands](/console-commands) for the controls available in your console mode.
+Send Control-X from the console to stop Smoothie instantly. It works at any time, even when streaming, and has the same effect as the kill button: the heaters are turned off, file playing is aborted, the position is lost (homing will be required), and Smoothie stays in the Halt state until `M999` or `$X` is sent. Use it as an emergency stop from a terminal while streaming G-code. See the [console commands](/console-commands) for the controls available in your console mode.
 
 ## Halt State
 
@@ -70,7 +70,7 @@ When the kill button is pressed, there is a temperature fault, `M112` is issued,
 
 ### Halt State Behavior
 
-The play LED flashes and most commands from the host get a `!!` response. A few commands are exceptions. If a PSU Switch is defined, the [power supply switch](/power-supply-control) can also turn off the PSU.
+Halt state indicators: the play LED flashes and most commands from the host get a `!!` response. A few commands are exceptions. If a PSU Switch is defined, the [power supply switch](/power-supply-control) can also turn off the PSU.
 
 ### Clearing Halt State
 

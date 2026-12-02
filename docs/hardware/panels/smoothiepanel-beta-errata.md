@@ -7,7 +7,7 @@ permalink: /smoothiepanel-beta-errata
 <span id="smoothiepanel-beta-proto1-errata"></span>
 {:/nomarkdown}
 
-These notes are for the limited-run [SmoothiePanel Beta Proto1](/smoothiepanel-beta). Check which board you have before following the wiring or rework below.
+The limited release Smoothiepanel Beta Proto1 boards have a couple of bugs and gotchas that are documented here. These notes are for the limited-run [SmoothiePanel Beta Proto1](/smoothiepanel-beta). Check which board you have before following the wiring or rework below.
 
 ## Known Issues
 

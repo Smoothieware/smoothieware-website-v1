@@ -221,7 +221,7 @@ The V1 RRD GLCD and MAX31855 examples need separate SPI buses. On V2 Prime, use 
 | ---------------- | -------------- |
 | 3v3              | Vin            |
 | GND              | GND            |
-| {::nomarkdown}<pin>PD15</pin>{:/nomarkdown} (GE contact 6, if free) | CS  |
+| {::nomarkdown}<pin>PD15</pin>{:/nomarkdown} (GE contact 6, if free) or any GPIO (e.g., from Gadgeteer) | CS  |
 | {::nomarkdown}<pin>PB5</pin>{:/nomarkdown} SPI1 MOSI | Not used |
 | {::nomarkdown}<pin>PA5</pin>{:/nomarkdown} SPI1 SCK | CLK |
 | {::nomarkdown}<pin>PA6</pin>{:/nomarkdown} SPI1 MISO | DO  |

@@ -7,7 +7,7 @@ permalink: /builds-feature-motor
 <span id="featuremotor-branch-builds"></span>
 {:/nomarkdown}
 
-These are the builds listed on 21 February 2021 for the experimental V1 [feature/motor branch](https://github.com/Smoothieware/Smoothieware/tree/feature/motor). See [third-party branches](/third-party-branches) for what the branch adds.
+These are the builds listed on 21 February 2021 for the experimental V1 [feature/motor branch](https://github.com/Smoothieware/Smoothieware/tree/feature/motor). See [third-party branches](/third-party-branches) for what the branch adds. The builds were automatically generated from the latest commits to this experimental branch (list and binaries generated 2021-02-21 15:47 UTC). The builds.smoothieware.org links may no longer work.
 
 ## Archived builds
 

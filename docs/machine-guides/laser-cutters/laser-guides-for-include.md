@@ -2,7 +2,7 @@
 <span id="machine-specific-guides"></span>
 {:/nomarkdown}
 
-Some guides have been written (or are being written) for converting specific machines to Smoothie. If you are converting a machine to Smoothie, check whether there is a guide for your model. If there isn’t, start with the [Laser Cutter Guide](/laser-cutter-guide).
+Some guides have been written (or are being written) for converting specific machines to Smoothie. If you are converting a machine to Smoothie, check whether there is a guide for your model. If there isn’t, start with the [Laser Cutter Guide](/laser-cutter-guide). You can find additional information using these resources:
 
 ## Blue Box Lasers
 

@@ -17,6 +17,8 @@ LaserWeb provides a modern, browser-based interface for loading and previewing d
 
 ## Resources
 
+While this documentation is being completed, you can find more information at:
+
 - [LaserWeb GitHub repository](https://github.com/LaserWeb/LaserWeb4) (downloads and source)
 - [LaserWeb documentation](https://github.com/LaserWeb/LaserWeb4/wiki)
 

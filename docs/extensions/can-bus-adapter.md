@@ -170,7 +170,7 @@ Start with two nodes on the bench. You will need your own firmware to send and r
   </li>
   <li class="xb-step">
     <h3>Terminate</h3>
-    <p>Fit one terminator at each end of the cable. Bridge SJ10 if this adapter is at an end and provides the terminator there. Leave SJ10 open if the end already has one or if the adapter is in the middle.</p>
+    <p>Fit terminators at both ends of the bus and nowhere else; bridge SJ10 only if this board is at an end of the bus. Bridge SJ10 if this adapter is at an end and provides the terminator there. Leave SJ10 open if the end already has one or if the adapter is in the middle.</p>
   </li>
   <li class="xb-step">
     <h3>Run your firmware</h3>

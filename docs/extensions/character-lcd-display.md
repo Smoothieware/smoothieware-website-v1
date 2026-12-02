@@ -220,7 +220,7 @@ A character display wants parallel signals. The expander turns I2C bytes into th
 
 ## Solder links {#options}
 
-The display starts at address 0x27. If you connect a [16-key keypad](/extensions/sixteen-key-keypad) or another PCF8574 device on the same bus, check that its address is different. Change the links with the power off.
+Choose a free address when other PCF8574 devices, such as a keypad, share the bus. The display starts at address 0x27. If you connect a [16-key keypad](/extensions/sixteen-key-keypad) or another PCF8574 device on the same bus, check that its address is different. Change the links with the power off.
 
 {::nomarkdown}
 <figure class="xb-fig">

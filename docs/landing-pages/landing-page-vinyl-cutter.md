@@ -58,7 +58,7 @@ Many vinyl cutters and plotters (thousands, according to the older version of th
 
 The board costs about $200 (as of the older version of this page), sold by Robosprout (see below).
 
-Compared with the old controllers it replaces, the points that were listed are: it works with most cutters, the cutting quality is good, it works with current software, it controls large machines precisely, and it can be expanded with extra features.
+Compared with the old controllers it replaces, the points that were listed are: it works with most cutters, the cutting quality is good, it works with current software, it controls large machines precisely, and it has advanced features and can be expanded with extra features.
 
 The older page also listed these as headline points: professional cutting quality, a business-smart investment (a cost-effective upgrade solution compared with replacing equipment), and future-proof open hardware.
 
@@ -67,7 +67,7 @@ The older page also listed these as headline points: professional cutting qualit
 These are the families of machines people have asked about. The list is not a guarantee, what matters is that the motors and the blade actuator can be driven by the board (see the specifications below).
 
 - Large format professional cutters: Roland (Camm-1, GX, CX), Graphtec (CE, FC), Mimaki (CG), Summa (D, S, F), US Cutter (LaserPoint, MH, Titan).
-- Chinese import cutters: Refine, Redsail, Rabbit, and the 28", 34" and 48" cutters from various makers, plus DIY and custom large format cutters.
+- Chinese import cutters: Refine, Redsail, Rabbit, and the 28", 34" and 48" cutters from various makers, plus large format imports from multiple manufacturers, and DIY and custom large format cutters.
 - Desktop and hobby cutters: older Cricut models, Silhouette, older Brother ScanNCut, USCutter MH, Vinyl Express desktop models, all with the controller replaced.
 - Industrial and specialty machines: textile cutters for fabric and garments, print-and-cut machines, sign plotters of any age, custom built cutting machines.
 

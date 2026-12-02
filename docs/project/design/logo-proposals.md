@@ -7,7 +7,7 @@ permalink: /logo-proposals
 <span id="logo-proposals"></span>
 {:/nomarkdown}
 
-These are logo ideas from the Smoothie community. As of July 2016, we hadn’t picked an official one. You’re welcome to use any of them.
+This page lists all the logos that Smoothie community members have proposed for the project. These are logo ideas from the Smoothie community. As of July 2016, we hadn’t picked an official one. You’re welcome to use any of them.
 
 ## Skarab
 

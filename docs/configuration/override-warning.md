@@ -7,6 +7,8 @@ permalink: /override-warning
 <span id="config-override-warning"></span>
 {:/nomarkdown}
 
+**Override doing its job but the user not realizing the full extents of its effects**
+
 If you are here because you are editing your configuration file, but none of the changes you make seem to have any effect on the machine's behavior, it's possible your config-override file is "overriding" (it's its job) the main config file's settings, so you are seeing those override settings in action, not the settings you are modifying. Check `config-override` on the SD card.
 
 This is a fairly common situation for users who have set everything up, then go back to change something in the config, only to see no effect, because they do not remember or realize they have a config-override set up. So if you are modifying the config, think about the override and its effects, and if at all possible, while debugging issues, simply remove your config-override file (save it first, of course).

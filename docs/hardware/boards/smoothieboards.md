@@ -105,7 +105,7 @@ A minimalistic version of the v2 board, designed to be as inexpensive as possibl
 - Thermistors and MOSFETs to control heaters and fans
 - No connectors pre-installed (DIY soldering required)
 
-The old Mini design was meant to be a small board for a machine with just a few motors and outputs, for example a printer without a heated bed. The plan was to use the LPC4330, four drivers and expansion headers, with connectors you'd solder on yourself. The original Mini didn't go into production. The [archived project update](https://web.archive.org/web/2020/http://smoothieware.org/blog_15) has more about the plans for the Mini and Pro. Because v2 was being developed by volunteers, there was no timetable or planned release date.
+The old Mini design was meant to be a small board for a machine with just a few motors and outputs, for example a printer without a heated bed. The plan was to use the LPC4330, four drivers and expansion headers, with connectors you'd solder on yourself. The original Mini didn't go into production. The [archived project update](https://web.archive.org/web/2020/http://smoothieware.org/blog_15) has more about the plans for the Mini and Pro. Because v2 is being developed by awesome volunteers, we have no timetable or planned release date, so please stop asking.
 
 [![Smoothieboard v2 Mini render](https://assets.smoothieware.org/images/recovered/smoothieboard-v2-mini.png)](https://assets.smoothieware.org/images/recovered/smoothieboard-v2-mini.png)
 

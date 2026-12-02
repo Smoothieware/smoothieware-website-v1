@@ -190,7 +190,7 @@ A common CNC task is finding the center of circular holes or bosses.
 
 ## Alternatives
 
-For a machine running current firmware, start here:
+Since this module is deprecated, consider using the following on a machine running current firmware:
 
 - [ZProbe module](zprobe) - Modern, actively maintained probing system
 - [{::nomarkdown}<gcode>G30</gcode>{:/nomarkdown} command](g30) - Built-in probing command

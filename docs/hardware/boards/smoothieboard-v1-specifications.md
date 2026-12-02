@@ -513,7 +513,7 @@ The documentation has config file guides and example configs for common machine 
 
 ### Firmware Updates
 
-Use the [V1 firmware update instructions](/flashing-smoothie-firmware). The short version:
+Updating firmware is stupidly simple. Use the [V1 firmware update instructions](/flashing-smoothie-firmware). The short version:
 
 1. Download `firmware.bin` from the [Smoothieware releases](/getting-smoothie)
 2. Copy it to the root of the SD card (via USB mass storage, or with the card in your computer)

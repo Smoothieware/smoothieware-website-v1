@@ -151,7 +151,7 @@ Check contact numbering with the power removed before wiring by hand.
 <ol class="xb-steps">
   <li class="xb-step">
     <h3>Mount the board</h3>
-    <p>Mount the board with the LEDs facing the panel opening or the place you want to light.</p>
+    <p>Face the LEDs where the colour should be seen. Mount the board with the LEDs facing the panel opening or the place you want to light.</p>
   </li>
   <li class="xb-step">
     <h3>Connect with the power off</h3>

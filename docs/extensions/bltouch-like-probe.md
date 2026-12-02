@@ -188,7 +188,7 @@ J1 contact 7 and J2 contact 3 are the same signal. Do not drive both at once.
 
 ## Get started {#get-started}
 
-This is a board for building your own probe. You have to write the firmware and decide what pulses tell the probe to deploy and retract. Test that on the bench before you connect it to a machine.
+This board has no ready-made deploy-and-probe procedure, because it comes without firmware or a pulse protocol. This is a board for building your own probe. You have to write the firmware and decide what pulses tell the probe to deploy and retract. Test that on the bench before you connect it to a machine.
 
 {::nomarkdown}
 <figure class="xb-fig">

@@ -19,13 +19,13 @@ If you need to know whether a file is still running, use [Player progress](/play
 
 ## LED Tactile Button Option
 
-An [illuminated tactile button](https://www.sparkfun.com/products/10442) gives you an LED and a switch in the same part. This provides both a visual indicator (LED) and a button. If your board has the matching footprint, check its drawing before soldering it on; it solders directly to the designated pads and is low profile.
+An [illuminated tactile button](https://www.sparkfun.com/products/10442) gives you an LED and a switch in the same part. This provides both a visual indicator (LED) and a button. If your board has the matching footprint, check its drawing before soldering it on; it solders directly to the designated pads, is easy to install and is low profile (it does not take up much space).
 
 [![Illuminated tactile button](https://assets.smoothieware.org/images/recovered/led-tactile-button.png)](https://assets.smoothieware.org/images/recovered/led-tactile-button.png)
 
 ### Features of LED Tactile Button
 
-The LED shows the play status. The button can be set up to start, stop or pause execution. The LED and the switch have separate connections. Wire the LED to the indicator output. Set up the switch separately for the action you want. See the [kill button guide](/killbutton) if you are setting up a firmware halt button.
+The integrated LED shows the play status. The button can be set up to start, stop or pause execution. The LED and the switch have separate connections. Wire the LED to the indicator output. Set up the switch separately for the action you want. See the [kill button guide](/killbutton) if you are setting up a firmware halt button.
 
 ## Simple LED Option
 
@@ -44,7 +44,13 @@ Any 5mm or 3mm LED will work. Use a current-limiting resistor (typically 330Ω t
 <v1>
 {:/nomarkdown}
 
-The Play LED is enabled by default. On Smoothieboard its default pin is `4.28!`. To move it, set `play_led_pin` to the output you have wired. Set `play_led_disable true` to turn the feature off. `leds_disable true` turns off the board's LEDs in general.
+The Play LED is enabled by default. On Smoothieboard its default pin is `4.28!`. To move it, set `play_led_pin` to the output you have wired. Set `play_led_disable true` to turn the feature off. `leds_disable true` turns off the board's LEDs in general. The older version of this page showed the settings like this:
+
+```
+# Play LED configuration
+play_led_disable                         false              # Enable the play LED
+leds_disable                             false              # Enable LED support
+```
 
 {::nomarkdown}
 </v1>
@@ -70,3 +76,16 @@ Check the pin and connector on your [V2 board](/smoothieboards) before using it.
 - [Kill Button](/killbutton), the emergency stop button
 - [Panel](/panel) for a separate display and controls, LCD panels with built-in indicators
 - [SD card](/sd-card) and [Player](/player) for running files
+
+## Appendix: older V2 configuration example
+
+This comes from the older wiki and has not been checked against the current V2 firmware. The current V2 setting is `aux_play_led` under `[system]`, described above; the `[player]` and `[leds]` sections below may not exist in V2.
+
+```ini
+# Play LED configuration
+[player]
+play_led_disable = false              # Enable the play LED
+
+[leds]
+disable = false                       # Enable LED support
+```

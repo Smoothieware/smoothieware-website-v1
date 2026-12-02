@@ -262,7 +262,7 @@ Firmware didn't get flashed, you need to flash it and also make sure you uploade
 ### Burning smell
 {: id="it-smells-like-something-is-burning"}
 
-It smells like something is burning! Unplug everything, and be ready with a fire extinguisher. Cut power if you can do so safely. Leave the machine off while you work out what burned. Note which output was running and what was wired to it, then contact your seller.
+It smells like something is burning! Whaaaaa! Unplug everything, and be ready with a fire extinguisher. Cut power if you can do so safely. Leave the machine off while you work out what burned. Note which output was running and what was wired to it, then contact your seller.
 
 ### Mosfets never turn on
 {: id="mosfets-are-never-turning-on"}

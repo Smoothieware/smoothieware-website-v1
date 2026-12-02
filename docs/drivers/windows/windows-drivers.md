@@ -136,6 +136,6 @@ There are some Windows machines that do not seem to like any of these drivers. T
 
 In order to find the cause, we would appreciate submissions of hardware information from affected machines.
 
-If the port still fails to show up, follow [How to submit Windows system information](/windows-systeminfo) so we can see what Windows detected.
+If you have a machine that does not like these drivers, or the port still fails to show up, please complete the steps found on the page below, follow [How to submit Windows system information](/windows-systeminfo) so we can see what Windows detected.
 
 Hopefully, this will help us identify a pattern to the problem which could help us come up with a solution.

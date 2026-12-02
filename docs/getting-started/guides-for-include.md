@@ -3,7 +3,7 @@
 <span id="smoothie-guides"></span>
 {:/nomarkdown}
 
-Pick the guide for the machine you are building. Select your Smoothieboard version before you use a wiring example or copy a setting.
+Pick the guide for the machine you are building. Choose the guide that matches your machine type. These guides apply to both Smoothieware V1 and V2, though specific configuration steps and pin assignments may differ. Select your Smoothieboard version before you use a wiring example or copy a setting.
 
 {::nomarkdown}
 <sl-alert variant="primary" open>
@@ -38,6 +38,6 @@ Pick the guide for the machine you are building. Select your Smoothieboard versi
 
 ## Other Guides
 
-There is also a [Pick and Place](/pick-and-place-guide) guide available.
+There is also a [Pick and Place](/pick-and-place) guide available.
 
 For general information, see the [main documentation](/).

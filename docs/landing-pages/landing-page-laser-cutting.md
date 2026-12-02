@@ -77,7 +77,7 @@ Smoothie is an open hardware controller, so it can be repaired, and replacement 
 
 ### Reliability
 
-- Smoothie has been used in laser cutting for about 15 years.
+- Smoothie has been used in laser cutting for about 15 years (battle-tested in laser cutting applications).
 - It is open hardware, so it can be repaired and replacement parts are available.
 - There is an active community forum and extensive documentation.
 
@@ -173,7 +173,7 @@ For small businesses and Etsy sellers:
 
 - Jobs of 8 to 10 hours run without failures, and network control prevents USB disconnects. Smoothie is used in production environments.
 - LightBurn gives a complete workflow: material library for consistent results, job queuing and management, easy repeat jobs.
-- Power delivery is consistent, so results are repeatable from batch to batch.
+- Power delivery is consistent, so results are repeatable from batch to batch, with no variation between batches.
 - You can add features as the business grows: multiple heads for faster throughput, automated material handling (through GPIO), a camera for precise alignment.
 
 ## Examples of laser upgrades

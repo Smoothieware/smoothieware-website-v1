@@ -28,7 +28,7 @@ The first prototype accessory boards had been made and the design of the core fi
 
 ## User Documentation
 
-There was no user documentation yet: it was to come when things were further along. For help identifying one of the original boards, [ask Arthur](mailto:wolf.arthur@gmail.com).
+Nothing yet until things are further along :) There was no user documentation yet: it was to come when things were further along. For help identifying one of the original boards, [ask Arthur](mailto:wolf.arthur@gmail.com).
 
 ## Developer Documentation
 

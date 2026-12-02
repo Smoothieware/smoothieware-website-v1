@@ -189,6 +189,8 @@ If you find a mistake in the wiki, you can fix it. See [Editing the Wiki](/editi
 
 See [configuration options](/configuration-options) when looking up a setting, or the [developer guide](/developers-guide) if you want to work on the code.
 
+For detailed information about specific topics:
+
 - [Homepage](/) - Main documentation
 - [Developer guide](/developers-guide) - Software architecture and development
 - [Configuration options](/configuration-options) - All available settings

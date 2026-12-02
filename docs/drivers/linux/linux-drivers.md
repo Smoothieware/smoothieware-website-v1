@@ -82,7 +82,7 @@ usermod -a -G uucp <username>
 
 Replace `<username>` with the name of your user.
 
-To be able to upload firmware using `make upload` without needing to use `sudo`, you need the udev rule shown above.
+To be able to upload firmware using `make upload` without needing to use `sudo`, you need the udev rule shown above. The rule sets the permissions for all users to read/write (0666).
 
 The USB rule above lets any local user read and write the matching USB device (mode `0666`). The rule only matches the vendor and product IDs shown. See [Flashing Smoothie firmware](/flashing-smoothie-firmware) for instructions for your board.
 

@@ -43,7 +43,7 @@ Some possible uses for the Joystick module:
 </div>
 {:/nomarkdown}
 
-Start with a potentiometer or a device that gives you an analogue signal between 0 and 3.3 V. Check the output range before you connect it to the board.
+To begin, you will need a device that you want to read. Some example devices are shown here, but really any variable resistor (potentiometer) or device that outputs 0-3.3 V should work. Start with a potentiometer or a device that gives you an analogue signal between 0 and 3.3 V. Check the output range before you connect it to the board.
 
 For more information on how potentiometers work, see [SparkFun's tutorial](https://learn.sparkfun.com/tutorials/voltage-dividers/).
 

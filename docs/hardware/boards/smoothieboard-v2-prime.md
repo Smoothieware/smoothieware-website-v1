@@ -72,7 +72,7 @@ If you need 5 on-board drivers, `v1 5X` is your only option right now. Otherwise
 
 ## Processor
 
-The STM32H745 is a big step up from v1's LPC1769. It has two cores. Smoothie's main firmware runs on the Cortex-M7.
+The STM32H745 is a big step up from v1's LPC1769 (the older page called it a beast compared to the LPC1769). It has two cores. Smoothie's main firmware runs on the Cortex-M7.
 
 | Spec         | Value                                                       |
 | ------------ | ----------------------------------------------------------- |
@@ -984,3 +984,5 @@ Pin 3: GND
 - [Getting a Smoothieboard](getting-smoothieboard) - Where to buy
 
 *OSHWA Certification: FR000021*
+
+*Last updated: 2025-10-21*

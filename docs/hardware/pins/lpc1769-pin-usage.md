@@ -288,7 +288,7 @@ switch.misc.output_pin              1.22
 <v2>
 {:/nomarkdown}
 
-V2 Prime uses the STM32H745 ADC mapping; see [STM32H7 pin usage](/stm32h7-pin-usage).
+V2 Prime uses the STM32H745 ADC mapping; see [STM32H7 pin usage](/stm32h7-pin-usage). The older wiki had a V2 configuration example that ended with the comment "Pin assignments remain compatible in V2". This has not been checked, and the V2 Prime pins are different from the LPC1769 ones.
 
 {::nomarkdown}
 </v2>

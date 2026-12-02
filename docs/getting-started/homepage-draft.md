@@ -89,6 +89,8 @@ The main 3 machines supported currently, are laser cutters, 3D printers and CNC 
 
 Pick your [machine guide](/guides) before you start wiring.
 
+{% include getting-started/guides-for-include.md %}
+
 Other machines machine types are possible, like vinyl cutters, and more machines are planned, like lathes, plasma cutters and 4/5-axis CNC mills.
 
 In order to achieve this multi-usefulness, the firmware is built in a modular fashion: everything is separated, and the motion control code for example, is independent from the code that does things like controlling lasers, or extruders.

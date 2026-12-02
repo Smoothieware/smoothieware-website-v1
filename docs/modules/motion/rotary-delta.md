@@ -109,6 +109,8 @@ Linear deltas are well documented, well tested, and have excellent community sup
 
 ## Source Code
 
+For developers interested in the implementation or considering modifications:
+
 - [V1 rotary delta arm solution](https://github.com/Smoothieware/Smoothieware/blob/edge/src/modules/robot/arm_solutions/RotaryDeltaSolution.cpp)
 - [V1 rotary delta calibration module](https://github.com/Smoothieware/Smoothieware/tree/edge/src/modules/tools/rotarydeltacalibration)
 - [V2 rotary delta arm solution](https://github.com/Smoothieware/SmoothieV2/blob/master/Firmware/src/robot/arm_solutions/RotaryDeltaSolution.cpp)

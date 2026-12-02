@@ -21,7 +21,8 @@ title: "Smoothie on a 3D printer"
 
 Smoothie runs the motors and reads the switches and sensors on your printer. Your slicer still makes the G-code. If you have a working printer and are changing the controller, start by writing down how each motor, heater, and sensor is wired.
 
-The older version of this page opened with: Smoothieboard V2 offers 32-bit performance with text file configuration, works with Cartesian, Delta, CoreXY and more printers, and is the open source upgrade for a printer whose Marlin settings you are tired of recompiling. It advertised the board at $200 (as of the older version of this page) with these points: text file configuration, no more recompilation, multi-material ready, 32-bit performance, and compatibility with all slicers and OctoPrint.
+The older version of this page opened with: "Tired of recompiling Marlin firmware every time you want to change a setting? Smoothieboard v2 offers 32-bit performance with text-file configuration. Fast prints, smooth motion, endless expandability. Works with Cartesian, Delta, CoreXY, and more. The open-source upgrade your printer deserves."
+ It advertised the board at $200 (as of the older version of this page) with these points: text file configuration, no more recompilation, multi-material ready, 32-bit performance, and compatibility with all slicers and OctoPrint.
 
 ## Pick the machine and board
 
@@ -47,6 +48,7 @@ Boards running Marlin on an ATmega2560 (16MHz, 8 to 16KB of RAM) have a few well
 - Most settings (PID values, steps per millimeter, stepper driver type, hotend) are compiled into the firmware, so changing one means recompiling and flashing, which can take 10 to 30 minutes.
 - The configuration is in `Configuration.h`, which means working with C++ preprocessor directives and a build tool such as PlatformIO.
 - There are often not enough free pins for more than two or three extruders, heaters and thermistors.
+- Updating the firmware means compiling and flashing Marlin again, which takes 10 to 30 minutes per update and makes experimentation tedious.
 - The small amount of RAM and the slow processor limit the motion planning buffer and the acceleration calculations.
 
 Users of these boards often complain of the same things: hours spent fighting PlatformIO compilation errors, searching for the right Marlin configuration, and recompiling the firmware just to change a single number. Changing a PID value, adding a new stepper driver or switching to a different hotend all mean a recompile, and wondering why editing one setting takes 10 minutes of compilation is a common complaint. If you want more than two or three extruders (multi-material), many 8-bit boards lack the GPIO pins for the additional steppers, heaters and thermistors.
@@ -59,8 +61,8 @@ Configuration:
 
 - Open `config.txt`, edit the numbers, save, reset the board. There is nothing to compile.
 - To update the firmware, copy `firmware.bin` to the SD card and reset the board. It flashes itself.
-- You can try a setting and put the old one back if it was wrong.
-- Every setting is documented in the [configuration pages](/configuring-smoothie) (the older version of this page said 250+ pages of documentation).
+- Easy experimentation: try a setting, put the old one back if it was wrong, no penalties.
+- Every setting is documented in the [configuration pages](/configuring-smoothie) (the older version of this page said 250+ pages of clear, organized configuration documentation).
 - You can send commands and read the state of the board over USB serial or telnet.
 
 Performance (Smoothieboard V2 Prime):
@@ -84,7 +86,7 @@ Expansion:
 
 ## Supported printer designs
 
-The kinematics (linear delta, CoreXY, SCARA) are done by the firmware, you only configure the geometry. See [arm solutions](/arm-solutions).
+Kinematics are handled automatically: linear delta math, CoreXY transformations and SCARA calculations are all built into the firmware, you only configure the geometry. See [arm solutions](/arm-solutions).
 
 - Cartesian: Prusa i3 clones, Ender 3, CR-10, custom Cartesian builds.
 - CoreXY: Voron 2.4, Voron Trident, RatRig V-Core, HevORT, custom CoreXY.
@@ -115,17 +117,19 @@ Example, changing the extruder steps per millimeter:
 
 ## Smoothie, Klipper and Marlin
 
+How Smoothie compares to alternatives.
+
 Compared with Klipper:
 
 - Smoothie is a standalone controller, so you do not need a Raspberry Pi (a $35 to $75 extra, so the total cost is lower), and there is no Linux, SSH or second device to set up: one device instead of two, and an easier setup.
-- Klipper has input shaping, Smoothie does not (yet). If input shaping is important to you, Klipper is probably the better choice.
+- Input shaper: Klipper has this feature, Smoothie does not (yet). If input shaping is important to you, Klipper is probably the better choice.
 
 Compared with Marlin:
 
 - A 32-bit processor about 25 times faster, and 1MB of RAM against 16KB.
 - A text file instead of recompiling, and no PlatformIO or Arduino IDE.
 
-Smoothie is a good fit if you want a standalone controller, value simple configuration, prefer OSHWA open hardware, and do not need cutting edge features such as input shaping. Whether you can print faster depends on the mechanical limits of your printer, not on the controller.
+Smoothie is a good fit if you want a standalone controller, value simple configuration, prefer OSHWA open hardware, and do not need bleeding-edge features such as input shaping. Smoothie is also compatible with multi-material systems. Whether you can print faster depends on the mechanical limits of your printer, not on the controller.
 
 ## Multi-material and other features
 
@@ -159,7 +163,7 @@ temperature_control.bed.heater_pin  2.5
 temperature_control.bed.thermistor  Honeywell100K
 ```
 
-To change the PID values, edit the three numbers, save and reset. The pins above are an example, use the ones on your board and wiring.
+Change PID values? Edit three numbers. Save. Reboot. Done. The pins above are an example, use the ones on your board and wiring.
 
 ## Software
 
@@ -177,13 +181,15 @@ What about automatic bed leveling? BLTouch, inductive and capacitive probes work
 
 Will my sliced G-code from PrusaSlicer or Cura work? Yes, standard G-code from any slicer works.
 
-Does it support input shaping like Klipper? Not currently. If input shaping is critical for you, Klipper might be a better choice. Smoothie focuses on simplicity and standalone operation.
+Q: Does it support input shaper like Klipper? Not currently. If input shaping is critical for you, Klipper might be a better choice. Smoothie focuses on simplicity and standalone operation.
 
 Is it faster than my 8-bit board? The processor is 25 times faster, and the motion is smoother at high speeds. Whether you can print faster depends on the mechanical limits of your printer, not on the controller.
 
 Can I add more extruders later? Yes, add the extruder and temperature control configuration and wire the hardware. There is no firmware limit, only the drivers and pins you have.
 
 ## Where to get one
+
+For the complete installation guide see the [Complete 3D Printer Installation Guide](/3d-printer-guide).
 
 The Smoothieboard V2 Prime is sold with TMC2660 or TMC2590 stepper drivers and with the firmware already installed, for about $200 (check the seller for the current price), by [Robosprout](https://www.robosprout.com/product-category/smoothieboards) in the USA, who ship internationally. See the [3D printer guide](/3d-printer-guide) for wiring, and [temperature control](/temperaturecontrol) and the [extruder guide](/extruder-guide) for the related settings. Sample configurations, slicer setup and community help are linked from the guide.
 

@@ -47,7 +47,7 @@ Here: 126800Ω at 20°C, 1360Ω at 150°C, and 206.5Ω at 240°C
 
 It is best to use the resistance of the thermistors at temperatures around 25, 150, 250 degrees C.
 
-Use the resistance–temperature table in the datasheet or your own measurements. Pick three points that span the working range of your sensor.
+Use the resistance–temperature table in the datasheet or your own measurements. Pick three points that span the working range of your sensor. These can be measured empirically or taken from the R-C tables that most thermistor data sheets contain.
 
 ## Calculating Coefficients
 

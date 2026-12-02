@@ -4,7 +4,7 @@ layout: default
 title: SmoothK40 Guide
 ---
 
-This is Stephane Buisson’s SmoothK40 build log. For a walkthrough starting with the original machine, see the [Blue Box retrofit guide](/bluebox-guide).
+This is Stephane Buisson’s SmoothK40 build log. For a walkthrough starting with the original machine, see the [Blue Box retrofit guide](/bluebox-guide). (See also the [Smoothiebox guide](/bluebox-guide).)
 
 ## SmoothK40 Guide
 

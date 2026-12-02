@@ -163,7 +163,7 @@ Put the ACS712 in series with the positive lead of a 12 V enclosure fan. Use a r
   </li>
   <li class="xb-step">
     <h3>Insert the board</h3>
-    <p>Run the wire from the fuse to IN. Run a second wire from OUT to the fan. Tighten the screws and secure the wires so they cannot pull on the terminal.</p>
+    <p>Break one conductor of the load circuit; the supply side goes to IN and the load side to OUT. Tighten firmly and relieve strain. Run the wire from the fuse to IN. Run a second wire from OUT to the fan. Tighten the screws and secure the wires so they cannot pull on the terminal.</p>
   </li>
   <li class="xb-step">
     <h3>Connect the signal side</h3>

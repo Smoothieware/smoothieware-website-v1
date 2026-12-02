@@ -880,7 +880,7 @@ Users can click on the V1/V2 labels to open the version selector and switch betw
 
 ## Review Tags (For AI-Assisted Updates)
 
-The `<review>` tag is used during AI-assisted documentation updates to propose changes that require human review before being finalized. Use it to show a proposed change in the local preview. Give each change its own ID so the reviewer can accept it, reject it or leave a comment on each change individually before finalizing.
+The `<review>` tag is used during AI-assisted documentation updates to propose changes that require human review before being finalized. It enables a structured workflow where AI agents can propose documentation changes, and human reviewers can accept, reject, or comment on each change individually before finalizing. Use it to show a proposed change in the local preview. Give each change its own ID so the reviewer can accept it, reject it or leave a comment on each change individually before finalizing.
 
 ### Combining Review and Versioned Tags
 

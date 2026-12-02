@@ -41,6 +41,8 @@ The SD card shows up as a removable disk. If Finder takes a very long time to ej
 
 #### Solutions
 
+**Solution 1: Disable Spotlight Indexing**
+
 Add the Smoothie disk to Spotlight's privacy list. See [Apple's instructions for excluding a disk](https://support.apple.com/en-euro/guide/mac-help/mchl1bb43b84/27/mac/27).
 
 You can also stop indexing from Terminal. Replace `Smoothie` with the name of the mounted disk. Type this command when the SD card is mounted; it disables Spotlight indexing for the Smoothie SD card volume, and needs to be re-run each time the SD card is mounted on a new Mac.

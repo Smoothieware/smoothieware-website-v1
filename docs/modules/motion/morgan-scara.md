@@ -80,6 +80,8 @@ arm2_length = 150.0
 
 ### Configuration Parameters
 
+The older wiki page said: based on the source code, Morgan SCARA likely requires the following parameters (exact names may vary, refer to the source code for definitive information). The parameters below were checked against the current source.
+
 Use the [stepper wiring guide](/stepper-motors) for your board's driver pins. Use `alpha_steps_per_mm` and `beta_steps_per_mm` on V1, or `alpha.steps_per_mm` and `beta.steps_per_mm` under `[actuator]` on V2. For these two motors use steps per degree and set their maximum rates in degrees per minute. For gamma use steps per millimetre and millimetres per minute. See [motion control](/motion-control) for the other motor settings.
 
 Use `morgan_offset_x` and `morgan_offset_y` to place the bed origin relative to the tower. Put those in the main config on V1 or in `[morgan scara]` on V2 with the arm lengths.
@@ -120,7 +122,7 @@ The arms swing the tool across the bed from one tower.
 - High speed: rotary joints allow very fast horizontal movements.
 - Excellent repeatability, ideal for repetitive tasks.
 - Vertical rigidity: strong in Z for pressing and insertion.
-- Compact footprint compared with Cartesian robots, with good reach for its size.
+- Compact footprint compared with Cartesian robots, with good reach: it can access a large area relative to its size.
 
 ### Disadvantages
 

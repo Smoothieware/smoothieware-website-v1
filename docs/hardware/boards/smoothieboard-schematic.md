@@ -10,7 +10,7 @@ title: Smoothieboard Schematic
 
 ## About the Schematic
 
-The Smoothieboard schematic is fully open-source hardware, licensed under the [CERN OHL v.1.2](http://www.ohwr.org/projects/cernohl/wiki). The design files are available on GitHub: [github.com/Smoothieware/Smoothieboard](https://github.com/Smoothieware/Smoothieboard).
+The Smoothieboard schematic is fully open-source hardware, licensed under the [CERN OHL v.1.2](http://www.ohwr.org/projects/cernohl/wiki). All Smoothieboard hardware files can be found on GitHub: [github.com/Smoothieware/Smoothieboard](https://github.com/Smoothieware/Smoothieboard).
 
 This is the schematic reference for Smoothieboard V1. Check the revision printed on your PCB before using a drawing to trace a signal or find a part.
 

@@ -19,7 +19,7 @@ This is a list of all the events that a module can register for in Smoothieware 
 <v2>
 {:/nomarkdown}
 
-Modules in this firmware run under FreeRTOS and use `Module::lookup()` and `request()` to talk to one another. The event table is for V1: Smoothieware V2 does not use the event-based module system, and its modules are configured dynamically rather than responding to global events.
+Modules in this firmware run under FreeRTOS and use `Module::lookup()` and `request()` to talk to one another. The event table is for V1: Smoothieware V2 does not use the event-based module system, and its modules are configured dynamically and use a registry-based approach with the `Module::lookup()` and `request()` interface rather than global events.
 
 {::nomarkdown}
 </v2>

@@ -245,7 +245,7 @@ For this test, wire the contact between the first signal on the 5 V side and gro
 
 ## How it works {#how-it-works}
 
-Each channel has one MOSFET with its gate tied to 3.3 V and a pull-up on each side. Either side can pull the line low. The pull-up brings it back high when the line is released. Long wires add capacitance and make that rise slower. See the [BSS138PS datasheet](https://www.nexperia.com/pip/BSS138PS).
+Each channel is the usual single-MOSFET translator: one MOSFET with its gate tied to 3.3 V and a pull-up on each side. Either side can pull the line low. The pull-up brings it back high when the line is released. Long wires add capacitance and make that rise slower. See the [BSS138PS datasheet](https://www.nexperia.com/pip/BSS138PS).
 
 {::nomarkdown}
 <figure class="xb-fig">

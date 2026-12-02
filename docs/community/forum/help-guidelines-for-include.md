@@ -51,6 +51,8 @@
 
 Instead of pasting your full configuration file or large portions of it, put it on a paste website such as [Pastebin.com](https://pastebin.com) or GitHub Gist, post your config options there, submit, and get a sharable link. You can then give us your link instead of the configuration options. This is cleaner and easier for the persons trying to help you.
 
+Alternatively, you can use the proper tags to "pack" your config file in a way where it is not completely displayed and users have to "expand" it, see the forum formatting documentation.
+
 {% include troubleshooting/paste-config-for-include.md %}
 
 ## Reporting Bugs

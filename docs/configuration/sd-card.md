@@ -98,7 +98,7 @@ Use a FAT32 card. If you are replacing a card, start with one up to 32 GB. Trans
 
 ## Troubleshooting
 
-1. Power down the board, reseat the card and check its write-protect switch if you use a full-size adapter.
+1. Power down the board, ensure the card is properly seated in the slot, reseat it if it is not, and check that the card is not write-protected (its write-protect switch, if you use a full-size adapter) if you use a full-size adapter.
 2. Check the config filename in the root of the card, including its extension.
 3. If the card still gives errors, save its files on your computer before reformatting it as FAT32. Try a different card if the problem comes back.
 4. Check that the config filename is exactly as the firmware expects, including case, as some systems are case sensitive.

@@ -248,7 +248,7 @@ For two independent scales on Prime header G_F (J37), connect the controller to 
 </table></div>
 {:/nomarkdown}
 
-In your firmware, start with channel A at gain 128. The board defaults to 10 samples per second. Keep the clock low between reads and wait for DOUT to go low before each read. Record the unloaded reading, then add a known mass within the cell’s rating and record the change. Remove and replace the mass a few times to see whether you get the same readings.
+In your firmware, start with channel A at gain 128. The board defaults to 10 samples per second. Keep the clock low between reads and wait for DOUT to go low before each read. Use an unloaded reading as the zero offset, then add a known load within the cell’s rating and use the change to determine the conversion factor. Remove and replace the mass a few times to see whether you get the same readings.
 
 For a filament scale, zero the reading with the holder empty. Put a known mass where the spool rests. Divide the change in counts by the mass in grams to get counts per gram. Weigh the loaded spool and subtract the weight of an empty spool to estimate how much filament is left. Let each reading settle and keep the feeder and cables from pulling on the scale.
 
