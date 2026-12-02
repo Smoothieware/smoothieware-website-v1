@@ -217,3 +217,27 @@ Use a [FAT32 card](/sd-card) and put the configuration in its root directory. V1
 {:/nomarkdown}
 
 If something still doesn't work, see [Troubleshooting](/troubleshooting) or [ask the community](/irc).
+
+## Appendix: older V2 configuration example
+
+This comes from the older wiki and has not been checked against the current firmware. The current V2 sample configuration puts motor settings in `[actuator]` (see above), and V2 comments start with `#`, not `;`. The older text said V2 settings were "organized into logical sections with cleaner syntax" and that comments use semicolons instead of hash marks. It also said to invert a V2 axis with `dir_pin = !`, and that V1 is "battle-tested". Older example:
+
+```ini
+; Example V2 configuration (config.ini)
+[motion control]
+default_feed_rate = 4000
+default_seek_rate = 4000
+mm_per_arc_segment = 0.5
+
+[alpha]
+steps_per_mm = 80
+max_rate = 30000.0
+
+[beta]
+steps_per_mm = 80
+max_rate = 30000.0
+
+[gamma]
+steps_per_mm = 1600
+max_rate = 300.0
+```

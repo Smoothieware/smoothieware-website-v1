@@ -408,7 +408,7 @@ A: Yes. Add more extruder modules in the configuration and wire up the hardware.
 A: The processor is faster, and motion is smoother at high speeds. Whether you can print faster depends on your mechanical setup.
 
 **Q: What advanced features does it have?**
-A: Smoothie has advanced motion control and a comprehensive feature set. Different firmware options emphasize different capabilities.
+A: Smoothie has advanced motion control, excellent print quality and a comprehensive feature set. Different firmware options emphasize different capabilities.
 
 ## Getting a board
 

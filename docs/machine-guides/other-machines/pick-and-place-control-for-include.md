@@ -139,6 +139,8 @@ switch.servo_z.pwm_period_ms                     20               # 20ms period 
 
 Here the `S` value is the PWM duty cycle in percent. Start with the pulse widths specified for your servo. For example, `M280 S7.5` gives a 1.5 ms pulse with a 20 ms period. Check travel before you connect the servo to the nozzle mechanism.
 
+The older wiki page said to use `M280 S90` to set the servo to 90 degrees. That has not been checked against the current firmware. With the PWM configuration above, the `S` value is a duty cycle, as described in the previous paragraph.
+
 ## Multiple Nozzles
 
 If your Pick and Place machine has multiple nozzles, you'll need to configure multiple vacuum sensors (one per nozzle), multiple vacuum solenoids (one per nozzle), and possibly multiple Z axes or a nozzle changer mechanism. The Switch module can create multiple named instances, so each nozzle is controlled independently. Give each nozzle its own valve and Switch commands. If you measure suction for each nozzle, give each sensor its own report command, too. Your machine may also need another Z axis or a nozzle changer.

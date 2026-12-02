@@ -748,3 +748,18 @@ If the Smoothieboard is being a bit too strict with detecting the temperatures, 
 #### Out of range runaway detection
 
 This safety feature allows to detect if the current temperature
+
+## Appendix: older V2 AD8495 configuration
+
+This comes from the older wiki and has not been checked against the current firmware. The current V2 firmware has no AD8495 driver (see "Thermocouple via Amplifier" above), so these settings probably do nothing on V2.
+
+```ini
+[temperature control]
+hotend.sensor = ad8495
+hotend.ad8495_pin = 0.24
+hotend.ad8495_offset = 250
+```
+
+Configure the pin you will be using to read the sensor with `ad8495_pin`.
+
+The `ad8495_offset` depends on the AD8495 wiring. If the REF pin (pin 2) is connected to ground or 0V then the offset is 0. This means that Smoothie can measure 0C to 660C, depending on thermocouple. If, like the Adafruit board, the REF pin is connected to 1.25V then the offset is 250. With a 250 offset, Smoothie can measure -250C to 410C. The formula for calculating offset is offset = REF/0.005. The simplest way to see if the offset is set incorrectly is that the temperature reading at room temperature will be wrong.

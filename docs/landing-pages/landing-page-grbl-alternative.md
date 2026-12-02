@@ -229,6 +229,7 @@ Technically yes, since the wiring is similar, but the older page claimed that GR
 
 - [Migrating from GRBL](/from-grbl): GRBL `$$` settings and their Smoothie equivalents
 - [bCNC setup](/bcnc)
+- Universal G-Code Sender (UGS) setup guide (not written yet, as on the older page; senders in general are covered in [connecting to Smoothie](/connecting-smoothie))
 - [6 axis](/6axis): multi-axis configuration examples
 - Forum support for ex-GRBL users
 

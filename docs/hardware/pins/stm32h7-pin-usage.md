@@ -1015,6 +1015,147 @@ Safety feature: Hotend A, Hotend B, Fan 1 and Fan 2 are controlled by a highside
 | <raw>TIM8_CH3</raw> | {::nomarkdown}<pin>PH9</pin>{:/nomarkdown} | <raw>R13</raw> | PWM output |
 | <raw>TIM8_CH4</raw> | {::nomarkdown}<pin>PH7</pin>{:/nomarkdown} | <raw>U13</raw> | PWM output |
 
+**USB, I2C, UART and SPI (older tables)**
+
+The USB connectors were listed as J1 (USB-B, device) and J2 (USB-A, host). USB Host functionality has hardware support but the firmware did not implement it yet (older wiki note, not checked against the current firmware).
+
+| Signal | Smoothie Pin | BGA Pin | Connector |
+| ------ | ------------ | ------- | --------- |
+| <raw>USB_DEV_D+</raw> | {::nomarkdown}<pin>PA12</pin>{:/nomarkdown} | <raw>E16</raw> | <raw>J1 (USB-B)</raw> |
+| <raw>USB_DEV_D-</raw> | {::nomarkdown}<pin>PA11</pin>{:/nomarkdown} | <raw>E17</raw> | <raw>J1 (USB-B)</raw> |
+| <raw>USB_HOST_D+</raw> | {::nomarkdown}<pin>PB14</pin>{:/nomarkdown} | <raw>U15</raw> | <raw>J2 (USB-A)</raw> |
+| <raw>USB_HOST_D-</raw> | {::nomarkdown}<pin>PB15</pin>{:/nomarkdown} | <raw>T15</raw> | <raw>J2 (USB-A)</raw> |
+| <raw>USB_PWR_ON</raw> | {::nomarkdown}<pin>PB13</pin>{:/nomarkdown} | <raw>U14</raw> | Host power control |
+
+| Bus | SDA Pin | SCL Pin | Purpose |
+| --- | ------- | ------- | ------- |
+| <raw>I2C2</raw> | {::nomarkdown}<pin>PB1</pin>{:/nomarkdown} | {::nomarkdown}<pin>PA4</pin>{:/nomarkdown} | User I2C |
+| <raw>I2C3</raw> | {::nomarkdown}<pin>PH8</pin>{:/nomarkdown} | {::nomarkdown}<pin>PH7</pin>{:/nomarkdown} | Additional I2C |
+
+| UART | TX Pin | RX Pin | Purpose |
+| ---- | ------ | ------ | ------- |
+| <raw>USART3</raw> | {::nomarkdown}<pin>PD8</pin>{:/nomarkdown} | {::nomarkdown}<pin>PD9</pin>{:/nomarkdown} | Available on expansion |
+| <raw>UART4</raw> | {::nomarkdown}<pin>PD1</pin>{:/nomarkdown} | {::nomarkdown}<pin>PD0</pin>{:/nomarkdown} | Available on expansion |
+
+| Bus | MOSI | MISO | SCK | Purpose |
+| --- | ---- | ---- | --- | ------- |
+| <raw>Motor SPI</raw> | {::nomarkdown}<pin>PD14</pin>{:/nomarkdown} | {::nomarkdown}<pin>PE4</pin>{:/nomarkdown} | {::nomarkdown}<pin>PI10</pin>{:/nomarkdown} | TMC2660 drivers |
+| <raw>SPI1</raw> | {::nomarkdown}<pin>PB5</pin>{:/nomarkdown} | {::nomarkdown}<pin>PB4</pin>{:/nomarkdown} | {::nomarkdown}<pin>PB3</pin>{:/nomarkdown} | User SPI (displays) |
+
+The older page also said that the following pins are hardwired and need source code changes to modify: USB device (<pin>PA11</pin>, <pin>PA12</pin>), debug SWD (<pin>PA13</pin> SWDIO, <pin>PA14</pin> SWCLK), SD card SDIO (<pin>PC8</pin> to <pin>PC12</pin>, <pin>PD2</pin>), crystals (<pin>PH0</pin>, <pin>PH1</pin> HSE, <pin>PC14</pin>, <pin>PC15</pin> LSE), motor SPI (<pin>PD14</pin> MOSI, <pin>PE4</pin> MISO, <pin>PI10</pin> SCK, see the caution above) and board detect (<pin>PF3</pin>, <pin>PF5</pin>, <pin>PF7</pin>, <pin>PE10</pin>). All other pins can be reassigned via the configuration file.
+
+**Expansion header pin assignments (older tables)**
+
+These are the per-header tables of the older wiki page. They differ from the Prime pin map in the chapter on expansion headers above (for example the ADC header GH), and have not been checked. Use the chapter above for current assignments.
+
+**Header GA (J32) - Motor SPI / Encoder**
+
+| Pin | Smoothie Pin | Alternate Function |
+| --- | ------------ | ------------------ |
+| <raw>3</raw> | {::nomarkdown}<pin>PJ0</pin>{:/nomarkdown} | GPIO |
+| <raw>4</raw> | {::nomarkdown}<pin>PJ1</pin>{:/nomarkdown} | GPIO |
+| <raw>5</raw> | {::nomarkdown}<pin>PI11</pin>{:/nomarkdown} | GPIO |
+| <raw>6</raw> | {::nomarkdown}<pin>PI12</pin>{:/nomarkdown} | GPIO |
+| <raw>7</raw> | {::nomarkdown}<pin>PI13</pin>{:/nomarkdown} | GPIO |
+| <raw>8</raw> | {::nomarkdown}<pin>PI14</pin>{:/nomarkdown} | GPIO |
+| <raw>9</raw> | {::nomarkdown}<pin>PI15</pin>{:/nomarkdown} | GPIO |
+
+**Header GB (J33)**
+
+| Pin | Smoothie Pin | Alternate Function |
+| --- | ------------ | ------------------ |
+| <raw>3</raw> | {::nomarkdown}<pin>PK4</pin>{:/nomarkdown} | GPIO |
+| <raw>4</raw> | {::nomarkdown}<pin>PK5</pin>{:/nomarkdown} | GPIO |
+| <raw>5</raw> | {::nomarkdown}<pin>PK6</pin>{:/nomarkdown} | GPIO |
+| <raw>6</raw> | {::nomarkdown}<pin>PK7</pin>{:/nomarkdown} | GPIO |
+| <raw>7</raw> | {::nomarkdown}<pin>PG3</pin>{:/nomarkdown} | GPIO |
+| <raw>8</raw> | {::nomarkdown}<pin>PG4</pin>{:/nomarkdown} | GPIO |
+| <raw>9</raw> | {::nomarkdown}<pin>PG5</pin>{:/nomarkdown} | GPIO |
+
+**Header GC (J34)**
+
+| Pin | Smoothie Pin | Alternate Function |
+| --- | ------------ | ------------------ |
+| <raw>3</raw> | {::nomarkdown}<pin>PG6</pin>{:/nomarkdown} | GPIO |
+| <raw>4</raw> | {::nomarkdown}<pin>PG7</pin>{:/nomarkdown} | GPIO |
+| <raw>5</raw> | {::nomarkdown}<pin>PG8</pin>{:/nomarkdown} | GPIO |
+| <raw>6</raw> | {::nomarkdown}<pin>PC6</pin>{:/nomarkdown} | GPIO |
+| <raw>7</raw> | {::nomarkdown}<pin>PC7</pin>{:/nomarkdown} | GPIO |
+| <raw>8</raw> | {::nomarkdown}<pin>PD15</pin>{:/nomarkdown} | GPIO |
+| <raw>9</raw> | {::nomarkdown}<pin>PD14</pin>{:/nomarkdown} | GPIO |
+
+**Header GD (J35) - UART / PWM**
+
+| Pin | Smoothie Pin | Alternate Function |
+| --- | ------------ | ------------------ |
+| <raw>3</raw> | {::nomarkdown}<pin>PD0</pin>{:/nomarkdown} | UART4_RX |
+| <raw>4</raw> | {::nomarkdown}<pin>PD1</pin>{:/nomarkdown} | UART4_TX |
+| <raw>5</raw> | {::nomarkdown}<pin>PD3</pin>{:/nomarkdown} | GPIO |
+| <raw>6</raw> | {::nomarkdown}<pin>PD4</pin>{:/nomarkdown} | GPIO |
+| <raw>7</raw> | {::nomarkdown}<pin>PD5</pin>{:/nomarkdown} | USART2_TX |
+| <raw>8</raw> | {::nomarkdown}<pin>PD6</pin>{:/nomarkdown} | USART2_RX |
+| <raw>9</raw> | {::nomarkdown}<pin>PD7</pin>{:/nomarkdown} | GPIO |
+
+**Header GE (J36) - Timer / PWM**
+
+| Pin | Smoothie Pin | Alternate Function |
+| --- | ------------ | ------------------ |
+| <raw>3</raw> | {::nomarkdown}<pin>PE0</pin>{:/nomarkdown} | GPIO |
+| <raw>4</raw> | {::nomarkdown}<pin>PE1</pin>{:/nomarkdown} | GPIO |
+| <raw>5</raw> | {::nomarkdown}<pin>PE3</pin>{:/nomarkdown} | GPIO |
+| <raw>6</raw> | {::nomarkdown}<pin>PE5</pin>{:/nomarkdown} | TIM15_CH1 |
+| <raw>7</raw> | {::nomarkdown}<pin>PE6</pin>{:/nomarkdown} | TIM15_CH2 |
+| <raw>8</raw> | {::nomarkdown}<pin>PE7</pin>{:/nomarkdown} | GPIO |
+| <raw>9</raw> | {::nomarkdown}<pin>PE8</pin>{:/nomarkdown} | GPIO |
+
+**Header GF (J37)**
+
+| Pin | Smoothie Pin | Alternate Function |
+| --- | ------------ | ------------------ |
+| <raw>3</raw> | {::nomarkdown}<pin>PF0</pin>{:/nomarkdown} | GPIO |
+| <raw>4</raw> | {::nomarkdown}<pin>PF1</pin>{:/nomarkdown} | GPIO |
+| <raw>5</raw> | {::nomarkdown}<pin>PF2</pin>{:/nomarkdown} | GPIO |
+| <raw>6</raw> | {::nomarkdown}<pin>PF4</pin>{:/nomarkdown} | GPIO |
+| <raw>7</raw> | {::nomarkdown}<pin>PF6</pin>{:/nomarkdown} | GPIO |
+| <raw>8</raw> | {::nomarkdown}<pin>PF8</pin>{:/nomarkdown} | GPIO |
+| <raw>9</raw> | {::nomarkdown}<pin>PF9</pin>{:/nomarkdown} | GPIO |
+
+**Header GG (J38) - I2C**
+
+| Pin | Smoothie Pin | Alternate Function |
+| --- | ------------ | ------------------ |
+| <raw>3</raw> | {::nomarkdown}<pin>PF10</pin>{:/nomarkdown} | GPIO |
+| <raw>4</raw> | {::nomarkdown}<pin>PF13</pin>{:/nomarkdown} | GPIO |
+| <raw>5</raw> | {::nomarkdown}<pin>PF14</pin>{:/nomarkdown} | I2C4_SCL |
+| <raw>6</raw> | {::nomarkdown}<pin>PF15</pin>{:/nomarkdown} | I2C4_SDA |
+| <raw>7</raw> | {::nomarkdown}<pin>PH3</pin>{:/nomarkdown} | GPIO |
+| <raw>8</raw> | {::nomarkdown}<pin>PH4</pin>{:/nomarkdown} | GPIO |
+| <raw>9</raw> | {::nomarkdown}<pin>PH5</pin>{:/nomarkdown} | GPIO |
+
+**Header GH (J39) - ADC**
+
+| Pin | Smoothie Pin | Alternate Function |
+| --- | ------------ | ------------------ |
+| <raw>3</raw> | {::nomarkdown}<pin>PA3</pin>{:/nomarkdown} | ADC1_CH15 |
+| <raw>4</raw> | {::nomarkdown}<pin>PA5</pin>{:/nomarkdown} | DAC1_OUT2 |
+| <raw>5</raw> | {::nomarkdown}<pin>PA6</pin>{:/nomarkdown} | ADC1_CH3 |
+| <raw>6</raw> | {::nomarkdown}<pin>PB0</pin>{:/nomarkdown} | ADC1_CH9 |
+| <raw>7</raw> | {::nomarkdown}<pin>PB1</pin>{:/nomarkdown} | ADC1_CH5 |
+| <raw>8</raw> | {::nomarkdown}<pin>PA8</pin>{:/nomarkdown} | GPIO |
+| <raw>9</raw> | {::nomarkdown}<pin>PA9</pin>{:/nomarkdown} | GPIO |
+
+**Header GI (J40)**
+
+| Pin | Smoothie Pin | Alternate Function |
+| --- | ------------ | ------------------ |
+| <raw>3</raw> | {::nomarkdown}<pin>PA10</pin>{:/nomarkdown} | GPIO |
+| <raw>4</raw> | {::nomarkdown}<pin>PH10</pin>{:/nomarkdown} | GPIO |
+| <raw>5</raw> | {::nomarkdown}<pin>PH11</pin>{:/nomarkdown} | GPIO |
+| <raw>6</raw> | {::nomarkdown}<pin>PH12</pin>{:/nomarkdown} | GPIO |
+| <raw>7</raw> | {::nomarkdown}<pin>PB10</pin>{:/nomarkdown} | GPIO |
+| <raw>8</raw> | {::nomarkdown}<pin>PB11</pin>{:/nomarkdown} | GPIO |
+| <raw>9</raw> | {::nomarkdown}<pin>PH14</pin>{:/nomarkdown} | GPIO |
+
 ### Power pins summary
 
 | Type | Count | Voltage |

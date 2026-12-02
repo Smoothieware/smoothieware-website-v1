@@ -68,7 +68,7 @@
             <td><setting no-version v1="temperatureswitch.{name}.inverted"></setting></td>
             <td><setting no-version v2="temperature switch.{name}.inverted"></setting></td>
             <td class="description-cell">
-                Reverse the output chosen by the trigger. In level mode, that means off when hot and on when cold (normally it is on at or above the threshold, off below). It is applied last, after the trigger logic, so it works with all trigger modes. It is useful for a device that should turn on during cooling, for example an emergency system that starts when the temperature drops too low.
+                Reverse the output chosen by the trigger. In level mode, that means off when hot and on when cold (normally it is on at or above the threshold, off below). It is applied last, after the trigger logic, so it works with all trigger modes. It is useful for a device that should turn on during cooling, for example an emergency cooling system that starts when the temperature drops too low. It is also useful for controlling a heating element that should turn off when the target temperature is reached. Normal mode (false): temperature at or above the threshold turns the switch on, below it turns the switch off. Inverted mode (true): temperature at or above the threshold turns the switch off, below it turns the switch on. The threshold comparison itself is unchanged; only the final switch output is inverted (in the firmware this happens in the <raw>set_switch()</raw> function). The inverted option reverses the on/off logic for a device that should activate during cooling rather than heating.
             </td>
         </tr>
         <tr>

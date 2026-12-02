@@ -148,12 +148,14 @@ The external driver interface is standard step/direction, compatible with most e
 
 The 3X has 2 small MOSFETs, the 4X has 2, and the 5X has 3.
 
+The older version of this page gave 5A continuous for the small MOSFETs (and 5A per MOSFET in the power section below). The 3A figure is the one from the MOSFET table; the 5A figure has not been checked against the current board.
+
 ### Large MOSFETs
 
 | Specification      | Value                  |
 | ------------------ | ---------------------- |
 | **Type**           | AOT240L (through-hole) |
-| **Current Rating** | 12 A per output (see the MOSFET table)         |
+| **Current Rating** | 12 A continuous per output (see the MOSFET table) |
 | **Voltage Rating** | 24V maximum            |
 | **Typical Use**    | Heated beds (100-300W) |
 

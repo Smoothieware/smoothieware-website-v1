@@ -45,7 +45,7 @@ Key resources:
 
 Communication:
 
-- [IRC](/irc) (recommended) - real-time chat.
+- [IRC](/irc) (recommended) - real-time chat on #smoothie @ irc.freenode.net.
 - [Forum](https://forum.makerforums.info/) - threaded discussions.
 - [Mailing Lists](http://groups.google.com/group/smoothieware-support) - email-based support.
 
@@ -87,7 +87,7 @@ Communication:
 - [Maker Forums](https://forum.makerforums.info/) - the most active V2 community.
 - [Discord](https://discord.gg/Ne3B8Fd) - real-time community chat.
 - [Mailing Lists](http://groups.google.com/group/smoothie-dev) - development discussions.
-- [IRC](/irc) - `#smoothiedev`, less active.
+- [IRC](/irc) - `#smoothiedev` @ irc.freenode.net, less active.
 
 {::nomarkdown}
 </v2>

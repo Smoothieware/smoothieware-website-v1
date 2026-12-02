@@ -29,7 +29,7 @@ The table below adds details on movement, heaters, file playing and recovery. Ea
 
 ### Feed Hold and Cycle Start (`!` / `~`, V2)
 
-Send the real-time character `!` to start a controlled deceleration without waiting for the planner queue to empty. Send `~` to accelerate and resume the interrupted motion. This works while moves are still queued.
+Send the real-time character `!` to start a controlled deceleration without waiting for the planner queue to empty. Send `~` to accelerate and resume the interrupted motion. This works while moves are still queued. The Fall 2026 announcement describes this implemented V2 feature as work in progress.
 
 Feed hold preserves the active move. It does not clear a halt, stop continuous jog mode, or replace `M600`/`M601` suspend and resume. See [Feed Hold and Cycle Start](/feed-hold) for console modes, laser behavior, and the limits of this V2 feature.
 

@@ -34,6 +34,7 @@ If you are converting a mill, keep the manuals for its drives and spindle nearby
 - Handles complex CAM files
 - Production reliable
 - $200 vs $1000+ commercial controllers
+- Touch probe support
 
 ## Upgrading or building a CNC mill
 

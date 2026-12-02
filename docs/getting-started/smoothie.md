@@ -37,9 +37,9 @@ The [V1 boards](/smoothieboard-v1-specifications) use an LPC1769. There are vers
 - No hardware floating-point unit (FPU)
 
 **Smoothieboard V1 features:**
-- 3, 4 or 5 stepper motor drivers depending on the model (3X, 4X, 5X)
+- 3, 4 or 5 stepper motor drivers depending on the model (3X, 4X, 5X), bipolar capable
 - Temperature control for several heaters (hotend, heated bed, etc.)
-- Endstop inputs with support for homing
+- Endstop inputs for 3 axes, with support for homing
 - PWM outputs for spindle, fans, and heaters
 - SD card for storing G-code files
 - Ethernet (100 Mbps) and USB serial
@@ -136,9 +136,9 @@ Choose your path based on which version of Smoothieware you use.
 <v2>
 {:/nomarkdown}
 
-1. [Getting Started Guide](/start) - Quick setup instructions
-2. [Smoothieboard Documentation](/smoothieboards) - Hardware details
-3. [Configuring Smoothie](/configuring-smoothie) - Software setup
+1. [Getting Started Guide](/start) - Quick setup instructions (V2-specific)
+2. [Smoothieboard V2 Documentation](/smoothieboards) - Hardware details
+3. [Configuring Smoothie](/configuring-smoothie) - Software setup (V2-specific)
 4. [Migration Guide](/migrating) - Upgrading from V1 to V2
 
 {::nomarkdown}

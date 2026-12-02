@@ -128,6 +128,8 @@ If you have a rotary delta robot and want to help improve the Smoothieware imple
 3. Submit improvements to the code via GitHub pull requests.
 4. Help create better documentation based on your experience.
 
+Your contributions would be valuable for this experimental feature.
+
 ## Related Documentation
 
 - [Arm Solutions](/arm-solutions) - overview of all arm solution types
