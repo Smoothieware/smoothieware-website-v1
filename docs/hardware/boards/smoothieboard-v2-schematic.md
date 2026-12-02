@@ -317,6 +317,10 @@ External 5V ────────────► MT9700 Current Limit ──�
 | **Output Inductor** | L3 (22µH) |
 | **Output Capacitors** | C112, C119 (22µF each) |
 
+The input is VMOT (12-24V, 36V maximum).
+
+**Disable jumper:** JP16 (near the OSHW logo, top side) is cut to disable the onboard 5V regulator.
+
 See the [TPS5430 datasheet](https://www.ti.com/product/TPS5430) for regulator specifications and [logic power](/logic-power) before changing how you power the board.
 
 ### 3.3 3.3V DC-DC Converter (MT3410L)
@@ -376,7 +380,7 @@ Uses SQ3493EV dual N-channel MOSFETs with MBT3906DW1 transistor control.
 </figure>
 {:/nomarkdown}
 
-The VMOT detection circuit uses U25 (BD4722G) to report a drop in motor supply voltage to the MCU.
+The VMOT detection circuit uses U25 (BD4722G) to report a drop in motor supply voltage to the MCU. It signals the MCU when VMOT falls below the safe operating threshold, which protects the motor drivers during brownout conditions.
 
 ### 3.7 External 5V and USB Power
 
@@ -406,7 +410,7 @@ Both USB 5V and external 5V inputs are protected by MT9700 current limiting swit
 </figure>
 {:/nomarkdown}
 
-The coin cell supplies the real-time clock when main power is off.
+The coin cell supplies the real-time clock when main power is off. The battery itself (BT1) is marked DNP (not populated) in this schematic, and D22 (B5817WS) is the diode in its supply path.
 
 ### 3.9 Power Connectors
 
@@ -479,6 +483,8 @@ Use the [stepper motor wiring guide](/stepper-motors) to identify coil pairs and
 |--------------|-------|
 | **Package** | 44-pin QFP |
 | **Microstepping** | Up to 1/256 |
+| **Motor current** | Up to 2.8A peak (1.2-2.2A ideal) |
+| **Motor voltage** | Up to 30V |
 | **Interface** | SPI for configuration |
 
 The [TMC2660 datasheet](https://www.analog.com/en/products/tmc2660.html) covers SpreadCycle current control, StallGuard2 load detection, and CoolStep. For the motor current range used on the board, see the [Prime driver variants](/smoothieboard-v2-prime#stepper-drivers).
@@ -492,7 +498,7 @@ The [TMC2660 datasheet](https://www.analog.com/en/products/tmc2660.html) covers 
 | C | R25, R26 | Set at assembly |
 | D | R29, R30 | Set at assembly |
 
-The populated sense resistors and the driver settings together determine the coil current. Use the range for your board variant when setting motor current.
+The populated sense resistors and the driver settings together determine the coil current. For the TMC2660 the peak current is the full-scale sense voltage divided by R_sense, where the full-scale voltage is 0.165V with the low sense range selected (see the datasheet for the other range and the current scaling). For example, 0.165V / 0.1Ω = 1.65A, and 0.165V / 0.05Ω = 3.3A. Use the range for your board variant when setting motor current.
 
 ### 4.4 StallGuard Outputs
 
@@ -555,7 +561,7 @@ For the supply and connector for each load, see the [MOSFET output table](/mosfe
 {::nomarkdown}
 <sl-alert variant="success" open>
   <sl-icon slot="icon" name="shield-check"></sl-icon>
-  <strong>High-Side PFET Cutoff:</strong> Q26 switches the common supply to the four hotend and fan outputs. The bed has a separate circuit and is outside this cutoff.
+  <strong>High-Side PFET Cutoff:</strong> Q26 switches the common supply to the four hotend and fan outputs. The bed has a separate circuit and is outside this cutoff. This is intentional: a thermal runaway on a hotend should not also kill the bed.
 </sl-alert>
 {:/nomarkdown}
 
@@ -601,11 +607,11 @@ For the supply and connector for each load, see the [MOSFET output table](/mosfe
   <a href="https://assets.smoothieware.org/images/v2-schematic/parts/inputs-full.png">
     <img src="https://assets.smoothieware.org/images/v2-schematic/parts/inputs-full.png" alt="Thermistor Buffer Circuit" style="max-width:100%;height:auto;"/>
   </a><br/>
-  Thermistor input circuit
+  Thermistor input circuit, 4 buffered thermistor inputs via an LMV324 op-amp
 </figure>
 {:/nomarkdown}
 
-The board has inputs for external thermistors and a thermistor on the PCB. The MCU pin names on the drawing are hardware names. For the names to put in the configuration, check the [firmware pin map](https://github.com/Smoothieware/SmoothieV2/blob/2a21c0108b1d095ecd8b2b9358e94055f053c003/pins.md) for your build and see [temperature control](/temperaturecontrol).
+The board has inputs for external thermistors and a thermistor on the PCB. The inputs are buffered through U12, an LMV324 quad op-amp used as voltage followers, which gives better noise immunity and ESD protection than V1. The external thermistor connectors are J24, J25 and J26. The MCU pin names on the drawing are hardware names. For the names to put in the configuration, check the [firmware pin map](https://github.com/Smoothieware/SmoothieV2/blob/2a21c0108b1d095ecd8b2b9358e94055f053c003/pins.md) for your build and see [temperature control](/temperaturecontrol).
 
 ### 6.2 Endstop Inputs
 
@@ -772,7 +778,7 @@ The board uses an RJ45 connector with integrated magnetics (HR911105A), includin
 
 ## 10. Board Detection
 
-See the [Prime pin reference](/stm32h7-pin-usage#board-detection) for the firmware board ID pins. For the detection circuit, follow the board ID nets on the main schematic sheet.
+See the [Prime pin reference](/stm32h7-pin-usage#board-detection) for the firmware board ID pins. For the detection circuit, follow the board ID nets on the main schematic sheet. The board ID selects the driver variant: ID 0 is the TMC2590 board and ID 1 is the TMC2660 board.
 
 {::nomarkdown}
 <span id="10-led-indicators"></span>

@@ -7,7 +7,7 @@ permalink: /compiling-smoothie
 <span id="compilation-from-source"></span>
 {:/nomarkdown}
 
-First, [get the Smoothie source code](/getting-smoothie). If you only want to use your board, you can get the firmware there too. Build it yourself if you want to try a change that hasn’t made it into a binary yet, or if you are changing the source.
+Smoothie can be compiled using [GCC](http://en.wikipedia.org/wiki/GNU_Compiler_Collection). For Smoothieware V1 (LPC1769 platform) follow the V1 instructions below; for Smoothieware V2 (STM32H745 platform) the build system and process differ from V1, see the V2 instructions. First, [get the Smoothie source code](/getting-smoothie). You do not need to do any of this if you just want to use your board: you can get the firmware there too. Build it yourself if you want to try a change that hasn’t made it into a binary yet, or if you are changing the source.
 
 ## Getting a toolchain
 
@@ -18,14 +18,14 @@ To compile smoothie, you need a [toolchain](http://en.wikipedia.org/wiki/Toolcha
 <v1>
 {:/nomarkdown}
 
-Use the install script for your operating system below. It fetches the toolchain for you.
+Smoothie V1 provides install scripts to automatically install a working toolchain. Use the install script for your operating system below. It fetches the toolchain for you.
 
 {::nomarkdown}
 </v1>
 <v2>
 {:/nomarkdown}
 
-Use GCC 10.3.1. The firmware depends on the way this version compiles parts of the code.
+Smoothie V2 requires a specific GCC version (10.3.1). Do NOT use newer or older versions: the firmware depends on specific compiler behavior, and the way this version compiles parts of the code.
 
 {::nomarkdown}
 </v2>

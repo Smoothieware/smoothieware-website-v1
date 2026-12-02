@@ -9,7 +9,7 @@ permalink: /supported-g-codes
 
 Smoothie is primarily a [G-code](http://en.wikipedia.org/wiki/G-code) interpreter.
 
-Look up commands by number below. For named commands, see the [console commands](/console-commands).
+Here is a list of the G-codes that are currently supported. Look up commands by number below. For named commands, see the [console commands](/console-commands).
 
 {::nomarkdown}
 <sl-alert variant="neutral" open>

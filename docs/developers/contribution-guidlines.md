@@ -19,6 +19,8 @@ Read the [coding standards](/coding-standards) before sending a pull request. If
 
 ## Before opening a pull request
 
+In addition to following the coding standards, it is suggested the following be adopted:
+
 1. There must be a detailed description of the change, why it was added, what the use case is, and a link to the documentation to use it in the wiki if applicable.
 
 2. Only one feature per pull request; if you change multiple files with unrelated changes, it will be rejected.
@@ -46,7 +48,7 @@ Read the [coding standards](/coding-standards) before sending a pull request. If
 
 11. If you must correct existing comments (like correct spelling mistakes or typos), then submit them as separate pull requests.
 
-12. For the V1 firmware, open your pull request against `edge`. Check the automated build results on the pull request.
+12. For the V1 firmware, open your pull request against `edge`. Check the automated build results (Travis CI historically) on the pull request.
 
 13. All comments and code must be in English, including names of functions.
 

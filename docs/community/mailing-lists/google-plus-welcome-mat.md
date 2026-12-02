@@ -9,4 +9,4 @@ permalink: /google-plus-welcome-mat
 
 ## Where to ask now
 
-This was the welcome page for the Smoothie community on Google+. See [getting help from the community](/getting-help-community) for where to ask now. Include your board and firmware version, your configuration and what happened. The [help guidelines](/help-guidelines) explain what to include.
+The Google+ Smoothie community was a great way to get help or discuss various topics about Smoothie (Google+ has since been shut down). This was its welcome page, with recommendations to read before posting. See [getting help from the community](/getting-help-community) for where to ask now. Include your board and firmware version, your configuration and what happened. The [help guidelines](/help-guidelines) explain what to include.

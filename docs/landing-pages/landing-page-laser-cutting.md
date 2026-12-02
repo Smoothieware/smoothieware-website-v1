@@ -50,3 +50,168 @@ Keep laser power disabled while you check axis direction, homing and the job's c
 ## Send the job
 
 Set the job's speed and power in your CAM software and check that its output matches your firmware. The [LaserWeb notes](/laserweb) cover one way to send jobs. If you are changing units or moving a job from a different controller, check those settings before you run it.
+
+## Why replace the controller
+
+Common problems with stock laser controllers:
+
+- They do not work with LightBurn, so you are stuck with the vendor's software.
+- Raster engraving looks pixelated and grayscale is poor.
+- The controller fails during long jobs.
+- You cannot add a rotary axis, a camera or other extras.
+- Only the vendor's software works, there are no alternatives.
+- The laser pauses or stutters on curves.
+
+Smoothie is an open hardware controller, so it can be repaired, and replacement parts are available.
+
+### Software
+
+- Full LightBurn support, with all its features.
+- LaserGRBL, a free G-code sender, works.
+- Any software that outputs standard G-code works, you are not locked into vendor software.
+- Jobs can be sent over Ethernet, so there are no USB cable issues.
+
+### Quality
+
+- Smooth raster engraving: the 32-bit controller gives fine steps without banding.
+- Grayscale through proper PWM power control.
+- Accurate curves, through arc interpolation.
+- Consistent laser power.
+
+### Expandability
+
+- Rotary axis (4th axis) for cylindrical engraving.
+- Camera alignment and positioning.
+- Multiple laser heads.
+- Automated air assist, water cooling and exhaust fan control, through the [Switch module](/switch) (included in the firmware).
+- 63 GPIO for custom sensors and additions.
+
+## LightBurn
+
+LightBurn is the most widely used software for laser cutting and engraving. With Smoothie these LightBurn features work: camera, rotary, grayscale, job preview with time estimates, the material library (settings saved per material) and advanced toolpathing. Jobs can be sent over the network.
+
+### Also works with
+
+- Visicut, a full laser control application with a direct Smoothieware interface.
+- LaserGRBL (free, open-source).
+- LaserWeb.
+- Inkscape with a G-code plugin.
+- Smoopi, a Raspberry Pi based touch interface created specifically for Smoothieboard ([GitHub](https://github.com/wolfmanjm/kivy-smoothie-host)).
+- Any G-code sender that outputs standard G-code.
+
+## Laser compatibility
+
+### CO2 lasers
+
+- K40 (40W Chinese laser), see the [K40 upgrade guide](/landing-page-k40-laser-upgrade).
+- Blue box and red box Chinese lasers.
+- Full Spectrum.
+- Epilog and Trotec (aftermarket upgrade).
+- Custom builds, any wattage.
+
+### Diode lasers
+
+- Desktop engravers (Ortur, Atomstack, etc.).
+- High-power blue lasers.
+- Multi-diode arrays.
+- Custom diode builds.
+
+### Fiber lasers
+
+- Marking machines.
+- Metal engraving.
+- Custom fiber setups.
+
+### Power levels
+
+- 5W to 150W and more.
+- PWM or analog control.
+- Configurable power ranges.
+
+### Bed sizes
+
+- Small (K40, 12" x 8").
+- Medium (24" x 16").
+- Large (48" x 36" and more).
+- There is no size limit in the controller, the limits are in the machine.
+
+Smoothieboard has been used to refurbish many laser cutters, from small desktop K40s to large industrial Chinese CO2 lasers.
+
+## Engraving quality
+
+Compared with a typical stock controller:
+
+- Raster: stock controllers show pixelation, visible banding and poor grayscale. Smoothieboard gives smooth gradients and keeps fine detail.
+- Vector: stock controllers show stepped circles, faceted curves and inconsistent power. Smoothieboard gives round circles, smooth curves and consistent power.
+
+## Rotary engraving
+
+A rotary lets you engrave on:
+
+- Tumblers, cups, mugs.
+- Bottles (wine, beer).
+- Pens, flashlights.
+- Other cylindrical parts.
+
+Smoothie has a native A axis (4th axis) and works with LightBurn's rotary mode. The configuration is simple and needs no hardware hacks. Chuck, roller and indexing rotaries all work, as do custom builds.
+
+## Production use
+
+For small businesses and Etsy sellers:
+
+- Jobs of 8 to 10 hours run without failures, and network control prevents USB disconnects.
+- LightBurn gives a complete workflow: material library for consistent results, job queuing and management, easy repeat jobs.
+- Power delivery is consistent, so results are repeatable from batch to batch.
+- You can add features as the business grows: multiple heads for faster throughput, automated material handling (through GPIO), a camera for precise alignment.
+
+## Examples of laser upgrades
+
+- K40 lasers with Smoothie, see the [K40 upgrade guide](/landing-page-k40-laser-upgrade).
+- Blue box Chinese lasers.
+- Full Spectrum laser upgrades.
+- DIY CO2 laser builds.
+- Diode laser upgrades.
+- Production machines.
+
+See also the [laser guides](/laser-guides).
+
+## Questions
+
+**Will this work with my laser?**
+If it is a CO2, diode or fiber laser controlled through G-code and PWM, yes. This includes K40, blue box, Full Spectrum and custom builds.
+
+**How hard is the installation?**
+It is like any controller replacement: wire the stepper motors, limit switches and laser PWM. Most laser owners report 2 to 4 hours with the guides.
+
+**Do I need to modify my laser permanently?**
+No, the installation is reversible.
+
+**Will LightBurn work?**
+Yes, with rotary, camera, grayscale and networking.
+
+**What about air assist, water cooling and exhaust fan control?**
+Smoothie can control all of these through the [Switch module](/switch), which is included in the firmware.
+
+**Can I add a rotary axis later?**
+Yes, the 4th axis is built in.
+
+**What if I run a production shop?**
+Smoothie is used in production environments.
+
+**Is $200 worth it compared to a $50 Chinese controller?**
+That depends on how many controllers you have replaced and on what a failed job costs you. Better quality also helps with clients.
+
+## Smoothieboard V2 Prime
+
+Smoothieboard V2 Prime costs $200 and comes with one of two stepper driver versions:
+
+- TMC2660 (1.2 to 2.2A): most lasers.
+- TMC2590 (2.5 to 4.6A): high-power steppers.
+
+Laser-specific resources (free): laser wiring diagrams, a LightBurn setup guide, power control configuration, a rotary axis setup guide, and community forum support.
+
+Where to buy: [Robosprout (USA)](https://www.robosprout.com), ships worldwide.
+
+Smoothieboard V2 is OSHWA certified open hardware (FR000021).
+
+Found an error on this page? [Contact us](mailto:wolf.arthur@gmail.com), we would appreciate it.

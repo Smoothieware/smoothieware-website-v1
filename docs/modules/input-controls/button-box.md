@@ -23,11 +23,29 @@ This module is not available in Smoothieware V1. See the [Switch module](/switch
 
 Wire a push button to a spare input and tell Smoothie what to do when you press it, release it, or both. For example, you can start a [jog](/jogger) when you press a button and stop it when you let go. You can also run G-code to start a spindle or move to a tool change position.
 
-For an output, use the [Switch module](/switch).
+This is useful for:
+
+- Jogging controls: buttons for X+, X-, Y+, Y-, Z+, Z-
+- Machine control: start, stop, pause and resume buttons
+- Macro execution: custom operation sequences
+- Tool changes: pre-programmed tool change routines
+- Spindle control: start and stop the spindle with preset speeds
+
+A button box is simply a panel with multiple buttons, each wired to a GPIO pin on the Smoothieboard. When a button is pressed or released, the configured command is executed. This gives a simple way to control your machine without a computer keyboard or touch screen.
+
+For general-purpose input/output control, or for Smoothieware V1, use the [Switch module](/switch). Button Box is the V2 choice for programmable button panels. For an output, use the Switch module.
 
 ## Hardware
 
 ### Button Types
+
+Any momentary push button can be used:
+
+| Type | Description | Typical Use |
+|------|-------------|-------------|
+| Momentary push button | Returns to off when released | Jog, commands |
+| Illuminated button | Push button with built-in LED | Status indication |
+| E-stop button (latching) | Stays engaged until reset | Emergency stop |
 
 Use a momentary button for jogging or sending a command. An illuminated button works the same way, but its lamp needs separate wiring. A button read by this module is a software control. Keep the machine’s hard-wired emergency stop separate.
 
@@ -39,7 +57,7 @@ Connect one contact of a normally open button to the input pin and the other to 
 GPIO pin ─── normally open button ─── GND
 ```
 
-Add `^` to the input pin in the configuration to turn on its pull-up. The input reads low when you press the button.
+Add `^` to the input pin in the configuration to turn on its internal pull-up resistor, which is required for this wiring scheme. The input reads low when you press the button.
 
 ## Configuration
 

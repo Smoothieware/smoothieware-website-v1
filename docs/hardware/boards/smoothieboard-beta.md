@@ -24,7 +24,7 @@ It is intended to run the [Smoothie modular firmware](http://smoothieware.org/) 
 {:/nomarkdown}
 
 ## Status
-Trinitylabs sold out of the first batch of beta boards. At the time these notes were written, another vendor had made a small batch of non-beta boards and work on a five-axis board was underway.
+A first batch of *beta* smoothieboards was made, and was [sold out](http://trinitylabs.com/products/beta-smoothieboard) at Trinitylabs. At the time these notes were written, one other vendor had a small non-beta batch for sale, but it wouldn't last long. Another vendor had made a small batch of non-beta boards and work on a five-axis board was underway.
 
 ## What can it be used for ?
 The [Smoothie](http://smoothieware.org) firmware is designed for maximum usefulness in mind. The same thing goes for SmoothieBoard. Here are some of the machines it's already possible to control using the current firmware and a SmoothieBoard:

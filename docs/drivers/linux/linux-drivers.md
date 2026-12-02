@@ -20,10 +20,12 @@ SUBSYSTEM=="usb", ATTRS{idVendor}=="1d50", ATTRS{idProduct}=="6015", MODE="0666"
 SUBSYSTEM=="tty", ATTRS{idVendor}=="1d50", ATTRS{idProduct}=="6015", SYMLINK+="smoothie%n"
 ```
 
-Reload the rules, then unplug the board and plug it back in.
+Setting this up is optional, but makes things more convenient. After you've done that, reload the udev rules to get them working, then unplug the board and plug it back in.
 
 ```bash
 sudo udevadm control --reload-rules
+# or, on Ubuntu
+sudo service udev restart
 ```
 
 Then plug in Smoothie, and it should appear as `/dev/smoothie0`.

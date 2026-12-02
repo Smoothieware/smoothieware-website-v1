@@ -112,4 +112,4 @@ Unless you can say «I fully understand why I need the master branch», it's pre
 
 ### Automated builds
 
-Use the firmware downloads above for the available binaries. If you need a particular Edge commit, [compile it from source](/compiling-smoothie).
+The edge branch is automatically built for every new commit to the repository. Use the firmware downloads above for the available binaries, in different configurations: in particular the default build (for 3D printers) and the CNC builds for different numbers of axes. If you need a particular Edge commit, [compile it from source](/compiling-smoothie).

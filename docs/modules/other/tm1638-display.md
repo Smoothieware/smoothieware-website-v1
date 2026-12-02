@@ -15,7 +15,14 @@ title: TM1638 Display Module
 
 ## Overview
 
-The TM1638 board gives you eight digits, eight LEDs and eight buttons. It uses three signal wires. The [Electronic Leadscrew module](/els) uses it to show spindle speed and pitch and to read the buttons.
+The TM1638 module provides support for inexpensive TM1638-based LED display boards. These modules combine an 8-digit 7-segment display, 8 LEDs, and 8 buttons in a single compact unit, making them ideal for machine status displays and control panels. TM1638 display modules are widely available and very affordable. They provide:
+
+- 8-digit 7-segment display: show numeric values, text, and status
+- 8 bi-color LEDs: status indicators (red/green on some modules)
+- 8 push buttons: user input
+- 3-wire interface: simple clock, data, strobe connection
+
+The TM1638 board uses three signal wires. The [Electronic Leadscrew module](/els) uses it to show spindle speed and pitch and to read the buttons.
 
 ## Hardware
 

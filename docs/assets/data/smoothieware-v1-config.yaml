@@ -4338,6 +4338,7 @@ modules:
       power with a heater rated for your supply voltage.
     description_bullets:
     - 'PWM limits duty cycle. Each pulse still applies the full supply voltage to the heater.'
+    - 'Used to run a 12V heater from a 24V supply: use max_pwm 64 (25% duty cycle, about 6W instead of 24W average). The best fix is a heater rated for your supply.'
     - Also limits PID output maximum
     - Set i_max to similar value to prevent integral windup
     related_settings:
@@ -4350,6 +4351,7 @@ modules:
     - temperaturecontrol-fine-tuning
     examples:
     - 'temperature_control.hotend.max_pwm 255  # Full power (12V heater on 12V supply)'
+    - 'temperature_control.bed.max_pwm 64  # 25% duty cycle (12V heater on 24V supply)'
   - name: temperature_control.{name}.bang_bang
     type: bool
     default: false

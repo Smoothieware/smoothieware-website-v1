@@ -412,7 +412,7 @@ When you're stuck:
 **When asking for help, include:**
 
 - Firmware version (run `version` command)
-- Your config file (use [pastebin.com](http://pastebin.com/))
+- Your config file (put it on [pastebin.com or a GitHub gist](/troubleshooting#5-prepare-your-config-for-asking-for-help) and give the link)
 - Photos of your setup
 - Exact error messages
 - What you've already tried

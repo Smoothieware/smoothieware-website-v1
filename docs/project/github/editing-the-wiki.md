@@ -21,7 +21,7 @@ Even small contributions can have a large impact and make lots of new user's liv
 2. Edit the Markdown file in `docs/`.
 3. Open a pull request with your changes.
 
-Write the step the reader needs. Say what to wire, type or measure, and link to a longer explanation if it helps. Keep useful details when you shorten a section. See [Markdown on GitHub](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax) for more examples.
+Write the step the reader needs. Say what to wire, type or measure, and link to a longer explanation if it helps. You can just write plain text and it will be displayed, but there are ways to make it more useful using Markdown formatting. It is fairly simple, and you can very easily copy the way it is done on existing pages. A good starting point is the [GitHub Flavored Markdown documentation](https://guides.github.com/features/mastering-markdown/). Keep useful details when you shorten a section. See [Markdown on GitHub](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax) for more examples.
 
 ## A few examples
 
@@ -156,7 +156,7 @@ Available variants and their typical uses:
 
 ### Configuration Settings
 
-Use `<setting>` when you name a setting. The popup shows the default, allowed values and examples from the settings files.
+For documenting Smoothieware configuration options, use the special `<setting>` tag. It displays the configuration option with a tooltip showing the default, valid values and examples from our YAML configuration database.
 
 #### Basic Syntax
 
@@ -299,7 +299,7 @@ You can test setting tags and see all available examples on the [Debug Settings]
 
 ### Raw Text Display
 
-Use `<raw>` for short bits of technical text such as a filename. Put longer examples in a code block.
+Use `<raw>` for raw text, code snippets or technical values, such as a filename or a file path. It displays the text in a monospace black box with white text, which suits inline snippets. Put longer examples in a code block.
 
 #### Basic Syntax
 
@@ -368,7 +368,7 @@ Connect the signal wire to pin <raw>2.5</raw> on the board.
 
 ### G-code and M-code Display
 
-Use `<gcode>` for a G-code and `<mcode>` for an M-code.
+Use `<gcode>` for a G-code and `<mcode>` for an M-code. They are styled like `<raw>` but are semantically correct.
 
 #### Basic Syntax
 
@@ -428,7 +428,7 @@ The <gcode>G0</gcode> and <gcode>G1</gcode> commands control linear movement, wh
 
 ### Pin Number Display
 
-Use `<pin>` when you give a pin number. Its popup shows what the pin can do and what any modifiers mean.
+Use `<pin>` when you give a pin number. Its tooltip shows the pin capabilities, peripheral assignments, warnings and configuration examples from our YAML pin database, and it supports pin modifiers to show the configured behavior.
 
 #### Basic Syntax
 
@@ -557,7 +557,7 @@ Configure your endstop as <pin>1.29!^</pin> for inverted logic with pull-up enab
 
 ### Version-Specific Content
 
-Put steps that differ between V1 and V2 in a `<versioned>` block. Keep shared steps outside it. Use the vertical layout when the examples need room.
+The `<versioned>` tag shows different content for V1 and V2 users, based on their version preference. Content can be displayed side by side (horizontal) or stacked (vertical). Put steps that differ between V1 and V2 in a `<versioned>` block. Keep shared steps outside it. Use the vertical layout when the examples need room.
 
 #### Basic Syntax
 
@@ -880,7 +880,7 @@ Users can click on the V1/V2 labels to open the version selector and switch betw
 
 ## Review Tags (For AI-Assisted Updates)
 
-Use `<review>` to show a proposed change in the local preview. Give each change its own ID so the reviewer can accept it, reject it or leave a comment.
+The `<review>` tag is used during AI-assisted documentation updates to propose changes that require human review before being finalized. Use it to show a proposed change in the local preview. Give each change its own ID so the reviewer can accept it, reject it or leave a comment on each change individually before finalizing.
 
 ### Combining Review and Versioned Tags
 

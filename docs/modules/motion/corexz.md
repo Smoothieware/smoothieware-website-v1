@@ -17,9 +17,15 @@ permalink: /corexz
 </figure>
 {:/nomarkdown}
 
-CoreXZ uses two belt motors to move X and Z. Y has its own motor. Both firmware versions support it.
+CoreXZ is a motion system variant of CoreXY that uses a crossed-belt configuration to control the X and Z axes instead of X and Y. In a CoreXZ system, two motors work together to control both X and Z movement, while the Y axis remains independent and is controlled by a single motor. This arm solution is supported in both Smoothieware v1 and v2.
 
 ## How CoreXZ Works
+
+Unlike traditional Cartesian systems where each motor directly controls one axis, CoreXZ uses both motors to contribute to movement in the X and Z directions:
+
+- Alpha motor (Motor 1): controls both X and Z movement
+- Beta motor (Motor 2): controls both X and Z movement (in a different combination)
+- Gamma motor (Motor 3): controls Y movement independently
 
 For a move along X, alpha and beta turn together. For a move along Z, they turn in opposite directions. The firmware works out how far to turn each motor:
 
@@ -27,7 +33,22 @@ For a move along X, alpha and beta turn together. For a move along Z, they turn 
 - Beta = `x_reduction × X - z_reduction × Z`
 - Gamma = Y
 
+This crossed-belt configuration allows for:
+
+- Reduced moving mass on the X axis (motors can be stationary)
+- Potentially higher speeds in X direction
+- Different dynamics compared to traditional Cartesian
+
 ## When to Use CoreXZ
+
+CoreXZ is useful for machines where:
+
+- You want to reduce the moving mass in the X direction
+- The Z axis doesn't need to move as frequently or as fast as Y
+- You're building a machine with a fixed gantry for X/Z and moving bed for Y
+- You want the benefits of a crossed-belt system but need Y to be the fast-moving axis
+
+Common applications are specialized CNC routers, custom 3D printer designs and plotters with moving beds.
 
 Use it when the two motors share the belt drive for X and Z. The motors can stay on the frame while the tool moves. If each axis has a motor of its own, see [Cartesian](/cartesian).
 
@@ -178,7 +199,7 @@ Switch the power off before changing any [motor wiring](/stepper-motors). Use sh
 
 ## Homing
 
-Set up the [endstops](/endstops) by the axis they measure. The X switch triggers on X and the Z switch triggers on Z. Smoothie works out how to move alpha and beta during homing, just as it does for a normal move.
+If you are using homing, make sure your endstop configuration matches your CoreXZ setup. Set up the [endstops](/endstops) by the axis they measure. The X endstops trigger based on X position, the Y endstops trigger based on Y position (independent), and the Z endstops trigger based on Z position. Smoothie works out how to move alpha and beta during homing, just as it does for a normal move.
 
 ## Comparison with Other Arm Solutions
 

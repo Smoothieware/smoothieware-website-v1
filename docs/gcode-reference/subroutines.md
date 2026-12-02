@@ -13,7 +13,14 @@ title: O-word Subroutines
 <v2>
 {:/nomarkdown}
 
-If you keep sending the same group of commands, give it a name and call it when you need it. Start with `o <name> sub` and finish with `o <name> endsub`. To run those lines, send `o <name> call`.
+{::nomarkdown}
+<sl-alert variant="primary" open>
+  <sl-icon slot="icon" name="info-circle"></sl-icon>
+  SmoothieV2 implements a small subset of LinuxCNC-style O-word subroutines: definitions and calls. Parameters, expressions, conditionals, loops, and the full LinuxCNC O-code language are not supported.
+</sl-alert>
+{:/nomarkdown}
+
+Subroutines group several commands under one alphanumeric name. If you keep sending the same group of commands, give it a name and call it when you need it. Start with `o <name> sub` and finish with `o <name> endsub`. To run those lines, send `o <name> call`.
 
 ```gcode
 o park sub
@@ -41,7 +48,7 @@ Smoothie stores definitions in RAM. They disappear on reset unless you save and 
 
 ## Loading saved routines
 
-`o park save` creates `park.sub` with the `sub` and `endsub` lines included. After a reset, use [`play`](/player#play) to read the file back into RAM, then call the routine when you need it.
+`o park save` creates `park.sub` with the `sub` and `endsub` lines included. After a reset, use the [Player module](/player) (`play`) to read the file back into RAM, then call the routine when you need it. Playing the definition records its lines; it does not call the routine.
 
 The `save` command overwrites a file of the same name in the current working directory. Use [`cd`](/console-commands#cd) to choose the directory before saving.
 
@@ -51,7 +58,7 @@ The `save` command overwrites a file of the same name in the current working dir
 - Defining a name again replaces its old lines.
 - Calling an undefined name reports an error.
 - Calls dispatch stored commands without waiting for each move to finish before dispatching the next line. Normal planner ordering still applies.
-- LinuxCNC parameters, expressions, conditionals, and loops are unavailable.
+- LinuxCNC parameters, expressions, conditionals, and loops are unavailable, and so are nested language constructs from LinuxCNC.
 
 ## Source
 

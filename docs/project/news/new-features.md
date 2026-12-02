@@ -73,7 +73,7 @@ Firmware development can change these statuses. Check each linked page's source 
 
 - `reset` and `dfu` commands added to SimpleShell.
 
-- Added support for [starting a G-code file at boot](/on-boot-gcode). See the setup guide for the settings in each firmware version.
+- Added support for [starting a G-code file at boot](/on-boot-gcode) ([original pull request](https://github.com/arthurwolf/smoothie/pull/124/files)) to run automatically at power up by setting {::nomarkdown}<versioned><v1><setting v1="on_boot_gcode_enable"></setting></v1><v2>Not supported in v2</v2></versioned>{:/nomarkdown} to true in config. The name of the file to be run can also be changed by setting {::nomarkdown}<versioned><v1><setting v1="on_boot_gcode"></setting></v1><v2>Not supported in v2</v2></versioned>{:/nomarkdown}.
 
 - Added [button](https://github.com/arthurwolf/smoothie/pull/123/files), which in a sense is the other half of the Switch module. This module will trigger custom m-codes when a pin is toggled. The combination of Button and Switch modules allows for 'programming' of basic behaviors with only simple config changes. An example would be a physical button that turns a fan, heater, or other tool on and off.
 

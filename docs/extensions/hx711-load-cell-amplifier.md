@@ -12,7 +12,7 @@ permalink: /extensions/hx711-load-cell-amplifier
   <div>
     <p class="xb-eyebrow">Extension board · Sensors</p>
     <span id="hx711-load-cell-amplifier"></span>
-    <p class="xb-lead">Use this board with a Wheatstone-bridge load cell to weigh something like a filament spool or to measure a slowly changing force. The HX711 sends signed 24-bit readings over its own clock and data interface. Use a separate device for overload protection.</p>
+    <p class="xb-lead">Use this board with a Wheatstone-bridge load cell to weigh something like a filament spool or to measure a slowly changing force. An AVIA HX711 reads a resistive Wheatstone-bridge load cell and reports signed 24-bit conversions over a data and a clock line (it is not I2C). It is not an overload interlock: use a separate device for overload protection.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
       <a class="xb-btn" href="#pinout">Pinout</a>

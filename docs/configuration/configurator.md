@@ -13,7 +13,7 @@ permalink: /configurator
 </a>
 {:/nomarkdown}
 
-Use `config-get` to read a setting from the console and `config-set` to change it. To edit the file by hand, see [Configuring Smoothie](/configuring-smoothie).
+The Configurator module allows you to manipulate configuration using console commands. This provides a powerful interface for adjusting Smoothie's settings without editing the config file directly. Use `config-get` to read a setting from the console and `config-set` to change it. To edit the file by hand, see [Configuring Smoothie](/configuring-smoothie).
 
 {::nomarkdown}
 <versioned orientation="vertical">

@@ -99,6 +99,15 @@ These are the assignments in the linked Prime firmware pin map. See [stepper mot
 
 The built-in drivers share an active-low enable on {::nomarkdown}<pin>PH13</pin>{:/nomarkdown}. See the [firmware pin map](https://github.com/Smoothieware/SmoothieV2/blob/2a21c0108b1d095ecd8b2b9358e94055f053c003/pins.md) for the shared SPI signals and the board schematic for the driver connections.
 
+| Function | Smoothie Pin | Description |
+| -------- | ------------ | ----------- |
+| <raw>MOSI</raw> | {::nomarkdown}<pin>PE6</pin>{:/nomarkdown} | SPI data to the drivers |
+| <raw>MISO</raw> | {::nomarkdown}<pin>PE5</pin>{:/nomarkdown} | SPI data from the drivers |
+| <raw>SCK</raw> | {::nomarkdown}<pin>PE12</pin>{:/nomarkdown} | SPI clock |
+| <raw>Enable</raw> | {::nomarkdown}<pin>PH13</pin>{:/nomarkdown} | Shared enable for all drivers (active low) |
+
+The same three SPI pins are also on [header GA](#header-ga-j32---motor-spi--encoder).
+
 ## Thermistor/ADC Pins
 
 {::nomarkdown}
@@ -136,6 +145,8 @@ Prime has three external thermistor inputs and a sensor on the board. See [tempe
 | Motor (VMOT) | {::nomarkdown}<pin>ADC3_5</pin>{:/nomarkdown} | {::nomarkdown}<pin>PH5</pin>{:/nomarkdown} |
 | MOSFET (VFET) | {::nomarkdown}<pin>ADC3_2</pin>{:/nomarkdown} | {::nomarkdown}<pin>PF8</pin>{:/nomarkdown} |
 
+Both supplies are read through an 11:1 voltage divider.
+
 ## Endstop Pins
 
 {::nomarkdown}
@@ -161,9 +172,22 @@ Prime has three external thermistor inputs and a sensor on the board. See [tempe
 
 ### Endstop Pull Configuration Jumpers
 
+Each endstop input has a 3-way solder jumper (JP1 to JP6) that selects the pull resistor:
+
+- Position 1-2 (default): pull to 3.3V
+- Position 2-3: pull to GND
+- Center pad only: pull to 5V
+
 Check the schematic for your board before changing solder links. See [endstop setup](/endstops) for testing switch polarity before homing.
 
 ## Probe Input
+
+The probe input goes through a comparator, and the jumper JP7 (on the bottom side, near the probe input) sets the voltage range it accepts:
+
+- JP7 intact (default): 0 to 5V only.
+- JP7 cut: 2.9V to 26V, for 24V inductive probes.
+
+Connecting a probe with an output above 5V while JP7 is intact will damage the board.
 
 The firmware pin map lists {::nomarkdown}<pin>PB10</pin>{:/nomarkdown} for the probe. Check the probe connector and voltage limits against the schematic for your revision and [Z probe wiring](/zprobe) before connecting the sensor.
 
@@ -286,6 +310,8 @@ See [header GA](#header-ga-j32---motor-spi--encoder) for the motor SPI bus and [
 
 ### MicroSD (SDIO Interface)
 
+V2 uses the SDIO interface (10-25 MB/s) for the SD card, where V1 used SPI (about 0.5 MB/s), so it is roughly 20 to 50 times faster.
+
 | Signal | Smoothie Pin | Description |
 | ------ | ------------ | ----------- |
 | <raw>SD_D0</raw> | {::nomarkdown}<pin>PC8</pin>{:/nomarkdown} | Data line 0 |
@@ -376,6 +402,11 @@ Baud rate: <raw>115200 8N1</raw>
 | 1 | {::nomarkdown}<pin>PF5</pin>{:/nomarkdown} |
 | 2 | {::nomarkdown}<pin>PF3</pin>{:/nomarkdown} |
 | 3 | {::nomarkdown}<pin>PE10</pin>{:/nomarkdown} |
+
+The firmware reads the four bits (inverted) at boot to get the board ID:
+
+- ID 0: Smoothieboard V2 Prime with TMC2590 drivers.
+- ID 1: Smoothieboard V2 Prime with TMC2660 drivers.
 
 ## LED Indicators
 

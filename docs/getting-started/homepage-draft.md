@@ -10,7 +10,7 @@ title: Welcome to Smoothie
 
 Smoothie is a brain for computer-controlled fabrication machines.
 
-Give it a G-code file and it moves the machine and switches its tools as the file tells it to.
+It executes lists of movements and tool actions to make things. Give it a G-code file and it moves the machine and switches its tools as the file tells it to.
 
 It is made by a community.
 

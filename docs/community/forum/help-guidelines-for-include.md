@@ -30,7 +30,7 @@
 
 - Always include your configuration file. It's likely if you don't post your configuration file, you will be asked for it, so save everyone (including you) some time and just post your config file right away with your first post.
 
-- If the file is long, share a link from [Pastebin](https://pastebin.com) or put it in a collapsed details block. Take out any passwords before posting it.
+- If the file is long, share a link from [Pastebin or GitHub Gist](#using-pastebin) or put it in a collapsed details block. Take out any passwords before posting it.
 
 - If your problem has anything to do with files or config not being taken into account, copy any files you need off the [SD card](/sd-card) before formatting it. Start with a fresh example for your firmware and carry your settings over, then try again.
 
@@ -49,13 +49,9 @@
 
 ## Using Pastebin
 
-Instead of pasting your full configuration file or large portions of it, you can go to the [Pastebin.com](http://www.pastebin.com) website.
+Instead of pasting your full configuration file or large portions of it, put it on a paste website such as [Pastebin.com](https://pastebin.com) or GitHub Gist, post your config options there, submit, and get a sharable link. You can then give us your link instead of the configuration options. This is cleaner and easier for the persons trying to help you.
 
-There you can post your config options, submit, and get a sharable link.
-
-You can then give us your link instead of the configuration options. This is cleaner and easier for the persons trying to help you.
-
-Alternatively, you can use the proper tags to "pack" your config file in a way where it is not completely displayed and users have to "expand" it, see forum formatting documentation.
+{% include troubleshooting/paste-config-for-include.md %}
 
 ## Reporting Bugs
 

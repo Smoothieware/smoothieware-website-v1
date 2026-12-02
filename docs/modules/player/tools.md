@@ -13,7 +13,7 @@ permalink: /tools
 </a>
 {:/nomarkdown}
 
-A tool module controls the part of the machine that does the work. Pick the one you need to set up.
+Tools are a type of modules that are used to control/represent an actual physical tool on your CNC machine, like an extruder, or a laser head. A tool module controls the part of the machine that does the work. Pick the one you need to set up.
 
 - [Extruder](/extruder) for feeding filament. See the [extruder guide](/extruder-guide) if you are wiring or setting up a hotend.
 - [Laser](/laser) for controlling a laser head.

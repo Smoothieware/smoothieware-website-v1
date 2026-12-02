@@ -13,11 +13,13 @@ permalink: /configuring-smoothie
 </a>
 {:/nomarkdown}
 
+One of the really appreciated features of the Smoothie firmware is that it doesn't require editing source code, compiling, or flashing in order to edit the configuration. Instead, Smoothie is configured simply by editing a configuration file on its SD card. This makes Smoothie incredibly user-friendly and accessible, even for beginners.
+
 Smoothie reads its settings from a file on the [SD card](/sd-card). You can change the settings without rebuilding the firmware.
 
 ## How to Edit Configuration
 
-Edit and save the file, then eject the SD card in your operating system so the changes are written to the card. Leave the card in the board and press reset, or send [`reset`](/console-commands) from your console. Smoothie reads the file again when it starts.
+Edit and save the file, then eject the SD card in your operating system so the changes are written to the card. Leave the card in the board and press reset, or send [`reset`](/console-commands) from your console. Smoothie reads the file again when it starts, and the configuration changes are applied immediately after the board resets. (Unmount or safely eject the card from the host in your operating system's menus, not physically.)
 
 {::nomarkdown}
 <versioned orientation="vertical">
@@ -444,7 +446,7 @@ Some pins have hardware on the board forcing a given configuration, for example 
 
 ### Startup Automation
 
-To run G-code when the board starts, see [on_boot.gcode](/on-boot-gcode). Check what the machine will do before leaving a startup file on the card, especially if it moves an axis or turns on a heater.
+Beyond the main configuration file, Smoothie also supports startup automation through the [on_boot.gcode](/on-boot-gcode) file. This allows you to automatically execute G-code commands every time your board boots up. It is useful for homing axes on startup, setting default temperatures or speeds, initializing machine state, or running calibration routines. See [on_boot.gcode](/on-boot-gcode) for how to set this up. Check what the machine will do before leaving a startup file on the card, especially if it moves an axis or turns on a heater.
 
 ### SD Card Files
 

@@ -13,19 +13,25 @@ title: Lathe Module
 <v2>
 {:/nomarkdown}
 
-With a spindle encoder, Smoothie can move the carriage along Z as the spindle turns. Set the distance per turn to the pitch you want to cut. You can also use direct synchronization as an electronic half-nut.
+The Lathe module enables spindle-synchronized turning operations on CNC lathes. It uses a quadrature encoder attached to the spindle to track its rotation, and the carriage movement (typically the Z axis) is then synchronized to the spindle position. With a spindle encoder, Smoothie can move the carriage along Z as the spindle turns. This allows:
+
+- Threading operations: cut threads at a specified pitch (mm per revolution)
+- Spindle-synchronized feeds: move the tool at a rate proportional to spindle speed
+- Manual "half-nut" mode: engage and disengage the electronic leadscrew like a traditional lathe
+
+ Set the distance per turn to the pitch you want to cut. You can also use direct synchronization as an electronic half-nut.
 
 {::nomarkdown}
 <sl-alert variant="warning" open>
   <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
-  Lathe support is still a work in progress. Test the direction of travel, stopping, and the start of each pass at low speed before you cut a thread.
+  Lathe support is present in the current V2 source, but its direct-synchronization path still has documented limitations, so it is still a work in progress. Prove direction, stopping and thread registration at low speed. Test the direction of travel, stopping, and the start of each pass at low speed before you cut a thread.
 </sl-alert>
 <span id="overview"></span>
 {:/nomarkdown}
 
 ## G-code support
 
-Choose the command based on how you want the carriage to follow the spindle.
+The current firmware has two different motion paths. They are not interchangeable. Choose the command based on how you want the carriage to follow the spindle.
 
 | Command | Encoder | Behaviour |
 |---------|---------|-----------|
@@ -193,7 +199,7 @@ If threads don't align on multi-pass operations:
 
 ## Other lathe modules {#related-modules}
 
-- To operate the electronic leadscrew from a panel, see [ELS](/els) and the [TM1638 display](/tm1638-display).
+- [ELS (Electronic Leadscrew)](/els): advanced UI for lathe operations with a TM1638 display, and the [TM1638 display](/tm1638-display) (7-segment display module used by ELS).
 - To control the spindle motor from Smoothie, see [Spindle Control](/spindle-module).
 
 {::nomarkdown}

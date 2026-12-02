@@ -119,14 +119,14 @@ Smoothieware V2 CNC installations can also use [slaved axes](/actuator-slaving),
 
 ## CNC firmware
 
-Set up Smoothie for CNC in your configuration file. See [getting Smoothie](/getting-smoothie) for the firmware files and [GRBL mode](/grbl-mode) for the changes you get with this setting.
+Smoothie firmware tries to create a single firmware for all types of machines (you then adapt the firmware to your machine type by changing the configuration). Set up Smoothie for CNC in your configuration file. See [getting Smoothie](/getting-smoothie) for the firmware files and [GRBL mode](/grbl-mode) for the changes you get with this setting.
 
 {::nomarkdown}
 <versioned orientation="vertical">
 <v1>
 {:/nomarkdown}
 
-The optional CNC build includes the spindle module and CNC [panel](/panel) screens. GRBL mode is already on in that build. To set it in the configuration file, use:
+V1 has limited flash space, so CNC users can choose an optional "CNC" firmware build. It includes the spindle module and a CNC version of the [Panel](/panel) screens. GRBL mode is already on in that build, which means Smoothie interprets G-code as CNC G-code rather than 3D-printing G-code. To set it in the configuration file, use:
 
 ```text
 grbl_mode true
@@ -137,7 +137,7 @@ grbl_mode true
 <v2>
 {:/nomarkdown}
 
-The CNC sample configuration turns on GRBL mode in `[general]`:
+The V2 GRBL mode setting uses the INI-style configuration. The CNC sample configuration turns on GRBL mode in `[general]`, which means Smoothie interprets G-code as CNC G-code rather than 3D-printing G-code:
 
 ```ini
 [general]

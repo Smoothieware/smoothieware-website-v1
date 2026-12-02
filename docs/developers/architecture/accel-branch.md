@@ -16,7 +16,7 @@ permalink: /accel-branch
 {::nomarkdown}
 <sl-alert variant="neutral" open>
   <sl-icon slot="icon" name="info-circle"></sl-icon>
-  These notes describe an old version of Smoothie. If you are setting up a machine, start with <a href="/motion-control">motion control</a> and <a href="/stepper-motors">stepper motor wiring</a>.
+  This is mainly out of date now, and describes a pretty old snapshot of Smoothie. It is left here for historical reasons. If you are setting up a machine, start with <a href="/motion-control">motion control</a> and <a href="/stepper-motors">stepper motor wiring</a>.
 </sl-alert>
 {:/nomarkdown}
 
@@ -234,7 +234,7 @@ Compared to the previous graph, we now spend significantly less time in the inte
 
 ## V1 vs V2 Step Generation Comparison
 
-Step frequency tells you how often Smoothie can send a step. The number of microsteps per motor step also depends on the driver. Look at both when you work out how fast an axis can move.
+The stepping and acceleration architecture has evolved significantly between V1 and V2. Step frequency tells you how often Smoothie can send a step. The number of microsteps per motor step also depends on the driver. Look at both when you work out how fast an axis can move.
 
 {::nomarkdown}
 <versioned orientation="vertical">
@@ -244,6 +244,8 @@ Step frequency tells you how often Smoothie can send a step. The number of micro
 ### Step generation {#v1-step-generation}
 
 On the LPC1769 (100–120 MHz), a hardware timer ticks at a fixed rate. The default is 100 kHz. With a driver set to 1/32 microstepping, each full motor step takes 32 pulses. That is why raising the microstepping can reduce the top speed you can reach.
+
+The hardware timer interrupt runs at a fixed frequency, and the CPU has modest headroom. A fixed stepping frequency of 100 kHz gives good precision but limits the maximum speed at high microstepping ratios, and the coarsest common driver setting (1/32) gives lower resolution at maximum speeds.
 
 Here are the settings for step frequency and acceleration.
 - <setting v1="base_stepping_frequency"></setting> - Default 100 kHz
@@ -256,7 +258,7 @@ Here are the settings for step frequency and acceleration.
 
 ### Step generation {#v2-step-generation}
 
-The STM32H745 runs the M7 core at 480 MHz. The default step frequency is 200 kHz. A driver that interpolates up to 1/256 can run the motor at that finer resolution without asking Smoothie to send 256 pulses per full step. See [the Prime driver section](/smoothieboard-v2-prime#stepper-drivers) for the drivers on that board.
+The STM32H745 runs the M7 core at 480 MHz. The default step frequency is 200 kHz. The step timer is a hardware timer with less than 1% jitter, and the M7 core is about 8.2 times faster than the V1 processor in DMIPS, which leaves a lot of CPU headroom for advanced features. A driver that interpolates up to 1/256 can run the motor at that finer resolution without asking Smoothie to send 256 pulses per full step. See [the Prime driver section](/smoothieboard-v2-prime#stepper-drivers) for the drivers on that board.
 
 These settings control the step frequency, acceleration and how long each step pulse stays high.
 - <setting v2="system.step_frequency"></setting> - Default 200 kHz
@@ -264,6 +266,14 @@ These settings control the step frequency, acceleration and how long each step p
 - <setting v2="system.step_pulse_us"></setting> - Configurable pulse width (1-3+ microseconds)
 
 Set the pulse width to suit your driver. Use the actual steps per millimetre when you work out the maximum speed. For example, 200 kHz gives 30,000 mm/min at 400 steps/mm, before you account for what the motors and machine can do.
+
+Compared to V1, this has several advantages:
+
+- 2x faster stepping (200 kHz vs 100 kHz) allows fine microstepping at full speed.
+- 1/256 microstepping through driver interpolation (vs 1/32) gives 8x finer resolution.
+- The step pulse width is configurable, for driver compatibility.
+- Lower jitter timing gives more precise motion control.
+- It makes 1/64 microstepping at full speed, fast rapids (30,000 mm/min) and smooth delta motion possible.
 
 {::nomarkdown}
 </v2>
@@ -280,4 +290,4 @@ Set the pulse width to suit your driver. Use the actual steps per millimetre whe
 | Processor speed | 100 MHz in this comparison | 480 MHz | 4.8× faster |
 | CPU headroom | Limited | Extensive | Enables more features |
 
-If you need to change the driver settings or set up sensorless homing, start with the documentation for your [board](/smoothieboards) and its drivers.
+The increased step rate and finer microstepping in V2, combined with significantly more CPU power, enables much smoother motion at higher speeds and supports advanced features like sensorless homing and dynamic load compensation on the stepper drivers. If you need to change the driver settings or set up sensorless homing, start with the documentation for your [board](/smoothieboards) and its drivers.

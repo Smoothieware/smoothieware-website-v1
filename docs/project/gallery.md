@@ -9,6 +9,8 @@ permalink: /gallery
 
 ## Machines people built
 
+A collection of projects and machines powered by Smoothieware and Smoothieboard. This gallery showcases the versatility of Smoothieboard - from 3D printers and laser cutters to CNC mills, plasma cutters, and even unconventional applications like seeding machines and embroidery.
+
 Here are some of the machines people have built with Smoothie. If you want to build one yourself, start with the guides for [3D printers](/3d-printer-guide), [CNC mills](/cnc-mill-guide), or [laser cutters](/laser-cutter-guide).
 
 {::nomarkdown}

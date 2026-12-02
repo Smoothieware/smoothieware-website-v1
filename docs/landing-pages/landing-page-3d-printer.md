@@ -36,3 +36,138 @@ For [multiple extruders](/multiple-extruders), check that you have a motor drive
 ## Send the job
 
 Set up the slicer's start and end G-code for your printer. Check the first moves and temperatures before starting a full job. Use the [connection guide](/connecting-smoothie) for USB or Ethernet, and see [getting a Smoothieboard](/getting-smoothieboard) if you are still choosing a board.
+
+
+## Why change from an 8-bit board
+
+Boards running Marlin on an ATmega2560 (16MHz, 8 to 16KB of RAM) have a few well known limits:
+
+- Most settings (PID values, steps per millimeter, stepper driver type, hotend) are compiled into the firmware, so changing one means recompiling and flashing, which can take 10 to 30 minutes.
+- The configuration is in `Configuration.h`, which means working with C++ preprocessor directives and a build tool such as PlatformIO.
+- There are often not enough free pins for more than two or three extruders, heaters and thermistors.
+- The small amount of RAM and the slow processor limit the motion planning buffer and the acceleration calculations.
+
+Smoothie moves the settings out of the firmware and into a text file.
+
+## What changes with Smoothie
+
+Configuration:
+
+- Open `config.txt`, edit the numbers, save, reset the board. There is nothing to compile.
+- To update the firmware, copy `firmware.bin` to the SD card and reset the board. It flashes itself.
+- You can try a setting and put the old one back if it was wrong.
+- Every setting is documented in the [configuration pages](/configuring-smoothie).
+- You can send commands and read the state of the board over USB serial or telnet.
+
+Performance (Smoothieboard V2 Prime):
+
+- STM32H745 processor at 400MHz with 1MB of RAM, which is about 25 times the clock of an ATmega2560.
+- TMC2660 or TMC2590 stepper drivers, with microstepping up to 1/256.
+- 63 GPIO available for expansion.
+
+Expansion:
+
+- Several extruders, each with its own heater and thermistor, as long as you have the motor drivers and pins.
+- Heaters and thermistor inputs for a heated chamber.
+- Filament runout and encoder based jam detection.
+- Built-in Ethernet with telnet, a web interface and simple FTP, so no USB cable is needed.
+- A modular firmware, so adding a feature means writing a module.
+
+## Supported printer designs
+
+The kinematics (linear delta, CoreXY, SCARA) are done by the firmware, you only configure the geometry. See [arm solutions](/arm-solutions).
+
+- Cartesian: Prusa i3 clones, Ender 3, CR-10, custom Cartesian builds.
+- CoreXY: Voron 2.4, Voron Trident, RatRig V-Core, HevORT, custom CoreXY.
+- Delta: Rostock Max, Kossel and Mini Kossel, Anycubic Predator, custom deltas.
+- Others: H-Bot (Markforged style kinematics), Morgan SCARA, belt printers, polar and radial designs.
+
+## Smoothieboard V2 compared with an 8-bit Marlin board
+
+| Feature | Marlin (8-bit) | Smoothieboard V2 |
+|---------|----------------|------------------|
+| Processor | ATmega2560 @ 16MHz | STM32H745 @ 400MHz |
+| Memory | 8-16KB RAM | 1MB RAM |
+| Configuration | Recompile firmware (10-30 min) | Edit text file (30 seconds) |
+| Firmware updates | Compile + flash (10-30 min) | Copy the .bin file to the SD card (1 min) |
+| PID tuning | Recompile | Change 3 numbers, reset |
+| Steps/mm change | Recompile | Edit one line, save, reset |
+| Stepper drivers | A4988/DRV8825 (basic) | TMC2660/TMC2590 |
+| Microstepping | Typically 1/16 | Up to 1/256 |
+| Expansion GPIO | Limited on most boards | 63 GPIO available |
+| Network control | Requires an add-on | Built-in Ethernet |
+| Learning curve | Firmware development | Text editing |
+| Open source | Firmware only | Hardware and firmware (OSHWA FR000021) |
+
+Example, changing the extruder steps per millimeter:
+
+- Marlin: edit `Configuration.h`, install PlatformIO, compile (about 5 minutes), upload, test, repeat if wrong. 15 to 30 minutes in total.
+- Smoothie: edit <setting v1="extruder.hotend.steps_per_mm" v2="extruder.hotend.steps_per_mm"></setting>, save, reset. About 30 seconds.
+
+## Smoothie, Klipper and Marlin
+
+Compared with Klipper:
+
+- Smoothie is a standalone controller, so you do not need a Raspberry Pi (a $35 to $75 extra), and there is no Linux, SSH or second device to set up.
+- Klipper has input shaping, Smoothie does not (yet). If input shaping is important to you, Klipper is probably the better choice.
+
+Compared with Marlin:
+
+- A 32-bit processor about 25 times faster, and 1MB of RAM against 16KB.
+- A text file instead of recompiling, and no PlatformIO or Arduino IDE.
+
+Smoothie is a good fit if you want a standalone controller, value simple configuration, and want open hardware. Whether you can print faster depends on the mechanical limits of your printer, not on the controller.
+
+## Multi-material and other features
+
+- Several extruders, each with independent temperature control.
+- Tool changes scripted in G-code.
+- Heated chamber with temperature monitoring and fan control based on temperature.
+- Filament runout sensors (switch based) and encoder based monitoring to detect jams and tangles, with a pause on runout and resume after the filament change.
+- Bed leveling probes: BLTouch, inductive and capacitive probes, strain gauges. See the [Z probe](/zprobe) page.
+- Other sensors through any free pin.
+
+## Configuration example
+
+This is part of a V2 configuration file for an extruder, a hotend and a heated bed:
+
+```
+# Extruder Configuration
+extruder.hotend.enable              true
+extruder.hotend.steps_per_mm        140
+extruder.hotend.max_speed           50
+
+# Hotend Temperature Control
+temperature_control.hotend.enable   true
+temperature_control.hotend.thermistor_pin  0.23
+temperature_control.hotend.heater_pin      2.7
+temperature_control.hotend.thermistor      EPCOS100K
+
+# Heated Bed Configuration
+temperature_control.bed.enable      true
+temperature_control.bed.thermistor_pin  0.24
+temperature_control.bed.heater_pin  2.5
+temperature_control.bed.thermistor  Honeywell100K
+```
+
+To change the PID values, edit the three numbers, save and reset. The pins above are an example, use the ones on your board and wiring.
+
+## Software
+
+Any slicer that outputs standard G-code works: PrusaSlicer, SuperSlicer, Cura, Simplify3D, IdeaMaker, Slic3r and its variants. For host software you can use [OctoPrint](/octoprint) (on a Raspberry Pi, through USB or the network), [Pronterface](/pronterface), Repetier-Host, or the web interface served by the board over Ethernet. The workflow stays the same: slice, send the G-code, print.
+
+## Questions
+
+Will it work with my Ender 3, CR-10 or Prusa? Yes if it is a standard 3D printer architecture. The wiring is the same as for any control board swap: steppers, endstops, heaters and thermistors.
+
+Is it easier to set up than Marlin? The wiring is the same as for any board. The configuration is easier, as it is a text file instead of a firmware compilation.
+
+Can I use OctoPrint? Yes, through USB or through the network.
+
+What about automatic bed leveling? BLTouch, inductive and capacitive probes work once configured, see [Z probe](/zprobe).
+
+Can I add more extruders later? Yes, add the extruder and temperature control configuration and wire the hardware. There is no firmware limit, only the drivers and pins you have.
+
+## Where to get one
+
+The Smoothieboard V2 Prime is sold with TMC2660 or TMC2590 stepper drivers and with the firmware already installed, for about $200 (check the seller for the current price), by [Robosprout](https://www.robosprout.com/product-category/smoothieboards) in the USA, who ship internationally. See the [3D printer guide](/3d-printer-guide) for wiring, and [temperature control](/temperaturecontrol) and the [extruder guide](/extruder-guide) for the related settings. Sample configurations, slicer setup and community help are linked from the guide.

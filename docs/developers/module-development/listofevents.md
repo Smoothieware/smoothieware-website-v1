@@ -12,14 +12,14 @@ permalink: /listofevents
 <v1>
 {:/nomarkdown}
 
-Here are the events a module can register for. If this is your first module, start with the [module example](/moduleexample).
+This is a list of all the events that a module can register for in Smoothieware V1. These events allow modules to respond to various system activities and communicate with each other. Each event provides a hook into a specific system activity, and this reference is essential for developers creating custom modules for Smoothieware V1. Here are the events a module can register for. If this is your first module, start with the [module example](/moduleexample).
 
 {::nomarkdown}
 </v1>
 <v2>
 {:/nomarkdown}
 
-Modules in this firmware run under FreeRTOS and use `Module::lookup()` and `request()` to talk to one another. The event table is for V1.
+Modules in this firmware run under FreeRTOS and use `Module::lookup()` and `request()` to talk to one another. The event table is for V1: Smoothieware V2 does not use the event-based module system, and its modules are configured dynamically rather than responding to global events.
 
 {::nomarkdown}
 </v2>

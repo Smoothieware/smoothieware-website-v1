@@ -75,7 +75,11 @@ After the next boot, check that OctoPrint can still connect.
 
 ### Performance Note: Ethernet Can Be Slow
 
-Try streaming a small file before using this setup for a long print. Some users have seen pauses or slow transfers over `socat`. If this happens, try USB or copy the file to the board's SD card and [start it from there](/printing-from-sd-card).
+Try to print (stream) a file from OctoPrint, not from Smoothie's SD card. You may notice that it streams G-code awkwardly slowly, even on a fast network connection. This is a known issue for some users, which means you should prefer a USB connection to Ethernet for best performance. It might be fine for you: if the speed is good via `socat`, please leave a note somewhere.
+
+Still, you can upload to the SD card (slow too: 1 MB/min for some users) and use OctoPrint to start and stop jobs and control the printer status. Try this before using the setup for a long print, and if you see pauses or slow transfers, try USB or [start the file from the SD card](/printing-from-sd-card).
+
+USB is generally faster and more reliable than Ethernet for OctoPrint.
 
 ## Connecting via USB / UART
 
@@ -83,7 +87,7 @@ Connect the USB cable and select the serial port that appears on the OctoPrint h
 
 ### Important Setting
 
-Leave firmware error reporting enabled while you set up the printer. If OctoPrint stops on an error, read the full firmware message in its Terminal tab. See [Troubleshooting](/troubleshooting) before changing how OctoPrint responds to that error.
+Set the **"Ignore any unhandled errors from the firmware"** setting in OctoPrint to ensure smooth operation with Smoothie. Otherwise OctoPrint may stop a job on an error message from the firmware; its full text is in OctoPrint's Terminal tab. See [Troubleshooting](/troubleshooting) for the messages.
 
 ## Additional Resources
 

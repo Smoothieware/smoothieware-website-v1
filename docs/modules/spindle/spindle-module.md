@@ -5,7 +5,15 @@ permalink: /spindle-module
 
 ## Basics
 
-The spindle turns the cutter. If you want Smoothie to control it, start with [choosing a control method](/spindle-control). That depends on what your drive takes as an input.
+The spindle is the main effector on your CNC mill/router. It holds the end mill or drill bit, makes it turn and remove material.
+
+While manual control is sometimes fine (turn it on before starting your G-code, off when you are done), it is so much neater to have G-codes to control it automatically. Simply put an ON G-code at the beginning of your G-code file, and an off G-code at the end of your G-code file, and you don't have to think about it anymore.
+
+The spindle module supports different types of spindles which are described in the following subsections.
+
+The spindle module is NOT compiled into the normal Smoothie build, you need to use the CNC build.
+
+If you want Smoothie to control it, start with [choosing a control method](/spindle-control). That depends on what your drive takes as an input.
 
 This page is for the spindle module in the Smoothieware V1 CNC build. Smoothieware V2 does not use these spindle settings. If you're wiring a V2 Prime to a drive with a 0–10 V speed input and a separate run input, see the [Analog Spindle Control Breakout setup](/extensions/analog-spindle-control-breakout#configuration).
 

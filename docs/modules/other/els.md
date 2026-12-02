@@ -31,6 +31,15 @@ title: ELS (Electronic Leadscrew)
 
 The electronic leadscrew follows the spindle encoder so the Z axis moves the right distance for each turn. The [Lathe module](/lathe) does the synchronization. A [TM1638 display](/tm1638-display) shows spindle speed and lets you pick the pitch and operate the leadscrew from the panel.
 
+The ELS module provides:
+
+- Real-time RPM display on a 7-segment LED display
+- Pitch/feed rate selection using physical buttons
+- Visual status indicators via LEDs
+- Standalone operation without requiring a host computer
+
+This makes it ideal for manual lathe operations where you want the convenience of electronic leadscrew control without needing to use a computer interface.
+
 See also the [Clough42 leadscrew project](https://github.com/clough42/electronic-leadscrew), which inspired this interface.
 
 ## Hardware Requirements

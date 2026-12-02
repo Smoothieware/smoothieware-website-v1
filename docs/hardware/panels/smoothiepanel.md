@@ -86,8 +86,20 @@ The original preview showed Proto4 (Delta) with a Classic Interface Wing. The pr
 
 ### Status
 
-The original notes stopped at the fifth prototype. The plan was to reuse Smoothieware for the panel firmware, and the low-level work was already done at the time of the notes.
+The status of this board was prototyping: I'm now on the 5th prototype of the board (Proto5 (Epsilon) PCBs should be in any day now).
+
+Software side of the new platform is going to be made extra easy because it will be based directly off of the existing Smoothieware platform.
+
+All the low level stuff is done!
 
 ### Getting one
+
+I am going to make more of the latest Epsilon proto board than I usually do, and I would like some community involvement at this stage.
+
+Specifically, I am looking for folks who would be interested in using a Smoothiepanel in a stand-alone project and are capable of doing a bit of coding.
+
+Your project along with photos and probably a video clip would then be featured in the Smoothiepanel Kickstarter when we are ready for that.
+
+If this sounds like fun please submit your project idea to me by [email here (reprap at logxen dot com)](mailto:reprap@logxen.com) soon for consideration. Or you can simply make yourself known by emailing the same address and you'll be added to the list of interested people. No strings attached, it's just to help us plan.
 
 The Epsilon notes asked for standalone projects that could try the prototype and contribute code. For display hardware you can set up on a Smoothieboard, see the [panel guide](/panel). For questions about these prototypes, [email Logxen](mailto:reprap@logxen.com).

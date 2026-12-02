@@ -18,7 +18,7 @@ permalink: /azteeg-x5
 - Micro SD card (2 or 4 GB cards are known to work well)
 - USB cable (mini B)
 
-The Azteeg X5 Mini comes with its bootloader already installed.
+The Azteeg X5 Mini comes pre-flashed with a bootloader, so you're ready to get started quickly.
 
 ## Installation Steps
 
@@ -28,9 +28,9 @@ The Azteeg X5 Mini comes with its bootloader already installed.
    - [AzteegX5Mini](https://github.com/Smoothieware/Smoothieware/tree/edge/ConfigSamples/AzteegX5Mini) for Cartesian machines
    - [AzteegX5Mini.delta](https://github.com/Smoothieware/Smoothieware/tree/edge/ConfigSamples/AzteegX5Mini.delta) for Delta machines
 
-3. Copy `firmware.bin` and the config file to your [SD card](/sd-card), then eject the card on your computer.
+3. Copy both `firmware.bin` and the config file to your [SD card](/sd-card), then safely remove the card from your computer.
 
-4. Put the card in the board and plug in the USB cable.
+4. Insert the SD card into the Azteeg X5 Mini card slot and plug in the USB cable.
 
    {::nomarkdown}
    <sl-alert variant="warning" open>

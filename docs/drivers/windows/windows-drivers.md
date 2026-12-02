@@ -7,11 +7,17 @@ permalink: /windows-drivers
 <span id="smoothie-drivers-for-windows"></span>
 {:/nomarkdown}
 
+If you run Windows, you may need a driver for the virtual serial port over USB. Both Smoothieware V1 and V2 use a standard virtual serial port (CDC/ACM) over USB, so the same driver compatibility applies to both. Whether you need to install anything depends on your Windows version.
+
 ## Windows 10 and Later
+
+There is no need to install drivers on Windows 10 (released in 2015) or later. USB serial drivers are built into the operating system and it should all work out of the box. Windows 10 and later also recognize the composite USB device of V2 without additional drivers.
+
+Installing the drivers on Windows 10 or later may even cause trouble. Only install drivers if you are using Windows 8.1 or earlier.
 
 Plug Smoothieboard into your computer. Windows should [load its own USB serial driver](https://learn.microsoft.com/en-us/windows-hardware/drivers/usbcon/usb-driver-installation-based-on-compatible-ids). Open Device Manager and look under **Ports (COM & LPT)** for the port. Use that port in your [host program](/software).
 
-If the port doesn't appear, make sure your cable carries data and try another USB port. See the [USB guide](/usb) for more checks. The downloads below are for older Windows versions and V1 boards.
+If the port doesn't appear, make sure your cable carries data and try another USB port. See the [USB guide](/usb) for more checks. The downloads below are for Windows 8.1 and earlier, and are for V1 boards.
 
 {::nomarkdown}
 <versioned orientation="vertical">
@@ -20,7 +26,9 @@ If the port doesn't appear, make sure your cable carries data and try another US
 
 ## Installers Windows 2000 through Windows 8
 
-For Windows 2000, Vista, 7 or 8 (32-bit or 64-bit), download [smoothieware-usb-driver-v1.1.exe](/images/windows-drivers/smoothieware-usb-driver-v1.1.exe). If you are using Windows 8.1, use the v1.0 ZIP below and install it by hand.
+For Windows 2000, Vista, 7 or 8 (32-bit or 64-bit), download [smoothieware-usb-driver-v1.1.exe](/images/windows-drivers/smoothieware-usb-driver-v1.1.exe). Windows 8.1 is known to not like this newer driver. For Windows 8.1, use the v1.0 driver ZIP below and install it by hand.
+
+These drivers are for Smoothieware V1 hardware only.
 
 ## Using the Installers
 
@@ -115,7 +123,7 @@ Also, note that "smoothie DFU" is still unrecognized. This is fine. You can igno
 <v2>
 {:/nomarkdown}
 
-Use the built-in serial driver on Windows 10 or later. These legacy packages were made for V1 boards.
+V2 normally uses the Windows built-in USB drivers. On older Windows versions, the legacy V1 driver packages are not guaranteed to work with V2.
 
 {::nomarkdown}
 </v2>

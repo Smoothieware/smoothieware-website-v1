@@ -40,7 +40,7 @@ There are two ways to connect to Smoothie using Pronterface, via USB, or via Eth
 
 ### USB Connection
 
-Plug in the [USB cable](/usb). Smoothie shows up as a serial port, which Pronterface uses to send commands and upload files.
+Everybody has USB, and Smoothie does too. Plug in the [USB cable](/usb). Smoothie shows up as a serial port, which Pronterface uses to send commands and upload files.
 
 <sl-alert variant="warning" open>
   <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
@@ -131,7 +131,7 @@ For example, to send the `version` command, you need to actually send `@version`
 
 ## Sending files
 
-You can use Pronterface to copy a G-code file to the [SD card](/sd-card). Then you can [start it from the card](/printing-from-sd-card) without having Pronterface stream each move.
+Smoothieboard has an SD card, which is used to store [configuration](/configuring-smoothie), but also G-code files. You can use Pronterface to copy a G-code file to the [SD card](/sd-card). Then you can [start it from the card](/printing-from-sd-card) without having Pronterface stream each move. This is useful in particular if you have problems with USB connection errors, or insufficient USB speed (both extremely rare problems).
 
 To send a G-code file to your Smoothieboard, follow this procedure:
 

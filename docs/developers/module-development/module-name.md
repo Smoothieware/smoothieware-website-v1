@@ -7,11 +7,13 @@ permalink: /module-name
 <span id="module-names"></span>
 {:/nomarkdown}
 
-You can use some modules more than once. Give each copy its own name so Smoothie can tell its settings apart.
+You can use some modules more than once. Give each copy its own name so Smoothie can tell its settings apart. For example, if your machine has several extruders, you can create several Extruder modules. Smoothie does not limit how many modules you can create, though the hardware and build do.
 
 ## Creating module instances
 
-Here is how you enable two [extruders](/extruder-guide) named `first` and `second`. Each needs its own motor and the rest of the settings for your machine.
+Modules are created by choosing a module name and setting the `enable` option to `true` for that module. The module name can be any identifier you choose (like `first`, `second`, `left`, `right`, etc.).
+
+Here is how you enable two [extruders](/extruder-guide) named `first` and `second`; a third one would be named and enabled the same way. Each needs its own motor and the rest of the settings for your machine.
 
 {::nomarkdown}
 <versioned orientation="horizontal">
@@ -23,8 +25,12 @@ extruder.first.enable  true
 extruder.second.enable true
 
 extruder.first.steps_per_mm  92.4
+extruder.first.max_speed     50
 extruder.second.steps_per_mm 90.0
+extruder.second.max_speed    50
 ```
+
+Each instance has its own configuration options, using the same naming pattern.
 
 {::nomarkdown}
 </v1>
@@ -37,7 +43,7 @@ first.enable = true
 second.enable = true
 ```
 
-Set the motor steps per millimeter in `[actuator]`. Check the [extruder guide](/extruder-guide) for how the tools use those motors.
+Each instance has its own configuration options, using the same pattern (`first.` and `second.` prefixes). Set the motor steps per millimeter in `[actuator]`. Check the [extruder guide](/extruder-guide) for how the tools use those motors.
 
 {::nomarkdown}
 </v2>
@@ -47,4 +53,4 @@ Set the motor steps per millimeter in `[actuator]`. Check the [extruder guide](/
 
 ## Supported modules
 
-[Temperature Control](/temperaturecontrol) and [Switch](/switch) also take named instances. The number you can use depends on the module, the build, and the hardware it needs. Check the module's guide before you add another one.
+Not all modules support multiple instances; check the specific module documentation. Common modules that support multiple instances are Extruder, [Temperature Control](/temperaturecontrol), [Switch](/switch) and Z Probe. The number you can use depends on the module, the build, and the hardware it needs. Check the module's guide before you add another one.

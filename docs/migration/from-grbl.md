@@ -35,6 +35,13 @@ Start with a working config for your board. Copy each setting into the existing 
 | **Grouping** | None (flat numbers) | Dotted prefixes | INI sections |
 | **Comments** | N/A | `#` prefix | `#` prefix |
 
+{::nomarkdown}
+<sl-alert variant="primary" open>
+  <sl-icon slot="icon" name="info-circle"></sl-icon>
+  <strong>Note on Command Compatibility:</strong> Most G-code commands and M-codes work identically across Smoothie V1 and V2. The main differences are in the configuration file format and some advanced features. Console commands like <code>help</code>, <code>version</code>, and <code>cat /sd/config</code> work in both versions.
+</sl-alert>
+{:/nomarkdown}
+
 ## Commands
 
 If you use a sender that expects GRBL, see [GRBL mode](/grbl-mode) before connecting. The table shows the Smoothie commands you can send for the same jobs.
@@ -76,14 +83,14 @@ For an external driver, use the pin wired to your driver.
 
 ```ini
 [actuator]
-beta.step_pin = PA4
+beta.step_pin = PA4     # Pin for beta stepper step signal
 ```
 
 Becomes:
 
 ```ini
 [actuator]
-beta.step_pin = PA4!
+beta.step_pin = PA4!    # Pin for beta stepper step signal
 ```
 {::nomarkdown}
 </v2>
@@ -118,14 +125,14 @@ For an external driver, use the pin wired to your driver.
 
 ```ini
 [actuator]
-beta.dir_pin = PJ3
+beta.dir_pin = PJ3      # Pin for beta stepper dir signal
 ```
 
 Becomes:
 
 ```ini
 [actuator]
-beta.dir_pin = PJ3!
+beta.dir_pin = PJ3!     # Pin for beta stepper dir signal
 ```
 {::nomarkdown}
 </v2>
@@ -160,14 +167,14 @@ For an external driver, use the pin wired to your driver.
 
 ```ini
 [actuator]
-beta.en_pin = PJ2
+beta.en_pin = PJ2       # Pin for beta stepper enable signal
 ```
 
 Becomes:
 
 ```ini
 [actuator]
-beta.en_pin = PJ2!
+beta.en_pin = PJ2!      # Pin for beta stepper enable signal
 ```
 {::nomarkdown}
 </v2>
@@ -200,14 +207,14 @@ alpha_min_endstop                            1.24!^           # Pin to read min 
 
 ```ini
 [endstops]
-minx.pin = PD0^
+minx.pin = PD0^         # Pin to read min endstop, add a ! to invert if endstop is NO connected to ground
 ```
 
 Becomes:
 
 ```ini
 [endstops]
-minx.pin = PD0!^
+minx.pin = PD0!^        # Pin to read min endstop, add a ! to invert if endstop is NO connected to ground
 ```
 {::nomarkdown}
 </v2>
@@ -240,14 +247,14 @@ zprobe.probe_pin                             1.28!^          # Pin probe is atta
 
 ```ini
 [zprobe]
-probe_pin = PB10^
+probe_pin = PB10^           # Pin probe is attached to
 ```
 
 Becomes:
 
 ```ini
 [zprobe]
-probe_pin = PB10!^
+probe_pin = PB10!^          # Pin probe is attached to
 ```
 {::nomarkdown}
 </v2>
@@ -304,7 +311,7 @@ mm_max_arc_error                             0.01             # The maximum erro
 
 ```ini
 [motion control]
-mm_max_arc_error = 0.01
+mm_max_arc_error = 0.01    # The maximum error for line segments that divide arcs, 0 to disable
 ```
 {::nomarkdown}
 </v2>
@@ -336,7 +343,12 @@ Set this on each wired switch that should stop travel. For example:
 
 ```ini
 [endstops]
-minx.limit_enable = true
+minx.limit_enable = true    # Set to true to enable X min limit switch
+maxx.limit_enable = true    # X max limit switch
+miny.limit_enable = true    # Y min limit switch
+maxy.limit_enable = true    # Y max limit switch
+minz.limit_enable = true    # Z min limit switch
+maxz.limit_enable = true    # Z max limit switch
 ```
 {::nomarkdown}
 </v2>
@@ -365,7 +377,7 @@ Enable each wired switch you want to use for homing. See the [endstop guide](/gu
 
 ```ini
 [endstops]
-minx.enable = true
+minx.enable = true    # Enable this endstop
 ```
 {::nomarkdown}
 </v2>
@@ -400,7 +412,7 @@ Set the direction on the switch you wired for X. Update its pin and homing posit
 
 ```ini
 [endstops]
-minx.homing_direction = home_to_min
+minx.homing_direction = home_to_min      # Or set to home_to_max and set the homing position
 ```
 
 Becomes:
@@ -434,7 +446,7 @@ alpha_slow_homing_rate_mm_s                  25               # Alpha/X slow hom
 
 ```ini
 [endstops]
-minx.slow_rate = 25  # mm/s
+minx.slow_rate = 25  # X slow homing feedrate in mm/second
 ```
 {::nomarkdown}
 </v2>
@@ -461,7 +473,7 @@ alpha_fast_homing_rate_mm_s                  50               # Alpha/X fast hom
 
 ```ini
 [endstops]
-minx.fast_rate = 50  # mm/s
+minx.fast_rate = 50  # X fast homing feedrate in mm/second
 ```
 {::nomarkdown}
 </v2>
@@ -488,7 +500,7 @@ endstop_debounce_ms                          0                # Uncomment if you
 
 ```ini
 [endstops]
-common.debounce_ms = 0
+common.debounce_ms = 0    # Raise this if you get noise on your endstops, default is 0 millisecond debounce
 ```
 {::nomarkdown}
 </v2>
@@ -517,9 +529,9 @@ gamma_homing_retract_mm                      1                # Distance to retr
 
 ```ini
 [endstops]
-minx.retract = 5
-miny.retract = 5
-minz.retract = 1
+minx.retract = 5    # Distance to retract from the endstop after it is hit for X
+miny.retract = 5    # same for Y
+minz.retract = 1    # same for Z
 ```
 {::nomarkdown}
 </v2>
@@ -550,9 +562,9 @@ gamma_steps_per_mm                           1600             # Steps per mm for
 
 ```ini
 [actuator]
-alpha.steps_per_mm = 80
-beta.steps_per_mm = 80
-gamma.steps_per_mm = 1600
+alpha.steps_per_mm = 80      # Steps per mm for alpha (X) stepper
+beta.steps_per_mm = 80       # Steps per mm for beta (Y) stepper
+gamma.steps_per_mm = 1600    # Steps per mm for gamma (Z) stepper
 ```
 {::nomarkdown}
 </v2>
@@ -606,7 +618,7 @@ Note the unit is millimeters per second.
 <v2>
 {:/nomarkdown}
 
-Set the Cartesian limits in millimetres per minute.
+Set the Cartesian limits in millimetres per minute (maximum speed of each axis).
 
 ```ini
 [motion control]
@@ -689,7 +701,7 @@ Set the machine coordinate the axis takes after reaching its homing switch. For 
 
 ```ini
 [endstops]
-maxx.homing_position = 200
+maxx.homing_position = 200    # Gets loaded as the current X position after homing to max
 maxy.homing_position = 200
 maxz.homing_position = 200
 ```
@@ -718,9 +730,9 @@ gamma_max_travel                             500              # Max travel in mm
 
 ```ini
 [endstops]
-minx.max_travel = 500
-miny.max_travel = 500
-minz.max_travel = 500
+minx.max_travel = 500    # Max travel in mm for the X axis when homing
+miny.max_travel = 500    # same for Y
+minz.max_travel = 500    # same for Z
 ```
 {::nomarkdown}
 </v2>

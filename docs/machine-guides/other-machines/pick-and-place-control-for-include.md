@@ -9,15 +9,31 @@
 </a>
 {:/nomarkdown}
 
-A vacuum nozzle holds the part while the head moves. The valve controls suction, and a sensor can tell you whether the part is still there.
+The Pick and Place machine's main effectors are the vacuum nozzles that pick up components and place them on PCBs. A vacuum nozzle holds the part while the head moves. The valve controls suction, and a sensor can tell you whether the part is still there.
+
+Unlike a CNC mill with a spindle, a Pick and Place machine uses:
+
+- Vacuum systems to grip components
+- Servos or stepper motors to control nozzle height (Z axis)
+- Multiple nozzles for different component sizes
+
+This section covers how to configure and control these systems with Smoothieboard.
 
 ## Vacuum system {#vacuum-system-overview}
+
+Pick and Place machines use vacuum to pick up and hold components during placement. The vacuum system typically consists of:
+
+- A vacuum pump or venturi system
+- Solenoid valves to control vacuum to each nozzle
+- Vacuum sensors to detect when a component is picked up or lost
 
 You need a pump or venturi, a valve for each nozzle you want to switch separately, and a sensor if you want to measure suction.
 
 ## Vacuum Sensor Configuration
 
-On V1, you can use [Temperature Control](/temperaturecontrol) to read a voltage from an analog vacuum sensor. Use a build that includes that module. The AD8495 reader reports the result on its temperature scale, so take readings with the nozzle open and with a part held before choosing a cutoff.
+Many Pick and Place machines use vacuum sensors to detect whether a component has been successfully picked up. These sensors read vacuum pressure through ADCs (Analog to Digital Converters) on the Smoothieboard.
+
+On V1, you can use the [Temperature Control](/temperaturecontrol) module, configured to read ADC values directly and bypass the thermistor math, to read a voltage from an analog vacuum sensor. Use a build that includes that module: the Temperature Control module is not included by default in the CNC build. See the firmware compilation section earlier in this guide for instructions on how to include it. The AD8495 reader reports the result on its temperature scale, so take readings with the nozzle open and with a part held before choosing a cutoff.
 
 On V2 Prime, the [pressure sensor extension board](/extensions/pressure-sensor) can supply an analog vacuum signal in the input's voltage range. It still needs firmware to read the input and decide whether the part was picked up.
 
@@ -53,7 +69,7 @@ temperature_control.vac_n2.designator             VAC              # Designator 
 
 ### Wiring Vacuum Sensors
 
-Check the sensor supply and the ADC voltage limit first. If you reuse a thermistor input, account for its pull-up when you check the sensor reading.
+Connect your vacuum sensor to one of the thermistor inputs on the Smoothieboard (T0-T3). Check the sensor supply and the ADC voltage limit first. If you reuse a thermistor input, account for its pull-up when you check the sensor reading.
 
 In the example above:
 - Left nozzle sensor connects to T0 (pin {::nomarkdown}<pin>0.23</pin>{:/nomarkdown})
@@ -68,8 +84,8 @@ Use one [Switch](/switch) output for each valve. This V1 example uses a separate
 ```plaintext
 # Left nozzle vacuum solenoid
 switch.vacuum_left.enable                        true             #
-switch.vacuum_left.input_on_command              M42              # Open the valve
-switch.vacuum_left.input_off_command             M43              # Close the valve
+switch.vacuum_left.input_on_command              M42              # Open the valve (M42 with an S parameter also works)
+switch.vacuum_left.input_off_command             M43              # Close the valve (or use M42 S0)
 switch.vacuum_left.output_pin                    2.4              # Small mosfet output pin
 switch.vacuum_left.output_type                   digital          # Digital on/off control
 
@@ -125,14 +141,16 @@ Here the `S` value is the PWM duty cycle in percent. Start with the pulse widths
 
 ## Multiple Nozzles
 
-Give each nozzle its own valve and Switch commands. If you measure suction for each nozzle, give each sensor its own report command, too. Your machine may also need another Z axis or a nozzle changer.
+If your Pick and Place machine has multiple nozzles, you'll need to configure multiple vacuum sensors (one per nozzle), multiple vacuum solenoids (one per nozzle), and possibly multiple Z axes or a nozzle changer mechanism. The Switch module can create multiple named instances, so each nozzle is controlled independently. Give each nozzle its own valve and Switch commands. If you measure suction for each nozzle, give each sensor its own report command, too. Your machine may also need another Z axis or a nozzle changer.
 
 ## Testing Your Pick and Place Tools
 
+Once configured, test your vacuum system:
+
 1. Read each vacuum sensor with the nozzle open, then again with a part held. Check that the host can tell the difference.
 2. Open and close each valve by hand using its commands. Check that it operates the nozzle you intended.
-3. Check servo travel before attaching the nozzle mechanism.
-4. Pick up and release a cheap part before you run a job. Check that the vacuum reading follows the part and that it lets go where you expect.
+3. Move servos through their full range of motion. Check servo travel before attaching the nozzle mechanism.
+4. Attempt to pick up a component and verify the vacuum sensor detects it, then place it and verify the vacuum releases properly. Pick up and release a cheap part before you run a job. Check that the vacuum reading follows the part and that it lets go where you expect.
 
 {::nomarkdown}
 <sl-alert variant="warning" open>

@@ -3,7 +3,7 @@
 <span id="pt100-temperature-sensors"></span>
 {:/nomarkdown}
 
-A [PT100](https://en.wikipedia.org/wiki/Resistance_thermometer) measures temperature by changing its resistance. It needs an amplifier before you can connect it to Smoothieboard.
+A [PT100](https://en.wikipedia.org/wiki/Resistance_thermometer) measures temperature by changing its resistance. Compared to NTC thermistors (the most common kind), a PT100 is "PTC", so the change in resistance with temperature goes the other way around. PT100 sensors also have a very different curve than the NTCs handled by the Thermistor class. They cannot be used as-is: you must use an amplifier circuit to raise the voltage change so they become usable by Smoothieboard.
 
 ## What is PTC?
 
@@ -11,7 +11,7 @@ PTC means positive temperature coefficient. A PT100's resistance goes up as it g
 
 ## Supported Amplifiers
 
-Smoothie V1 can read the E3D analog PT100 amplifier. Smoothie V2 supports thermistors and MAX31855 thermocouples for this job. Use a [sensor supported by your firmware](/temperaturecontrol) before setting up the heater.
+Smoothie V1 can read the E3D analog PT100 amplifier. Smoothie V2 supports thermistors and MAX31855 thermocouples for this job. Currently Smoothie V1 only supports E3D's PT100 amplifier board; other PT100 amplifiers (for example MAX31865 over SPI) may be supported later. Use a [sensor supported by your firmware](/temperaturecontrol) before setting up the heater.
 
 {::nomarkdown}
 <sl-alert variant="danger" open>
@@ -26,12 +26,12 @@ Smoothie V1 can read the E3D analog PT100 amplifier. Smoothie V2 supports thermi
 
 ## Configuration
 
-On V1, set the sensor type to `pt100_e3d` and tell Smoothie which free analog input you connected to the amplifier:
+On V1, set the sensor type to `pt100_e3d` and tell Smoothie which free analog input you connected to the amplifier. You wire a PT100 almost the same way as a thermistor, but you must say it is a PT100 and where the amplifier signal output is connected:
 
 ```text
 temperature_control.hotend.enable              true
 temperature_control.hotend.sensor              pt100_e3d
-temperature_control.hotend.e3d_amplifier_pin   1.30
+temperature_control.hotend.e3d_amplifier_pin   1.30        # must be a free ADC pin, not a temperature input
 ```
 
 {::nomarkdown}

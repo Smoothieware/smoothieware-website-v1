@@ -156,9 +156,17 @@ You can learn more about Junction Deviation in [this forum post](https://reprap.
 
 ## Maximum speeds
 
-There are two speed limits to think about. One is for the tool moving along X, Y or Z. The other is for each motor and the mechanism it drives.
+Where speeds are concerned, Smoothie makes the distinction between two very important things: axes and actuators.
+
+An actuator is the thing that the motor causes to move directly. The axes are pretty much the coordinate system for the "tool", and the system the Gcode uses.
+
+On a cartesian machine, they are the same thing (X is alpha, Y is beta, etc. See [Greek_alphabet](https://en.wikipedia.org/wiki/Greek_alphabet)). But on a linear delta machine, for example, they are different: the actuator is the linear axis that moves along a tower, while the axis (or effector) is the thing at the end of the arms that moves the tool.
+
+In Smoothie, you can set maximum speeds for both of those systems separately. Setting a maximum speed ensures that Smoothie will never go higher than that speed for that axis or actuator. This is useful if the machine would "skip" steps or have other problems if too high a speed was required, which is the case in most machines.
 
 On a [Cartesian machine](/cartesian), the alpha motor usually moves X, beta moves Y and gamma moves Z. On a [linear delta](/delta), the motor moves a carriage on a tower and the three carriages together move the tool. On a [Morgan SCARA](/morgan-scara), alpha and beta turn arms. Smoothie checks the limits on both sides of that conversion.
+
+To set the maximum speed for an axis, edit the `max_speed` configuration option for that axis.
 
 Here are examples of limiting the tool's X speed and the alpha actuator's speed:
 

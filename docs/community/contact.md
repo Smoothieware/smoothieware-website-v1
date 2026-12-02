@@ -15,4 +15,6 @@ permalink: /contact
 
 If you’re stuck setting up your board, see the [help guidelines](/help-guidelines) and pick a place to ask on the [community page](/community).
 
+For questions, support, or to get involved with the Smoothieware community, see the [community](/community) page.
+
 You can reach Arthur at [wolf.arthur@gmail.com](mailto:wolf.arthur@gmail.com).

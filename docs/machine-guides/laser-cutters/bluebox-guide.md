@@ -258,11 +258,32 @@ Leave the laser supply off while you check motion. Connect over [USB](/usb) with
 </sl-alert>
 {:/nomarkdown}
 
-Check the [laser setup](/laser#configuration) and follow [the laser module's test procedure](/laser#testing) with the enclosure closed. Make sure the machine's hardware stop can cut power before switching on the laser supply. If the laser fires when it shouldn't, cut power at the hardware stop.
+After configuring your laser power control (see the [Laser Cutter Guide](/laser-cutter-guide) for detailed laser configuration), you can test laser firing using G-code commands. The [laser module's test procedure](/laser#testing) describes how G0 and G1 control the laser. You can also use these basic commands:
+
+```gcode
+M3 S0.1     # Turn laser on at 10% power (S value from 0.0 to 1.0)
+M5          # Turn laser off
+```
+
+**Testing Procedure:**
+
+1. Start with very low power settings (S0.05 to S0.1)
+2. Place a piece of dark material (cardboard or wood) in the cutting area
+3. Ensure the enclosure is closed and all safety interlocks are engaged
+4. Send `M3 S0.1` to fire the laser at 10% power
+5. Observe the laser spot on the material (you should see a visible dot)
+6. Send `M5` to turn the laser off immediately
+7. Gradually increase power in small increments (S0.1, S0.2, etc.) to verify power control
+
+When testing, keep your finger on the emergency stop button and be ready to send <mcode>M5</mcode> or cut power immediately if anything appears abnormal. The laser should turn off instantly when <mcode>M5</mcode> is sent.
+
+Check the [laser setup](/laser#configuration) with the enclosure closed. Make sure the machine's hardware stop can cut power before switching on the laser supply. If the laser fires when it shouldn't, cut power at the hardware stop.
 
 ## LightBurn Integration
 
-Use the Smoothieware device profile in LightBurn. Measure the travel on your machine before you enter the work area.
+LightBurn is a popular commercial laser cutting software that works with Smoothieware-based laser cutters. It provides an interface for designing, importing, and cutting projects. Use the Smoothieware device profile in LightBurn. Measure the travel on your machine before you enter the work area.
+
+**Setting up LightBurn with Smoothieboard:**
 
 1. Download and install [LightBurn](https://lightburnsoftware.com/) (free trial available)
 2. Connect your Smoothieboard via USB
@@ -270,6 +291,22 @@ Use the Smoothieware device profile in LightBurn. Measure the travel on your mac
 4. Select your Smoothieboard from the detected devices
 5. Choose **Smoothieware** as the device profile
 6. Configure your working area dimensions (approximately 300mm x 200mm for blue box machines)
+
+**Key LightBurn features:**
+
+- Visual job preview and positioning
+- Layer-based power and speed control
+- Built-in design tools and image import
+- Real-time position feedback
+- Job time estimation
+- Support for multiple file formats (SVG, DXF, AI, PDF, images)
+
+**Recommended settings:**
+
+- Set your maximum feed rate to match your configuration
+- Configure the laser power range (0-100% mapped to your S value range)
+- Enable "Start from current position" for easier job alignment
+- Use the frame function to preview cut boundaries before firing
 
 Set the maximum feed rate and power range to match your [laser module settings](/laser). If you start from the current position, check where the job will fit on the bed first. Use the frame function with the laser disabled to check the outline.
 

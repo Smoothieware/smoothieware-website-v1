@@ -50,7 +50,11 @@ Start with a delta sample for your firmware. It already has the arm solution, en
 
 ## Enabling the Arm Solution
 
-Choose `linear_delta` and enter the measured arm length and radius. The values below are examples.
+To set up your Smoothieboard for control of a linear delta machine, you must select the <setting v1="arm_solution" v2="motion control.arm_solution"></setting> arm solution.
+
+This is true for all linear delta type bots - older versions of the firmware included separate configurations for Rostock and Kossel printers, but these have been unified.
+
+To modify your configuration file for a linear delta arm solution, change/add the following (the values are examples):
 
 {::nomarkdown}
 <versioned orientation="vertical">
@@ -59,8 +63,8 @@ Choose `linear_delta` and enter the measured arm length and radius. The values b
 
 ```text
 arm_solution     linear_delta
-arm_length       250.0
-arm_radius       124.0
+arm_length       250.0            # this is the length of an arm from hinge to hinge
+arm_radius       124.0            # this is the horizontal distance from hinge to hinge when the effector is centered
 ```
 
 {::nomarkdown}
@@ -73,8 +77,8 @@ arm_radius       124.0
 arm_solution = linear_delta
 
 [linear delta]
-arm_length = 250.0
-arm_radius = 124.0
+arm_length = 250.0  # the length of an arm from hinge to hinge
+arm_radius = 124.0  # the horizontal distance from hinge to hinge when the effector is centered
 ```
 
 {::nomarkdown}

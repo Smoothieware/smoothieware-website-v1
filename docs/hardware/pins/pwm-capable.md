@@ -7,11 +7,11 @@ permalink: /pwm-capable
 <span id="pwm-capable-pins"></span>
 {:/nomarkdown}
 
-These are the hardware PWM pins on Smoothieboard V1. See the [LPC1769 pin list](/lpc1769-pin-usage) for the other pins.
+This page is a summary of [LPC1769 Pin Usage](/lpc1769-pin-usage) concerning only hardware PWM capable pins on Smoothieboard V1. See the [LPC1769 pin list](/lpc1769-pin-usage) for the other pins.
 
 Hardware PWM is available only on pins {::nomarkdown}<pin>2.0</pin>{:/nomarkdown} to {::nomarkdown}<pin>2.5</pin>{:/nomarkdown}, {::nomarkdown}<pin>1.18</pin>{:/nomarkdown}, {::nomarkdown}<pin>1.20</pin>{:/nomarkdown}, {::nomarkdown}<pin>1.21</pin>{:/nomarkdown}, {::nomarkdown}<pin>1.23</pin>{:/nomarkdown}, {::nomarkdown}<pin>1.24</pin>{:/nomarkdown}, {::nomarkdown}<pin>1.26</pin>{:/nomarkdown}, {::nomarkdown}<pin>3.25</pin>{:/nomarkdown} and {::nomarkdown}<pin>3.26</pin>{:/nomarkdown}.
 
-If you are using the [Switch module](/switch) to drive a hobby servo or LEDs, check the table for your board before picking a pin. For a laser, also see the [Laser module](/laser).
+If you are using the [Switch module](/switch) to drive a hobby servo or LEDs, ensure to pick the right pin for your board version. For a laser, also see the [Laser module](/laser).
 
 ## Available hardware PWM pins
 

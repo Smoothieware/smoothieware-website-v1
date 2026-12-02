@@ -32,7 +32,7 @@ This page documents how to set up ATC with a Smoothieboard.
 
 ## Methods
 
-The tool change commands can come from the CAM program that writes the G-code, or from the controller that runs it.
+There are two different possible methods to implement ATC, depending on which part of the CAM toolchain actually implements the tool change. The tool change commands can come from the CAM program that writes the G-code, or from the controller that runs it.
 
 - ATC in the post-processor: The post-processor adds to the program at the right moments the right G-codes to do the tool change.
 

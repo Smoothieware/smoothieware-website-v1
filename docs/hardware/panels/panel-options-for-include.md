@@ -15,6 +15,8 @@
             <td class="description-cell">
                 <tag type="critical">Master enable</tag>
                 <tag type="module">Panel</tag>
+                <p>Enables the panel interface module. Panels provide a screen, an encoder wheel and/or a set of buttons, used to control your machine without requiring a computer connection.</p>
+                <p>When enabled, the panel module initializes the LCD driver, configures input devices, and registers for system events to display machine status and accept user input. If disabled, the panel module is completely removed from memory.</p>
                 <p>Turn this on after you have wired the screen and controls. See the <a href="/panel-guide">panel guide</a> to choose a panel your firmware supports.</p>
             </td>
         </tr>

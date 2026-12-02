@@ -7,7 +7,7 @@ permalink: /smoothiedriver
 <span id="smoothiedriver"></span>
 {:/nomarkdown}
 
-Smoothiedriver was a project to make motor driver boards for a Smoothieboard without on-board drivers. This page records the prototype and the proposed interface. For a machine you're wiring now, see [external driver wiring](/stepper-motors). For questions about the original project, [email Arthur](mailto:wolf.arthur@gmail.com).
+Smoothiedriver was a project to make motor driver boards for a Smoothieboard without on-board drivers: a series of motor driver PCBs designed to connect to the "no-driver" series of Smoothieboard (the project was still in development when this was written, and the no-driver board was "coming soon"). This page records the prototype and the proposed interface. For a machine you're wiring now, see [external driver wiring](/stepper-motors). For questions about the original project, [email Arthur](mailto:wolf.arthur@gmail.com).
 
 At the core of the system is the 3 pin parallel stepper system used on modern repraps: Enable, Direction, Step.
 
@@ -39,7 +39,7 @@ This image shows the board layout of the Smoothiedriver interface:
 </div>
 {:/nomarkdown}
 
-The original page listed these Eagle filenames for the layout:
+You can download the Eagle files for that image to check sizing here (the original page listed these filenames; the files themselves are not available on the website):
 
 - `SmoothieDriverPort.sch`
 - `SmoothieDriverPort.brd`
@@ -72,4 +72,4 @@ The plan was for Smoothiedriver DC to start at Class 2. Class 1 would also need 
 
 ## Status
 
-The first DC-2 prototype had firmware for its original microcontroller. The follow-up design called for a different microcontroller and a firmware rewrite.
+The first DC-2 prototype had firmware for its original microcontroller. The follow-up design called for a different microcontroller and a firmware rewrite. On the bright side, [mbed](https://www.mbed.org) had just gone open source, so the same libraries could be used for both [Smoothieware](/) and [Smoothieware Mini](/accessory).

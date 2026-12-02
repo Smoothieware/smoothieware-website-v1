@@ -92,31 +92,7 @@ Copy its content.
 
 Now put it on a paste website, either of these two is fine : 
 
-{::nomarkdown}
-<style>
-.paste-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1.5rem;align-items:start}
-.paste-columns img{display:block;width:100% !important;max-width:100% !important;max-height:none !important;height:auto;margin:.5rem 0 1rem;border:1px solid #888}
-@media (max-width:640px){.paste-columns{grid-template-columns:1fr}}
-</style>
-<div class="paste-columns">
-<div>
-<h4 id="paste-with-pastebin">Pastebin</h4>
-<p>Go to <a href="https://pastebin.com/">pastebin.com</a>, paste your configuration file's content into the « New Paste » box, set « Paste Exposure » to « Unlisted », then click « Create New Paste ». You don't need an account.</p>
-<img src="/images/troubleshooting/pastebin-create.webp" alt="Pastebin form: paste the config in the large box, set the expiration, choose Unlisted, click Create New Paste" width="900" height="1003">
-<p>The website then shows your paste. Copy the address of that page.</p>
-<img src="/images/troubleshooting/pastebin-link.webp" alt="Finished Pastebin paste, with the address to send highlighted at the top" width="900" height="663">
-</div>
-<div>
-<h4 id="paste-with-github-gist">GitHub Gist</h4>
-<p>Go to <a href="https://gist.github.com/">gist.github.com</a> ( you need to be signed in to a GitHub account ), name the file <code>config</code>, paste your configuration file's content into the large box, then click « Create secret gist ».</p>
-<img src="/images/troubleshooting/gist-create.webp" alt="GitHub Gist form: name the file config, paste the config in the large box, click Create secret gist" width="1519" height="784">
-<p>GitHub then shows your gist. Copy the address of that page.</p>
-<img src="/images/troubleshooting/gist-link.webp" alt="Finished secret gist, with the address to send highlighted at the top" width="1568" height="594">
-</div>
-</div>
-{:/nomarkdown}
-
-You can now give this link to people on IRC or the forums, without having to copy/paste the entire file, and people will be able to see your config and help you.
+{% include troubleshooting/paste-config-for-include.md %}
 
 ### 6. Isolate the problem
 {: id="6-isolate-the-problem-as-much-as-possible"}
@@ -286,7 +262,7 @@ Firmware didn't get flashed, you need to flash it and also make sure you uploade
 ### Burning smell
 {: id="it-smells-like-something-is-burning"}
 
-Cut power if you can do so safely. Leave the machine off while you work out what burned. Note which output was running and what was wired to it, then contact your seller.
+It smells like something is burning! Unplug everything, and be ready with a fire extinguisher. Cut power if you can do so safely. Leave the machine off while you work out what burned. Note which output was running and what was wired to it, then contact your seller.
 
 ### Mosfets never turn on
 {: id="mosfets-are-never-turning-on"}
@@ -326,12 +302,12 @@ You need to remove the `#` character and Smoothie will now take the line into ac
 ### G32 strategy error
 {: id="--no-strategy-found-to-handle-g32-"}
 
-If Smoothie says it has no strategy for `G32`, first check that the [Z probe](/zprobe) and the calibration strategy are enabled. Compare your config with the [example for your firmware version](/configuring-smoothie). If your firmware predates the strategy, [update it](/flashing-smoothie-firmware).
+If Smoothie says it has no strategy for `G32`, first check that the [Z probe](/zprobe) and the calibration strategy are enabled. Compare your config with the [example for your firmware version](/configuring-smoothie). This error message most of the time means your config and firmware aren't up to date with each other: flash the very latest [firmware](/flashing-smoothie-firmware), start your configuration fresh from the very latest [example configuration file](/configuring-smoothie), and enable the calibration strategy by following the exact instructions at [zprobe](/zprobe).
 
 ### Bed leveling has no effect
 {: id="bed-leveling-seems-to-have-no-effect"}
 
-Check that the probe actually triggers and that the [strategy setup](/zprobe) matches your machine. On a delta, check [gamma_max](/gamma-max) if the nozzle still stops at the wrong height after homing. If the strategy isn't available in your firmware, use the update steps above.
+Check that the probe actually triggers and that the [strategy setup](/zprobe) matches your machine. On a delta, check [gamma_max](/gamma-max) if the nozzle still stops at the wrong height after homing. If the strategy isn't available in your firmware, use the update steps above. This symptom most of the time means your config and firmware aren't up to date with each other; upgrading everything solves the issue.
 
 {::nomarkdown}
 <span id="disable-msd"></span>

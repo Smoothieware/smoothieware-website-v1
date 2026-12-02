@@ -15,7 +15,7 @@ permalink: /joystick
 
 ## What is Joystick?
 
-Use the Joystick module to read a stick, slider or knob and use it to control the machine.
+Joystick is a module for SmoothieBoard which adds the ability to use joysticks with your machine. Use the Joystick module to read a stick, slider or knob and use it to control the machine.
 
 It is much like the [Switch](switch) module, but can read from things which output an [analog](https://learn.sparkfun.com/tutorials/analog-vs-digital) voltage (things like joysticks, sliders, knobs, force sensitive resistors, etc).
 

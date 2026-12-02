@@ -5,11 +5,19 @@ permalink: /rrdglcdadapter
 
 ## RRD GLCD Adapter board
 
-Use this adapter to connect a RepRapDiscount Full Graphic Smart Controller to a Smoothieboard V1. You can use the screen, encoder, buttons, buzzer and SD card slot.
+Use this adapter to connect a RepRapDiscount Full Graphic Smart Controller to a Smoothieboard V1. This adapter allows you to connect a [Reprapdiscount GLCD panel](/panel) to a Smoothieboard easily. All of the panel's functionalities are available:
+
+- Display
+- Encoder selector
+- Button
+- Buzzer
+- SD card
+
+This adapter is designed for Smoothieboard V1 and is not compatible with V2 hardware.
 
 ### Display Options Comparison
 
-If you have a V2 board or a different display, see the [panel guide](/panel) for the wiring and driver for your board.
+For Smoothieboard V1, the options are the Smoothiepanel (recommended), the RRD GLCD with this adapter, and various LCD character displays. For V2, ST7920-based and TM1638-based displays have built-in support. If you have a V2 board or a different display, see the [panel guide](/panel) for the wiring and driver for your board.
 
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
@@ -23,7 +31,7 @@ The Source is on [GitHub](https://github.com/llegoff/GlcdAdapter2)
 
 ### Getting one
 
-Look for the adapter from an electronics supplier, or use the files above to make one.
+The RRDGLCD Adapter can be found from various electronics suppliers, or built from the [GitHub source](https://github.com/llegoff/GlcdAdapter2).
 
 ### Assembly
 
@@ -129,7 +137,7 @@ Solder the connector missing
 
 The adapter needs firmware newer than October 2014. See [Flashing Smoothie firmware](/flashing-smoothie-firmware).
 
-Add these lines to the config file on the [SD card](/sd-card):
+Edit the config file on the µSD (see [SD card](/sd-card)). Add these lines:
 
 ```markdown
 # config settings

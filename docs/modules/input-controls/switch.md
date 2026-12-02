@@ -21,7 +21,16 @@ For a programmable V2 button panel, see the [Button Box module](/button-box). Us
 </versioned>
 {:/nomarkdown}
 
-A Switch can run a command when an input changes, or set an output when it receives a command. You can have several switches, each with its own name in the config.
+It is an incredibly versatile tool that allows you to setup a lot of on-off type systems. It listens to input pins and outputs custom G/M-codes or accepts custom G/M-codes and set outputs to GPIO pins.
+
+This allows you to do one of the following:
+- Make a G-code control an output GPIO pin
+- Make a GPIO input pin cause a G/M-code to be executed
+- Make a GPIO pin control another GPIO pin (this may not work anymore)
+
+You can create several different switch modules to fit your needs, within the same configuration file.
+
+If you come from the industry, the Switch module is Smoothie's implementation of a [Programmable Logic Controller](https://en.wikipedia.org/wiki/Programmable_logic_controller) feature.
 
 ## Configuration
 

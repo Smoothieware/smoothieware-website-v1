@@ -7,9 +7,9 @@ permalink: /temperatureswitch
 <span id="temperatureswitch"></span>
 {:/nomarkdown}
 
-Use TemperatureSwitch to turn a fan or pump on when a temperature goes above a limit. For example, you can have it cool the cold side of your [extruder hotend](/extruder-guide).
+TemperatureSwitch is an optional module that automatically controls an output (typically one of the small MOSFETs) through a [Switch](/switch) module, based on a configurable threshold temperature. It is commonly used to turn on/off a cooling fan or water pump. Use it to turn a fan or pump on when a temperature goes above a limit. For example, you can have it cool the cold side of your [extruder hotend](/extruder-guide).
 
-Set up a [Temperature Control module](/temperaturecontrol) to read the sensor and a [Switch module](/switch#output-pin) to drive the fan. TemperatureSwitch ties the two together. If several sensors share the selected designator, the fan turns on when any of them rises above the threshold and turns off when all are below it. You can set different polling intervals for heating up and cooling down.
+Set up a [Temperature Control module](/temperaturecontrol) to read the sensor and a [Switch module](/switch#output-pin) to drive the fan. TemperatureSwitch ties the two together. If several sensors share the selected designator, the fan turns on when any of them rises above the threshold and turns off when all are below it. Since hot ends heat up relatively quickly and cool off slowly, the polling intervals for heatup and cooldown are independently configurable in the [configuration file](/configuring-smoothie), to minimize processor load during printing. The `switch.xxx` it turns on and off is the user-defined switch, `fan` or `misc` in the default configuration files.
 
 ## Configuration examples
 

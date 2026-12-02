@@ -230,11 +230,11 @@ Use `get_float` or `get_int` for numbers. Check the range your module can accept
 
 ##### Pin Configuration
 
-Read the pin as a string, then pass it to the firmware’s pin handling code. See [Pin Configuration](/pin-configuration) for names such as `PG0` and for the suffixes.
+Read the pin as a string, then pass it to the firmware’s pin handling code. See [Pin Configuration](/pin-configuration) for names such as `PG0` and for the suffixes. V2 pin syntax uses STM32 naming conventions (for example `PG0`, `PJ2`) instead of V1's numeric format (for example `2.0`, `0.5`).
 
 #### Configuration Defaults
 
-Pass a default to the getter for a missing key. See the [firmware configuration reader](https://github.com/Smoothieware/SmoothieV2/blob/master/Firmware/src/ConfigReader.cpp) for the other getters.
+Pass a default to the getter for a missing key, for example `cr.get_float(settings, "acceleration", 1.0F)`. See the [firmware configuration reader](https://github.com/Smoothieware/SmoothieV2/blob/master/Firmware/src/ConfigReader.cpp) for the other getters.
 
 {::nomarkdown}
 </v2>
