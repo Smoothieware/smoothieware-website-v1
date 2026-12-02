@@ -23,6 +23,7 @@ Here is how you enable two [extruders](/extruder-guide) named `first` and `secon
 ```text
 extruder.first.enable  true
 extruder.second.enable true
+extruder.third.enable  true
 
 extruder.first.steps_per_mm  92.4
 extruder.first.max_speed     50
@@ -41,9 +42,19 @@ Each instance has its own configuration options, using the same naming pattern.
 [extruder]
 first.enable = true
 second.enable = true
+third.enable = true
 ```
 
-Each instance has its own configuration options, using the same pattern (`first.` and `second.` prefixes). Set the motor steps per millimeter in `[actuator]`. Check the [extruder guide](/extruder-guide) for how the tools use those motors.
+Each instance has its own configuration options, using the same pattern (`first.` and `second.` prefixes). Set the motor steps per millimeter in `[actuator]`. Check the [extruder guide](/extruder-guide) for how the tools use those motors. The older wiki also showed the per-instance options directly in the `[extruder]` section, which has not been checked against the current V2 firmware (see above for where the steps per millimeter go):
+
+```ini
+[extruder]
+first.steps_per_mm = 92.4
+first.max_speed = 50
+
+second.steps_per_mm = 90.0
+second.max_speed = 50
+```
 
 {::nomarkdown}
 </v2>

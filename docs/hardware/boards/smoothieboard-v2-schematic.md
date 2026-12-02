@@ -836,6 +836,139 @@ See the [Prime pin reference](/stm32h7-pin-usage#board-detection) for the firmwa
 
 The board includes four M3 mounting holes at standard locations. Holes H3 and H4 include grounding pads for chassis connection.
 
+## Appendix: Earlier version of this page
+
+This chapter keeps text and tables from the previous version of this page that the chapters above replaced or reworded. It has not been checked against the current firmware or schematic. Where it disagrees with the chapters above (pin names, package, driver features), trust the chapters above and the [Prime pin reference](/stm32h7-pin-usage), and treat this chapter as an unverified older record.
+
+**Source and related pages (older header):** the page was extracted from `smoothiev2-prime-2660.pdf` (KiCad 5.1.9), TMC2660 variant (board ID 1), 13 sheets. Related: [V2 Prime Specifications](/smoothieboard-v2-prime), [STM32H7 Pin Usage](/stm32h7-pin-usage), [V1 vs V2 Differences](/smoothieboard-v2-differences).
+
+### 5V regulator (U21), older description
+
+| Specification | Older value |
+|--------------|-------|
+| **Input** | VMOT (12-24V, max 36V) |
+| **Type** | Synchronous buck converter |
+| **Efficiency** | ~90% |
+
+The TPS5430 uses an external catch diode, so "synchronous" is probably wrong. The efficiency figure is not from the datasheet or from a measurement.
+
+### Undervoltage lockout (U25)
+
+The UVLO circuit (U25 BD4722G) monitors VMOT and signals the MCU when voltage drops below safe operating threshold. This prevents motor driver damage during brownout conditions.
+
+### Coin cell (RTC)
+
+A CR2032 coin cell (B5817WS holder) maintains RTC time when main power is off. The schematic marks the battery BT1 as not populated.
+
+### Older TMC2660 driver description
+
+| Specification | Older value |
+|--------------|-------|
+| **Package** | 44-pin QFN |
+
+The schematic and datasheet call this package QFP. The older page also listed these features:
+
+- StealthChop2 (silent operation)
+- SpreadCycle (high performance)
+- StallGuard4 (sensorless homing)
+- CoolStep (dynamic current)
+
+The TMC2660 has SpreadCycle, StallGuard2 and CoolStep. StealthChop2 and StallGuard4 belong to newer Trinamic drivers (for example the TMC2209 and TMC2240) and are not features of the TMC2660.
+
+**Current calculation:**
+- Peak current = 0.165V / R_sense
+- For 0.1Ω: I_peak = 1.65A
+- For 0.05Ω: I_peak = 3.3A
+
+### Older pin tables
+
+These pin names were in the previous version of the page. They do not match the pin names used in the chapters above. One of the two sets was copied wrongly; the older set is kept here until someone checks it against the schematic sheet.
+
+| Signal | Older MCU pin |
+|--------|---------|
+| MOTSPI_COPI | PD14 |
+| MOTSPI_CIPO | PE4 |
+| MOTSPI_SCK | PI10 |
+| CS_A / CS_B / CS_C / CS_D | PJ2 / PB12 / PJ3 / PJ4 |
+| Step / Dir, Alpha | PG0 / PG1 |
+| Step / Dir, Beta | PF12 / PF11 |
+| Step / Dir, Gamma | PE14 / PE15 |
+| Step / Dir, Delta | PE10 / PE12 |
+| QSPI_IO1 | PD12 |
+| USB_HOST_D- / USB_HOST_D+ | PB15 / PB14 |
+| BDET_PF3, BDET_PF5, BDET_PF7, BDET_PE10 | PF3, PF5, PF7, PE10 (board detect bits 0 to 3) |
+| ILED1 / ILED2 / ILED3 / ILED4 | PJ14 / PJ13 / PJ12 / PJ15 |
+| MSD LED | PI0 |
+| OUTPUTENABLE | PJ5 |
+
+| Output | Older MCU signal |
+|--------|------------|
+| Bed | BED_G |
+| Hotend A | HEA_G (PJ6) |
+| Hotend B | HEB_G (PJ7) |
+| Fan 1 | FAN1_G (PJ8) |
+| Fan 2 | FAN2_G (PJ9) |
+| SSR1 | PC0 |
+| SSR2 | PJ11 |
+| ExtraFET | PH2 |
+
+### Older thermistor table
+
+The thermistor inputs are buffered through an LMV324 quad op-amp configured as voltage followers, providing better noise immunity and ESD protection than V1.
+
+| Channel | Op-Amp | Connector | MCU Pin | ADC |
+|---------|--------|-----------|---------|-----|
+| T1 | U12A | J25 | PA0_C | ADC1_INP16 |
+| T2 | U12B | J24 | PA1_C | ADC1_INP17 |
+| T3 | U12C | J26 | PC2_C | ADC3_INP0 |
+| T4 | U12D | J27-J29 | PC3_C | ADC3_INP1 |
+
+The `_C` suffix pins are STM32 hardware names for dedicated analog inputs. In config files, use ADC format: `ADC1_0`, `ADC1_1`, `ADC1_2`, `ADC1_3`.
+
+### Older endstop table
+
+All endstops are buffered and ESD protected.
+
+| Endstop | Older MCU pin |
+|---------|---------|
+| X Min | PG10 |
+| X Max | PG9 |
+| Y Min | PG11 |
+| Y Max | PG12 |
+| Z Min | PG13 |
+| Z Max | PG14 |
+
+### Probe input and JP7 (older text)
+
+{::nomarkdown}
+<sl-alert variant="danger" open>
+  <sl-icon slot="icon" name="exclamation-octagon"></sl-icon>
+  <strong>JP7 voltage range (older text, unverified):</strong> The older page said the probe input voltage range is controlled by jumper JP7 on the bottom side near the probe input.
+  <ul>
+    <li><strong>JP7 intact (default):</strong> for probes under 5V (BLTouch, mechanical switches)</li>
+    <li><strong>JP7 cut:</strong> required for probes over 5V (inductive, capacitive, up to 45V)</li>
+  </ul>
+  <strong>The older page warned that using a probe over 5V without cutting JP7 damages the board.</strong>
+</sl-alert>
+{:/nomarkdown}
+
+The schematic shows JP7 linking E5V through a diode, so the claim above that JP7 selects a 3-45V probe range is not confirmed by the schematic. Do not cut JP7 on the strength of this text. Check your probe's output voltage and the schematic for your board revision first.
+
+| Specification | Older value |
+|--------------|-------|
+| **MCU Pin** | PB0 |
+| **Input Type** | Comparator-based |
+| **Voltage Range** | 3-45V (configurable via JP7) |
+| **Protection** | ESD + buffering + comparator |
+
+### Board detection (older table)
+
+The board detects its type via 4 board ID pins (pin names in the older pin table above). Board ID 0 is the TMC2590 drivers, board ID 1 the TMC2660 drivers.
+
+### Safety cutoff (older wording)
+
+A P-channel MOSFET (Q26) can instantly cut power to all 4 low-current FETs (hotends and fans). The bed output is intentionally independent: a thermal runaway on the hotend shouldn't kill the bed.
+
 ## Related Pages
 
 - [Smoothieboard V2 Prime](/smoothieboard-v2-prime) - Technical specifications

@@ -61,7 +61,7 @@
             <td><setting no-version v1="temperatureswitch.{name}.trigger"></setting></td>
             <td><setting no-version v2="temperature switch.{name}.trigger"></setting></td>
             <td class="description-cell">
-                With <raw>level</raw> (the default), Smoothie requests on when hot and off when cold, on the first reading and when the state changes. <raw>rising</raw> requests on when the temperature crosses up through the threshold. <raw>falling</raw> requests off when it drops below. Use <raw>inverted</raw> to reverse the requested output. Changes of state only happen when the temperature crosses the threshold, not while it is stable. An invalid trigger value falls back to <raw>level</raw>.
+                With <raw>level</raw> (the default), Smoothie requests on when hot and off when cold, on the first reading and when the state changes. <raw>rising</raw> requests on when the temperature crosses up through the threshold. <raw>falling</raw> requests off when it drops below. Use <raw>inverted</raw> to reverse the requested output. Changes of state only happen when the temperature crosses the threshold, not while it is stable. An invalid trigger value falls back to <raw>level</raw>. In level mode the switch follows the temperature state continuously, and stays active as long as it is armed. In the edge modes (<raw>rising</raw> and <raw>falling</raw>) the switch acts only on the transition, requires arming with the arming M-code (see <raw>arm_mcode</raw>) for each cycle, and automatically disarms after triggering. Inversion is applied after the trigger logic has decided the switch state.
             </td>
         </tr>
         <tr>
@@ -75,7 +75,7 @@
             <td><setting no-version v1="temperatureswitch.{name}.arm_mcode"></setting></td>
             <td><setting no-version v2="temperature switch.{name}.arm_mcode"></setting></td>
             <td class="description-cell">
-                Leave this at <raw>0</raw> to keep the switch armed. If you set an M-code, for example <raw>1100</raw>, send <raw>M1100 S1</raw> to arm it or <raw>M1100 S0</raw> to disarm it. With an arming command configured, edge triggers disarm after acting once. Disarmed switches do not control their switch. In level mode the switch keeps working while it is armed. When set to 0 the module does not register for G-code events at all. V2 can start armed with <raw>start_armed = true</raw> for that instance.
+                This is a custom M-code that must be sent to arm the temperature switch before it can trigger. It gives you manual control over when the temperature switch is active, prevents unwanted activation, and acts as a safety mechanism for critical temperature-dependent operations. Leave this at <raw>0</raw> to disable the arming requirement, so that the switch is always armed and operates automatically. If you set an M-code (the switch then starts disarmed), for example <raw>1100</raw>, send <raw>M1100 S1</raw> to arm it or <raw>M1100 S0</raw> to disarm it. With an arming command configured, edge triggers disarm after acting once. Disarmed switches do not control their switch. In level mode the switch keeps working while it is armed, and the edge modes disarm it after it triggers once. When set to 0 the module does not register for G-code events at all. V2 can start armed with <raw>start_armed = true</raw> for that instance.
             </td>
         </tr>
     </tbody>

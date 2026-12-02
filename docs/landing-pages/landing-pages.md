@@ -26,14 +26,14 @@ Use the guide for the machine you are building or repairing. Whether you are upg
 ## Printers, mills and laser cutters
 
 - [Choose a 3D printer controller](/landing-page-3d-printer) or [set up for your first print](/landing-page-3d-printing). Smoothieboard is configured with a text file, so you do not need to recompile firmware every time you change a setting (as with Marlin). It works with 200+ 3D printer models, and suits multi-material setups and heated chamber control.
-- [Choose a CNC controller](/landing-page-cnc-controller), [plan a mill conversion](/landing-page-cnc-mill), or [run a job from CAM](/landing-page-cnc-milling). Smoothie handles complex 3D toolpaths from CAM such as Fusion 360, with native 4-axis and 5-axis support. It suits Bridgeport conversions and desktop mills, and costs less than commercial controllers. The controller guide covers any machine type.
-- [Check a laser cutter controller](/landing-page-laser-controller) or [prepare a laser job](/landing-page-laser-cutting). Smoothie works with LightBurn, with raster engraving and grayscale support, on CO2, diode and fiber lasers. It can be expanded for rotary attachments and other features as your needs grow.
+- [Choose a CNC controller](/landing-page-cnc-controller), [plan a mill conversion](/landing-page-cnc-mill), or [run a job from CAM](/landing-page-cnc-milling). Smoothie handles complex 3D toolpaths from CAM such as Fusion 360, with native 4-axis and 5-axis support. It suits Bridgeport conversions and desktop mills, and costs less than commercial controllers. The controller guide covers any machine type: it is a universal 32-bit CNC solution for multi-application use, said to be trusted by thousands in the maker and professional communities (unverified claim from the older page).
+- [Check a laser cutter controller](/landing-page-laser-controller) or [prepare a laser job](/landing-page-laser-cutting). Smoothie works with LightBurn, with raster engraving and grayscale support, on CO2, diode and fiber lasers, with production-ready reliability for professional environments. It can be expanded for rotary attachments and other features as your needs grow.
 
 ## Retrofits
 
-- [Replacing a K40 laser controller](/landing-page-k40-laser-upgrade): a permanent replacement for failed M2 Nano boards, giving your K40 LightBurn compatibility. The guide has step-by-step installation instructions, and the upgrade is often recommended on r/lasercutting.
-- [Moving from GRBL to Smoothie](/landing-page-grbl-alternative): 32-bit, 1MB of RAM and native 6-axis support, still open-source hardware (OSHWA certified), configured with a simple text file.
-- [Replacing a vinyl cutter controller](/landing-page-vinyl-cutter): works with 200+ vinyl cutter models, including large format and professional cutters, so you can keep the machine instead of replacing it.
+- [Replacing a K40 laser controller](/landing-page-k40-laser-upgrade): a permanent replacement for failed M2 Nano boards, giving your K40 full LightBurn compatibility and reliable operation, so you stop replacing failed boards. The guide has step-by-step installation instructions, and the upgrade is often recommended on r/lasercutting.
+- [Moving from GRBL to Smoothie](/landing-page-grbl-alternative): if you hit the limits of GRBL, you get 32-bit, 1MB of RAM and native 6-axis support, still open-source hardware (OSHWA certified), configured with a simple text file.
+- [Replacing a vinyl cutter controller](/landing-page-vinyl-cutter): works with 200+ vinyl cutter models, including large format and professional cutters, so you can keep the machine instead of replacing it. It future-proofs sign shop equipment with open-source hardware.
 
 ## Not sure which guide to choose?
 

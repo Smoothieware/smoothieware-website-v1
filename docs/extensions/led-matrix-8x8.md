@@ -180,7 +180,7 @@ Check the purchased matrix against the 1088AS pin diagram in the data sheets: se
 </table></div>
 {:/nomarkdown}
 
-You need a driver for the MAX7219 to show anything on the display. SmoothieV2 has no setting for this display.
+There is nothing to add to `config.ini`. You need a driver for the MAX7219 to show anything on the display. SmoothieV2 has no setting for this display.
 
 ## How it works {#how-it-works}
 

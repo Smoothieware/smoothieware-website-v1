@@ -131,6 +131,18 @@ temperature_control.hotend.heater_pin  2.4
 
 Start with the configuration for your board revision. Pin assignments can differ between revisions. Check your board's schematic and config sample before setting a heater pin. See [setting up a heater](/temperaturecontrol) for the other settings in `[temperature control]`.
 
+The older wiki gave these V2 examples, using V1 pin numbers. They have not been checked against the current V2 firmware, and the section names do not match the current config format. Use them only to see which pin each example meant.
+
+```ini
+[temperature_control.bed]
+heater_pin = 2.7
+```
+
+```ini
+[temperature_control.hotend]
+heater_pin = 2.4
+```
+
 {::nomarkdown}
 </v2>
 </versioned>

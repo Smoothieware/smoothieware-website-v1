@@ -38,7 +38,7 @@ permalink: /extensions/general-purpose-output-servo-board
 
 <sl-alert variant="warning" open>
   <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
-Check two voltages in the servo manual before plugging it in. JP1 selects the servo supply, and JP2 selects the voltage of the control pulse. Turn off power before plugging in a servo or changing a link.
+Check two voltages in the servo manual before plugging it in. JP1 selects the servo supply, and JP2 selects the voltage of the control pulse. A servo&rsquo;s supply voltage and its signal-input tolerance are separate requirements, and changing JP2 changes the driven signal amplitude. The silk says no hot-plug: turn off power before plugging in a servo or changing a link.
 </sl-alert>
 
 ## Tech specs {#specs}
@@ -225,7 +225,7 @@ pulse_bench.halt_set_to = false
 pulse_bench.ignore_on_halt = false
 ```
 
-`M280.18 S7.5` requests the equivalent 7.5&nbsp;% duty at 50&nbsp;Hz; send either <code>P</code> or <code>S</code>, and <code>S</code> wins if both are given. Neither is an angle. The configuration does not establish the waveform during reset, boot or power sequencing; measure those separately. Check which pins and timers can generate hardware PWM before adding more channels.
+`M280.18 S7.5` requests the equivalent 7.5&nbsp;% duty at 50&nbsp;Hz; send either <code>P</code> or <code>S</code>, and <code>S</code> wins if both are given. Neither is an angle. The configuration does not establish the waveform during reset, boot or power sequencing; measure those separately. The seven buffered channels do not mean seven hardware-PWM allocations are available. Check which pins and timers can generate hardware PWM before adding more channels.
 
 ## How it works {#how-it-works}
 

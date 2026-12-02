@@ -121,8 +121,8 @@ Redesigning around a different MCU is not a simple swap, it was effectively desi
 
 - **PCB redesign:** different pin count and package, different peripheral interfaces, different power requirements, different oscillator and support circuitry, and multiple board spins to get it right.
 - **Firmware rewrite:** STM32 HAL instead of the NXP one (completely different APIs), different register maps, different peripheral drivers, different debugging tools, and extensive testing.
-- **Component sourcing:** the shortage affected many components, not just MCUs. TMC driver supply was also a problem (multiple revisions), power components were delayed, and some parts had to be redesigned as they became unavailable.
-- **Prototyping and testing:** multiple prototype rounds, field testing with beta users, bug fixes and validation of all features.
+- **Component sourcing:** the shortage affected many components, not just MCUs. TMC driver supply was also a problem (multiple revisions), power components were delayed, and there were multiple redesigns as components became unavailable.
+- **Prototyping and testing:** multiple prototype rounds, field testing with beta users, bug fixes and refinements, and validation of all features.
 
 Roughly:
 
@@ -324,16 +324,54 @@ Backers paid for an LPC4330-based v2 Prime ($155) and received an STM32H745-base
 | **Price**               | $155                       | $155                                | Same                            |
 | **Delivery date**       | April 2020 (planned)       | May 2023 (actual)                   | 3+ years late                   |
 
-The community was generally positive about the hardware upgrade, frustrated by the delays (understandably), and appreciated the open communication about what was going on.
+In short, backers got a free upgrade to significantly more powerful hardware. The STM32H745 is better in every technical measure. The downside was the 3 year delay.
+
+Community reaction:
+
+- Generally positive about the hardware upgrade.
+- Frustration about the delays (understandable).
+- Appreciation for transparent communication.
+- Understanding of the unprecedented circumstances.
+
+Our open communication about the challenges helped maintain community trust despite the significant delays.
 
 ## Lessons learned
 
-- **Design flexibility.** The "escape hatch" in the PCB layout saved the project. We deliberately designed in the ability to swap MCUs, which looked like over-engineering at the time. Build flexibility into designs, and don't assume your primary component will remain available.
-- **Supply chain risk.** The 2020-2023 shortage affected everyone from hobbyists to Fortune 500 companies. Automotive manufacturers, with their huge purchasing power, couldn't get chips, and a small open source project with single-source dependencies had no chance. The risk is real and can last years, so have backup plans.
-- **Communication.** We explained the shortage, the redesign decision, the challenges and the timeline to backers as they happened. That kept community trust despite the delays.
-- **Constraints can improve things.** The forced redesign resulted in a better product. Without the shortage, backers would have received less capable hardware.
+- **Design flexibility.** The "escape hatch" in the PCB layout saved the project. We deliberately designed in the ability to swap MCUs, which looked like paranoid over-engineering at the time and was brilliant foresight in retrospect. Takeaway: build flexibility into designs, and don't assume your primary component will remain available.
+- **Supply chain risk.** The 2020-2023 shortage affected everyone from hobbyists to Fortune 500 companies. Automotive manufacturers, with their huge purchasing power, couldn't get chips, and a small open source project with single-source dependencies had no chance. The risk is real and can last years, so have backup plans. Takeaway: supply chain risk is real.
+- **Communication.** We explained the shortage, the redesign decision, the challenges and the timeline to backers as they happened. That honesty kept community trust despite the 3 year delay. Takeaway: transparent communication during a crisis maintains community support.
+- **Constraints can improve things.** The forced redesign resulted in a better product, and the STM32H745 is objectively superior to the LPC4330. Without the shortage forcing the change, backers would have received less capable hardware. Takeaway: sometimes constraints force improvements that wouldn't have happened otherwise.
 
-This design is also a case study of open source hardware under supply chain disruption: it documents the 2020-2023 chip shortage from a small project's point of view, and how a project can adapt to it.
+{::nomarkdown}
+<span id="historical-significance-detail"></span>
+{:/nomarkdown}
+
+### Historical significance
+
+This design is an interesting case study in open source hardware development during unprecedented supply chain disruption.
+
+What it demonstrates:
+
+- The impact of the chip shortage on small projects.
+- How open source hardware can adapt under pressure.
+- The value of design flexibility and "escape hatches".
+- The importance of transparent communication.
+- Sometimes crises force upgrades that improve final products.
+
+For developers:
+
+- Build flexibility into PCB layouts.
+- Don't assume component availability will remain stable.
+- Have contingency plans for component shortages.
+- Maintain transparent communication during crises.
+- Design constraints can drive innovation.
+
+For historians:
+
+- It documents the 2020-2023 chip shortage from a small project's perspective.
+- It shows the real-world impact of global supply chain disruption.
+- It is an example of successful adaptation to unforeseen circumstances.
+- It demonstrates the resilience of open source hardware development.
 
 ## Current status
 
@@ -362,3 +400,7 @@ The LPC4330 design is permanently cancelled. There will be no LPC4330 firmware, 
 - [Differences between Smoothieboard v1 and v2](/smoothieboard-v2-differences)
 - [Smoothieboards](/smoothieboards), all board variants
 - [Getting a Smoothieboard](/getting-smoothieboard), where to buy
+
+Looking for actual hardware? The [v2 Prime](/smoothieboard-v2-prime) is the current high-end board, and [v1](/smoothieboard-v1) is the lower-cost option that has been in production since 2013.
+
+This page documents the cancelled LPC4330 design for historical purposes (last updated 2025-10-21).

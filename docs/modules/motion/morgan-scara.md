@@ -207,3 +207,88 @@ If you have experience with Morgan SCARA robots and would like to contribute to 
 - Contact the project maintainer at [wolf.arthur@gmail.com](mailto:wolf.arthur@gmail.com)
 
 This arm solution is not fully documented yet: the information on this page is based on the source code and may be incomplete, and contributions are welcome.
+
+## Appendix: example motor configuration from the older wiki
+
+The older wiki gave the following full example. It was written from a reading of the source, with the note that the exact parameter names should be verified, and it has not been checked against current firmware. The pin numbers are the V1 Smoothieboard pins of the first three drivers, and the V2 form kept the same V1 pin numbers, so check them against your own board. The `xxx` and empty values are for you to fill in with your own steps per degree and rotation speed.
+
+{::nomarkdown}
+<versioned orientation="vertical">
+<v1>
+{:/nomarkdown}
+
+```text
+arm_solution                                 morgan
+
+# Arm geometry (example values - adjust for your machine)
+# These parameters define the physical dimensions of your SCARA arm
+arm1_length                                  150.0    # Length of proximal arm segment (mm)
+arm2_length                                  150.0    # Length of distal arm segment (mm)
+
+# Alpha motor (proximal joint - rotary)
+alpha_step_pin                               2.0
+alpha_dir_pin                                0.5
+alpha_en_pin                                 0.4
+alpha_steps_per_mm                           # Steps per degree of rotation
+alpha_max_rate                               # Maximum rotation speed
+
+# Beta motor (distal joint - rotary)
+beta_step_pin                                2.1
+beta_dir_pin                                 0.11
+beta_en_pin                                  0.10
+beta_steps_per_mm                            # Steps per degree of rotation
+beta_max_rate                                # Maximum rotation speed
+
+# Gamma motor (Z axis - linear)
+gamma_step_pin                               2.2
+gamma_dir_pin                                0.20
+gamma_en_pin                                 0.19
+gamma_steps_per_mm                           400      # Linear steps per mm
+gamma_max_rate                               300      # Linear speed in mm/min
+```
+
+{::nomarkdown}
+</v1>
+<v2>
+{:/nomarkdown}
+
+```ini
+[motion control]
+arm_solution = morgan
+
+# Arm geometry
+[arm_solution]
+arm1_length = 150.0    # Length of proximal arm segment (mm)
+arm2_length = 150.0    # Length of distal arm segment (mm)
+
+# Alpha motor (proximal joint - rotary)
+[actuator.alpha]
+step_pin = 2.0
+dir_pin = 0.5
+en_pin = 0.4
+steps_per_mm = xxx     # Steps per degree of rotation
+max_rate = xxx         # Maximum rotation speed
+
+# Beta motor (distal joint - rotary)
+[actuator.beta]
+step_pin = 2.1
+dir_pin = 0.11
+en_pin = 0.10
+steps_per_mm = xxx
+max_rate = xxx
+
+# Gamma motor (Z axis - linear)
+[actuator.gamma]
+step_pin = 2.2
+dir_pin = 0.20
+en_pin = 0.19
+steps_per_mm = 400
+max_rate = 300
+```
+
+{::nomarkdown}
+</v2>
+</versioned>
+{:/nomarkdown}
+
+The current V2 section name for the arm lengths is `[morgan scara]` (see the settings table above), not `[arm_solution]` as the old example had it.

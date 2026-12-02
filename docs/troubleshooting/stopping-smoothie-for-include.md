@@ -29,7 +29,9 @@ The table below adds details on movement, heaters, file playing and recovery. Ea
 
 ### Feed Hold and Cycle Start (`!` / `~`, V2)
 
-Send `!` to slow down and hold the current move. Send `~` to continue that move. This works while moves are still queued. See [Feed Hold and Cycle Start](/feed-hold) for console modes, laser behavior, and the limits of this V2 feature.
+Send the real-time character `!` to start a controlled deceleration without waiting for the planner queue to empty. Send `~` to accelerate and resume the interrupted motion. This works while moves are still queued.
+
+Feed hold preserves the active move. It does not clear a halt, stop continuous jog mode, or replace `M600`/`M601` suspend and resume. See [Feed Hold and Cycle Start](/feed-hold) for console modes, laser behavior, and the limits of this V2 feature.
 
 {::nomarkdown}
 <span id="abort-command-abort--m26"></span>
@@ -72,7 +74,7 @@ The play LED flashes and most commands from the host get a `!!` response. A few 
 
 ### Clearing Halt State
 
-Find what caused the halt before clearing it. Send `M999` or `$X` from the host. A configured kill button can clear a halt if you hold it for two seconds. If your LCD has a clear-halt control, you can use that too.
+Find what caused the halt before clearing it. Send `M999` or `$X` from the host. The Halt state can be cleared by issuing `M999` from the host, by holding the flashing kill button for 2 seconds, or by using the LCD panel (if equipped). Details: a configured kill button can clear a halt if you hold it for two seconds. If your LCD has a clear-halt control, you can use that too.
 
 ## Using Buttons and Sensors
 
@@ -94,7 +96,10 @@ Use the kill button or Control-X for an immediate emergency stop. Remember that 
 
 ## Recovery After Emergency Stop
 
-Clear the Halt state with `M999`, then home all axes before attempting any further movement. Once the machine is safe, clear the halt and home again. Check heater temperatures and the state of the machine before starting another job.
+1. Clear the Halt state with `M999`.
+2. Home all axes before attempting any further movement.
+3. Check that the heaters are at safe temperatures before proceeding.
+4. Verify the machine state before resuming work.
 
 ## Further Reading
 

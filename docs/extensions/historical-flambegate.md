@@ -185,7 +185,7 @@ The minimum wiring first, then the order to do it in. Facts about each contact a
 
 <span id="smoothieware-use"></span>
 
-The external trigger controls the disconnect in hardware. Configure the heater separately in [Temperature control](/temperaturecontrol).
+This board is hardware only and has no Smoothieware setting of its own. The external trigger controls the disconnect in hardware. Configure the heater separately in [Temperature control](/temperaturecontrol).
 
 ## How it works {#how-it-works}
 

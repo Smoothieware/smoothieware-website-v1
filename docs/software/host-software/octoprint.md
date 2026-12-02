@@ -35,7 +35,7 @@ Now try this command (replace `SMOOTHIE_IP` with your Smoothieboard address, lik
 sudo socat pty,wait-slave,link=/dev/ttySmoothie,perm=0660,group=tty tcp:SMOOTHIE_IP:23
 ```
 
-Leave this running while you try the connection in OctoPrint.
+You'll see no output (that's ok). Leave this running while you try the connection in OctoPrint.
 
 ### Step 3: Configure Octoprint
 

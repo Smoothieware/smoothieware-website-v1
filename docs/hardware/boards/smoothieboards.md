@@ -48,6 +48,8 @@ This table compares all Smoothieboard variants, including the different v1 model
 | **Form Factor** | Full size | Full size | Full size | Optimized layout |
 | **Best For** | 3-axis machines, deltabots | 3D printers, basic lasers | 5-axis machines, complex setups | High-end builds, expansion |
 
+The older wiki listed the MOSFET outputs of these boards differently: v1 3X as 4 small MOSFETs (12.5A) and 2 large (30A), v1 4X and 5X as 6 small MOSFETs (12.5A) and no large ones, and v2-prime as multiple high-power MOSFETs. This has not been checked against the current board documentation, so use the table above and the [v1 specifications](/smoothieboard-v1-specifications) for the MOSFET numbers.
+
 {::nomarkdown}
 <sl-alert variant="primary" open>
   <sl-icon slot="icon" name="info-circle"></sl-icon>
@@ -100,6 +102,7 @@ A minimalistic version of the v2 board, designed to be as inexpensive as possibl
 - USB-B (computer connection)
 - SD card with fast access
 - Standard expansion ports with a [series of plug-and-play boards](https://docs.google.com/document/d/1PKwoEB4zZQWxT4tJm48W-1_lBEOAGzk7noKMVmRszs4/edit?usp=sharing)
+- Thermistors and MOSFETs to control heaters and fans
 - No connectors pre-installed (DIY soldering required)
 
 The old Mini design was meant to be a small board for a machine with just a few motors and outputs, for example a printer without a heated bed. The plan was to use the LPC4330, four drivers and expansion headers, with connectors you'd solder on yourself. The original Mini didn't go into production. The [archived project update](https://web.archive.org/web/2020/http://smoothieware.org/blog_15) has more about the plans for the Mini and Pro. Because v2 was being developed by volunteers, there was no timetable or planned release date.
@@ -121,6 +124,7 @@ The specifications below were based on the cancelled [LPC4330 design](/smoothieb
 - 5× high-power drivers: 3× [TMC262](http://15006.dcpserver.de/download.php?file=_articles/products/integrated-circuits/tmc262/_datasheet/TMC262_datasheet.pdf) (high power) + 2× [TMC2660](http://www.trinamic.com/products/integrated-circuits/details/tmc2660-pa/) with 1/256 microstepping
 - Ethernet, USB-B (computer), and USB-A (thumb drive) connections
 - SD card with fast access
+- Many thermistors and MOSFETs to control heaters and fans
 - Many standard expansion ports with a [series of plug-and-play boards](https://docs.google.com/document/d/1PKwoEB4zZQWxT4tJm48W-1_lBEOAGzk7noKMVmRszs4/edit?usp=sharing)
 
 The old Pro design was meant to have five drivers and an FPGA for step generation. Like the Mini, the LPC4330 Pro didn't go into production. See [the original Smoothieboard v2](/smoothieboard-v2-original) for why the project changed chips and which board shipped.
@@ -137,6 +141,8 @@ In production since 2013. Smoothieboard v1 was the first released Smoothieboard 
 - 3 to 5 [A5984](http://www.allegromicro.com/en/Products/Motor-Driver-And-Interface-ICs/Bipolar-Stepper-Motor-Drivers/A5984.aspx) stepper drivers with 1/32 microstepping
 - Ethernet and USB connections
 - SD card to store configuration and G-code files
+- Thermistors and MOSFETs to control heaters and fans
+- Various inputs and outputs for extensibility
 - Available in 3 versions: 3X, 4X, and 5X (different peripheral sets)
 
 The v1 boards use an LPC1769 and come in three versions. The 3X, 4X and 5X have different numbers of motor drivers and different heater and fan outputs. See the [v1 variant table](/smoothieboard-v1-specifications#board-variants) before you choose a connector or plan your wiring.

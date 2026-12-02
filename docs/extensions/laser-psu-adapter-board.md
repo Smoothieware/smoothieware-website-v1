@@ -267,7 +267,7 @@ These steps take you from an unconnected board to outputs you have checked with 
 
 ## Configuration {#configuration}
 
-Use the [Laser module](/laser) to drive the two command inputs. Use an input module to read a status output. The examples below show the laser commands and two ways to respond when a protection loop opens.
+The two command inputs belong to the [Laser module](/laser), because only that module can produce their command signals; any module that watches an input pin can read the status outputs. Use the [Laser module](/laser) to drive the two command inputs. Use an input module to read a status output. The examples below show the laser commands and two ways to respond when a protection loop opens.
 
 {::nomarkdown}
 <div class="xb-tablewrap"><table>

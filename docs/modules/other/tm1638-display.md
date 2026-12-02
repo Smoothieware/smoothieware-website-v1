@@ -77,7 +77,7 @@ DIO  ─────────► GPIO (data_pin)
 
 ## Configuration
 
-Use three free GPIO pins and enter the names that match your wiring. For a Prime, check the [expansion header pin assignments](/stm32h7-pin-usage#header-pin-assignments). The names in angle brackets below are placeholders.
+Use three free GPIO pins and enter the names that match your wiring. For a Prime, check the [expansion header pin assignments](/stm32h7-pin-usage#header-pin-assignments). The names in angle brackets below are placeholders. The older wiki example used `clock_pin = PG1`, `data_pin = PG0` and `strobe_pin = PG2`. That example has not been checked against the current pin assignments, so confirm those pins are free on your board before you use them.
 
 ```ini
 [tm1638]

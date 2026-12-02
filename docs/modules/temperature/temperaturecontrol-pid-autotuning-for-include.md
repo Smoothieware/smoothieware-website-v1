@@ -72,3 +72,10 @@ PID Autotune Complete! The settings above have been loaded into memory, but not 
 Use a temperature you actually run at, within the limits of your heater assembly. When the tune finishes, Smoothie prints `Kp`, `Ki` and `Kd` and starts using them. Put those numbers in `p_factor`, `i_factor` and `d_factor` in your configuration, respectively. Alternatively, {::nomarkdown}<mcode>M301</mcode>{:/nomarkdown} can be used to set the PID values and they can be saved with `M500`. `M500` saves the settings to the [configuration override file](/configuring-smoothie#config-overrides) automatically.
 
 Heat it up again and watch how it settles. If it still goes too far past the target, see [fine-tuning temperature control](/temperaturecontrol-fine-tuning).
+
+{::nomarkdown}
+<sl-alert variant="warning" open>
+  <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
+  Do not send <mcode>M303</mcode> over the web interface, use Telnet, Pronterface, or any other serial terminal.<br><br>If sent over the web, the answers will accumulate in Smoothie's RAM and may crash it.
+</sl-alert>
+{:/nomarkdown}

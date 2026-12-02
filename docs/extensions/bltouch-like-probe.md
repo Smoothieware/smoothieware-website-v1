@@ -12,7 +12,7 @@ permalink: /extensions/bltouch-like-probe
   <div>
     <p class="xb-eyebrow">Extension board · Probes</p>
     <span id="bltouch-like-probe"></span>
-    <p class="xb-lead">This is a controller design for a probe with a solenoid and a Hall sensor. You supply the plunger, the solenoid and the firmware that moves it.</p>
+    <p class="xb-lead">This is a controller design for a probe with a solenoid and a Hall sensor. You supply the plunger, the solenoid and the firmware that moves it. A small microcontroller is meant to deploy and retract the plunger, sense it with a Hall sensor and report a trigger on a separate open-drain output. The board comes without firmware or a pulse protocol, and it is not a drop-in replacement for a commercial BLTouch.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
       <a class="xb-btn" href="#pinout">Pinout</a>

@@ -312,6 +312,8 @@ mm_max_arc_error                             0.01             # The maximum erro
 ```ini
 [motion control]
 mm_max_arc_error = 0.01    # The maximum error for line segments that divide arcs, 0 to disable
+                           # note it is invalid for both the above be 0
+                           # if both are used, will use largest segment length based on radius
 ```
 {::nomarkdown}
 </v2>
@@ -635,6 +637,15 @@ alpha.max_rate = 30000
 beta.max_rate = 30000
 gamma.max_rate = 300
 ```
+
+The older wiki also listed a maximum feedrate for each extruder, in millimetres per second:
+
+```ini
+[extruder.hotend]
+max_speed = 50            # Maximum speed in mm/s
+```
+
+This comes from the older wiki and has not been checked against the current V2 firmware. In the V2 sample configurations the extruder motor is limited through its actuator's `max_rate` (in mm/min).
 {::nomarkdown}
 </v2>
 </versioned>

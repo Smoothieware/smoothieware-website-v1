@@ -105,6 +105,19 @@ switch.spindle.max_pwm                           255              # set max pwm 
 
 See the [Switch module](/switch) for the configuration format and supported output types. Use the pin for the output on your board revision. The pin and PWM values in the other example are for V1.
 
+The older wiki gave this V2 example. It has not been checked against the current V2 firmware, so compare the pin and the setting names with the [Switch module](/switch) page before you use it.
+
+```ini
+# Spindle control Switch module
+[switch]
+spindle.enable = true                #
+spindle.input_on_command = M3        #
+spindle.input_off_command = M5       #
+spindle.output_pin = 2.7             # Here we are using the first big MOSFET
+spindle.output_type = pwm            # pwm output settable with S parameter in the input_on_command
+spindle.max_pwm = 255                # set max pwm for the pin default is 255
+```
+
 {::nomarkdown}
 </v2>
 </versioned>

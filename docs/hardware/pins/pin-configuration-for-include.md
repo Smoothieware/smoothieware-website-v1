@@ -70,6 +70,7 @@ When the pin is active, it connects to ground (pulls the voltage down to 0V). Wh
 
 **Why it matters for 3D printers/CNC:**
 Open-drain is useful when multiple devices need to share the same signal wire. For example:
+- Multiple endstops on one pin: if you wire several endstop switches in series, they can all share one input pin using open-drain. When any switch triggers, it pulls the signal to ground.
 - Shared alarm signals: when multiple devices need to signal an error condition on the same wire. Any device pulling the wire low is enough to signal.
 - Level shifting: when connecting 5V devices to 3.3V pins, open-drain lets you interface between different voltage levels, as long as the pull-up voltage is safe for every pin on that wire.
 
@@ -115,6 +116,7 @@ Instead of connecting to 3.3V, the internal resistor connects between the pin an
 **Why it matters for 3D printers/CNC:**
 Pull-down is less common but useful in specific situations:
 - Active-high sensors: some sensors output 3.3V when triggered and disconnect when not triggered. Pull-down ensures the pin reads 0V when disconnected.
+- Normally-closed switches: if you are using a switch that is closed by default and opens when triggered, pull-down can simplify your wiring.
 - Positive logic preference: when you want the pin to read "low" in the idle state and "high" when activated.
 
 **When to use it:**
@@ -452,3 +454,44 @@ minx.pin = PD0^
   <strong>Tip:</strong> Use the example configuration file as a starting point, then customize the settings (like speeds, accelerations, and thermistor values) for your specific machine. This ensures all pin assignments are correct for your hardware.
 </sl-alert>
 {:/nomarkdown}
+
+## Appendix: V2 default pins from the older wiki
+
+This table and example come from the older wiki. They have not been checked against the current V2 hardware and the pin names may not match the V2 Prime pinout, so use the [V2 Prime board guide and pin map](/smoothieboard-v2-prime#gadgeteer-expansion-headers) and the [SmoothieV2 sample configs](https://github.com/Smoothieware/SmoothieV2/tree/master/ConfigSamples) for real assignments.
+
+| Function | Pin | Notes |
+|----------|-----|-------|
+| X Step | {::nomarkdown}<pin>PF0</pin>{:/nomarkdown} | Alpha stepper |
+| X Dir | {::nomarkdown}<pin>PF1</pin>{:/nomarkdown} | Alpha stepper |
+| Y Step | {::nomarkdown}<pin>PF2</pin>{:/nomarkdown} | Beta stepper |
+| Y Dir | {::nomarkdown}<pin>PF3</pin>{:/nomarkdown} | Beta stepper |
+| Z Step | {::nomarkdown}<pin>PF4</pin>{:/nomarkdown} | Gamma stepper |
+| Z Dir | {::nomarkdown}<pin>PF5</pin>{:/nomarkdown} | Gamma stepper |
+| E0 Step | {::nomarkdown}<pin>PF6</pin>{:/nomarkdown} | Delta stepper / Extruder |
+| E0 Dir | {::nomarkdown}<pin>PF7</pin>{:/nomarkdown} | Delta stepper / Extruder |
+| Min X | {::nomarkdown}<pin>PG0</pin>{:/nomarkdown} | X endstop |
+| Min Y | {::nomarkdown}<pin>PG1</pin>{:/nomarkdown} | Y endstop |
+| Min Z | {::nomarkdown}<pin>PG2</pin>{:/nomarkdown} | Z endstop |
+| Max X | {::nomarkdown}<pin>PG3</pin>{:/nomarkdown} | X max endstop |
+| Max Y | {::nomarkdown}<pin>PG4</pin>{:/nomarkdown} | Y max endstop |
+| Max Z | {::nomarkdown}<pin>PG5</pin>{:/nomarkdown} | Z max endstop |
+| Hotend | {::nomarkdown}<pin>PE5</pin>{:/nomarkdown} | PWM output |
+| Bed | {::nomarkdown}<pin>PE6</pin>{:/nomarkdown} | PWM output |
+
+The older wiki's V2 example configuration (in the old flat format, which V2 does not use):
+
+```text
+# Stepper and endstop configuration
+alpha_step_pin                       PF0
+alpha_dir_pin                        PF1!
+alpha_en_pin                         PC0
+alpha_min_endstop                    PG0^
+alpha_max_endstop                    PG3^
+
+beta_step_pin                        PF2
+beta_dir_pin                         PF3!
+beta_en_pin                          PC3
+beta_min_endstop                     PG1^
+beta_max_endstop                     PG4^
+```
+

@@ -49,7 +49,7 @@ See [Smoothie on a CNC mill](/landing-page-cnc-mill) to plan a conversion and th
 [Smoothieboard v2 Prime at Robosprout - $200](https://www.robosprout.com)
 
 - Handles complex 3D toolpaths from Fusion 360
-- Native 4-axis and 5-axis milling support
+- Native 4-axis and 5-axis milling support, with no hacks or firmware mods
 - Production reliable: runs 8-hour aluminum jobs
 - $200 vs $1000+ commercial controllers
 

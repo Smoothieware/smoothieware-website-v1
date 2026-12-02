@@ -231,7 +231,7 @@ If you want to jog the mill without a computer, you can fit a panel. See the [pa
 
 ### Safe Startup Sequence
 
-If you want the controller to start with a known set of units, coordinates and plane, put the G-code below in `on_boot.gcode` at the root of the SD card. Leave homing and spindle starts out of this file. Do those when you've checked the work area.
+If you want the controller to start with a known set of units, coordinates and plane, put the G-code below in `on_boot.gcode` at the root of the SD card. Leave homing and spindle starts out of this file. Do those when you've checked the work area. For CNC mills, it's often safer to NOT automatically home axes on boot, especially if you have a mounted workpiece. Instead, set safe defaults and then manually home when ready.
 
 ```gcode
 G21          ; Metric units
@@ -240,13 +240,20 @@ G17          ; XY plane selection
 M5           ; Ask the firmware to turn the spindle off
 ```
 
+On V1, enable the file in your config:
+
+```text
+on_boot_gcode_enable true
+on_boot_gcode /sd/on_boot.gcode
+```
+
 See [on_boot.gcode](/on-boot-gcode) for how to set the filename and enable or disable playback on your firmware. The startup file runs automatically when the board boots.
 
 ## Appendixes
 
 ### External stepper drivers
 
-Check how your external driver expects to see STEP, DIR and ENABLE before you change the pin modifiers. See [external stepper driver wiring](/stepper-motors#external-stepper-driver) for open-drain and inversion examples.
+When using an external stepper driver, along with adding the 'o' to set the breakout pins to open drain you also need to add '!' to invert the step and enable pins. Check how your external driver expects to see STEP, DIR and ENABLE before you change the pin modifiers. See [external stepper driver wiring](/stepper-motors#external-stepper-driver) for open-drain and inversion examples.
 
 {::nomarkdown}
 <span id="drilling-canning-cycles"></span>

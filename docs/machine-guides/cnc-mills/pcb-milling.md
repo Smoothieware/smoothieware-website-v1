@@ -154,6 +154,7 @@ leveling-strategy.rectangular-grid.save      false    # Don't save grid to memor
 [zprobe]
 enable = true
 probe_pin = nc         # Replace with the input and modifiers for your board
+                       # The older wiki example used probe_pin = 1.28!^ (a V1 pin, with ! to invert and ^ for pull-up)
 leveling = cartesian grid
 slow_feedrate = 5        # Mm/sec probe feed rate
 fast_feedrate = 100      # Move feedrate
@@ -244,6 +245,19 @@ spindle.switch_on_pin                        nc        # No switch on pin
 {:/nomarkdown}
 
 On V2 the spindle settings are in the spindle section of `config.ini`, see the [spindle control](/spindle-control) page for the settings and pin names of your board.
+
+This older example comes from the older wiki and has not been checked against the current V2 firmware. The setting names and the pin in particular may be different, so compare it with the [spindle control](/spindle-control) page before you use it.
+
+```ini
+[spindle control]
+enable = true
+type = pwm       # PWM spindle control
+max_rpm = 10000     # Maximum spindle RPM
+pwm_pin = 2.5       # PWM output pin
+pwm_period = 1000      # PWM period in microseconds
+feedback_pin = nc        # No feedback pin
+switch_on_pin = nc        # No switch on pin
+```
 
 {::nomarkdown}
 </v2>

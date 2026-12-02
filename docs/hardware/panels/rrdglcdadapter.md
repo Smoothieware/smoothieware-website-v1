@@ -200,3 +200,35 @@ And soldering a cable under the PCB
   </a>
 </div>
 {:/nomarkdown}
+
+## Appendix: V2 configuration from the older wiki
+
+This adapter is made for Smoothieboard V1. The older wiki also had the V2 (INI) form of the settings below. It was written with the V1 pin names (LPC1769 pins), so it has not been checked against the current V2 hardware and pin names. Check the pins against the [V2 pin documentation](/pin-configuration) before using it. The adapter assembly and configuration-port instructions above apply to the V1 adapter, and so do the buzzer and soldering instructions.
+
+```ini
+[panel]
+enable = true                      # set to true to enable the panel code
+lcd = reprap_discount_glcd         # set type of panel
+spi_channel = 0                    # spi channel to use  ; GLCD EXP1 Pins 3,5 (MOSI, SCLK)
+spi_cs_pin = P0_16                 # spi chip select     ; GLCD EXP1 Pin 4
+encoder_a_pin = P3_25!^            # encoder pin         ; GLCD EXP2 Pin 3
+encoder_b_pin = P3_26!^            # encoder pin         ; GLCD EXP2 Pin 5
+click_button_pin = P1_30!^         # click button        ; GLCD EXP1 Pin 2
+buzz_pin = P1_31                   # pin for buzzer      ; GLCD EXP1 Pin 1
+back_button_pin = P2_11!^          # 2.11 menu back      ; GLCD EXP2 Pin 8
+
+[panel.external_sd]
+enable = true                      # set to true if there is an external sdcard on the panel
+spi_channel = 1                    # set spi channel the sdcard is on
+spi_cs_pin = P0_28                 # set spi chip select for the sdcard (or any spare pin)
+sdcd_pin = P0_27!^                 # sd detect signal (set to nc if no sdcard detect) (or any spare pin)
+```
+
+As there is no pull-down on the buzzer, it will keep buzzing. To avoid this, you can either solder a pull-down resistor on the adapter board or you can use this little hack:
+
+```ini
+[switch]
+nonoise.enable = true
+nonoise.output_pin = P1_31v
+nonoise.output_type = digital
+```

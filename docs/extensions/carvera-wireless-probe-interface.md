@@ -73,11 +73,11 @@ Never apply 5 V to 3.3 V logic. The approximately 3 A host 5 V budget is shared 
 
 ## Configuration {#configuration}
 
-Smoothieware cannot use this receiver yet. If you want to set up a wired probe, use the [Z probe guide](/zprobe).
+Smoothieware has no receiver driver, contact or fault input integration, probing configuration or command for this interface, and a generic probe setting cannot supply those functions. It cannot use this receiver yet. If you want to set up a wired probe, use the [Z probe guide](/zprobe).
 
 ## How it works {#how-it-works}
 
-The proposed receiver would check that a radio message came from the paired probe, then latch a valid contact before sending an answer. One wire to Smoothie would report contact. Another would report whether the probe is ready or has a fault. The serial link would carry setup and status messages.
+The proposed receiver would check that a radio message came from the paired probe, then latch a valid contact before sending an answer. One wire to Smoothie would report contact. Another would report whether the probe is ready or has a fault. The serial link would carry setup and status messages (management data). It is not the stop path.
 
 The machine would need to stop within a known distance on contact or loss of readiness. A late, missing or invalid message must never clear a contact or let probing continue, and any measurement taken during a fault must be thrown away.
 

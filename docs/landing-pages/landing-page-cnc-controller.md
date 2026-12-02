@@ -71,6 +71,7 @@ Smoothieboard v2 Prime costs $200 at [Robosprout](https://www.robosprout.com/pro
 - CNC mills (3-5 axis)
 - Laser cutters (CO2, diode, fiber)
 - 3D printers (Cartesian, Delta, CoreXY)
+- Pick-and-place machines
 - Custom automation
 
 ## Built by makers, for makers
@@ -112,7 +113,7 @@ What users say (anonymous quotes, not verified):
 - Configuration examples for every common machine type
 - Regular firmware updates, 15 years of continuous development
 
-Key resources: [full documentation](/), [configuration guide](/configuring-smoothie), [GitHub repository](https://github.com/Smoothieware/Smoothieware).
+Key resources: [full documentation](/), [configuration guide](/configuring-smoothie), [supported G-codes](/supported-g-codes), [GitHub repository](https://github.com/Smoothieware/Smoothieware).
 
 ## Ready to upgrade
 
@@ -120,11 +121,13 @@ Key resources: [full documentation](/), [configuration guide](/configuring-smoot
 
 What is included:
 
+- Smoothieboard v2 Prime board
 - Choice of TMC2660 or TMC2590 stepper drivers
 - Pre-flashed with the latest firmware
+- Quick start guide
 - Access to the full documentation
 
-Where to buy: [Robosprout (USA)](https://www.robosprout.com/product-category/smoothieboards), official reseller, ships internationally.
+Where to buy: [Robosprout (USA)](https://www.robosprout.com/product-category/smoothieboards), official reseller, in stock, ships internationally (stock and price as of the older page).
 
 ![OSHWA certified](/images/oshw-logo.png) OSHWA FR000021
 

@@ -12,7 +12,7 @@ permalink: /extensions/ac-ssr-board
   <div>
     <p class="xb-eyebrow">Extension board · Solid-state mains output</p>
     <span id="ac-ssr-board"></span>
-    <p class="xb-lead">One output on your Smoothieboard would switch one AC load, like a heater. This board is still a design study. Leave J2, the load terminal, disconnected.</p>
+    <p class="xb-lead">One output on your Smoothieboard would switch one AC load, like a heater. This board is still a design study. Leave J2, the load terminal, disconnected. As designed, a triac does the switching, an optotriac keeps your controller isolated from the mains, and an external thermostat can cut the command.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
       <a class="xb-btn" href="#pinout">Pinout</a>
@@ -35,6 +35,16 @@ permalink: /extensions/ac-ssr-board
 </div>
 
 {:/nomarkdown}
+
+<sl-alert variant="danger" open>
+  <sl-icon slot="icon" name="lightning-charge"></sl-icon>
+  <strong>Mains voltage can kill.</strong> The terminals, the fuse, the triac and the copper around them carry mains voltage. Use this board only inside a closed, earthed, finger-safe enclosure, only for AC resistive loads, and only if you are competent to do mains work. Switching the triac off does <b>not</b> disconnect the load.
+</sl-alert>
+
+<sl-alert variant="warning" open>
+  <sl-icon slot="icon" name="cone-striped"></sl-icon>
+  <strong>This board is marked not for mains use.</strong> Do not connect it to mains. It has no load rating and is not certified to any electrical safety standard.
+</sl-alert>
 
 <sl-alert variant="danger" open>
   <sl-icon slot="icon" name="lightning-charge"></sl-icon>
@@ -175,7 +185,10 @@ The board is marked <b>EXTERNAL NC THERMOSTAT REQUIRED</b>: the command circuit 
 <div class="xb-cards">
   <div class="xb-card"><b>Smoothieboard V2 Prime</b><span>Running Smoothieware V2, with one free output pin on header G_F (J37).</span></div>
   <div class="xb-card"><b>A Gadgeteer cable</b><span>A 10-contact cable between the controller and J1.</span></div>
-  <div class="xb-card"><b>A normally-closed thermostat</b><span>With a 2-pin cable for J3. The pinout shows where the thermostat would go in the control circuit.</span></div>
+  <div class="xb-card"><b>A normally-closed thermostat</b><span>With a 2-pin cable for J3. The pinout shows where the thermostat would go in the control circuit. Its model and temperature setting are yours to choose.</span></div>
+  <div class="xb-card"><b>Mains cable and load</b><span>Rated for the load and the fuse. AC resistive loads only.</span></div>
+  <div class="xb-card"><b>A closed, earthed enclosure</b><span>Finger-safe, with strain relief on every mains cable. Neutral and earth do not pass through the board; wire them around it.</span></div>
+  <div class="xb-card"><b>A heat sink for the triac</b><span>The board has none, and its marking says it must be earthed. Size it for your load.</span></div>
 </div>
 {:/nomarkdown}
 
@@ -183,9 +196,88 @@ The board is marked <b>EXTERNAL NC THERMOSTAT REQUIRED</b>: the command circuit 
 
 The control-side details below explain how the design was meant to work. J1 carries the enable signal and J3 is the thermostat loop. Leave J2 disconnected. See [Pinout](#pinout) for the connector labels.
 
+<sl-alert variant="danger" open>
+  <sl-icon slot="icon" name="lightning-charge"></sl-icon>
+  <strong>Design study, not for mains.</strong> This board has no qualified load rating. Do not connect mains to it. The control-side steps (connect J1 and J3, test with <code>M64.1</code>) can be followed with J2 left empty. The mains steps are kept so the intended wiring is documented.
+</sl-alert>
+
+The steps below are the wiring sequence the design was drawn for. They check the control side first, with no mains connected. Mains wiring comes last.
+
+{::nomarkdown}
+<figure class="xb-fig">
+  <div class="xb-fig-scroll" tabindex="0" role="region" aria-label="Minimal wiring diagram">
+  <svg viewBox="0 0 1000 400" role="img" aria-labelledby="xb-hookup-t">
+    <title id="xb-hookup-t">Minimal wiring: the Smoothieboard connected to the control socket, a thermostat in the command supply, mains live through the board to a load, and neutral and earth wired around the board.</title>
+    <rect x="360" y="110" width="320" height="200" rx="8" fill="#202020" stroke="#606060" stroke-width="1.5"/>
+    <text x="520" y="132" text-anchor="middle" font-size="13" font-weight="700" fill="#eaeaea">AC solid-state relay board</text>
+    <text x="400" y="222" font-size="11" fill="#b3b3b3">LINE IN L</text>
+    <text x="640" y="222" text-anchor="end" font-size="11" fill="#b3b3b3">LOAD OUT</text>
+    <rect x="365" y="262" width="60" height="28" rx="3" fill="#0d0f12" stroke="#939393"/>
+    <text x="395" y="280" text-anchor="middle" font-size="11" fill="#eaeaea">J1</text>
+    <rect x="445" y="262" width="60" height="28" rx="3" fill="#0d0f12" stroke="#939393"/>
+    <text x="475" y="280" text-anchor="middle" font-size="11" fill="#eaeaea">J3</text>
+    <rect x="30" y="230" width="150" height="80" rx="8" fill="#1f2226" stroke="#e4e4e4" stroke-width="1.5"/>
+    <text x="105" y="266" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">Smoothieboard</text>
+    <text x="105" y="286" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">V2 Prime</text>
+    <path d="M180 276H365" stroke="#5fb3ff" stroke-width="4" fill="none"/>
+    <text x="272" y="318" text-anchor="middle" font-size="11" fill="#b3b3b3">5 V, EN, GND</text>
+    <rect x="440" y="335" width="130" height="40" rx="6" fill="#292929" stroke="#ffcc33"/>
+    <text x="505" y="360" text-anchor="middle" font-size="12" fill="#eaeaea">NC thermostat</text>
+    <path d="M475 290V335" stroke="#ffcc33" stroke-width="3" fill="none"/>
+    <rect x="30" y="20" width="160" height="70" rx="8" fill="#292929" stroke="#606060"/>
+    <text x="110" y="60" text-anchor="middle" font-size="13" font-weight="700" fill="#eaeaea">Mains supply</text>
+    <rect x="810" y="20" width="160" height="70" rx="8" fill="#292929" stroke="#606060"/>
+    <text x="890" y="60" text-anchor="middle" font-size="13" font-weight="700" fill="#eaeaea">Your load</text>
+    <path d="M190 36H810" stroke="#7ccf4a" stroke-width="5"/><path d="M190 36H810" stroke="#ffe14d" stroke-width="5" stroke-dasharray="10 10"/>
+    <path d="M190 54H810" stroke="#4f8dea" stroke-width="5"/>
+    <path d="M190 72H400V200" fill="none" stroke="#b0703c" stroke-width="5"/>
+    <path d="M640 200V72H810" fill="none" stroke="#b0703c" stroke-width="5"/>
+    <g font-size="12" fill="#eaeaea">
+      <text x="500" y="30" text-anchor="middle">Earth: around the board, straight to the load</text>
+      <text x="500" y="49" text-anchor="middle" fill="#9cc3ff">Neutral: around the board, straight to the load</text>
+      <text x="300" y="66" text-anchor="middle" fill="#e0a877">Live: to LINE IN, through the fuse</text>
+      <text x="720" y="90" text-anchor="middle" fill="#e0a877">Switched live to the load</text>
+    </g>
+  </svg>
+  </div>
+  <figcaption>Minimal wiring, schematic and not to scale. Mains colours follow the European convention: brown live, blue neutral, green-yellow earth. Only the live wire passes through the board.</figcaption>
+</figure>
+
+<ol class="xb-steps">
+  <li class="xb-step">
+    <h3>Switch everything off</h3>
+    <p>Unplug the mains and power down the Smoothieboard. Nothing is connected to the mains terminal yet.</p>
+  </li>
+  <li class="xb-step">
+    <h3>Mount the board</h3>
+    <p>Fix it with four M3 screws on standoffs inside the enclosure, using the hole positions in the <a href="#mounting">mounting appendix</a>. Fit a heat sink to the triac and connect the heat sink to protective earth.</p>
+  </li>
+  <li class="xb-step">
+    <h3>Connect the control side</h3>
+    <p>Join J1 contacts <b>2</b> (5&nbsp;V), <b>3</b> (enable) and <b>10</b> (ground) to the controller, and a normally-closed thermostat to <b>J3</b>.</p>
+  </li>
+  <li class="xb-step">
+    <h3>Add the output to your configuration</h3>
+    <p>Copy <a href="#configuration">example 1</a> into the configuration file on the Smoothieboard&rsquo;s SD card, then restart the board.</p>
+  </li>
+  <li class="xb-step">
+    <h3>Test without mains</h3>
+    <p>With the mains still unplugged, power the Smoothieboard and send:</p>
+    <pre><code>M64.1</code></pre>
+    <p class="xb-expect"><b>You should see:</b> the amber light next to the thermostat connector lights. Send <code>M65.1</code>: it goes out. The triac itself cannot be tested without mains.</p>
+    <p>If the light does not follow the command, go to <a href="#troubleshooting">troubleshooting</a> before going any further.</p>
+  </li>
+  <li class="xb-step">
+    <h3>Wire the mains and the load</h3>
+    <p>Follow <a href="#loads">Wiring the load</a>, with the mains unplugged and the enclosure open. This step is only for a board that has been qualified for mains, which this one has not.</p>
+    <p class="xb-warn"><b>Mains work.</b> Never touch the terminal, the fuse or the triac while the mains is connected, even when the amber light is dark.</p>
+  </li>
+</ol>
+{:/nomarkdown}
+
 ## Configuration {#configuration}
 
-These examples show how to drive the 5&nbsp;V control circuit from a Smoothieboard V2 Prime with J2 disconnected. Add the lines to the configuration file on your SD card. Use Switch to turn the output on and off yourself, or Temperature control to see how a heater would be controlled.
+Smoothieware has no setting called &ldquo;AC SSR board&rdquo;. The board follows one output pin of the controller, and the Switch module or the Temperature control module can drive it. These examples show how to drive the 5&nbsp;V control circuit from a Smoothieboard V2 Prime with J2 disconnected. Add the lines to the configuration file on your SD card. Use Switch to turn the output on and off yourself, or Temperature control to see how a heater would be controlled.
 
 {::nomarkdown}
 <div class="xb-tablewrap"><table>
@@ -197,7 +289,7 @@ These examples show how to drive the 5&nbsp;V control circuit from a Smoothieboa
 </table></div>
 {:/nomarkdown}
 
-Pick one example. Both use PB1, and only one module can use the pin at a time.
+Pick one example. Both use PB1, and only one module can use the pin at a time. A pin can be claimed by one entry only, so a pin that moves to example 2 loses its entry from example 1.
 
 ### 1. On and off (Switch module) {#config-onoff}
 
@@ -239,12 +331,25 @@ chamber.hysteresis          = 2           # degrees C either side of the target
 
 - **Remove the `acssr` lines from `[switch]`** when you do this: the pin can belong to one entry only.
 - **The name `chamber` and the codes `M141` and `M191` are examples.** A heater with a name of your own would otherwise answer to `M140` and `M190`, the same codes as the heated bed.
-- **The firmware watches the sensor** and halts with an alarm when the reading leaves its limits. That is a help, not a safety device: a triac can fail shorted and keep the heater on. The thermostat loop cuts the command to the triac. A separate device would have to cut power to the heater if the triac failed closed.
+- **The firmware watches the sensor** and halts with an alarm when the reading leaves its limits. That is a help, not a safety device: a triac can fail shorted and keep the heater on. The thermostat loop cuts the command to the triac. A separate device would have to cut power to the heater if the triac failed closed. Use the thermostat connector with a thermostat that works without the controller.
 - **Use on/off regulation.** Do not use slow PWM or PID regulation with this board.
 
 ## Wiring the load {#loads}
 
-Leave the load terminal disconnected. The [pinout](#pinout) identifies the intended line and load connections for reading the schematic. It is not a wiring procedure.
+**Caution: this board is a design study and is marked not for mains use. Leave the load terminal disconnected.** The [pinout](#pinout) identifies the intended line and load connections for reading the schematic. The steps below record the intended mains wiring of the design. They are kept as documentation and do not qualify the board for mains.
+
+<sl-alert variant="danger" open>
+  <sl-icon slot="icon" name="lightning-charge"></sl-icon>
+  <strong>Unplug the mains before you touch any terminal.</strong> The off state of a triac is not a disconnection: a small current can still flow, and a failed triac stays on.
+</sl-alert>
+
+1. **Live in.** Connect the live wire from the mains to the right-hand screw, marked **LINE IN L**. It reaches the load only through the fuse and the triac.
+2. **Load out.** Connect the load&rsquo;s live wire to the left-hand screw, marked **LOAD OUT**.
+3. **Neutral and earth go around the board.** They have no terminal on it: join them directly between the mains and the load, with terminals of your own inside the enclosure.
+4. **Earth the heat sink and the enclosure.** The board is marked that the heat sink must be earthed (PE).
+5. **AC resistive loads only.** Never use the board with DC. Do not connect inductive loads (motors, transformers).
+6. **Start small.** Start with a small resistive load, and measure the temperature of the triac and its heat sink before you go higher.
+7. **Close the enclosure** and fit strain relief on every mains cable before you plug anything in.
 
 For the firmware side, see the [Switch module](/switch). If you are setting up an emergency stop, see [Emergency Stop](/emergencystop) for the independent stop circuit.
 
@@ -310,6 +415,9 @@ On the **mains side**, the optotriac triggers the triac&rsquo;s gate through a 3
   <tbody>
     <tr><td>Amber light stays dark when you send <code>M64.1</code></td><td>The enable signal or the 5&nbsp;V does not reach the board, or the thermostat loop is open.</td><td>With the mains unplugged, check J1 contacts 2, 3 and 10 against the table, and that J3 is connected through a closed thermostat. Check that <code>switch</code> lists <code>acssr</code>.</td></tr>
     <tr><td>The console rejects <code>switch acssr on</code>, or <code>switch</code> does not list it</td><td>The configuration was not loaded.</td><td>Check the lines are under <code>[switch]</code>, that <code>enable</code> is <code>true</code>, and restart the board.</td></tr>
+    <tr><td>Amber light on, but the load does not run</td><td>The fault is on the mains side or the load wiring.</td><td>Unplug the mains. Check the fuse, the live wire to LINE IN and the load wire to LOAD OUT. Neutral and earth must reach the load without passing through the board.</td></tr>
+    <tr><td>The load runs with the amber light dark</td><td>The triac may have failed shorted.</td><td>Cut the mains at its own breaker. Do not use this board again until the triac has been replaced.</td></tr>
+    <tr><td>The triac or the heat sink gets very hot</td><td>The load is too large for the heat sinking.</td><td>Switch off at once and use a smaller load or a larger heat sink.</td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}

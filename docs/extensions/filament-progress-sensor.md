@@ -12,7 +12,7 @@ permalink: /extensions/filament-progress-sensor
   <div>
     <p class="xb-eyebrow">Extension board · Sensors</p>
     <span id="filament-progress-sensor"></span>
-    <p class="xb-lead">This sensor watches the surface of the filament to see if it moves. Its motion pin tells the controller when to read the counts from its registers. It needs a driver of its own to read those counts. The motion pin is a data-ready signal. If you want to use Smoothie’s <a href="/filament-detector">Filament detector</a>, see the <a href="/extensions/filament-encoder-board">Filament encoder board</a>.</p>
+    <p class="xb-lead">This sensor watches the surface of the filament to see if it moves. Its motion pin tells the controller when to read the counts from its registers. It needs a driver of its own to read those counts. It is not a two-wire quadrature encoder, and no firmware module is supplied for it. The motion pin is a data-ready signal. If you want to use Smoothie’s <a href="/filament-detector">Filament detector</a>, see the <a href="/extensions/filament-encoder-board">Filament encoder board</a>.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
       <a class="xb-btn" href="#pinout">Pinout</a>

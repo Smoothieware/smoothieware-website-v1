@@ -12,7 +12,7 @@ permalink: /extensions/acs712-current-sensor
   <div>
     <p class="xb-eyebrow">Extension board · Sensors and inputs</p>
     <span id="acs712-current-sensor"></span>
-    <p class="xb-lead">Put the sensor in one wire of a low-voltage DC load to see how much current it draws. The sensor keeps the load circuit separate from the signal side. Before connecting the signal socket, check what voltage your input can take.</p>
+    <p class="xb-lead">Put the sensor in one wire of a low-voltage DC load, such as a spindle or heater supply, to see how much current it draws; it reports the current as a voltage the controller can read. The sensor keeps the load circuit separate from the signal side. Before connecting the signal socket, check what voltage your input can take.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
       <a class="xb-btn" href="#pinout">Pinout</a>
@@ -102,7 +102,7 @@ The numbers on the drawing match the list below it. The board is shown from the 
 
 ## Pinout {#pinout}
 
-Keep the fan circuit on the screw terminal side. Keep the controller wires on the socket side. Do not join the grounds across the sensor.
+Keep the fan circuit on the screw terminal side. Keep the controller wires on the socket side. Do not join the grounds across the sensor: the terminal side and the socket side must never be connected to each other.
 
 ### J3: measured conductor
 

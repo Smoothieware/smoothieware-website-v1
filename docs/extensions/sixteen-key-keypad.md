@@ -190,7 +190,7 @@ A pressed key connects its row to its column.
 </table></div>
 {:/nomarkdown}
 
-You need a driver for the keypad expander before you can configure it in SmoothieV2.
+There is nothing to add to `config.ini`. You need a driver for the keypad expander before you can configure it in SmoothieV2.
 
 ## How it works {#how-it-works}
 

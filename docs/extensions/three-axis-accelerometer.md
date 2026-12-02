@@ -190,7 +190,7 @@ Everything on this board is 3.3&nbsp;V. Check contact numbering with the power r
 </table></div>
 {:/nomarkdown}
 
-You need a driver for the sensor to read acceleration.
+There is nothing to add to `config.ini`. You need a driver for the sensor to read acceleration.
 
 ## How it works {#how-it-works}
 

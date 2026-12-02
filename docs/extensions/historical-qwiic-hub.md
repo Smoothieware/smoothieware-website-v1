@@ -174,7 +174,7 @@ Check the [pinout](#pinout) against your host cable. Start with one 3.3 V device
 
 <span id="smoothieware-use"></span>
 
-Before wiring a device, check that your version of Smoothieware has a driver for it. Configure each device through its own driver. On Smoothieboard V2 Prime, GB/J33 contacts 8 and 9 are I2C3 SDA and SCL, and GH/J38 carries I2C2.
+The hub itself has no setting, and generic I2C pins alone give no device support. Before wiring a device, check that your version of Smoothieware has a driver for it. Configure each device through its own driver. On Smoothieboard V2 Prime, GB/J33 contacts 8 and 9 are I2C3 SDA and SCL, and GH/J38 carries I2C2.
 
 ## How it works {#how-it-works}
 

@@ -35,7 +35,7 @@ title: "Switching from GRBL to Smoothie"
 <span id="where-to-buy"></span>
 <span id="upgrade-from-grbl-to-professional-32-bit-control"></span>
 
-Smoothieboard v2 is a 32-bit board with 1MB of RAM, six axes and a text-file configuration. If you are hitting GRBL's limits on memory, axes or processing power, it keeps the open-source values and drops the 8-bit limitations.
+Smoothieboard v2 is a 32-bit board with 1MB of RAM, six axes and a text-file configuration. If you are hitting GRBL's limits on memory, axes or processing power, it keeps the open-source values and drops the 8-bit limitations. It is used by CNC operators who outgrew GRBL (older page claim, not counted).
 
 Smoothieboard v2 Prime costs $200 (price as listed by the reseller, check the shop for the current one). It is sold by [Robosprout](https://www.robosprout.com), who ship worldwide.
 

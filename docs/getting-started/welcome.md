@@ -59,7 +59,7 @@ Communication:
 
 If you have [Smoothieboard V2 Prime](/smoothieboard-v2-prime), start with a `config.ini` example for your machine from [Configuring Smoothie](/configuring-smoothie). If you are moving a machine from V1, follow the [migration guide](/migrating) for settings and wiring. To build the firmware from source, see [Compiling Smoothie V2](/compiling-v2-dev).
 
-V2 is a redesign with an improved architecture, better hardware abstraction and new features, and it is actively developed. It runs on newer microcontrollers than V1 (the Smoothieboard V2 Prime uses an STM32H745).
+V2 is a redesign with an improved architecture, better hardware abstraction and new features, and it is actively developed. It runs on newer microcontrollers than V1 (the Smoothieboard V2 Prime uses an STM32H745). The older wiki also named the LPC1778, LPC1847 and STM32F4xx as hardware platforms V2 runs on. That list has not been checked against the current firmware.
 
 Start here:
 

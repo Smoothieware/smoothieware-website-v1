@@ -314,7 +314,7 @@ Telnet lets you send G-code commands over the network. It's like USB serial, but
 This is Simple File Transfer Protocol (not to be confused with SFTP which is SSH File Transfer Protocol). It runs on port 115 and lets you upload/download files to the SD card. This is a legacy protocol and only works with specific FTP clients configured for this protocol variant.
 
 **Optional: Plan 9 / 9P (Styx):**
-Some firmware builds support the 9P (Plan 9 Filesystem Protocol) or Styx protocol. This lets you mount the SD card as a network filesystem on your computer. It requires a 9P client.
+Some firmware builds support the 9P (Plan 9 Filesystem Protocol) or Styx protocol. This lets you mount the SD card as a network filesystem on your computer. It is an advanced feature that requires a 9P client, but it is useful if you want your SD card to appear as a network drive.
 
 **Network Configuration:**
 You can configure the network settings (DHCP or static IP) in the config file. Some firmware variants support mDNS/Bonjour for hostname resolution, so you can access the board by name instead of IP address.
@@ -375,11 +375,13 @@ Each MOSFET group needs separate 12-24V power:
 **Small MOSFETs (Hotends, Fans):**
 - Voltage: 12-24V DC
 - Max current per MOSFET: 3A (see the MOSFET table)
+- Max total per power circuit: 10A
 - Typical use: Hotend heaters (40-50W), fans (2-5W)
 
 **Large MOSFETs (Heated Beds):**
 - Voltage: 12-24V DC
 - Max current per MOSFET: 12A (see the MOSFET table)
+- Max total per power circuit: 24A
 - Typical use: Heated beds (100-200W @ 12V, 200-300W @ 24V)
 
 You can use the same voltage for all power inputs, or mix voltages (e.g., 12V bed, 24V hotend) if you have a specific reason. Check the voltage on each group against the devices on it. Use the [MOSFET output table](/mosfets-table) to identify the power group and output connector on your board. See the [power input documentation](/main-power-input) for wiring details.

@@ -25,7 +25,7 @@ If you're wiring a machine, start with the [3D printer guide](/3d-printer-guide)
 | **Memory**           | 2MB Flash, 1MB RAM                              |
 | **Stepper Drivers**  | 4× TMC2660 or TMC2590 (1/256 microstepping)     |
 | **Expansion**        | 9× 10-pin Gadgeteer headers (GA–GI)             |
-| **SD Card**          | SDIO interface (v1 used SPI, see below)         |
+| **SD Card**          | SDIO interface (20-50× faster than v1's SPI)    |
 | **Power Regulation** | On-board 3A @ 5V regulator                      |
 | **Networking**       | Ethernet (HTTP, Telnet, auto-update)            |
 | **OSHWA Cert**       | FR000021                                        |

@@ -13,7 +13,7 @@ permalink: /extensions/arduino-adapter
   <div>
     <p class="xb-eyebrow">Extension board · Host adapters</p>
     <span id="arduino-adapter"></span>
-    <p class="xb-lead">This board lets a controller take an Arduino Uno-format shield. Check whether your shield needs 5 V or 3.3 V. The signals need software to set their direction, and Smoothieware has no driver for that.</p>
+    <p class="xb-lead">This board is a carrier for Arduino Uno-format shields. It has five controller sockets (GB, GD, GE, GG and GC), a 5&nbsp;V or 3.3&nbsp;V shield voltage and two Qwiic ports. It lets a controller take a shield. Check whether your shield needs 5 V or 3.3 V. The signals need software to set their direction, and Smoothieware has no driver for that.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
       <a class="xb-btn" href="#pinout">Pinout</a>

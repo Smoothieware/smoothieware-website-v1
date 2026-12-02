@@ -328,3 +328,55 @@ panel.external_sd.sdcd_pin                   0.28!^            # sd detect signa
 
 Works with the Reprapdiscount GLCD driver and is available for around 7¬ or 10$.
 Just wire
+## Appendix: V2 panel configuration from the older wiki
+
+This comes from the older wiki and has not been checked against the current V2 firmware. The page above says that the panel menu settings only exist in V1, and the V2 Prime GLCD wiring is in the [GLCD breakout guide](/extensions/glcd-breakout#get-started). Check these settings against the current V2 firmware before using them. Note that V2 uses STM32 pin naming (for example PG7 instead of 0.16).
+
+Custom menu entries:
+
+```ini
+[custom_menu.power_on]
+enable = true
+name = Power_on
+command = M80
+
+[custom_menu.power_off]
+enable = true
+name = Power_off
+command = M81
+```
+
+Another example for filament change:
+
+```ini
+[custom_menu.filament_change_c]
+enable = true
+name = Change Filament
+command = G91|G1_Z0.6_F12000|G90|G1_X0_Y0|G91|G1_Z-0.6|G90|M25
+
+[custom_menu.filament_change_r]
+enable = true
+name = Resume
+command = M24
+```
+
+Manual wiring of a ReprapDiscount GLCD:
+
+```ini
+[panel]
+enable = true
+lcd = reprap_discount_glcd
+spi_channel = 0
+spi_cs_pin = PG7
+encoder_a_pin = PJ3
+encoder_b_pin = PJ4
+click_button_pin = PJ5
+buzz_pin = PJ6
+back_button_pin = PJ7
+
+[panel.external_sd]
+enable = true
+spi_channel = 1
+spi_cs_pin = PC1
+sdcd_pin = PC0
+```

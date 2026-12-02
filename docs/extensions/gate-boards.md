@@ -218,7 +218,7 @@ The truth table, printed on the board:
 
 ## Configuration {#configuration}
 
-Use the [Switch module](/switch) if you want Smoothie to drive either input or read the output. Add the examples you need to the configuration file on your SD card.
+Smoothieware has no setting called &ldquo;gate board&rdquo;: the board is plain logic. Use the [Switch module](/switch) if you want Smoothie to drive either input or read the output. Add the examples you need to the configuration file on your SD card.
 
 {::nomarkdown}
 <div class="xb-tablewrap"><table>

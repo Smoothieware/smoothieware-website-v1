@@ -185,7 +185,7 @@ This example drives the [Buzzer breakout](/extensions/buzzer-breakout) from the 
 
 ### Setup {#config-main}
 
-Run the example on the Pi, which drives the pins on this board. It uses [GPIO Zero](https://gpiozero.readthedocs.io/en/stable/api_output.html), with BCM pin numbers.
+Smoothieware is not involved: the Pi is the host. Run the example on the Pi, which drives the pins on this board. It uses [GPIO Zero](https://gpiozero.readthedocs.io/en/stable/api_output.html), with BCM pin numbers.
 
 ```python
 from time import sleep

@@ -194,7 +194,7 @@ Check contact numbering, and the module&rsquo;s pin 1 position, before applying 
 </table></div>
 {:/nomarkdown}
 
-To put text on the display, you need a driver that sends commands to the PCF8574. Smoothieware has no driver for this backpack. Start with the address set by the solder links below.
+There is nothing to add to `config.ini`. To put text on the display, you need a driver that sends commands to the PCF8574. Smoothieware has no driver for this backpack. Start with the address set by the solder links below.
 
 ## How it works {#how-it-works}
 

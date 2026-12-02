@@ -201,7 +201,7 @@ Check pin 1 of each header against the board printing before wiring.
 </table></div>
 {:/nomarkdown}
 
-You need a driver for the expander before Smoothie can use the extra pins.
+There is nothing to add to `config.ini`. You need a driver for the expander before Smoothie can use the extra pins.
 
 ## How it works {#how-it-works}
 

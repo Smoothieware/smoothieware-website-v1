@@ -39,9 +39,9 @@ title: "3D printing with Smoothie"
 <span id="where-to-buy"></span>
 <span id="upgrade-your-3d-printer-to-32-bit-1"></span>
 
-Smoothieboard V2 is a 32-bit controller that you configure by editing a text file, so changing a setting does not mean recompiling firmware. It works with Cartesian, delta, CoreXY and other printers. Smoothieboard V2 Prime costs $200 at [Robosprout](https://www.robosprout.com).
+Smoothieboard V2 is a 32-bit controller that you configure by editing a text file, so changing a setting does not mean recompiling firmware. Fast prints, smooth motion and plenty of room to expand. It works with Cartesian, delta, CoreXY and other printers. The open source upgrade for your printer. Smoothieboard V2 Prime costs $200 at [Robosprout](https://www.robosprout.com).
 
-- Used in RepRap builds for many years.
+- Used in RepRap builds for many years (the older page said thousands of builds, which we have not counted).
 - Configuration in a text file, no firmware recompilation.
 - 63 GPIO, enough for multiple materials and extra sensors.
 - Works with your existing slicer and host software.
@@ -258,6 +258,8 @@ Smoothieboard can be used with virtually any 3D printer, from vintage RepRap mod
 7. Test.
 8. Repeat if wrong.
 
+Total time: significant time and effort.
+
 **Smoothie:**
 1. Open `config.txt`.
 2. Change the `steps_per_mm` values.
@@ -424,6 +426,8 @@ Smoothieboard V2 Prime costs $200.
 
 - [Robosprout (USA)](https://www.robosprout.com), ships worldwide.
 
-Smoothieboard V2 is OSHWA certified open hardware (FR000021). Smoothie has been used in the RepRap community for about 15 years.
+Smoothieboard V2 is OSHWA certified open hardware (FR000021). Smoothie has been used in the RepRap community for about 15 years, by what the older page called thousands of 3D printing enthusiasts worldwide.
+
+In short: no more Marlin recompilation, 32-bit performance, multi-material ready, text-file configuration.
 
 **Found an error on this page? [Contact us](mailto:wolf.arthur@gmail.com), we would appreciate it.**

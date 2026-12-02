@@ -12,7 +12,7 @@ permalink: /extensions/camera-trigger-board
   <div>
     <p class="xb-eyebrow">Extension board · Sensors</p>
     <span id="camera-trigger-board"></span>
-    <p class="xb-lead">Use this board to take timelapse photos if your camera has a remote shutter socket that accepts contact closures, such as an E3-type 2.5&nbsp;mm jack. One isolated solid-state contact focuses and the other takes the picture. Transfer the photos from the camera itself.</p>
+    <p class="xb-lead">Use this board to take timelapse photos if your camera has a remote shutter socket that accepts contact closures, such as an E3-type 2.5&nbsp;mm jack. One isolated solid-state contact focuses and the other takes the picture. Transfer the photos from the camera itself: the board does not carry image data and does not control a camera over USB.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
       <a class="xb-btn" href="#pinout">Pinout</a>
@@ -244,7 +244,7 @@ camera_focus_bench.ignore_on_halt = false
 4. Send <code>M42.17</code>: both close.
 5. Send <code>M43.17</code>, then <code>M45.17</code>: both open before removing power.
 
-These settings take effect once Smoothie has loaded the configuration. Check what happens at reset and while the supplies come up separately.
+These settings take effect once Smoothie has loaded the configuration. They do not describe reset, boot or power-sequencing behaviour. Check what happens at reset and while the supplies come up separately.
 
 ## How it works {#how-it-works}
 

@@ -194,7 +194,7 @@ Everything on this board is 3.3&nbsp;V. Check contact numbering with the power r
 </table></div>
 {:/nomarkdown}
 
-To read orientation from this board, you need firmware with a driver for the sensor.
+There is nothing to add to `config.ini`. To read orientation from this board, you need firmware with a driver for the sensor.
 
 ## How it works {#how-it-works}
 

@@ -39,7 +39,7 @@ On V2 Prime, the [pressure sensor extension board](/extensions/pressure-sensor) 
 
 ### Example Configuration
 
-Here is a V1 example for two nozzles. Pick unused report codes if your machine already uses these.
+Here is a V1 example for two nozzles. Pick unused report codes if your machine already uses these. The older wiki example used `get_m_code` 104 and 105, which return the temperature, and also had an `rt_curve` line (`20.0,220,120,6000,220,120000`) for each sensor. That curve is a thermistor setting that the AD8495 sensor does not use, and it has not been checked against current firmware.
 
 ```plaintext
 # VACUUM SENSING

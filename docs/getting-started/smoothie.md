@@ -72,7 +72,11 @@ The [V1 boards](/smoothieboard-v1-specifications) use an LPC1769. There are vers
   - M7 core: 480 MHz (primary, the one used by the firmware)
   - M4 core: 240 MHz (optional co-processor, currently disabled)
 - Flash: 2 MB (4 times V1)
-- RAM: 1 MB total (16 times V1), spread over DTCM (128 KB, tightly coupled data), AXI SRAM (512 KB) and the other SRAM blocks
+- RAM: 1 MB total (16 times V1)
+  - DTCM: 128 KB (data tightly-coupled)
+  - ITCM: 128 KB (instruction tightly-coupled)
+  - AXI SRAM: 512 KB (high-speed)
+  - Additional SRAM: 352 KB
 - Dual-core with dedicated caches
 - Hardware floating-point units on both cores
 
@@ -96,8 +100,8 @@ The [V1 boards](/smoothieboard-v1-specifications) use an LPC1769. There are vers
 
 **Best for:**
 - High-precision 3D printing with advanced features
-- Laser cutting and engraving
-- CNC machining
+- Professional laser cutting and engraving
+- Industrial-grade CNC machining
 - Complex multi-axis motion control
 - Machines needing real-time closed-loop feedback
 - Applications needing network connectivity and remote operation

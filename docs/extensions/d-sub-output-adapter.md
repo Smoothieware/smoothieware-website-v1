@@ -151,7 +151,7 @@ The numbers on the drawing match the list below it.
 
 ## Get started {#get-started}
 
-Start with the OUT adapter and one button on the Smoothieboard V2 Prime. Leave the far-end regulator unpowered for this test.
+Start with the OUT adapter and one button on the Smoothieboard V2 Prime. This example reads a button through the OUT adapter alone, on Smoothieboard V2 Prime GF/J37. Leave the far-end regulator unpowered for this test.
 
 {::nomarkdown}
 <figure class="xb-fig">
