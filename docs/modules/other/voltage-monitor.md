@@ -85,6 +85,16 @@ vmotor: 24.120000 v
 
 Simply send `get volts` at the console to see all configured voltage monitors and their current readings.
 
+The older wiki described a `voltage` console command instead, with this output (not checked against the current firmware, which uses `get volts` as above):
+
+```text
+> voltage
+vmotor: 24.12V
+vfet: 24.08V
+vref: 3.30V
+vbat: 3.28V
+```
+
 ## Troubleshooting
 
 ### Stepper Drivers Not Initializing

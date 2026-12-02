@@ -24,7 +24,7 @@ This assumes you start from the [default configuration file](configuring-smoothi
 
 ## Configuration Format Comparison
 
-Start with a working config for your board. Copy each setting into the existing section for it, and use your own pin names, travel limits and speeds. The numbers below show where the settings go.
+Before diving into specific options, here is a quick overview of how configuration formats differ between GRBL, Smoothie V1, and Smoothie V2. Start with a working config for your board. Copy each setting into the existing section for it, and use your own pin names, travel limits and speeds. The numbers below show where the settings go.
 
 | Aspect | GRBL | Smoothie V1 | Smoothie V2 |
 | ------ | ---- | ----------- | ----------- |
@@ -44,7 +44,7 @@ Start with a working config for your board. Copy each setting into the existing 
 
 ## Commands
 
-If you use a sender that expects GRBL, see [GRBL mode](/grbl-mode) before connecting. The table shows the Smoothie commands you can send for the same jobs.
+If you use a sender that expects GRBL, see [GRBL mode](/grbl-mode) before connecting. Smoothie and GRBL use different commands. The table shows corresponding ways of talking to the boards on both systems, that is, the Smoothie commands you can send for the same jobs.
 
 | GRBL Command | Smoothie alternative | Action |
 | ------------ | -------------------- | ------ |
@@ -749,3 +749,245 @@ minz.max_travel = 500    # same for Z
 </v2>
 </versioned>
 {:/nomarkdown}
+
+## Appendix: older V2 configuration examples
+
+{::nomarkdown}
+<span id="appendix-older-v2-configuration-examples"></span>
+{:/nomarkdown}
+
+This comes from the older wiki page and has not been checked against the current firmware. The examples below use an older V2 section layout (`[actuator.alpha]`, `[endstop.alpha.min]`, `[axis.x]`, `[planner]`, `homing_retract_mm`, V1-style pin names such as `2.1` and `1.24`) that the current V2 firmware does not use. The current V2 syntax is in the chapters above (`[actuator]` with `alpha.steps_per_mm`, `[endstops]` with `minx.pin`, `[motion control]`, and STM32 pin names such as `PD0`). The older examples are kept so nothing from the older page is lost.
+
+The older page also said that V2 comments can start with `#` or `;`, and that the V2 syntax was `[actuator.alpha]` followed by `steps_per_mm = 80`. Its limit-switch example was introduced by the comment "Optional enable limit switches, actions will stop if any enabled limit switch is triggered", and its speed limits were set per Cartesian axis in `[axis.x]`, `[axis.y]` and `[axis.z]` in mm/min, with the extruder feedrate in mm/second.
+
+### $2 – Step port invert mask:binary
+
+```ini
+[actuator.beta]
+step_pin = 2.1              # Pin for beta stepper step signal
+```
+
+```ini
+[actuator.beta]
+step_pin = 2.1!             # Pin for beta stepper step signal
+```
+
+
+### $3 – Direction port invert mask:binary
+
+```ini
+[actuator.beta]
+dir_pin = 0.11             # Pin for beta stepper dir signal
+```
+
+```ini
+[actuator.beta]
+dir_pin = 0.11!            # Pin for beta stepper dir signal
+```
+
+
+### $4 – Enable port invert mask:binary
+
+```ini
+[actuator.beta]
+en_pin = 0.10              # Pin for beta stepper enable signal
+```
+
+```ini
+[actuator.beta]
+en_pin = 0.10!             # Pin for beta stepper enable signal
+```
+
+
+### $5 – Limit pins invert, bool
+
+```ini
+[endstop.alpha.min]
+pin = 1.24^            # Pin to read min endstop, add a ! to invert if endstop is NO connected to ground
+```
+
+```ini
+[endstop.alpha.min]
+pin = 1.24!^           # Pin to read min endstop, add a ! to invert if endstop is NO connected to ground
+```
+
+
+### $6 – Probe pin invert, bool
+
+```ini
+[zprobe]
+probe_pin = 1.28^           # Pin probe is attached to
+```
+
+```ini
+[zprobe]
+probe_pin = 1.28!^          # Pin probe is attached to
+```
+
+
+### $12 – Arc tolerance, mm
+
+```ini
+[planner]
+mm_max_arc_error = 0.01             # The maximum error for line segments that divide arcs 0 to disable
+                                    # note it is invalid for both the above be 0
+                                    # if both are used, will use largest segment length based on radius
+```
+
+
+### $21 - Hard limits, bool
+
+```ini
+# Optional enable limit switches, actions will stop if any enabled limit switch is triggered
+[endstop.alpha.min]
+limit_enable = true            # Set to true to enable X min limit switch
+
+[endstop.alpha.max]
+limit_enable = true            # Set to true to enable X max limit switch
+
+[endstop.beta.min]
+limit_enable = true            # Set to true to enable Y min limit switch
+
+[endstop.beta.max]
+limit_enable = true            # Set to true to enable Y max limit switch
+
+[endstop.gamma.min]
+limit_enable = true            # Set to true to enable Z min limit switch
+
+[endstop.gamma.max]
+limit_enable = true            # Set to true to enable Z max limit switch
+```
+
+
+### $22 - Homing cycle, bool
+
+```ini
+[endstops]
+enabled = true            # The endstop module is enabled by default and can be disabled here
+```
+
+
+### $23 - Homing dir invert mask, int:binary
+
+```ini
+[actuator.alpha]
+homing_direction = home_to_min      # Or set to home_to_max and set alpha_max
+```
+
+```ini
+[actuator.alpha]
+homing_direction = home_to_max      # Or set to home_to_max and set alpha_max
+```
+
+
+### $24 - Homing feed, mm/min
+
+```ini
+[actuator.alpha]
+slow_homing_rate_mm_s = 25               # Alpha/X slow homing feedrate in mm/second
+```
+
+
+### $25 - Homing seek, mm/min
+
+```ini
+[actuator.alpha]
+fast_homing_rate_mm_s = 50               # Alpha/X fast homing feedrate in mm/second
+```
+
+
+### $26 - Homing debounce, ms
+
+```ini
+[endstops]
+debounce_ms = 0                # Uncomment if you get noise on your endstops, default is 0 millisecond debounce
+```
+
+
+### $27 - Homing pull-off, mm
+
+```ini
+[actuator.alpha]
+homing_retract_mm = 5                # Distance to retract from the endstop after it is hit for alpha/X
+
+[actuator.beta]
+homing_retract_mm = 5                # Distance to retract from the endstop after it is hit for beta/Y
+
+[actuator.gamma]
+homing_retract_mm = 1                # Distance to retract from the endstop after it is hit for gamma/Z
+```
+
+
+### $100, $101 and $102 – X, Y, Z steps/mm
+
+```ini
+# Arm solution configuration: Cartesian robot. Translates mm positions into stepper positions
+# See /stepper-motors
+[actuator.alpha]
+steps_per_mm = 80               # Steps per mm for alpha (X) stepper
+
+[actuator.beta]
+steps_per_mm = 80               # Steps per mm for beta (Y) stepper
+
+[actuator.gamma]
+steps_per_mm = 1600             # Steps per mm for gamma (Z) stepper
+```
+
+
+### $110, $111 and $112 – X, Y, Z Max rate, mm/min
+
+```ini
+# Cartesian axis speed limits
+[axis.x]
+max_speed = 30000            # Maximum speed in mm/min
+
+[axis.y]
+max_speed = 30000            # Maximum speed in mm/min
+
+[axis.z]
+max_speed = 300              # Maximum speed in mm/min
+```
+
+```ini
+[actuator.alpha]
+max_rate = 30000.0          # Maximum rate in mm/min
+
+[actuator.beta]
+max_rate = 30000.0          # Maximum rate in mm/min
+
+[actuator.gamma]
+max_rate = 300.0            # Maximum rate in mm/min
+```
+
+
+### $120, $121, $122 – X, Y, Z Acceleration, mm/sec^2
+
+```ini
+[planner]
+acceleration = 3000
+```
+
+
+### $130, $131, $132 – X, Y, Z Max travel, mm
+
+```ini
+[actuator.alpha]
+max = 200              # This gets loaded as the current position after homing when home_to_max is set
+
+[actuator.beta]
+max = 200              # This gets loaded as the current position after homing when home_to_max is set
+
+[actuator.gamma]
+max = 200              # This gets loaded as the current position after homing when home_to_max is set
+```
+
+```ini
+[actuator.alpha]
+max_travel = 500              # Max travel in mm for alpha/X axis when homing
+
+[actuator.beta]
+max_travel = 500              # Max travel in mm for beta/Y axis when homing
+
+[actuator.gamma]
+max_travel = 500              # Max travel in mm for gamma/Z axis when homing
+```

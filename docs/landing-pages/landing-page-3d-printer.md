@@ -21,6 +21,8 @@ title: "Smoothie on a 3D printer"
 
 Smoothie runs the motors and reads the switches and sensors on your printer. Your slicer still makes the G-code. If you have a working printer and are changing the controller, start by writing down how each motor, heater, and sensor is wired.
 
+The older version of this page opened with: Smoothieboard V2 offers 32-bit performance with text file configuration, works with Cartesian, Delta, CoreXY and more printers, and is the open source upgrade for a printer whose Marlin settings you are tired of recompiling. It advertised the board at $200 (as of the older version of this page) with these points: text file configuration, no more recompilation, multi-material ready, 32-bit performance, and compatibility with all slicers and OctoPrint.
+
 ## Pick the machine and board
 
 Start with the [3D printer guide](/3d-printer-guide). If your printer uses [CoreXY or H-Bot](/hbot), a [delta](/delta), or [Morgan SCARA](/morgan-scara), read the page for that mechanism before you copy a configuration. Check your board version, the number of motor drivers and heater outputs, and which pins can take your sensors. See the [V2 Prime board guide](/smoothieboard-v2-prime) for its connectors and limits.
@@ -47,7 +49,7 @@ Boards running Marlin on an ATmega2560 (16MHz, 8 to 16KB of RAM) have a few well
 - There are often not enough free pins for more than two or three extruders, heaters and thermistors.
 - The small amount of RAM and the slow processor limit the motion planning buffer and the acceleration calculations.
 
-Users of these boards often complain of the same things: hours spent fighting PlatformIO compilation errors, searching for the right Marlin configuration, and recompiling the firmware just to change a single number.
+Users of these boards often complain of the same things: hours spent fighting PlatformIO compilation errors, searching for the right Marlin configuration, and recompiling the firmware just to change a single number. Changing a PID value, adding a new stepper driver or switching to a different hotend all mean a recompile, and wondering why editing one setting takes 10 minutes of compilation is a common complaint. If you want more than two or three extruders (multi-material), many 8-bit boards lack the GPIO pins for the additional steppers, heaters and thermistors.
 
 Smoothie moves the settings out of the firmware and into a text file.
 
@@ -73,6 +75,7 @@ Performance (Smoothieboard V2 Prime):
 
 Expansion:
 
+- A built-in HTTP server for browser based monitoring and control, and Ethernet with telnet, HTTP and simple FTP (no USB cable needed).
 - Several extruders, each with its own heater and thermistor, as long as you have the motor drivers and pins (the older page said 5+ extruders on the V2 Prime, and 2 to 10 elsewhere, which depends on your drivers and pins).
 - Heaters and thermistor inputs for a heated chamber (multiple heater control for enclosed printers, additional thermistor inputs).
 - Filament runout and encoder based jam detection.

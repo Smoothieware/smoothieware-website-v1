@@ -74,10 +74,11 @@ Use `suspend` to pause a job you want to come back to. It can be used for either
 1. Smoothie waits for the motion queue to empty.
 2. It saves the position, extruder position and heater targets.
 3. It turns the heaters off unless you set {::nomarkdown}<setting v1="leave_heaters_on_suspend" v2="player.leave_heaters_on_suspend"></setting>{:/nomarkdown} or use `M600.1`.
-4. It runs the configured after-suspend G-code, if you set one (for example `after_suspend G91G0E20G90`).
-5. It sends a pause to the upstream host, or pauses if printing from the SD card.
+4. Retracting by a specified amount, either on the command line or in the config, is planned but not implemented yet.
+5. It runs the configured after-suspend G-code, if you set one (for example `after_suspend G91G0E20G90`).
+6. It sends a pause to the upstream host, or pauses if printing from the SD card.
 
-You can now jog or [change filament](/extruder-guide). The [Switch module](/switch) can also trigger a suspend, for example when it detects that you have run out of filament.
+You can now jog or [change filament](/extruder-guide). The [Switch module](/switch) can also trigger a suspend, for example when it detects that you have run out of filament. This could be triggered by a Switch module to set up a simple out of filament detector.
 
 Wait for the suspend message before doing anything at the machine. At this point you may jog, or remove and insert filament, extruding or retracting as needed.
 
@@ -107,7 +108,7 @@ There are several ways to stop a file being played :
 
 * Use `abort` to end an SD job. It leaves heater settings as they are. `M26` resets the file on V1 and can restart it from the beginning on V2; the file must then be restarted from the beginning.
 * {::nomarkdown}<mcode>M600</mcode>{:/nomarkdown} ( suspend ) stops once the movement queue is empty and turns heaters off by default, you resume with resume or {::nomarkdown}<mcode>M601</mcode>{:/nomarkdown}
-* {::nomarkdown}<mcode>M112</mcode>{:/nomarkdown} or the kill button halts the firmware. For a stop that cuts machine power, use an [emergency-stop circuit](/emergencystop). After a firmware halt, clear it with {::nomarkdown}<mcode>M999</mcode>{:/nomarkdown} and home again
+* {::nomarkdown}<mcode>M112</mcode>{:/nomarkdown} or the kill button halts the firmware. For a stop that cuts machine power, use an [emergency-stop circuit](/emergencystop). Heaters are turned off and the position is lost. After a firmware halt, clear it with {::nomarkdown}<mcode>M999</mcode>{:/nomarkdown} and home again
 
 {::nomarkdown}
 <sl-alert variant="primary" open>

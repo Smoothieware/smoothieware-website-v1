@@ -35,7 +35,7 @@ If macOS keeps mounting the drive when you plug in Smoothie, see [how to disable
 | **FIRMWARE.CUR** | Copy of firmware file currently flashed onto the Smoothieboard |
 | **config** or **config.txt** | One or the other, not both. Defines Smoothieware configuration options needed for the attached device |
 | **config-override** | Created when the G-code <mcode>M500</mcode> is played. See [supported G-codes](supported-g-codes) |
-| **on_boot.gcode** | [Commands to run at startup](/on-boot-gcode). |
+| **on_boot.gcode** | Played on startup of Smoothieboard. Can be used to initialize the Smoothie driven device. See [commands to run at startup](/on-boot-gcode). |
 | **firmware.bin** | Firmware update file. If present, is flashed onto the Smoothieboard and renamed to FIRMWARE.CUR after the update completes |
 
 {::nomarkdown}
@@ -45,9 +45,10 @@ If macOS keeps mounting the drive when you plug in Smoothie, see [how to disable
 
 | File | Description |
 | ---- | ----------- |
-| **config.ini** | Main configuration file. |
+| **FIRMWARE.CUR** | Not created by V2 (see the firmware update files below). |
+| **config.ini** | Main configuration file. Defines Smoothieware configuration options needed for the attached device (V2 uses INI format with sections). |
 | **config-override.ini** | Settings saved with <mcode>M500</mcode>. See [supported G-codes](/supported-g-codes). |
-| **on_boot.gcode** | [Commands to run at startup](/on-boot-gcode). |
+| **on_boot.gcode** | Played on startup of Smoothieboard. Can be used to initialize the Smoothie driven device. See [commands to run at startup](/on-boot-gcode). |
 | **flashme.bin** | Firmware update for Smoothieboard V2 Prime. |
 | **flashme.old** | The update file after flashing on Prime. Keep a separate copy of your previous firmware if you may need it again. |
 

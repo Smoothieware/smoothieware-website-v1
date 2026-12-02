@@ -18,7 +18,7 @@ title: "Choosing a CNC controller"
 
 Smoothieboard v2 is a 32-bit controller backed by 15 years of community support. One board handles CNC milling, laser cutting and 3D printing. It is OSHWA certified open hardware, and the maker count we quote is 350+ makers worldwide (unverified figure).
 
-Smoothieboard v2 Prime costs $200 at [Robosprout](https://www.robosprout.com/product-category/smoothieboards). They list it as in stock and shipping in 2-3 days (check the shop for the current state).
+Smoothieboard v2 Prime costs $200 at [Robosprout](https://www.robosprout.com/product-category/smoothieboards). They list it as in stock and shipping in 2-3 days (check the shop for the current state). The older page also said "In stock - ships today", "15 years proven" and "used by 350+ makers" next to the shop button.
 
 ## Frustrated with your current CNC controller
 
@@ -169,6 +169,7 @@ Building or upgrading a machine? See the guides for your application:
 
 - [3D printer installation guide](/3d-printer-guide)
 - [Laser cutter installation guide](/laser-cutter-guide)
+- [CNC mill installation guide](/cnc-mill-guide)
 - [K40 laser upgrade guide](/landing-page-k40-laser-upgrade)
 
 ## Choosing a board for a mill or router

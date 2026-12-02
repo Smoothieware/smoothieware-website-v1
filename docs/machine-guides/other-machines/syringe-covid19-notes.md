@@ -13,6 +13,10 @@ I ([Arthur Wolf](mailto:wolf.arthur@gmail.com), Smoothie project creator), was c
 
 We talked on the phone and exchanged quite a bit of info, this page is about listing that info for future reference, and to share it with other members of the project.
 
+{::nomarkdown}
+<img src="/images/bacteria_1_.png" alt="Bacteria" width="80" height="80" style="float: left; margin-right: 1rem;"/>
+{:/nomarkdown}
+
 This page is an internal document with some information regarding the syringepump open-source project. If you found this at random, this probably doesn't matter to you. These are notes from the 2020 syringe pusher discussion. The stock, lead times and firmware mentioned below are from that discussion.
 
 **Note**: I am also working on a *separate* Covid-19 project, so I can't be 100% on this to help, but I'll do my best.

@@ -13,7 +13,7 @@ permalink: /atc
 </a>
 {:/nomarkdown}
 
-A tool changer lets your machine put one tool back and pick up another during a job.
+An automated tool changer is a system allowing a CNC machine to automatically change tools/effectors. It lets your machine put one tool back and pick up another during a job.
 
 This is commonly seen in high-end CNC routers/machining centers where the [spindle](/spindle-module) has the ability to use a set of different "collets", grabbed and released using compressed air.
 
@@ -47,7 +47,7 @@ There are two different possible methods to implement ATC, depending on which pa
 
 ### Smoothie ATC Method
 
-[Coming soon](mailto:wolf.arthur@gmail.com)
+*To be implemented*
 
 ### Fusion360 Post-Processor Method
 
@@ -71,7 +71,7 @@ If your tool changer uses a carousel with a DC motor and an encoder, like many l
 
 ## Physical setup example
 
-[Coming soon](mailto:wolf.arthur@gmail.com)
+*To be added*
 
 ## Example Gcode sequences
 

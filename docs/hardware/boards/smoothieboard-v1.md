@@ -100,6 +100,9 @@ The card is used for:
 You can also add Gcode files to it and then [play them from the SD card](player), which is useful for files so dense that streaming them to the board isn't convenient.
 
 {::nomarkdown}
+<a href="https://assets.smoothieware.org/images/temporary/sd-card-slot-generic.jpg">
+  <img src="https://assets.smoothieware.org/images/temporary/sd-card-slot-generic.jpg" alt="SD card slot (generic placeholder photo)"/>
+</a>
 {:/nomarkdown}
 See [SD Card](sd-card)
 
@@ -166,6 +169,12 @@ Each mosfet pair must also be powered via its own, separate input, supporting fr
 The board's logic power can be provided via USB, via the 5V power input, or by adding the [voltage regulator](voltageregulator) to the board. The board will automatically select the best power input amongst those you provide.
 
 See [Main power input](main-power-input) and [Logic power](logic-power).
+
+{::nomarkdown}
+<a href="https://assets.smoothieware.org/images/temporary/voltage-regulator-generic.jpg">
+  <img src="https://assets.smoothieware.org/images/temporary/voltage-regulator-generic.jpg" alt="Voltage regulator (generic placeholder photo)"/>
+</a>
+{:/nomarkdown}
 
 
 ## Extensibility

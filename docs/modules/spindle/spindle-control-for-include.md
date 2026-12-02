@@ -31,7 +31,14 @@ A VFD, or Variable Frequency Drive, is a box that takes mains power, transforms 
 
 ### Two Methods Available
 
-On Smoothie V1, the [Spindle module](/spindle-module) can control a drive using [an analog speed signal](/spindle-module#analog-spindle) or [Modbus](/spindle-module#modbus-spindle), depending on the drive. There are two methods: Modbus, or an analog signal. Using a VFD is the preferred way to control your spindle, for best performance and safety.
+On Smoothie V1, the [Spindle module](/spindle-module) can control a drive using [an analog speed signal](/spindle-module#analog-spindle) or [Modbus](/spindle-module#modbus-spindle), depending on the drive. There are two methods: Modbus, or an analog signal.
+
+{::nomarkdown}
+<sl-alert variant="primary" open>
+  <sl-icon slot="icon" name="star"></sl-icon>
+  <strong>Recommended Method:</strong> Using a VFD is the preferred way to control your spindle for best performance and safety.
+</sl-alert>
+{:/nomarkdown}
 
 If your drive takes 0–10 V for speed and has a separate run input, the [Analog Spindle Control Breakout](/extensions/analog-spindle-control-breakout#configuration) takes a PWM signal from Smoothieboard V2 Prime and gives you an isolated 0–10 V output and a separate run contact. Check the drive manual for both inputs before wiring them.
 

@@ -45,6 +45,8 @@ If you are wiring a laser for the first time, start with the [laser cutter guide
 
 Smoothieboard V2 works with LightBurn, LaserGRBL and other common laser software. It gives smooth raster engraving, accurate power control and reliable operation, on CO2, diode and fiber lasers. In short: full LightBurn support, smooth raster engraving with grayscale control, any laser type, and a controller design that has been used on lasers for about 15 years. The price is $200 (as of 2025) from [Robosprout](https://www.robosprout.com).
 
+The older version of this page said it is used by laser cutting professionals worldwide, and by thousands of them (not checked), and described the board as rock-solid for professional work.
+
 ## Check the first job
 
 Keep laser power disabled while you check axis direction, homing and the job's coordinates. Verify the enclosure and hardware interlocks before enabling the laser. See the [laser warnings](/laser-warning) and the [Laser module](/laser) for setup.

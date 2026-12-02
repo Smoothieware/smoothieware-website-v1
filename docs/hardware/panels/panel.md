@@ -328,6 +328,7 @@ panel.external_sd.sdcd_pin                   0.28!^            # sd detect signa
 
 Works with the Reprapdiscount GLCD driver and is available for around 7¬ or 10$.
 Just wire
+
 ## Appendix: V2 panel configuration from the older wiki
 
 This comes from the older wiki and has not been checked against the current V2 firmware. The page above says that the panel menu settings only exist in V1, and the V2 Prime GLCD wiring is in the [GLCD breakout guide](/extensions/glcd-breakout#get-started). Check these settings against the current V2 firmware before using them. Note that V2 uses STM32 pin naming (for example PG7 instead of 0.16).

@@ -13,6 +13,8 @@ Communication modules are the ways the Smoothieboard communicates with the rest 
 - [UART](/uart) for a hardware serial connection, such as a [Bluetooth serial module](/bluetooth-serial). On V2 the UART page also covers auxiliary `echo -1` output targeting.
 - [Network](/network) for Ethernet. Check the services listed for your firmware version: V2 has a shell, FTP, HTTP/WebSocket and NTP, and the page also documents the different V1 services.
 
+The [homepage](/) links the rest of the communication documentation.
+
 ## Understanding the Protocol
 
 Developers need to be aware that Smoothie uses the "standard" RepRap "ping-pong" protocol. Send one line of G-code and you **MUST** wait for `ok` before sending the next. If this is not strictly adhered to, odd things may happen.

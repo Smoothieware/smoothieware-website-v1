@@ -21,6 +21,13 @@ The [original plan to use an ARM Cortex-M0 MCU](/smoothiepanelalpha) was put on 
 
 The original Beta preview image is missing.
 
+{::nomarkdown}
+<sl-alert variant="warning" open>
+  <sl-icon slot="icon" name="image"></sl-icon>
+  <strong>Image Missing:</strong> The preview image for this board is currently unavailable.
+</sl-alert>
+{:/nomarkdown}
+
 ## Status
 
 The current status of the board at the time was prototyping, on the beta version of the board. It was fully functional and basic code had been merged into the edge branch of Smoothieboard. Going with a system that didn't require its own firmware really sped things along. Smoothiepanel lives! Cable noise later led to a return to a microcontroller in the [Gamma design](/smoothiepanel-gamma).

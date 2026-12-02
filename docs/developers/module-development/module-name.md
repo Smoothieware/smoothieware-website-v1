@@ -7,7 +7,7 @@ permalink: /module-name
 <span id="module-names"></span>
 {:/nomarkdown}
 
-You can use some modules more than once. Give each copy its own name so Smoothie can tell its settings apart. For example, if your machine has several extruders, you can create several Extruder modules. Smoothie does not limit how many modules you can create, though the hardware and build do.
+Smoothie allows you to create multiple instances of certain modules, for maximum flexibility. You can use some modules more than once. Give each copy its own name so Smoothie can tell its settings apart. For example, if your machine has several extruders, you can create several Extruder modules. Smoothie does not limit how many modules you can create, though the hardware and build do.
 
 ## Creating module instances
 

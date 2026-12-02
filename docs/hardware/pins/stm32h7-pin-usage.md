@@ -940,6 +940,81 @@ The following table shows all pin assignments on the STM32H745XIHx microcontroll
 | <raw>BOOT0</raw> | {::nomarkdown}<pin>BOOT0</pin>{:/nomarkdown} | <raw>E8</raw> | BOOT0 | Boot mode (LOW=flash, HIGH=DFU) |
 | <raw>NRST</raw> | {::nomarkdown}<pin>NRST</pin>{:/nomarkdown} | <raw>K1</raw> | MCU_RESET | System reset (active low) |
 
+### Older per-function tables
+
+These are the per-function tables of the older wiki page. They have not been checked against the current firmware, and several pin assignments differ from the current SmoothieV2 pins.md (for example the step and direction pins, the endstop pins, the heater pins and the SSR pins). Use the chapters above for current assignments. The connector names, current ratings and notes below are kept because the chapters above do not repeat them.
+
+**Step and direction pins**
+
+| Driver | Axis | Step Pin | Dir Pin | Chip Select | StallGuard |
+| ------ | ---- | -------- | ------- | ----------- | ---------- |
+| <raw>A</raw> | <raw>Alpha (X)</raw> | {::nomarkdown}<pin>PG0</pin>{:/nomarkdown} | {::nomarkdown}<pin>PG1</pin>{:/nomarkdown} | {::nomarkdown}<pin>PJ2</pin>{:/nomarkdown} | {::nomarkdown}<pin>PK0</pin>{:/nomarkdown} |
+| <raw>B</raw> | <raw>Beta (Y)</raw> | {::nomarkdown}<pin>PF12</pin>{:/nomarkdown} | {::nomarkdown}<pin>PF11</pin>{:/nomarkdown} | {::nomarkdown}<pin>PB12</pin>{:/nomarkdown} | {::nomarkdown}<pin>PK1</pin>{:/nomarkdown} |
+| <raw>C</raw> | <raw>Gamma (Z)</raw> | {::nomarkdown}<pin>PE14</pin>{:/nomarkdown} | {::nomarkdown}<pin>PE15</pin>{:/nomarkdown} | {::nomarkdown}<pin>PJ3</pin>{:/nomarkdown} | {::nomarkdown}<pin>PK2</pin>{:/nomarkdown} |
+| <raw>D</raw> | <raw>Delta (E)</raw> | {::nomarkdown}<pin>PE10</pin>{:/nomarkdown} | {::nomarkdown}<pin>PE12</pin>{:/nomarkdown} | {::nomarkdown}<pin>PJ4</pin>{:/nomarkdown} | {::nomarkdown}<pin>PK3</pin>{:/nomarkdown} |
+
+**Voltage monitoring ADC channels**
+
+| Signal | Smoothie Pin | ADC Channel | Divider Ratio | Purpose |
+| ------ | ------------ | ----------- | ------------- | ------- |
+| <raw>VMOT</raw> | {::nomarkdown}<pin>PC4</pin>{:/nomarkdown} | <raw>ADC1_CH13</raw> | <raw>11:1</raw> | Motor supply voltage |
+| <raw>VFET</raw> | {::nomarkdown}<pin>PC5</pin>{:/nomarkdown} | <raw>ADC1_CH15</raw> | <raw>11:1</raw> | MOSFET supply voltage |
+| <raw>Board Temp</raw> | <raw>TH1</raw> | <raw>Internal</raw> | <raw>-</raw> | Onboard thermistor |
+
+The board temperature input T4 (<pin>ADC1_0</pin>) was listed with the connector <raw>J27-J29</raw>.
+
+**Endstops**
+
+| Endstop | Smoothie Pin | BGA Pin | Signal | Jumper |
+| ------- | ------------ | ------- | ------ | ------ |
+| <raw>X Min</raw> | {::nomarkdown}<pin>PG10</pin>{:/nomarkdown} | <raw>A9</raw> | <raw>ESXMIN</raw> | <raw>JP1</raw> |
+| <raw>X Max</raw> | {::nomarkdown}<pin>PG9</pin>{:/nomarkdown} | <raw>A10</raw> | <raw>ESXMAX</raw> | <raw>JP2</raw> |
+| <raw>Y Min</raw> | {::nomarkdown}<pin>PG11</pin>{:/nomarkdown} | <raw>B9</raw> | <raw>ESYMIN</raw> | <raw>JP3</raw> |
+| <raw>Y Max</raw> | {::nomarkdown}<pin>PG12</pin>{:/nomarkdown} | <raw>C9</raw> | <raw>ESYMAX</raw> | <raw>JP4</raw> |
+| <raw>Z Min</raw> | {::nomarkdown}<pin>PG13</pin>{:/nomarkdown} | <raw>D9</raw> | <raw>ESZMIN</raw> | <raw>JP5</raw> |
+| <raw>Z Max</raw> | {::nomarkdown}<pin>PG14</pin>{:/nomarkdown} | <raw>D8</raw> | <raw>ESZMAX</raw> | <raw>JP6</raw> |
+
+Each endstop has a 3-way solder jumper (JP1-JP6) to configure pull-up or pull-down: position 1-2 (default) pulls to 3.3V, position 2-3 pulls to GND, and position 2 center pulls to 5V. The probe input (<pin>PB0</pin>, connector <raw>J22</raw>) goes through a comparator, with the JP7 voltage range selector.
+
+**Heater and fan outputs**
+
+| Output | Smoothie Pin | Signal | Connector | Current Rating |
+| ------ | ------------ | ------ | --------- | -------------- |
+| <raw>Hotend A</raw> | {::nomarkdown}<pin>PJ6</pin>{:/nomarkdown} | <raw>HEA_G</raw> | <raw>J17</raw> | <raw>~5A</raw> |
+| <raw>Hotend B</raw> | {::nomarkdown}<pin>PJ7</pin>{:/nomarkdown} | <raw>HEB_G</raw> | <raw>J18</raw> | <raw>~5A</raw> |
+| <raw>Fan 1</raw> | {::nomarkdown}<pin>PJ8</pin>{:/nomarkdown} | <raw>FAN1_G</raw> | <raw>J19</raw> | <raw>~5A</raw> |
+| <raw>Fan 2</raw> | {::nomarkdown}<pin>PJ9</pin>{:/nomarkdown} | <raw>FAN2_G</raw> | <raw>J20</raw> | <raw>~5A</raw> |
+| <raw>Bed</raw> | {::nomarkdown}<pin>PJ10</pin>{:/nomarkdown} | <raw>BED_G</raw> | <raw>J13-J14</raw> | <raw>~10-12A</raw> |
+
+Safety feature: Hotend A, Hotend B, Fan 1 and Fan 2 are controlled by a highside PFET cutoff circuit. The bed FET is independent and not affected by the cutoff.
+
+**SSR and extra outputs**
+
+| Output | Smoothie Pin | Signal | Connector | Description |
+| ------ | ------------ | ------ | --------- | ----------- |
+| <raw>SSR1</raw> | {::nomarkdown}<pin>PC0</pin>{:/nomarkdown} | <raw>SSR1</raw> | <raw>J44</raw> | Logic-level SSR output |
+| <raw>SSR2</raw> | {::nomarkdown}<pin>PJ11</pin>{:/nomarkdown} | <raw>SSR2</raw> | <raw>J45</raw> | Logic-level SSR output |
+| <raw>ExtraFET</raw> | {::nomarkdown}<pin>PH2</pin>{:/nomarkdown} | <raw>ExtraFET</raw> | <raw>-</raw> | Additional switched output |
+
+**Output enable**
+
+| Signal | Smoothie Pin | Description |
+| ------ | ------------ | ----------- |
+| <raw>OUTPUTENABLE</raw> | {::nomarkdown}<pin>PJ5</pin>{:/nomarkdown} | Master enable for all FET outputs |
+
+**Timer 1 and Timer 8 channels**
+
+| Channel | Smoothie Pin | BGA Pin | Function |
+| ------- | ------------ | ------- | -------- |
+| <raw>TIM1_CH1</raw> | {::nomarkdown}<pin>PE9</pin>{:/nomarkdown} | <raw>P9</raw> | PWM output |
+| <raw>TIM1_CH2</raw> | {::nomarkdown}<pin>PE11</pin>{:/nomarkdown} | <raw>P10</raw> | PWM output |
+| <raw>TIM1_CH3</raw> | {::nomarkdown}<pin>PE12</pin>{:/nomarkdown} | <raw>R10</raw> | PWM output |
+| <raw>TIM1_CH4</raw> | {::nomarkdown}<pin>PE13</pin>{:/nomarkdown} | <raw>T10</raw> | PWM output (spare) |
+| <raw>TIM8_CH1</raw> | {::nomarkdown}<pin>PH6</pin>{:/nomarkdown} | <raw>T11</raw> | PWM output |
+| <raw>TIM8_CH2</raw> | {::nomarkdown}<pin>PH8</pin>{:/nomarkdown} | <raw>T13</raw> | PWM output |
+| <raw>TIM8_CH3</raw> | {::nomarkdown}<pin>PH9</pin>{:/nomarkdown} | <raw>R13</raw> | PWM output |
+| <raw>TIM8_CH4</raw> | {::nomarkdown}<pin>PH7</pin>{:/nomarkdown} | <raw>U13</raw> | PWM output |
+
 ### Power pins summary
 
 | Type | Count | Voltage |

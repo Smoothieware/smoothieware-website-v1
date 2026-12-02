@@ -141,7 +141,7 @@ Simply do:
 M3 S128
 ```
 
-In the example above, this gives about half duty cycle. It does not set the spindle to half its rated RPM.
+To set the spindle to half power/speed: in the example above, this gives about half duty cycle. It does not set the spindle to half its rated RPM.
 
 With the V1 example, PWM values go from 0 to 255.
 

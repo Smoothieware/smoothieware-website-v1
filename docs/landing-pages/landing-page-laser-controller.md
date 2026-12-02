@@ -24,7 +24,7 @@ title: "Choosing a laser cutter controller"
 
 Before you change the controller, identify the motors, endstops, power supply, and laser driver in the machine. The [laser cutter guide](/laser-cutter-guide) explains how to wire and configure Smoothie once you know what you have. If you have a K40, start with the [K40 retrofit checklist](/landing-page-k40-laser-upgrade).
 
-Smoothieboard V2 works with LightBurn, LaserGRBL and all major laser software. It gives smooth raster engraving, accurate power control and reliable operation, for CO2, diode and fiber lasers, and is used by laser cutting professionals. It costs $200 (as of 2025), see [where to buy](#smoothieboard-v2-prime). In short: full LightBurn support, smooth raster engraving, rotary ready.
+Smoothieboard V2 gives a laser cutter professional-grade control. It works with LightBurn, LaserGRBL and all major laser software. It gives smooth raster engraving, accurate power control and reliable operation, for CO2, diode and fiber lasers, and is used by laser cutting professionals. It costs $200 (as of 2025), see [where to buy](#smoothieboard-v2-prime). In short: full LightBurn support, smooth raster engraving, rotary ready.
 
 ## Check how the laser takes commands
 

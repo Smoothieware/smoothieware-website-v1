@@ -271,3 +271,15 @@ Here are all the options related to motion control:
   <iframe width="100%" height="720" src="https://www.youtube.com/embed/7HsIZuj9vOs" frameborder="0" allowfullscreen></iframe>
 </div>
 {:/nomarkdown}
+
+## Appendix: older V2 maximum speed example
+
+This comes from the older wiki and has not been checked against the current V2 firmware, where the tool speed limit is `x_axis_max_speed` in `[motion control]` (see the V2 example above). The older wiki gave this V2 example, with `x.max_speed` in `[actuator]`:
+
+```ini
+[actuator]
+x.max_speed = 30000      # mm/min - axis max speed
+alpha.max_rate = 30000.0 # mm/min - actuator max rate
+```
+
+The older wiki also introduced the G43.2 baby-step command with the words "A better and easier way is in the very latest edge build."

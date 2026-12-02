@@ -183,3 +183,17 @@ The new firmware will "flash" (you will see the LEDs on the board do a little "d
 {:/nomarkdown}
 
 You can find the file, and information on how to flash it, at [Flashing Smoothie Firmware](/flashing-smoothie-firmware). Use that guide to choose the right file and method for your board; it also shows how to check the running version after the update.
+
+## Appendix: older wiki notes
+
+This comes from the older wiki and has not been checked against the current firmware. Where the current firmware differs, the difference is stated.
+
+The older wiki said of the Smoothieboard V1: "The Smoothieboard V1 can optionally be connected to an Ethernet network via USB-to-Ethernet adapter or external network expansion. This allows you to access a web interface the board can serve, and control the machine via your browser. It also allows you to connect software that supports it (like [Pronterface](/pronterface) and [Visicut](https://visicut.org/)) via the network." Which V1 boards have an Ethernet port is covered in the network section above; a USB-to-Ethernet adapter is not a supported way to get Ethernet on V1.
+
+The older wiki described three V2 firmware update methods. Method 1 was the SD card (recommended for the first update): download the latest `firmware.bin`, copy it onto the SD card, reset the Smoothieboard V2. The current V2 firmware file is `flashme.bin`, as in the V2 steps above. Method 2 was a network update, once the network was configured, with a command:
+
+```text
+update http://example.com/firmware.bin
+```
+
+The current V2 firmware has no such `update` network command (V2 is updated from the SD card as above), so do not rely on it.

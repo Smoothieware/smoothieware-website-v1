@@ -290,7 +290,7 @@ The Button Box module differs from the [Switch module](/switch):
 | Feature | Button Box | Switch |
 |---------|------------|--------|
 | V2 only | Yes | V1 and V2 |
-| Multiple buttons | Yes | Yes, multiple instances |
+| Multiple buttons | Yes (the older wiki said unlimited, in practice as many as you have free pins) | Yes, multiple instances |
 | Output control | No | Yes (PWM, digital) |
 | Special actions | `$J STOP`, `KILL`, `FAULT`, `SUSPEND` | Limited |
 | Matrix keypads | Not implemented in checked source | No |

@@ -159,6 +159,8 @@ grbl_mode = true
 
 ## Endstop Configuration Differences
 
+When configuring endstops, note that the configuration syntax differs between V1 and V2. For more details on motion control configuration differences between V1 and V2, see the [Motion Control documentation](/motion-control). The older wiki version of the V2 example is kept in [the appendix at the end of this page](#appendix-old-v2-endstop-syntax).
+
 The examples below show where to enter the pins. Use the pin names for your board, and see [Endstops](/endstops) for homing direction, pull-ups and travel limits.
 
 {::nomarkdown}
@@ -261,7 +263,7 @@ When using an external stepper driver, along with adding the 'o' to set the brea
 
 ### Drilling canned cycles
 
-For drilling canned cycles, see the [Drillingcycles module](/drillingcycles).
+Smoothie now supports drilling canning cycles, using the [Drillingcycles module](/drillingcycles).
 
 However, if you do not want to use the module, there are solutions to convert those into "normal" G-codes:
 
@@ -299,3 +301,27 @@ You can also contact the [Community](/irc) for help if you can't find an answer 
 ## Software
 
 See [software](/software) for other host programs you can use with the mill.
+
+{::nomarkdown}
+<span id="appendix-old-v2-endstop-syntax"></span>
+{:/nomarkdown}
+
+## Appendix: old V2 endstop syntax
+
+The older version of this page showed the V2 endstop configuration with one section per axis. This is not the syntax the current V2 firmware reads: it uses the single `[endstops]` section with `minx.enable`, `minx.pin`, `minx.axis` and `minx.homing_direction` settings shown in the endstop chapter above. The old text is kept here as it was written, and has not been checked against any firmware.
+
+In v2, endstops are configured using section syntax:
+
+```ini
+[alpha endstop]
+pin = 1.24^!
+type = min
+
+[beta endstop]
+pin = 1.26^!
+type = min
+
+[gamma endstop]
+pin = 1.28^!
+type = min
+```

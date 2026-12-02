@@ -151,6 +151,8 @@ When design work began (2015-2019), choosing the LPC4330 was logical:
 - The M4 + M0 split was attractive for separating real-time tasks (M4) from auxiliary tasks (M0), which would have improved responsiveness over v1.
 - Between 2015 and 2019 chip availability wasn't a concern. The LPC4330 was readily available from several distributors, and nobody predicted a pandemic would cause years of shortages.
 
+The choice made complete sense given the information available at the time. The chip shortage was unprecedented and unpredictable.
+
 ### Microcontroller
 
 The LPC4330 had a Cortex-M4 and a Cortex-M0. Like the LPC1769 on [Smoothieboard v1](/smoothieboard-v1), it was from NXP's LPC family, but the LPC4330 needed an external flash chip. The STM32H745 on the production Prime has a Cortex-M7 and a Cortex-M4, more RAM, and flash on the chip itself.

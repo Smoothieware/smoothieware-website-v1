@@ -80,14 +80,14 @@
             <td><setting no-version v1="leveling-strategy.rectangular-grid.before_probe_gcode"></setting></td>
             <td><setting no-version v2="cartesian grid leveling strategy.before_probe_gcode"></setting></td>
             <td class="description-cell">
-                <p>G-code command(s) to run before each probe point. With the <a href="/rectangular-grid-calibration-options">Cartesian grid strategy</a>, use this to deploy a deployable probe such as a BLTouch or 3DTouch, which needs to extend before probing. Example: <mcode>M280 S10</mcode> to deploy a BLTouch pin. Check the command in the <a href="/extensions/bltouch-like-probe">probe guide</a>, then try it from the console before running a grid.</p>
+                <p>G-code command(s) to run before each probe point. With the <a href="/rectangular-grid-calibration-options">Cartesian grid strategy</a>, use this to deploy a deployable probe such as a BLTouch or 3DTouch, which needs to extend before probing. Multiple commands can be separated by semicolons. Example: <mcode>M280 S10</mcode> to deploy a BLTouch pin. Check the command in the <a href="/extensions/bltouch-like-probe">probe guide</a>, then try it from the console before running a grid.</p>
             </td>
         </tr>
         <tr>
             <td><setting no-version v1="leveling-strategy.rectangular-grid.after_probe_gcode"></setting></td>
             <td><setting no-version v2="cartesian grid leveling strategy.after_probe_gcode"></setting></td>
             <td class="description-cell">
-                <p>G-code command(s) to run after each probe point. With the <a href="/rectangular-grid-calibration-options">Cartesian grid strategy</a>, use this to retract a deployable probe such as a BLTouch or 3DTouch after probing. Example: <mcode>M280 S90</mcode> to retract a BLTouch pin. Check the command in the <a href="/extensions/bltouch-like-probe">probe guide</a>, then try it from the console before running a grid.</p>
+                <p>G-code command(s) to run after each probe point. With the <a href="/rectangular-grid-calibration-options">Cartesian grid strategy</a>, use this to retract a deployable probe such as a BLTouch or 3DTouch after probing. Multiple commands can be separated by semicolons. Example: <mcode>M280 S90</mcode> to retract a BLTouch pin. Check the command in the <a href="/extensions/bltouch-like-probe">probe guide</a>, then try it from the console before running a grid.</p>
             </td>
         </tr>
         <tr>

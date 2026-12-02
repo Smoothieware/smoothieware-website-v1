@@ -222,7 +222,7 @@ Start with one Prime output and a meter. Use the meter to check that the board t
 
 ### Setup {#config-main}
 
-For this test, set up PB1 as a digital output with the [Switch module](/switch). Check that PB1 and the commands M42.17 and M43.17 are free before adding the example.
+A level shifter needs no driver: configure the controller pin for what it does. For this test, set up PB1 as a digital output with the [Switch module](/switch). Check that PB1 and the commands M42.17 and M43.17 are free before adding the example.
 
 ```ini
 [switch]

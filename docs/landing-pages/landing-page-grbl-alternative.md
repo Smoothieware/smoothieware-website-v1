@@ -55,7 +55,7 @@ Smoothieboard v2 Prime costs $200 (price as listed by the reseller, check the sh
 - Arc tolerance issues: circles look like octagons
 - No expansion: the Arduino is out of pins and you can't add features
 
-You have probably tried splitting G-code files manually, lowering the CAM resolution to fit in memory, hacking multi-axis support into GRBL, or living with sub-optimal results.
+**Sound familiar?** You have probably tried splitting G-code files manually, lowering the CAM resolution to fit in memory, hacking multi-axis support into GRBL, or living with sub-optimal results. There's a better way.
 
 ## Everything GRBL does, without the limitations
 
@@ -107,7 +107,7 @@ You have probably tried splitting G-code files manually, lowering the CAM resolu
 
 ### GRBL to Smoothie config translator
 
-[Migrating from GRBL](/from-grbl) shows which Smoothie setting corresponds to each GRBL `$$` setting.
+We provide a tool/guide to convert your GRBL `$$` settings to Smoothie config. [Migrating from GRBL](/from-grbl) shows which Smoothie setting corresponds to each GRBL `$$` setting.
 
 ## Need more than 3 axes
 
@@ -138,6 +138,8 @@ delta_steps_per_mm     50      # Add A axis config
 delta_max_rate         30000   # Set A axis speed
 ```
 
+Done. Seriously.
+
 ## Use your existing CNC software
 
 ### Works with popular GRBL senders
@@ -154,7 +156,7 @@ delta_max_rate         30000   # Set A axis speed
 - **Fusion 360**: post-processor available
 - **Vectric (VCarve, Aspire)**: standard G-code output works
 - **Estlcam**: compatible
-- **FreeCAD Path**: works
+- **FreeCAD Path**: works great
 - **FlatCAM**: PCB milling support
 
 ### You don't need to change your workflow
@@ -192,10 +194,10 @@ Yes. Standard G-code (RS274/NGC) works on both. If your CAM outputs GRBL G-code,
 Yes. Most GRBL senders work fine with Smoothie. Some GRBL-specific features won't work, but the core functionality is there. See [GRBL mode](/grbl-mode).
 
 **Can I use Fusion 360 / VCarve / etc. with Smoothie?**
-Any CAM that outputs G-code works. Fusion 360 has Smoothie post-processors.
+Absolutely. Any CAM that outputs G-code works. Fusion 360 even has Smoothie post-processors.
 
 **Do I need to relearn everything?**
-No. If you know GRBL, you know most of Smoothie. The main difference is the text-file configuration instead of `$$` commands.
+No. If you know GRBL, you know most of Smoothie (the older page said 90%). The main difference is the text-file configuration instead of `$$` commands.
 
 **What about `$$` settings from GRBL?**
 Smoothie uses `config.txt` instead. [Migrating from GRBL](/from-grbl) shows the GRBL `$$` settings and their Smoothie equivalents.
@@ -207,7 +209,7 @@ No. Wiring is similar. Configuration is arguably easier (a text file instead of 
 GRBL-32 exists but is less mature and less supported. Smoothie has 15 years of development, a larger community and more documentation.
 
 **Can I go back to GRBL if I don't like it?**
-Technically yes, since the wiring is similar.
+Technically yes, since the wiring is similar, but the older page claimed that GRBL users who switch to Smoothie don't go back, because you won't want to give up the extra power.
 
 ## Ready to leave GRBL's limits behind
 
@@ -242,7 +244,7 @@ Technically yes, since the wiring is similar.
 - Text-file configuration
 - Auto-updates over the Internet (can be disabled)
 
-Smoothieboard v2 is OSHWA certified open hardware (FR000021), with 15 years of development behind the Smoothie firmware.
+Smoothieboard v2 is OSHWA certified open hardware (FR000021). 15 years of proven performance. The logical upgrade path for GRBL users who need more power, axes and flexibility.
 
 Found an error on this page? [Contact us](mailto:wolf.arthur@gmail.com), we'd appreciate it.
 

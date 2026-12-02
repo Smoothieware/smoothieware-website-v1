@@ -174,3 +174,66 @@ For more information about BLTouch, see the [probe documentation](/zprobe).
 See the [3D printer guide](/3d-printer-guide) for machine setup and [Endstops](/endstops) for the switches used in homing.
 
 - [ZProbe](/zprobe) - main probing documentation
+
+## Appendix: original configuration examples
+
+This comes from the older wiki page and has not been checked against the current firmware. The current firmware has no `debounce_count` setting for the Z probe (the V1 source uses `debounce_ms`, see [probe options](/zprobe-options)), and V2 pin names for the STM32H745 board are not the `P1_28` style used below. The text is kept so nothing from the older page is lost; use the examples in [Configuration](#configuration) for current settings.
+
+{::nomarkdown}
+<versioned orientation="vertical">
+<v1>
+{:/nomarkdown}
+
+```
+# Z probe configuration for FSR
+zprobe.enable                        true
+zprobe.probe_pin                     1.28!^       # Pin connected to FSR controller output
+zprobe.slow_feedrate                 5            # Slow probe speed in mm/sec
+zprobe.fast_feedrate                 100          # Fast probe speed in mm/sec
+zprobe.return_feedrate               50           # Speed to return after probe
+zprobe.probe_height                  5            # Height above bed to start probe
+zprobe.debounce_count                10           # Number of samples for debouncing
+
+# Leveling strategy
+leveling-strategy.three-point-leveling.enable  true
+leveling-strategy.three-point-leveling.point1  10.0,10.0    # First probe point
+leveling-strategy.three-point-leveling.point2  190.0,10.0   # Second probe point
+leveling-strategy.three-point-leveling.point3  100.0,190.0  # Third probe point
+```
+
+**Pin syntax:**
+- `1.28!^` means pin 1.28, inverted (`!`), with pull-up enabled (`^`)
+- Adjust based on which endstop connector you're using
+
+{::nomarkdown}
+</v1>
+<v2>
+{:/nomarkdown}
+
+```ini
+[zprobe]
+enable = true
+probe_pin = P1_28!^                  # Pin connected to FSR controller output
+slow_feedrate = 5                    # Slow probe speed in mm/sec
+fast_feedrate = 100                  # Fast probe speed in mm/sec
+return_feedrate = 50                 # Speed to return after probe
+probe_height = 5                     # Height above bed to start probe
+debounce_count = 10                  # Number of samples for debouncing
+
+[leveling_strategy.three_point]
+enable = true
+point1 = 10.0, 10.0                  # First probe point
+point2 = 190.0, 10.0                 # Second probe point
+point3 = 100.0, 190.0                # Third probe point
+```
+
+**Pin syntax:**
+- `P1_28!^` means pin P1.28, inverted (`!`), with pull-up enabled (`^`)
+- Adjust based on which endstop connector you're using
+
+{::nomarkdown}
+</v2>
+</versioned>
+{:/nomarkdown}
+
+The older page also advised, for false triggers, to increase `zprobe.debounce_count` to filter electrical noise, and to try different values (typically 5-20) if the probe triggers intermittently. With the current setting, try different `debounce_ms` values instead.

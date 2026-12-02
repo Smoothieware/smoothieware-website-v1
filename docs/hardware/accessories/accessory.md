@@ -13,7 +13,7 @@ permalink: /accessory
 </a>
 {:/nomarkdown}
 
-Smoothieware Mini is a free, open-source firmware for an accessory system (it was the plan for an open-source accessory system) running on ARM Cortex-M0. The boards were designed to run as extensions of a [Smoothieboard](/smoothieboards), though they could just as easily be driven from another platform such as RAMPS or a Raspberry Pi. Eventually the system might also have been ported to AVR.
+Smoothieware Mini is a [free, opensource](http://dank.bengler.no/-/page/show/5470_grbl) ([archived copy](https://web.archive.org/web/2013/http://dank.bengler.no/-/page/show/5470_grbl)) firmware for an accessory system (it was the plan for an open-source accessory system) running on ARM Cortex-M0. The boards were designed to run as extensions of a [Smoothieboard](/smoothieboards), though they could just as easily be driven from another platform such as RAMPS or a Raspberry Pi. Eventually the system might also have been ported to AVR.
 
 If you are looking for a board to add to your machine today, see the [extension-board list](/extension-boards). The notes here are about the original accessory project.
 
@@ -28,7 +28,7 @@ The first prototype accessory boards had been made and the design of the core fi
 
 ## User Documentation
 
-For help identifying one of the original boards, [ask Arthur](mailto:wolf.arthur@gmail.com).
+There was no user documentation yet: it was to come when things were further along. For help identifying one of the original boards, [ask Arthur](mailto:wolf.arthur@gmail.com).
 
 ## Developer Documentation
 

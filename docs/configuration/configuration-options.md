@@ -131,7 +131,7 @@ The laser module drives a laser cutter or engraver with a PWM output, adjusting 
 
 ### Spindle
 
-The spindle module controls a CNC spindle, either on and off with a relay or with PWM speed control (and in some versions through a VFD), with a configurable speed range. See the [spindle module](/spindle-module) for the available ways to control speed and start or stop the spindle.
+The spindle module controls a CNC spindle, either on and off with a relay or with PWM speed control (on V1 also through a VFD, using Modbus over RS485), with a configurable speed range. See the [spindle module](/spindle-module) for the available ways to control speed and start or stop the spindle.
 
 {% include modules/spindle/spindle-options-for-include.md %}
 
@@ -178,3 +178,10 @@ The player runs G-code files from the SD card: selecting a file, pause and resum
 Additional configuration options for specialized features and modules.
 
 {% include modules/other/miscellaneous-options-for-include.md %}
+
+## Appendix: older descriptions of conveyor and delta calibration
+
+This comes from the older wiki and was replaced because it is wrong for the current firmware: the conveyor module is the queue of planned moves between the planner and the step generator (see the Conveyor section above), it is not a belt printer feature. It is kept here for reference.
+
+- Conveyor: the conveyor module enables continuous belt or conveyor functionality, allowing infinite Z-axis printing on belt printers or continuous part production systems. This advanced feature coordinates motion between the standard axes and a moving work surface.
+- Delta calibration strategy: performs comprehensive calibration of linear delta kinematics including tower positions, delta radius, arm lengths, and Z-height. This strategy is specifically designed for delta printers and uses multiple probe points to optimize geometric parameters.

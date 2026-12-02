@@ -60,6 +60,8 @@ The board costs about $200 (as of the older version of this page), sold by Robos
 
 Compared with the old controllers it replaces, the points that were listed are: it works with most cutters, the cutting quality is good, it works with current software, it controls large machines precisely, and it can be expanded with extra features.
 
+The older page also listed these as headline points: professional cutting quality, a business-smart investment (a cost-effective upgrade solution compared with replacing equipment), and future-proof open hardware.
+
 ## Machines it can be used on
 
 These are the families of machines people have asked about. The list is not a guarantee, what matters is that the motors and the blade actuator can be driven by the board (see the specifications below).
@@ -74,6 +76,7 @@ These are the families of machines people have asked about. The list is not a gu
 - Precision: high step resolution for detailed cutting, smooth acceleration for clean curves, consistent pressure control, accurate tool positioning on large machines, and path planning for complex designs.
 - Software: any software that produces G-code for the machine, including output from vector software such as Illustrator and CorelDRAW through a G-code export, and sign making software. The board can be controlled over the network. The older page also listed compatibility with modern design software and with production workflows.
 - Production: several tool heads (cutting, plotting, perforating), registration mark systems for print-and-cut, weeding lines, and batch cutting. Most of these depend on your software and configuration, not on the board alone.
+- The older page also listed production optimization features and a production workflow compatibility (not checked).
 
 ## Large machines
 
@@ -90,6 +93,7 @@ Typical uses are vehicle graphics and wraps, large signage, architectural graphi
 - The cost of the upgrade is often earned back within the first few jobs (older page claim, not measured).
 - You keep the mechanics and the investment you already made, and replace an aging controller with an open hardware one that you can maintain yourself.
 - The new features extend the life of the equipment, and the documentation and support are there for long-term maintenance.
+- Comprehensive documentation, video tutorials for common setups, a community forum for user-to-user help, email support for technical questions, and regular firmware updates.
 
 ## Installing it
 

@@ -382,3 +382,90 @@ void Laser::set_proportional_power()
 </versioned>
 
 {:/nomarkdown}
+
+## Appendix: the earlier V2 example code
+
+The examples above were checked against the V2 laser module source. The earlier wiki version of this page had the V2 snippets below. They have not been checked against the current firmware, and they differ from it: the real `Laser::configure()` frees the pin object and sets it to `nullptr` on failure, attaches the periodic callback to the FastTicker when the frequency is high enough (SlowTicker otherwise), converts `s_value` from 1.11 fixed point, and can disable the automatic speed scaling. They are kept here for reference.
+
+{::nomarkdown}
+<p>In V2, modules don't use a global kernel. The earlier text described the Module Registry as a map-based system that manages all modules by group and instance name, the <code>REGISTER_MODULE</code> macro as registering a static create function that is called at startup, and module loading as driven by the config file. For laser power it described a timer-based approach: G1/G2/G3 moves include an S-value (power) stored in the motion block, a timer callback runs periodically (up to 1kHz) to check the current motion block, reads the block's S-value and current speed ratio to calculate proportional power, and adjusts the PWM output in real time as the motion accelerates and decelerates. For M-codes and custom commands such as manual fire, modules register handlers with the Dispatcher.</p>
+
+<p>Earlier registration example:</p>
+<pre><code class="language-cpp">bool Laser::configure(ConfigReader&amp; cr)
+{
+    ConfigReader::section_map_t m;
+    if(!cr.get_section("laser", m)) return false;
+
+    // Check if enabled in config
+    if(!cr.get_bool(m, "enable", false)) {
+        return false;
+    }
+
+    // Read pin configuration
+    pwm_pin = new Pwm(cr.get_string(m, "pwm_pin", "nc"));
+    if(!pwm_pin-&gt;is_valid()) {
+        delete pwm_pin;
+        return false;
+    }
+
+    // Read power settings
+    laser_maximum_power = cr.get_float(m, "maximum_power", 1.0f);
+    laser_minimum_power = cr.get_float(m, "minimum_power", 0.0f);
+
+    // Register M-code handler
+    using std::placeholders::_1;
+    using std::placeholders::_2;
+    THEDISPATCHER-&gt;add_handler(Dispatcher::MCODE_HANDLER, 221,
+        std::bind(&amp;Laser::handle_M221, this, _1, _2));
+
+    // Register timer callback for proportional power
+    uint32_t freq = std::min(1000UL, pwm_pin-&gt;get_frequency());
+    SlowTicker::getInstance()-&gt;attach(freq,
+        std::bind(&amp;Laser::set_proportional_power, this));
+
+    return true;
+}</code></pre>
+
+<p>Earlier proportional power example:</p>
+<pre><code class="language-cpp">// Called periodically by SlowTicker (up to 1kHz)
+void Laser::set_proportional_power()
+{
+    // Get the currently executing motion block
+    const Block *block = StepTicker::getInstance()-&gt;get_current_block();
+
+    // Check if we have a valid block that's a G1/G2/G3 move
+    if(block != nullptr &amp;&amp; block-&gt;is_ready &amp;&amp; block-&gt;is_g123) {
+        // Get requested power from the block's S-value
+        float requested_power = block-&gt;s_value / laser_maximum_s_value;
+
+        // Calculate current speed ratio (0 to 1)
+        float ratio = current_speed_ratio(block);
+
+        // Apply proportional power
+        float power = requested_power * ratio * scale;
+        set_laser_power(power);
+    }
+    else if(laser_on) {
+        // No motion block - turn laser off
+        set_laser_power(0);
+    }
+}
+
+// Calculate speed ratio based on trapezoid position
+float Laser::current_speed_ratio(const Block *block) const
+{
+    // Find primary axis (most steps)
+    size_t pm = 0;
+    uint32_t max_steps = 0;
+    for (size_t i = 0; i &lt; Robot::getInstance()-&gt;get_number_registered_motors(); i++) {
+        if(block-&gt;steps[i] &gt; max_steps) {
+            max_steps = block-&gt;steps[i];
+            pm = i;
+        }
+    }
+
+    // Return ratio of current rate to nominal rate
+    return block-&gt;get_trapezoid_rate(pm) / block-&gt;nominal_rate;
+}</code></pre>
+<p>The key difference from V1 is that V2 polls the motion system rather than receiving events.</p>
+{:/nomarkdown}

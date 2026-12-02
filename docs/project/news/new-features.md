@@ -11,7 +11,7 @@ Here's what was added to Smoothie, with links to the setup instructions.
 
 ## Fall 2026
 
-These are the features from the [SmoothieV2 wiki](https://github.com/Smoothieware/SmoothieV2/wiki/New-features) and the [September announcement](https://forum.makerforums.info/t/new-and-upcoming-features-for-smoothieware-fall-2026/95442). The source check used [the 17 August V2 revision](https://github.com/Smoothieware/SmoothieV2/commit/2a21c0108b1d095ecd8b2b9358e94055f053c003), with a follow-up on 6 October for the wiki changes and backlash pull request. Check the linked guide before changing your config. Your installed build may be older than the feature.
+These are the features from the [SmoothieV2 wiki](https://github.com/Smoothieware/SmoothieV2/wiki/New-features) and the [September announcement](https://forum.makerforums.info/t/new-and-upcoming-features-for-smoothieware-fall-2026/95442). The source check used [the 17 August V2 revision](https://github.com/Smoothieware/SmoothieV2/commit/2a21c0108b1d095ecd8b2b9358e94055f053c003), with a follow-up on 6 October for the wiki changes and backlash pull request. Check the linked guide before changing your config. Your installed build may be older than the feature. The table reconciles the SmoothieV2 New features wiki and the 2026-09-13 Maker Forums announcement with firmware source. The V2 source check used commit [`2a21c010`](https://github.com/Smoothieware/SmoothieV2/commit/2a21c0108b1d095ecd8b2b9358e94055f053c003), dated 2026-08-17. The 2026-10-05 wiki changes and V2 backlash PR #9 were checked on 2026-10-06. Source presence confirms an implementation, but it does not confirm that an older installed firmware build contains it.
 
 {::nomarkdown}
 <versioned orientation="vertical">
@@ -57,7 +57,7 @@ Firmware development can change these statuses. Check each linked page's source 
 
 ## 2013/04
 
-- Added support for [OctoPrint](/octoprint).
+- Implemented support for [Octoprint](https://github.com/foosel/octoprint) host software. See [OctoPrint](/octoprint) for setup.
 
 ## 2013/03
 

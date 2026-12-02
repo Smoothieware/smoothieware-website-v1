@@ -72,6 +72,8 @@ DIO  ─────────► GPIO (data_pin)
 <sl-alert variant="warning" open>
   <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
   <strong>Check the signal voltage.</strong> The display is powered from 5 V and DIO sends data back to the controller when it reads the buttons. Check the voltage limits for the pins you picked. Use a level shifter if needed, with a bidirectional channel for DIO.
+  <br><br>
+  The older wiki said: the TM1638 is a 5V device. While it often works with 3.3V logic, some modules may require level shifters for reliable operation. The STM32H7 GPIO pins are 5V tolerant on most pins. This has not been checked, so check the datasheet for the pins you use.
 </sl-alert>
 {:/nomarkdown}
 
@@ -167,7 +169,7 @@ enable = true
 When used with ELS, the display automatically shows:
 - Current RPM (left 4 digits)
 - Selected pitch (right 4 digits)
-- LEDs for running, end position set, and reverse
+- LEDs for running, end position set, and reverse (the older wiki described these as status LEDs for running, mode and direction)
 
 ## API for Module Developers
 

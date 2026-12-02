@@ -36,7 +36,7 @@ Start with [USB](/usb) if the computer is next to the machine. Use [Ethernet](/n
 {:/nomarkdown}
 
 - USB: virtual serial port and mass storage via a single USB cable; supports dual USB with host expansion
-- Ethernet: network connectivity for remote control
+- Ethernet: network connectivity for remote control and OTA (Over-The-Air) firmware updates via the network (not checked against the current firmware)
 - UART: hardware serial port via a USB-to-UART adapter (debug output)
 - Telnet: network-based terminal access (similar to V1)
 
@@ -94,6 +94,7 @@ Start with [USB](/usb) if the computer is next to the machine. Use [Ethernet](/n
 - Dual USB support (Device on USB2, Host expansion on USB1)
 - Controlled MSD mount (safer operation)
 - Standard drivers on all platforms
+- Better power delivery and stability
 
 ### For Ethernet
 
@@ -106,7 +107,9 @@ Start with [USB](/usb) if the computer is next to the machine. Use [Ethernet](/n
 **V2 network advantages:**
 
 - A newer network stack (FreeRTOS+TCP, replacing V1's uIP)
+- OTA (Over-The-Air) firmware updates via the network (not checked against the current firmware)
 - A web interface for configuration and control, served over HTTP
+- Better performance for multiple concurrent connections
 
 ### For UART (Debugging)
 

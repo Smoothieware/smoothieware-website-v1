@@ -125,6 +125,12 @@ Open the removable drive to see the files on the SD card. Eject the drive before
 
 On firmware with the `msc` console command, stop the job and turn off the heaters before switching to mass storage. Send `msc` from the console, or press the MSC button if it is configured to run that command. By default, V2 does not automatically mount the SD card over USB (this is safer). Wait for the removable drive to appear. The MSC LED flashes while the drive is available. If mass storage is disabled, check `msc_enable` in the `[system]` section of `config.ini`.
 
+The older wiki described the same activation like this (not checked against the current firmware; the command is `msc` there):
+
+- Via pushbutton: press the MSD button on the board (typically on the top edge) to toggle MSD mode
+- Via command: use a G-code or serial command to enable MSD mode (check the firmware documentation)
+- LED indicator: an LED shows when MSD mode is active
+
 Eject the drive from your computer when you're finished. On firmware with the `msc` command, the board reboots after a successful eject and the serial port comes back.
 
 {::nomarkdown}

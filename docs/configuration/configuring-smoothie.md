@@ -19,7 +19,7 @@ Smoothie reads its settings from a file on the [SD card](/sd-card). You can chan
 
 ## How to Edit Configuration
 
-Edit and save the file, then eject the SD card in your operating system so the changes are written to the card. Leave the card in the board and press reset, or send [`reset`](/console-commands) from your console. Smoothie reads the file again when it starts, and the configuration changes are applied immediately after the board resets. (Unmount or safely eject the card from the host in your operating system's menus, not physically.)
+Edit and save the file, then eject the SD card in your operating system so the changes are written to the card. Leave the card in the board and press the reset button, unplug the USB cable, or send [`reset`](/console-commands) from your console. Smoothie reads the file again when it starts, and the configuration changes are applied immediately after the board resets. (Unmount or safely eject the card from the host in your operating system's menus, not physically.)
 
 {::nomarkdown}
 <versioned orientation="vertical">

@@ -185,7 +185,7 @@ If you are new to wiring, please check our [how to wire guide](/how-to-wire).
   <sl-icon slot="icon" name="exclamation-octagon"></sl-icon>
   <strong>NEVER Manipulate Live Wires</strong>
   <br><br>
-  <strong>Never</strong> touch mains wiring while the supply is plugged into the wall.
+  <strong>NEVER</strong> manipulate mains (220/110V) power wires while they are plugged into the wall plug. (The old wiki linked the word NEVER to a joke picture, <a href="https://web.archive.org/web/2016/http://1.media.collegehumor.cvcdn.com/60/74/db2c0a0e1cbfdbe1eecf50a0289884d3-free-key-cleaner.jpg">archived copy</a>.) Never touch mains wiring while the supply is plugged into the wall.
   <br><br>
   Unpleasantness and/or death are common consequences of not respecting this rule.
 </sl-alert>

@@ -60,11 +60,11 @@ Smoothie looks ahead at the moves in the planner queue to work out where it must
 | ----------------------- | --------------------------------------------- |
 | **Driver IC**           | Allegro A5984                                 |
 | **Driver Type**         | Bipolar stepper motor driver                  |
-| **Maximum Current**     | Up to 2 A at the driver IC, subject to cooling                      |
+| **Maximum Current**     | Up to 2 A at the driver IC, subject to cooling (the older page said 2A continuous per driver)                      |
 | **Maximum Voltage**     | 35V                                           |
 | **Microstepping**       | 1/1, 1/2, 1/4, 1/8, 1/16, 1/32                |
 | **Current Control**     | Digital (set in config file)                  |
-| **Thermal Performance** | Depends on cooling and load        |
+| **Thermal Performance** | Depends on cooling and load (the older page said full 2A capable with good heat-sinking)        |
 | **Protection**          | Over-current, over-temperature, short-circuit |
 
 ### Current Setting
@@ -272,7 +272,7 @@ See the [Z-probe guide](/z-probe-guide) and the [Z Probe](/zprobe) page for the 
 | **Connector** | USB Type B                        |
 | **Cable**     | Standard USB A-to-B cable         |
 
-**USB Mass Storage (MSD):** When you connect the board to a computer via USB, the SD card shows up as a USB drive. You can drag and drop G-code files, edit the config file directly, copy over a new firmware binary - all without needing any special software. Eject the drive when you finish. See the [SD card warning](/sd-card#important-warning-about-sd-card-access) before running a job.
+**USB Mass Storage (MSD):** When you connect the board to a computer via USB, the SD card shows up as a USB drive. You can drag and drop G-code files, edit the config file directly, copy over a new firmware binary - all without needing any special software. Eject the drive when you finish. This is incredibly convenient for configuration and file management. See the [SD card warning](/sd-card#important-warning-about-sd-card-access) before running a job.
 
 **USB Serial (CDC):** The board also appears as a virtual COM port. This is what host software uses to send G-code commands in real-time, see [USB serial](/usb). Compatible with [Pronterface](/pronterface), [Repetier-Host](https://www.repetier.com/), [OctoPrint](/octoprint), and any software that can talk to a serial port.
 
@@ -558,7 +558,7 @@ Works with both Bowden and direct-drive extruders. The firmware has acceleration
 Start with the [laser cutter guide](/laser-cutter-guide). Check how the laser power supply takes its control signal before you wire it.
 
 **CO2 Lasers:**
-The K40 laser cutter is a popular upgrade path - replace the stock controller with a Smoothieboard. See the [K40 guide](/blue-box-guide). It works with larger CO2 lasers too. PWM controls laser power, and you can configure laser safety interlocks.
+The K40 laser cutter is a super popular upgrade path - replace the awful stock controller with a Smoothieboard and suddenly you have a real machine. See the [K40 guide](/blue-box-guide). It works with larger CO2 lasers too. PWM controls laser power, and you can configure laser safety interlocks.
 
 **Diode Lasers:**
 5W to 40W diode laser modules work. The firmware supports both raster engraving (like printing an image) and vector cutting (following paths).
@@ -670,7 +670,7 @@ See the [hardware licence](/smoothieboard-schematic#license) for the board and t
 The [schematic reference](/smoothieboard-schematic) links to the PDF, Eagle schematic, layout and parts lists.
 
 **Community Contributions:**
-The open-source nature has led to community projects. People have designed expansion boards, alternative layouts, and derivative designs. The Cohesion3D boards (designed for lasers) are based on Smoothieboard designs.
+The open-source nature has led to community projects. People have designed expansion boards, alternative layouts, and derivative designs. The Cohesion3D boards (designed for lasers) are based on Smoothieboard designs. This is the beauty of open hardware - the community can build on the work.
 
 ## Pricing and Availability
 
@@ -680,6 +680,8 @@ The open-source nature has led to community projects. People have designed expan
 | Item             | Status                                  |
 | ---------------- | --------------------------------------- |
 | **Production**   | Active (2013-Present)                   |
+| **Availability** | In stock at multiple vendors (older wiki, not checked)            |
+| **Lead Time**    | Usually immediate to 1-2 weeks (older wiki, not checked)          |
 | **End of Life**  | Not planned (V1 continues alongside V2) |
 
 The V1 isn't going away when V2 is fully available. They are different market segments: V1 is the affordable option, V2 is the high-end option. See [Getting a Smoothieboard](/getting-smoothieboard) for availability and lead times, which vary by vendor.
@@ -702,10 +704,10 @@ Various electronics distributors stock Smoothieboards. Use the vendor links on t
 | **5X**  | $130-150      | High-end, 5 drivers, 3 large MOSFETs    |
 | **5XC** | $140-160      | 5X with Ethernet standard               |
 
-Prices vary by vendor, region, and current supply, so check the price with the vendor. The figures in the [early beta page](/smoothieboard-beta#price) date from the first batch. Authentic boards cost more than clones but you get tested components and support.
+Prices vary by vendor, region, and current supply, so check the price with the vendor. The figures in the [early beta page](/smoothieboard-beta#price) date from the first batch. Authentic boards cost more than clones but you get quality components, testing, and support.
 
 **About Clones:**
-There are clones out there. Some are fine, some are not. Problems with clones include: wrong components, poor quality control, no testing, no support, no guarantee they'll work. Buy from reputable sources.
+There are clones out there. Some are fine, some are garbage. Problems with clones include: wrong components, poor quality control, no testing, no support, no guarantee they'll work. Buy from reputable sources.
 
 ### What's Included
 
@@ -759,7 +761,7 @@ See the [community page](/community) for places to ask for help.
 ### Getting Help
 
 **If you have configuration issues:**
-1. Read the docs first
+1. Read the docs first (seriously, they're good)
 2. Check the example configs for your machine type
 3. Ask in the forums - post your config file
 4. Include details: board version, what you're trying to do, what's not working
@@ -772,8 +774,9 @@ See the [community page](/community) for places to ask for help.
 **If you find a firmware bug:**
 1. Check if it's already reported on GitHub
 2. File a detailed bug report with steps to reproduce
+3. The maintainers are responsive and helpful
 
-Don't ask "is anyone there?" - just ask your question with details. Give the board revision and firmware version. Include your configuration and say what you tried, what you expected and what actually happened. See [Troubleshooting](/troubleshooting) for the checks to run before posting.
+The community is generally helpful. Don't ask "is anyone there?" - just ask your question with details. Someone will usually respond within a few hours. Give the board revision and firmware version. Include your configuration and say what you tried, what you expected and what actually happened. See [Troubleshooting](/troubleshooting) for the checks to run before posting.
 
 ## Comparison to Other Boards
 
@@ -927,7 +930,7 @@ Ask your board supplier for the documents that apply to your revision. Keep thos
 ### Warranty
 
 **Manufacturer Warranty:**
-Typically 30-90 days depending on vendor. Covers manufacturing defects - dead on arrival, component failures.
+Typically 30-90 days depending on vendor. Covers manufacturing defects - dead on arrival, component failures, that sort of thing.
 
 **Does NOT cover:**
 - User damage (wrong wiring, overvoltage, reverse polarity, etc.)
@@ -936,7 +939,7 @@ Typically 30-90 days depending on vendor. Covers manufacturing defects - dead on
 - Damage from misuse
 
 **If something's wrong:**
-Contact your vendor's support. You'll need proof of purchase and probably photos of the issue. Keep the original packaging in case you need to return it. Check the warranty with the vendor who sold you the board. If you ask for a replacement, give them the board revision and explain what you have checked.
+Contact your vendor's support. You'll need proof of purchase and probably photos of the issue. Keep the original packaging in case you need to return it. Most vendors are reasonable about warranty issues. If the board arrived dead or fails within the warranty period through no fault of yours, they'll usually replace it. Check the warranty with the vendor who sold you the board. If you ask for a replacement, give them the board revision and explain what you have checked.
 
 ### Support
 
@@ -949,7 +952,7 @@ Contact your vendor's support. You'll need proof of purchase and probably photos
 - Documentation at [smoothieware.org](https://smoothieware.org/)
 - GitHub Issues (for firmware bugs): [https://github.com/Smoothieware/Smoothieware/issues](https://github.com/Smoothieware/Smoothieware/issues)
 
-See the [community page](/community) for help with a setup or the [firmware issue tracker](https://github.com/Smoothieware/Smoothieware/issues) for a reproducible firmware problem.
+Community support is usually pretty good. The forums have a lot of experienced users who are happy to help. See the [community page](/community) for help with a setup or the [firmware issue tracker](https://github.com/Smoothieware/Smoothieware/issues) for a reproducible firmware problem.
 
 ## Appendix: Quick Reference
 
@@ -1084,3 +1087,41 @@ For more detailed troubleshooting, see the [troubleshooting guide](/troubleshoot
 - [Contributing](contribution-guidlines)
 
 *Page last updated: 2025-10-21*
+
+## Appendix: older configuration examples
+
+This comes from the older wiki page and has not been checked against the current firmware. The current firmware differs in these ways: V1 microstepping is set by the driver's hardware mode inputs and there is no `microseconds` setting for the A5984 drivers on the V1 board; V2 current settings are in amps (for example `alpha.current = 1.5`), not milliamps; and V2 temperature control sections are named like `[temperature control]` with a `hotend.` prefix, with ADC pin names such as `ADC1_1`, not `PA0`/`PB1`. The examples are kept so nothing is lost.
+
+**V2 motor current in milliamps (older wiki)**
+
+```ini
+[current control]
+alpha.current = 1500    # X axis motor current in mA
+beta.current = 1500     # Y axis motor current in mA
+gamma.current = 1500    # Z axis motor current in mA
+delta.current = 1500    # Extruder motor current in mA
+```
+
+Note: V2 uses milliamps (mA) instead of amps.
+
+**V1 microstepping (older wiki)**
+
+```
+microseconds    16     # 1/16 microstepping
+# or
+microseconds    32     # 1/32 microstepping (quieter)
+```
+
+Set per-driver in the config file. Most users run 1/16 or 1/32 for a balance of smoothness and performance.
+
+**V2 temperature control example (older wiki)**
+
+```ini
+[T0 hotend]
+enable = true
+thermistor_pin = PA0
+heater_pin = PB1
+thermistor = Semitec
+set_m_code = 104
+set_and_wait_m_code = 109
+```

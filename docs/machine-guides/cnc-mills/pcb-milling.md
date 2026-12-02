@@ -304,5 +304,7 @@ Probes the grid from X=50, Y=0, X size = 100, Y size = 50, X grid size = 9, Y gr
 ## Further Reading
 
 - [Set up a Z probe](/zprobe#configuration)
+- [ZProbe module documentation](/zprobe)
+- [Leveling strategies](/zprobe)
 - [CNC Mill Guide](/cnc-mill-guide)
 - [G31 and G32 G-codes](/supported-g-codes)

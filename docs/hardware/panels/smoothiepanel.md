@@ -82,7 +82,14 @@ Just put a Classic Interface Panel on the front and a pair of 2xStepperDriver wi
 
 #### Preview
 
-The original preview showed Proto4 (Delta) with a Classic Interface Wing. The preview image is missing.
+{::nomarkdown}
+<sl-alert variant="warning" open>
+  <sl-icon slot="icon" name="image"></sl-icon>
+  <strong>Image Missing:</strong> The preview image for Proto4 is currently unavailable.
+</sl-alert>
+{:/nomarkdown}
+
+In the meantime, the missing image would have shown Proto4 (Delta) sporting a Classic Interface Wing.
 
 ### Status
 
