@@ -11,7 +11,7 @@ permalink: /extensions/historical-raspberry-pi-zero-ethernet
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Computer</p>
-    <h1 id="historical-raspberry-pi-zero-ethernet">Raspberry Pi Zero carrier with Ethernet</h1>
+    <span id="historical-raspberry-pi-zero-ethernet"></span>
     <p class="xb-lead">Carries a Raspberry Pi Zero next to a controller, with a regulator and serial activity indicators, plus an SPI Ethernet port for the Pi.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#pinout">Pinout</a>
@@ -34,19 +34,6 @@ permalink: /extensions/historical-raspberry-pi-zero-ethernet
   <div class="xb-stat"><b>4</b><span>mounting holes</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting dimensions</a>
-  <a href="#electrical">Electrical specifications</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -201,7 +188,7 @@ permalink: /extensions/historical-raspberry-pi-zero-ethernet
 
 ## Get started {#get-started}
 
-The minimum wiring first, then the order to do it in. Facts about each contact are in the [pinout](#pinout).
+Find the power and serial contacts in the [pinout](#pinout) before fitting the Pi.
 
 {::nomarkdown}
 <figure class="xb-fig">
@@ -220,11 +207,11 @@ The minimum wiring first, then the order to do it in. Facts about each contact a
   </li>
   <li class="xb-step">
     <h3>Set up and check</h3>
-    <p>Keep the supply within the regulator rating and fit a Raspberry Pi Zero with headers.</p>
+    <p>Check the regulator input rating before connecting the supply. Use a Pi Zero with headers and check the orientation before fitting it.</p>
   </li>
   <li class="xb-step">
     <h3>Configure and power up</h3>
-    <p>Apply the settings under <a href="#configuration">Configuration</a>, then power up.</p>
+    <p>Check the serial wiring before powering up. Add the settings under <a href="#configuration">Configuration</a> and restart Smoothie.</p>
   </li>
 </ol>
 {:/nomarkdown}
@@ -233,7 +220,7 @@ The minimum wiring first, then the order to do it in. Facts about each contact a
 
 <span id="smoothieware-use"></span>
 
-A UART console on the controller side. Check logic levels and wiring first.
+Check that transmit on each board goes to receive on the other and that the logic levels match. Set up the [serial console](/uart) on Smoothie, then set the same baud rate, data bits, stop bits and parity at the Pi.
 
 ```ini
 [uart console]

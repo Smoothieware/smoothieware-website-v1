@@ -15,7 +15,7 @@ permalink: /joystick
 
 ## What is Joystick?
 
-Joystick is a module for SmoothieBoard which adds the ability to use joysticks with your machine.
+Joystick is a module for SmoothieBoard which adds the ability to use joysticks with your machine. Use the Joystick module to read a stick, slider or knob and use it to control the machine.
 
 It is much like the [Switch](switch) module, but can read from things which output an [analog](https://learn.sparkfun.com/tutorials/analog-vs-digital) voltage (things like joysticks, sliders, knobs, force sensitive resistors, etc).
 
@@ -43,7 +43,7 @@ Some possible uses for the Joystick module:
 </div>
 {:/nomarkdown}
 
-To begin, you will need a device that you want to read. Some example devices are shown here, but really any variable resistor (potentiometer) or device that outputs 0-3.3 V should work.
+To begin, you will need a device that you want to read. Some example devices are shown here, but really any variable resistor (potentiometer) or device that outputs 0-3.3 V should work. Start with a potentiometer or a device that gives you an analogue signal between 0 and 3.3 V. Check the output range before you connect it to the board.
 
 For more information on how potentiometers work, see [SparkFun's tutorial](https://learn.sparkfun.com/tutorials/voltage-dividers/).
 
@@ -170,7 +170,7 @@ It would not make sense to enable for sliders or knobs, since the knob doesn't h
 
 ### All Configuration Options
 
-{% include modules/input-controls/joystick-options-for-include.md %}
+See [joystick options](/joystick-options) for the settings and their defaults.
 
 {::nomarkdown}
 </v1>

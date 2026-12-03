@@ -152,6 +152,7 @@
                 <ul>
                     <li><raw>255</raw> (default) — normal value if using the right voltage for your heating element</li>
                     <li><raw>64</raw> — a good value if driving a 12v resistor with 24v</li>
+                    <li>Lower values limit average power. Use a heater rated for the supply voltage.</li>
                 </ul>
             </td>
         </tr>

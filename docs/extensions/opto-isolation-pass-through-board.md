@@ -12,7 +12,7 @@ permalink: /extensions/opto-isolation-pass-through-board
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Signal interfaces</p>
-    <h1 id="opto-isolation-pass-through-board">Opto-Isolation pass-through board</h1>
+    <span id="opto-isolation-pass-through-board"></span>
     <p class="xb-lead">Put an isolation barrier between your controller and a peripheral. Six signals cross outward, one comes back, and the board makes the isolated supply for the far side itself, so the two grounds never meet.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -35,20 +35,6 @@ permalink: /extensions/opto-isolation-pass-through-board
   <div class="xb-stat"><b>40 × 38</b><span>millimetres</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-  <a href="#datasheets">Datasheets</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -199,7 +185,7 @@ This first test switches one signal across the barrier and reads it on the isola
 <ol class="xb-steps">
   <li class="xb-step">
     <h3>Check the links with the power off</h3>
-    <p>JP1, JP2 and JP3 bridged, JP4 and JP5 on pads 1&ndash;2.</p>
+    <p>Check that JP1, JP2 and JP3 are bridged. Leave JP4 and JP5 on pads 1&ndash;2.</p>
   </li>
   <li class="xb-step">
     <h3>Wire the host side</h3>
@@ -208,11 +194,11 @@ This first test switches one signal across the barrier and reads it on the isola
   </li>
   <li class="xb-step">
     <h3>Connect the meter</h3>
-    <p>Probe on J2 contact 3 (isolated IO3), common on J2 contact 10 (isolated ground). Do not connect the meter or any other equipment between the two grounds.</p>
+    <p>Put the meter probe on J2 contact 3 (isolated IO3) and its common lead on J2 contact 10 (isolated ground). Keep both meter leads on the isolated side and keep the two grounds separate.</p>
   </li>
   <li class="xb-step">
     <h3>Switch the output</h3>
-    <p>Add the configuration below and send <code>M43.18</code>, <code>M42.18</code>, <code>M43.18</code>.</p>
+    <p>Add the configuration below. Send <code>M43.18</code> to start with the output off, <code>M42.18</code> to turn it on, then <code>M43.18</code> to turn it off again. Read the meter after each command.</p>
     <p class="xb-expect">Near 0&nbsp;V, then near 3.3&nbsp;V, then near 0&nbsp;V again.</p>
   </li>
 </ol>
@@ -231,7 +217,7 @@ This first test switches one signal across the barrier and reads it on the isola
 
 ### Setup {#config-main}
 
-The isolators need no driver. For the test above:
+The isolators need no driver. Use the Switch module to drive the controller pin for the channel you want to test.
 
 ```ini
 [switch]

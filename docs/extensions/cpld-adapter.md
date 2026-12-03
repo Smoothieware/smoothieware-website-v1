@@ -12,7 +12,7 @@ permalink: /extensions/cpld-adapter
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Motors and outputs</p>
-    <h1 id="cpld-adapter">CPLD adapter</h1>
+    <span id="cpld-adapter"></span>
     <p class="xb-lead">Put programmable logic between your controller and a motion-signal receiver. A <a href="https://assets.smoothieware.org/datasheets/091eacf681cd78a6/machxo2.pdf">MachXO2</a> CPLD processes STEP, DIR and ENABLE, a watchdog supervises it, and buffered 5&nbsp;V outputs drive the receiver.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -35,20 +35,6 @@ permalink: /extensions/cpld-adapter
   <div class="xb-stat"><b>64 × 39</b><span>millimetres, four M3 holes</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-  <a href="#datasheets">Datasheets</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -74,7 +60,7 @@ permalink: /extensions/cpld-adapter
 </table></div>
 {:/nomarkdown}
 
-Every figure with its basis is in the [electrical specifications](#electrical) appendix; hole positions are in the [mounting dimensions](#mounting) appendix.
+Check the [electrical specifications](#electrical) before connecting a receiver. See the [hole positions](#mounting) if you are making a mount.
 
 ## Board tour {#tour}
 
@@ -181,7 +167,7 @@ The numbers on the drawing match the list below it.
 </table></div>
 {:/nomarkdown}
 
-The pin order follows the USB-Blaster connector. That says nothing about software: use a programmer and tool chain that support Lattice <a href="https://assets.smoothieware.org/datasheets/091eacf681cd78a6/machxo2.pdf">MachXO2</a> devices.
+J3 uses the USB-Blaster pin order. Check that the programmer and software also support Lattice <a href="https://assets.smoothieware.org/datasheets/091eacf681cd78a6/machxo2.pdf">MachXO2</a> devices.
 
 ## What you need {#what-you-need}
 
@@ -196,7 +182,7 @@ The pin order follows the USB-Blaster connector. That says nothing about softwar
 
 ## Get started {#get-started}
 
-Program and check the board before it drives anything.
+Leave J2 empty while you load your logic and check the outputs on the bench.
 
 {::nomarkdown}
 <figure class="xb-fig">
@@ -224,7 +210,7 @@ Program and check the board before it drives anything.
   </li>
   <li class="xb-step">
     <h3>Verify the outputs</h3>
-    <p>Check J2 with an oscilloscope, including during reset and power-down, then connect the receiver.</p>
+    <p>Use a scope to check J2 with the receiver still unplugged. Watch the outputs during reset and while you turn off power. After those checks, turn off the power before connecting the receiver.</p>
     <p class="xb-expect">No pulses appear while the output gate is disabled.</p>
   </li>
 </ol>
@@ -243,13 +229,13 @@ Program and check the board before it drives anything.
 
 ### Setup {#config-main}
 
-The controller sees an ordinary external step driver: assign the chosen STEP, DIR and ENABLE pins to one motion axis. The configuration cannot create or change the CPLD&rsquo;s logic.
+The controller sees an ordinary external step driver: assign the chosen STEP, DIR and ENABLE pins to one motion axis using the [external driver setup](/stepper-motors). The configuration cannot create or change the CPLD&rsquo;s logic.
 
 ## How it works {#how-it-works}
 
 The <a href="https://assets.smoothieware.org/datasheets/091eacf681cd78a6/machxo2.pdf">MachXO2</a> receives the controller&rsquo;s signals and produces the outputs according to your image. The <a href="https://assets.smoothieware.org/datasheets/e51ff4a8c171919d/sn74lv4t125.pdf">SN74LV4T125</a> converts them to 5&nbsp;V. A <a href="https://assets.smoothieware.org/datasheets/178af015417c5e7b/tps3823.pdf">TPS3823</a> holds the CPLD in reset on low supply voltage or when the watchdog is not serviced, and a three-input gate keeps the outputs disabled unless the board is out of reset, the CPLD says it is running and the host requests enable. The output-enable line is pulled up to 5&nbsp;V while its driving gate runs from 3.3&nbsp;V.
 
-JP1 only signals the CPLD; it does not create a wire around it.
+JP1 is an input to your logic. If you want it to select a pass-through mode, implement that mode in the CPLD.
 
 {::nomarkdown}
 <figure class="xb-fig">

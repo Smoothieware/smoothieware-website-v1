@@ -55,7 +55,7 @@ The {::nomarkdown}<gcode>G28.1</gcode>{:/nomarkdown} Gcode is used to set the or
 
 ## Configuration
 
-See the [endstops](endstops) module.
+Set up the [endstops](/endstops) before homing. See the [G28 command reference](/g28) to check how the move behaves in your firmware and mode.
 
 ## Speeds
 

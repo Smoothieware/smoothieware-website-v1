@@ -11,7 +11,7 @@ permalink: /extensions/three-channel-a5984-stepper-driver
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Motors</p>
-    <h1 id="three-channel-a5984-stepper-driver">Three-channel A5984 stepper driver board</h1>
+    <span id="three-channel-a5984-stepper-driver"></span>
     <p class="xb-lead">Three bipolar stepper motor drivers on one 70 × 90&nbsp;mm board, for example for the X, Y and Z axes. Each channel is an <a href="https://assets.smoothieware.org/datasheets/44929977cf852327/a5984.pdf">A5984</a> driver with its own current trimmer, controlled by STEP and DIR from a single ten-way cable. Motor power of 8 to 36&nbsp;V comes in on a screw terminal.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>

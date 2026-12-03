@@ -11,8 +11,8 @@ permalink: /extensions/differential-i2c-signal-extender
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Signal interfaces</p>
-    <h1 id="differential-i2c-signal-extender">Differential I2C signal extender</h1>
-    <p class="xb-lead">A host board, one or more remote boards and a terminator carry an I2C bus from the controller to sensors, displays and expanders several metres away. The bus travels as two differential pairs in an ordinary Cat5e cable and needs no address or setting of its own.</p>
+    <span id="differential-i2c-signal-extender"></span>
+    <p class="xb-lead">Use these boards if you need to run an I2C bus several metres to a sensor, display or expander. Put the host board at the controller, a remote board at each device and a terminator at the end of the run. The two signals travel as differential pairs in a Cat5e cable. Use each device’s normal I2C address.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
       <a class="xb-btn" href="#pinout">Pinout</a>
@@ -37,23 +37,6 @@ permalink: /extensions/differential-i2c-signal-extender
   <div class="xb-stat"><b>3.3 V + 5 V</b><span>made at each remote, 100&nbsp;mA each</span></div>
   <div class="xb-stat"><b>Chainable</b><span>remote to remote, one terminator</span></div>
 </div>
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#uses">Uses</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#chaining">Chaining</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-  <a href="#simulation">Simulation</a>
-  <a href="#datasheets">Datasheets</a>
-</nav>
 <sl-alert variant="danger" open>
   <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
   The link jack looks like a network socket but is not Ethernet. Never connect it to a computer, router or switch. All boards share ground: this is not an isolating extender.
@@ -326,7 +309,7 @@ All links are on the back. Open a closed link by cutting the copper between its 
 
 ## Uses {#uses}
 
-The extender is transparent: a device at the far end keeps its address. Each example uses the host wiring shown [above](#get-started) and needs your own driver.
+Use the [host wiring above](#get-started) for these examples. An I2C device at the far end keeps the same address it would have next to the controller. You still need a driver for the device.
 
 ### A sensor on a moving part
 
@@ -360,7 +343,7 @@ Two [3-axis accelerometers](/extensions/three-axis-accelerometer), one left at 0
 
 ### Several far places on one bus
 
-Chain a second remote when sensors sit in two places, for example one on the gantry and one on the toolhead. All remotes are the same I2C bus, so every device on all of them needs its own address, and each remote adds its own pull-ups on its side of the buffer only. The number of remotes has no tested limit.
+Chain a second remote when sensors sit in two places, for example one on the gantry and one on the toolhead. All remotes are the same I2C bus, so every device on all of them needs its own address, and each remote adds its own pull-ups on its side of the buffer only. The maximum number of remotes has yet to be tested.
 
 {::nomarkdown}
 <figure class="xb-fig">
@@ -373,7 +356,7 @@ Chain a second remote when sensors sit in two places, for example one on the gan
 
 ## Configuration {#configuration}
 
-The boards have nothing to configure in the firmware and use no pin other than SDA and SCL (plus contact 3 if you move the enable function to it with JP7). Smoothieware has no module for I2C devices, so there is no configuration block to paste.
+The extender carries SDA and SCL. Leave contact 3 free if you move enable to it with JP7. There is no Smoothieware config entry for the extender. To read a device on the far end, you need software that knows how to talk to that device.
 
 {::nomarkdown}
 <div class="xb-tablewrap"><table>

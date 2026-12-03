@@ -7,7 +7,7 @@ permalink: /utils
 <span id="utils"></span>
 {:/nomarkdown}
 
-Utils are miscellaneous utility modules in Smoothieware that provide helpful functionality but do not represent physical [Tools](tools) like extruders or lasers.
+Utils are miscellaneous utility modules in Smoothieware that provide helpful functionality but do not represent physical [Tools](/tools) like extruders or lasers. Use these modules to play files, set motor current, change settings, or control the machine from buttons or a panel. For things like [extruders](/extruder) and [lasers](/laser), see [Tools](/tools).
 
 These modules handle system-level features like file playback, current control, configuration management, and user interface elements.
 
@@ -47,9 +47,7 @@ These modules handle system-level features like file playback, current control, 
 
 - [MAX7219 DRO](max7219-dro) - V2 multi-axis positions on seven-segment displays
 
-- [Kill Button](killbutton) - Software-based emergency stop button
-  - Provides instant machine halt capability
-  - Can be wired to physical emergency stop button
+- [Kill Button](/killbutton) - Software-based emergency stop button that provides instant machine halt capability and can be wired to a physical button. It asks the firmware to halt. For a hardware emergency stop that cuts power, see [Emergency stop](/emergencystop).
 
 - [Play LED](/playled) - Visual indicator for file playback status
   - LED turns on when executing a file
@@ -80,8 +78,6 @@ For example:
 <v1>
 {:/nomarkdown}
 
-**V1 Configuration:**
-
 ```
 # Player module
 play_led_disable                false              # Enable play LED
@@ -95,16 +91,16 @@ currentcontrol_module_enable    true               # Enable digital current cont
 <v2>
 {:/nomarkdown}
 
-**V2 Configuration:**
+Here is an example of a motor current setting. Use the rating and wiring for your motor to choose the value.
 
 ```ini
+[current control]
+enable = true                         # Enable digital current control
+alpha.current = 1.5
+
 # Player module
 [player]
 play_led_disable = false              # Enable play LED
-
-# Current control
-[current control]
-enable = true                         # Enable digital current control
 ```
 
 {::nomarkdown}

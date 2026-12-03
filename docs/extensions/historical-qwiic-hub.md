@@ -13,7 +13,7 @@ redirect_from:
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Wiring</p>
-    <h1 id="historical-qwiic-hub">Qwiic hub</h1>
+    <span id="historical-qwiic-hub"></span>
     <p class="xb-lead">Puts one header I2C bus on four Qwiic-style connectors and keeps a second header to continue the chain.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#pinout">Pinout</a>
@@ -36,19 +36,6 @@ redirect_from:
   <div class="xb-stat"><b>3</b><span>mounting holes</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting dimensions</a>
-  <a href="#electrical">Electrical specifications</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -155,7 +142,7 @@ redirect_from:
 
 ## Get started {#get-started}
 
-The minimum wiring first, then the order to do it in. Facts about each contact are in the [pinout](#pinout).
+Check the [pinout](#pinout) against your host cable. Start with one 3.3 V device, get it working, then add the others.
 
 {::nomarkdown}
 <figure class="xb-fig">
@@ -174,11 +161,11 @@ The minimum wiring first, then the order to do it in. Facts about each contact a
   </li>
   <li class="xb-step">
     <h3>Set up and check</h3>
-    <p>Use 3.3 V I2C devices with distinct addresses and a ten-contact host cable checked contact by contact.</p>
+    <p>Use a ten-contact host cable and check all ten contacts. Give each I2C device its own address on the bus.</p>
   </li>
   <li class="xb-step">
     <h3>Check with a meter</h3>
-    <p>Check continuity and the rail voltages with a meter before connecting anything else.</p>
+    <p>Check continuity with the power off. Measure the supply at the Qwiic port before plugging in a device.</p>
   </li>
 </ol>
 {:/nomarkdown}
@@ -187,11 +174,11 @@ The minimum wiring first, then the order to do it in. Facts about each contact a
 
 <span id="smoothieware-use"></span>
 
-No setting for the hub. Each attached device needs a matching Smoothieware driver, and generic I2C pins alone give no device support. On Smoothieboard V2 Prime, GB/J33 contacts 8 and 9 are I2C3 SDA and SCL, and GH/J38 carries I2C2.
+The hub itself has no setting, and generic I2C pins alone give no device support. Before wiring a device, check that your version of Smoothieware has a driver for it. Configure each device through its own driver. On Smoothieboard V2 Prime, GB/J33 contacts 8 and 9 are I2C3 SDA and SCL, and GH/J38 carries I2C2.
 
 ## How it works {#how-it-works}
 
-SDA, SCL, 3.3 V and ground run straight from the headers to the four ports. Pull-ups and bus length come from your devices and cables.
+All four ports share SDA, SCL, 3.3 V and ground. The hub adds no pull-ups. If several devices have pull-ups, they act in parallel. Check the combined resistance and keep the total cable run short.
 
 {::nomarkdown}
 <figure class="xb-fig">

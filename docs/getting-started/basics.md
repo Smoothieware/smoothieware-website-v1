@@ -7,13 +7,7 @@ permalink: /basics
 <span id="smoothie-basics"></span>
 {:/nomarkdown}
 
-{::nomarkdown}
-<sl-alert variant="primary" open>
-  <sl-icon slot="icon" name="book"></sl-icon>
-  <strong>This page explains concepts</strong><br>
-  This is a reference for understanding terminology, principles, and how things work. If you're looking for step-by-step setup instructions, see the <a href="getting-started">Getting Started Guide</a> instead.
-</sl-alert>
-{:/nomarkdown}
+If you already have the board in front of you, the [getting started guide](/getting-started) takes you through setup. This page is a reference for understanding terminology, principles and how things work. It explains the words and ideas you will run into along the way.
 
 {::nomarkdown}
 <a href="/images/board.png">
@@ -21,29 +15,27 @@ permalink: /basics
 </a>
 {:/nomarkdown}
 
-Here are some basic notions and pointers about Smoothie.
+## Terms you will see {#quick-terminology-reference}
 
-## Quick Terminology Reference
-
-New to CNC? Here are the essential terms you'll see throughout this documentation:
+Here are some basic notions and pointers about Smoothie. New to CNC? Here are the essential terms you'll see throughout this documentation. See the [glossary](/glossary) for more terms.
 
 | Term | What it means |
 |------|---------------|
 | **Smoothie** | The firmware (software) that runs on the microcontroller |
-| **Smoothieboard** | The physical controller board (hardware) |
+| [Smoothieboard](/smoothieboards) | The physical controller board (hardware) |
 | **Firmware** | Software stored permanently on a chip that controls hardware |
-| **G-code** | The language used to command CNC machines (like "<gcode>G0</gcode> X10" to move to position X=10) |
-| **Host software** | The program on your computer that sends commands to the board |
+| [G-code](/supported-g-codes) | The language used to command CNC machines (like "<gcode>G0</gcode> X10" to move to position X=10) |
+| [Host software](/software) | The program on your computer that sends commands to the board |
 | **Microcontroller** | A small computer chip dedicated to controlling hardware |
 | **CAD** | Computer-Aided Design software for creating models |
 | **CAM** | Computer-Aided Manufacturing software that converts models to G-code |
 | **Slicer** | CAM software specifically for 3D printing |
 | **CNC** | Computer Numerical Control - using computers to control machines |
-| **Stepper motor** | A motor that moves in precise, discrete steps |
-| **Endstop** | A limit switch that tells the machine where an axis ends |
-| **Homing** | The process of finding the origin point (0,0,0) using endstops |
+| [Stepper motor](/stepper-motors) | A motor that moves in precise, discrete steps |
+| [Endstop](/endstops) | A switch or sensor used to find a reference position or detect a travel limit |
+| [Homing](/g28) | Finding a known position on each axis, usually with endstops |
 | **Feed rate** | The speed at which the tool moves during operation |
-| **Acceleration** | How quickly the machine speeds up or slows down |
+| [Acceleration](/motion-control) | How quickly the machine speeds up or slows down |
 | **Steps per mm** | How many motor steps equal one millimeter of movement |
 
 ## What is Smoothie?
@@ -62,7 +54,7 @@ This allows you to use Smoothie to execute [CNC](http://en.wikipedia.org/wiki/Nu
 
 ## Hardware vs Software: The Distinction
 
-One of the most common points of confusion: **Smoothie is not Smoothieboard**.
+One of the most common points of confusion: **Smoothie is not Smoothieboard**. Smoothie is the program. Smoothieboard is one of the boards it runs on.
 
 ### Smoothie (the firmware)
 
@@ -112,7 +104,7 @@ Both run Smoothie firmware, but the hardware capabilities differ. See [Smoothieb
 
 ## What is G-code?
 
-G-code is the universal language of CNC machines. Understanding it helps you troubleshoot, modify, and create machine programs.
+G-code is the universal language of CNC machines. Understanding it helps you troubleshoot, modify, and create machine programs. It tells your machine what to do. It is plain text, so you can open a file from your slicer or CAM program and see what it is asking the machine to do.
 
 ### The basics
 
@@ -199,16 +191,15 @@ CNC machines work in a coordinate space:
 
 ### Origin and homing
 
-**Origin (0,0,0)**: The reference point for all coordinates
+Before Smoothie can use machine coordinates, it needs to know where the axes are. When you [home the machine](/g28), an axis moves until it reaches its [endstop](/endstops). Smoothie then uses the configured homing position for that axis. This may be zero, or a different position such as the far end of the machine.
 
-**Homing**: The process of finding the origin using endstops (limit switches):
-- Machine moves each axis until it hits the endstop
-- That position becomes 0 for that axis
-- Now the machine knows where it is in space
+The origin (0,0,0) is the reference point for all coordinates. When homing:
 
-**Work coordinates vs Machine coordinates**:
-- Machine coordinates: Relative to the physical endstops
-- Work coordinates: Relative to your workpiece (can be offset)
+- The machine moves each axis until it hits the endstop.
+- That position becomes the homing position for that axis (often 0).
+- Now the machine knows where it is in space.
+
+Machine coordinates are relative to the physical endstops. Work coordinates are relative to your workpiece (your part), and can be offset. For example, on a mill you might set the corner of the stock as the work origin.
 
 ### Motion types
 
@@ -293,29 +284,34 @@ Understanding how Smoothie is organized internally helps you configure it effect
 
 ### Modular design
 
-Smoothie isn't one monolithic program. It's built from independent **modules** that each handle specific functions:
+Smoothie isn't one monolithic program. It's built from independent **modules** that each handle specific functions. Use the modules that fit your machine.
 
-**Core modules everyone uses**:
-- Motion module: Coordinates motor movements, handles acceleration planning
-- Endstops module: Manages limit switches and homing
-- Switch module: Creates custom G-code → I/O mappings
+**Core modules everyone uses:**
+
+
+- [Motion control](/motion-control): coordinates the motor movements and handles acceleration planning.
+- [Endstops](/endstops): manages limit switches and homing.
+- [Switch module](/switch): creates custom G-code to I/O mappings, so you can assign G-code commands to inputs and outputs.
 
 **Tool modules** (use what your machine needs):
-- Extruder module: Controls extruder for 3D printing
-- Temperature control module: Manages heaters and monitors thermistors
-- Laser module: Controls laser power for cutting/engraving
-- Spindle module: Controls spindle for CNC milling
-- ZProbe module: Handles bed leveling and probing
 
-**Communication modules**:
-- Network module: Ethernet, web interface, FTP
-- USB module: USB serial communication
-- Player module: Plays G-code files from SD card
+- [Extruder](/extruder): controls the extruder for 3D printing.
+- [Temperature control](/temperaturecontrol): manages heaters and monitors thermistors.
+- [Laser](/laser): controls laser power for cutting and engraving.
+- [Spindle](/spindle-module): controls the spindle for CNC milling.
+- [Z-probe](/zprobe): handles bed leveling and probing a surface.
 
-**Utility modules**:
-- Panel module: Support for LCD panels and encoders
-- Current control module: Digital stepper current control
-- Kill button module: Software-based emergency stop
+**Communication modules:**
+
+- [Network](/network): Ethernet, web interface, FTP.
+- [USB](/usb): USB serial communication.
+- [Player](/player): plays G-code files from the SD card.
+
+**Utility modules:**
+
+- [Panel module](/panel): support for LCD panels and encoders.
+- [Current control](/currentcontrol): digital stepper current control, on supported hardware.
+- [Kill button](/killbutton): software-based emergency stop from an input.
 
 ### Event-driven design
 
@@ -368,7 +364,7 @@ See [Configuring Smoothie](configuring-smoothie) for practical configuration gui
 
 ## Understanding Configuration
 
-Configuration deserves special attention because it's how you tell Smoothie about your specific machine.
+Configuration deserves special attention because it's how you tell Smoothie about your specific machine. The [configuration file](/configuring-smoothie) tells Smoothie about your machine: which pins you wired, how far the motors move and which modules to use.
 
 ### The config file format
 
@@ -508,10 +504,13 @@ See [Configuring Smoothie](configuring-smoothie) for complete details and [Confi
 Every CNC project follows the same basic pattern, regardless of whether you're 3D printing, laser cutting, or CNC milling.
 
 Understanding this workflow helps you:
+
 - Troubleshoot problems (which stage is failing?)
 - Choose appropriate software
 - Understand what each file type is for
 - Communicate clearly when asking for help
+
+When you ask for help, say which part is giving you trouble. A problem in the drawing needs a different fix from a motor that skips steps.
 
 ### Stage 1: Design (CAD)
 
@@ -628,91 +627,47 @@ The workflow is very similar for a laser cutter, as it is essentially a CNC mill
 - G-code looks wrong? → Problem in CAM stage, regenerate with different settings
 - Model looks wrong? → Problem in CAD stage, fix design
 
-Understanding the stages prevents hours of debugging the wrong thing.
+Check the drawing first, then the G-code, then what the machine does. That will usually tell you where to look. Understanding the stages prevents hours of debugging the wrong thing.
 
 ## File Types: What They Are and What They're For
 
-Understanding file types helps you:
-- Know which software opens which files
-- Understand error messages about file formats
-- Organize your workflow properly
+Understanding file types helps you know which software opens which files, understand error messages about file formats, and organize your workflow properly. Check the file extension when a program refuses to open a file. The drawing you export from CAD and the G-code you run on Smoothie are different files.
 
 ### Design stage files
 
-**STL (StereoLithography)**:
-- Contains: 3D mesh made of triangles
-- Created by: 3D CAD software
-- Used for: 3D printing, 3D milling
-- Can't be edited without CAD software
-- Standard format across all 3D printing
+An STL (stereolithography) file describes a 3D surface with triangles. Use it as input to a slicer for printing or CAM software for 3D milling. For changes to the design, go back to your original CAD file.
 
-**DXF (Drawing eXchange Format)**:
-- Contains: 2D vectors (lines, arcs, circles)
-- Created by: 2D CAD software
-- Used for: Laser cutting, 2D milling, drilling patterns
-- Can be opened in most CAD and CAM software
+- Contains: a 3D mesh made of triangles.
+- Created by: 3D CAD software.
+- Used for: 3D printing and 3D milling.
+- Can't be edited without CAD software, and is the standard format across 3D printing.
 
-**SVG (Scalable Vector Graphics)**:
-- Contains: 2D vectors
-- Created by: Vector graphics software (Inkscape, Illustrator)
-- Used for: Laser cutting, engraving
-- Web-friendly format
+DXF (Drawing Exchange Format) holds drawing geometry, such as lines, arcs and circles. It is often used for cutting outlines, milling pockets or laying out drilled holes. It contains 2D vectors, is created by 2D CAD software, and can be opened in most CAD and CAM software. SVG (Scalable Vector Graphics) is another vector format. You may use it for laser cutting or engraving, and you can open it in a browser to look at the drawing. It contains 2D vectors, is created by vector graphics software (Inkscape, Illustrator), and is web-friendly.
 
 ### Generate stage files
 
-**G-code (.gcode, .nc, .cnc, .tap)**:
-- Contains: Machine movement commands
-- Created by: CAM software or slicers
-- Used for: Actually running the machine
-- Plain text, human-readable (if you know G-code)
-- Different extensions, same content
-
-**Toolpath files** (various formats):
-- Some CAM software uses intermediate formats
-- Usually converted to G-code before sending to machine
+CAM software and slicers write G-code. It is plain text, even when it ends in `.nc`, `.cnc` or `.tap` rather than `.gcode`. Whatever the extension, the content is the same: machine movement commands, created by CAM software or slicers, used to actually run the machine, and human-readable if you know G-code. Some CAM programs also save a toolpath file for their own use (some CAM software uses intermediate formats, usually converted to G-code before sending to the machine). Export G-code before you send the job to Smoothie.
 
 ### Smoothie-specific files
 
-**config or config.txt**:
-- Contains: Smoothie configuration options
-- Format: Plain text key-value pairs
-- Location: SD card root
-- Purpose: Tells Smoothie how your machine is set up
+The board reads its [configuration file](/configuring-smoothie) from the top of the [SD card](/sd-card). It is called `config` or `config.txt` on V1 and `config.ini` on V2. A `config-override` file holds settings saved with {::nomarkdown}<mcode>M500</mcode>{:/nomarkdown}. See [configuration overrides](/configuring-smoothie#config-overrides) for how those values are applied.
 
-**firmware.bin**:
-- Contains: Smoothie firmware (compiled binary)
-- Format: Binary executable
-- Location: SD card root
-- Purpose: Updates the firmware when present on boot
-
-**config-override**:
-- Contains: Settings saved by M-codes ({::nomarkdown}<mcode>M500</mcode>{:/nomarkdown})
-- Format: Plain text G-code commands
-- Location: SD card root
-- Purpose: Overrides values in config file
-
-**on_boot.gcode**:
-- Contains: G-code to run automatically on boot
-- Format: Plain text G-code
-- Location: SD card root
-- Purpose: Automate startup tasks (homing, heating, etc.)
+- `config` / `config.txt` / `config.ini`: Smoothie configuration options, as plain text key-value pairs, in the SD card root. It tells Smoothie how your machine is set up.
+- `firmware.bin`: the compiled Smoothie firmware, in the SD card root. The board updates its firmware from it when it is present on boot. Put a firmware binary on the card when you [update the firmware](/flashing-smoothie-firmware).
+- `config-override`: settings saved by M-codes ({::nomarkdown}<mcode>M500</mcode>{:/nomarkdown}), as plain text G-code commands, in the SD card root. They override values in the config file.
+- `on_boot.gcode`: G-code that runs automatically on boot, in the SD card root, to automate startup tasks (homing, heating, etc.). To run a file at startup, see [on_boot.gcode](/on-boot-gcode).
 
 ### Common confusion
 
-**"My slicer won't open my STL file"**
-→ Check the file isn't corrupted. Try opening in CAD software first.
+**"My slicer won't open my STL file"**: check the file isn't corrupted. Try opening it in CAD software first.
 
-**"Smoothieboard won't accept my STL file"**
-→ Smoothie doesn't understand STL. You must slice it to G-code first.
+**"Smoothieboard won't accept my STL file"**: Smoothie doesn't understand STL. You must slice it to G-code first. Open the STL in your slicer and export G-code before putting the job on the board.
 
-**"My G-code from Machine A doesn't work on Machine B"**
-→ G-code is machine-specific. Different sizes, different setups = different G-code.
+**"My G-code from Machine A doesn't work on Machine B"**: G-code is machine-specific. Different sizes and different setups mean different G-code. Check the machine, tools and work offsets before running a file made for another machine.
 
-**"Can I edit G-code directly?"**
-→ Yes, it's plain text. But it's tedious and error-prone. Better to fix CAM settings and regenerate.
+**"Can I edit G-code directly?"**: yes, it's plain text with a text editor. But it's tedious and error-prone. If a toolpath or feed rate is wrong, it is usually better to fix the CAM settings and export it again.
 
-**"Which file do I put on the SD card?"**
-→ Config file + G-code files. Firmware only when updating.
+**"Which file do I put on the SD card?"**: the config file and G-code files. The firmware file is only for updates.
 
 ## How Communication Works
 
@@ -720,78 +675,35 @@ Understanding how your computer talks to Smoothieboard helps you troubleshoot pr
 
 ### The three communication paths
 
-**1. USB Serial** (most common)
-
-When you plug in a USB cable:
-- Your computer sees Smoothieboard as two devices:
-  - A **serial port** (for sending commands)
-  - A **USB drive** (the SD card)
-
-The serial port uses a "ping-pong" protocol:
-1. Computer sends a line of G-code
-2. Smoothie receives it, processes it, sends "ok"
-3. Computer waits for "ok" before sending the next line
-4. Repeat until done
-
-**Important**: "ok" means "received and queued" not "finished executing". The command is buffered for motion planning. Use `M400` if you need to wait for actual completion.
-
-**2. Ethernet** (alternative)
-
-The Ethernet port provides:
-- Telnet interface: Like USB serial, but over network
-- Web interface: Control via web browser
-- FTP: Upload files to SD card remotely
-
-Advantages:
-- Less prone to electromagnetic interference than USB
-- Can control the machine remotely
-- Multiple clients can monitor status
-
-See [Network](network) for setup details.
-
-**3. SD Card** (standalone)
-
-The SD card allows operation without a computer:
-- Copy G-code files to the SD card
-- Use the web interface or panel to select and play files
-- Machine runs independently
-
-Perfect for production runs where you don't want a computer connected.
+1. **USB serial** (most common). When you plug in a USB cable, your computer sees Smoothieboard as two devices: a serial port (for sending commands) and a USB drive (the SD card). See [USB](/usb). The serial port uses a "ping-pong" protocol: the computer sends a line of G-code, Smoothie receives and processes it and sends `ok`, and the computer waits for `ok` before sending the next line, until done. `ok` means "received and queued", not "finished executing": the command is buffered for motion planning. Use {::nomarkdown}<mcode>M400</mcode>{:/nomarkdown} if you need to wait for actual completion.
+2. **Ethernet** (alternative). On a board with Ethernet, the port provides a telnet interface (like USB serial, but over the network), a web interface (control via a web browser), and FTP (upload files to the SD card remotely). Ethernet is less prone to electromagnetic interference than USB, can control the machine remotely, and lets multiple clients monitor the status. The services depend on the firmware. See [Network](/network) for setup details.
+3. **SD card** (standalone). The SD card allows operation without a computer: copy G-code files to the card, then use the web interface or the panel to select and play files. The board reads the file itself, so the machine runs independently, which is perfect for production runs where you don't want a computer connected. See [SD card](/sd-card).
 
 ### The protocol in detail
 
-Smoothie uses the RepRap "ping-pong" protocol developed for 3D printers:
+Smoothie uses the RepRap "ping-pong" protocol developed for 3D printers. An `ok` tells you Smoothie has accepted the line. In the [serial protocol](/communication), a `G1` may be acknowledged before planning, while other G-codes usually get an acknowledgement when queued. If the buffer is full, wait for `ok` before you send more. Use {::nomarkdown}<mcode>M400</mcode>{:/nomarkdown} to wait until queued moves finish. For developers and advanced users:
 
-**For developers/advanced users**:
-- `G1` commands send "ok" immediately upon receipt (before queuing)
-- Other commands send "ok" when queued
-- If the buffer is full, "ok" waits until there's room
-- Never send the next line until you receive "ok"
-- Violating this causes undefined behavior
+- `G1` commands send `ok` immediately upon receipt (before queuing).
+- Other commands send `ok` when queued.
+- If the buffer is full, `ok` waits until there is room.
+- Never send the next line until you receive `ok`. Violating this causes undefined behavior.
 
-**Special jog command** (`$J`):
-- Bypasses the motion planning delay
-- Executes immediately even if buffer is empty
-- Useful for manual control and pendants
+For complete protocol details, see [Communication](/communication).
 
-For complete protocol details, see [Communication](communication).
+The `$J` jog command bypasses the motion planning delay and executes immediately, even if the buffer is empty. That is useful for manual control and when you are moving the machine by hand with a pendant.
 
 ### Console commands
 
-Beyond G-code, Smoothie has text commands for configuration and control:
+Beyond G-code, Smoothie has text commands for configuration and control. They let you interact with Smoothie directly without G-code. Open the [console](/console-commands) and type `help` for the commands your firmware supports. Here are some to try. See [Console Commands](/console-commands) for the complete reference.
 
-```
-version           - Show firmware version
-help              - List available commands
-config-get sd acceleration  - Read a config value
-config-set sd acceleration 1000  - Set a config value
-ls /sd            - List files on SD card
-play /sd/file.gcode  - Play a file from SD
-```
-
-These commands let you interact with Smoothie directly without G-code.
-
-See [Console Commands](console-commands) for the complete reference.
+| Command | What it does |
+|---------|--------------|
+| `version` | Shows the firmware version |
+| `help` | Lists available commands |
+| `config-get sd acceleration` | Reads the acceleration setting on firmware that supports `config-get` |
+| `config-set sd acceleration 1000` | Writes the acceleration setting on firmware that supports `config-set` |
+| `ls /sd` | Lists files on the SD card |
+| `play /sd/file.gcode` | Plays a G-code file |
 
 ### File types on the SD card
 
@@ -799,7 +711,7 @@ The SD card stores several types of files:
 
 | File | Purpose |
 |------|---------|
-| `config` or `config.txt` | Main configuration file (required) |
+| `config`, `config.txt` or `config.ini` | Main configuration file. Use the name for your firmware version. |
 | `firmware.bin` | Firmware update file (board flashes this on boot if present) |
 | `config-override` | M-code saved settings that override config file |
 | `on_boot.gcode` | G-code executed automatically every boot |
@@ -809,98 +721,52 @@ Understanding what these files do helps you organize your SD card and troublesho
 
 See [SD Card](sd-card) for more details.
 
-## Common Misconceptions
+## Things to check {#common-misconceptions}
 
-Let's clear up some common confusion:
+These are some common points of confusion.
 
 ### About firmware and configuration
 
-**❌ "I need to compile firmware to change settings"**
-✅ Wrong. Configuration is done via text file on SD card. Edit config, save, reset - done.
-
-**❌ "Smoothie and Smoothieboard are the same thing"**
-✅ Wrong. Smoothie = firmware (software). Smoothieboard = controller board (hardware).
-
-**❌ "I need to update firmware regularly"**
-✅ Wrong. Smoothie is very stable. Most users never update after initial setup. Only update if you need new features or bug fixes.
+- To change a setting, edit the [configuration file](/configuring-smoothie) on the SD card, eject the card and reset the board. You do not need to compile firmware to change settings.
+- Smoothie is the firmware (software). Smoothieboard is the controller board (hardware).
+- Update the [firmware](/flashing-smoothie-firmware) if you need a fix or a feature in the new build. Smoothie is very stable, and most users never update after the initial setup.
 
 ### About G-code and communication
 
-**❌ "'ok' means the command finished executing"**
-✅ Wrong. "ok" means "received and queued". Use {::nomarkdown}<mcode>M400</mcode>{:/nomarkdown} to wait for actual completion.
-
-**❌ "I can edit config while the machine is running"**
-✅ Wrong. Config changes require board reset. Use M-codes ({::nomarkdown}<mcode>M92</mcode>{:/nomarkdown}, {::nomarkdown}<mcode>M203</mcode>{:/nomarkdown}, etc.) for runtime changes, save with {::nomarkdown}<mcode>M500</mcode>{:/nomarkdown} if desired.
-
-**❌ "More acceleration is always better"**
-✅ Wrong. Excessive acceleration causes ringing, vibration, and mechanical wear. Tune to your machine's mechanical capabilities.
-
-**❌ "The SD card mounts automatically so I can edit files anytime"**
-✅ Wrong. Concurrent access from computer and Smoothie corrupts SD cards. Always unmount before operations, reset board after editing.
+- When Smoothie replies `ok`, it has accepted the command. Use {::nomarkdown}<mcode>M400</mcode>{:/nomarkdown} if you need to wait for queued motion to finish. It does not mean the command finished executing: it means "received and queued".
+- Config changes require a board reset. Some settings can be changed while Smoothie is running. For example, {::nomarkdown}<mcode>M92</mcode>{:/nomarkdown} changes steps per millimetre, and {::nomarkdown}<mcode>M203</mcode>{:/nomarkdown} sets speed limits. Use these M-codes for runtime changes, and save them with {::nomarkdown}<mcode>M500</mcode>{:/nomarkdown} if you want to keep them. See [configuration overrides](/configuring-smoothie#config-overrides) for what {::nomarkdown}<mcode>M500</mcode>{:/nomarkdown} saves.
+- More acceleration is not always better. If the machine rings or vibrates, check the [acceleration](/motion-control) against what the machine can handle. Excessive acceleration causes ringing, vibration and mechanical wear, so tune it to your machine's mechanical capabilities.
+- The SD card does not mount safely for editing at any time: concurrent access from the computer and Smoothie can corrupt SD cards. When you edit files over USB mass storage, finish the transfer and eject (unmount) the [SD card](/sd-card) on your computer before Smoothie uses it again, and reset the board after editing.
 
 ### About hardware
 
-**❌ "Higher microstepping always gives better precision"**
-✅ Half-truth. Microstepping smooths motion but doesn't increase precision beyond ~1/16. Mechanical factors (backlash, belt stretch) limit real precision more than stepping.
-
-**❌ "I can just copy someone else's config file"**
-✅ Wrong. Every machine is different. Motor specs, mechanical setup, wiring - all affect config values. Use example configs as templates, not final solutions.
-
-**❌ "12V and 24V are interchangeable"**
-✅ Very wrong. Components are rated for specific voltages. Using wrong voltage destroys things.
+- Microstepping can make motion smoother. Higher microstepping smooths motion, but it doesn't increase precision much beyond about 1/16. To check how accurately the tool moves, measure the machine. Mechanical factors such as backlash and belt stretch limit the real precision more than the stepping does.
+- Example configs are a starting point. Every machine is different: motor specs, mechanical setup and wiring all affect the config values. Check the motors, wiring and mechanical setup on your own machine before using the values, and use example configs as templates, not final solutions.
+- Check voltage ratings before connecting anything. 12 V and 24 V are not interchangeable: components are rated for specific voltages, and a part made for 12 V can be destroyed by a 24 V supply.
 
 ### About troubleshooting
 
-**❌ "If it's not in the config file, it doesn't matter"**
-✅ Wrong. Wiring, mechanical setup, electrical safety, proper grounding - all matter. Config can't fix hardware problems.
-
-When in doubt, start with the basics: check wiring, verify config values, test one thing at a time.
+If it's not in the config file, it still matters: wiring, mechanical setup, electrical safety and proper grounding all matter, and the config can't fix hardware problems. Check wiring, grounding and mechanical setup as well as the configuration. When in doubt, start with the basics: check wiring, verify config values, and test one thing at a time. Change one thing at a time so you can tell what helped. See [Troubleshooting](/troubleshooting) if you are stuck.
 
 ## Electrical Fundamentals (Required Knowledge)
 
-Working with Smoothieboard means working with electricity. You don't need an electrical engineering degree, but you do need to understand the basics.
+Working with Smoothieboard means working with electricity. You don't need an electrical engineering degree, but you do need to understand the basics. This isn't optional. If you don't understand voltage, current and polarity, you can connect things incorrectly and damage components, create fire hazards, waste time troubleshooting problems you created, and potentially injure yourself.
 
-**This isn't optional.** If you don't understand voltage, current, and polarity, you will:
-- Connect things incorrectly and damage components
-- Create fire hazards
-- Waste time troubleshooting problems you created
-- Potentially injure yourself
+Check voltage, current and polarity before you connect power. Getting these wrong can destroy the board or start a fire. Read the [wiring warnings](/warning) if you are about to wire a machine.
 
 ### What you must understand
 
 Before wiring anything:
 
-**Voltage (Volts, V)**:
-- Electrical "pressure" or potential
-- Different components need different voltages (5V, 12V, 24V, etc.)
-- Wrong voltage = damaged components
-- Symbol: V
+**Voltage** (volts, V) is the electrical "pressure" or potential. Different components need different voltages (5 V, 12 V, 24 V, etc.). Check the voltage on each part: a motor or heater may use 12 V or 24 V, while a sensor may take 5 V or less. The wrong voltage damages components.
 
-**Current (Amperes, Amps, A)**:
-- Flow of electricity
-- Components draw current based on their needs
-- Your power supply must provide enough current
-- Wrong current capacity = insufficient power or fire
-- Symbol: A or I
+**Current** (amperes, amps, A; symbol I) is the flow of electricity. Components draw current based on their needs. Add up what they need and use a supply and wiring that can carry it. Your power supply must provide enough current, otherwise you get insufficient power or a fire.
 
-**Resistance (Ohms, Ω)**:
-- Opposition to current flow
-- Determines how much current flows at a given voltage
-- Ohm's Law: V = I × R (voltage = current × resistance)
-- Symbol: Ω
+**Resistance** (ohms, Ω) is the opposition to current flow. It determines how much current flows at a given voltage: more resistance means less current. Ohm's law is `V = I × R` (voltage = current × resistance).
 
-**Power (Watts, W)**:
-- Rate of energy use
-- Power = Voltage × Current (P = V × I)
-- Determines heat generation
-- Your PSU must provide enough wattage
-- Symbol: W
+**Power** (watts, W) is the rate of energy use. For DC, `P = V × I` (power = voltage × current). It determines heat generation. Your PSU must provide enough wattage, and the heaters and drivers must be able to get rid of their heat.
 
-**Polarity**:
-- Positive (+) and negative (-)
-- DC current flows from + to -
-- Reversing polarity destroys components
-- Always double-check polarity before connecting power
+**Polarity** is positive (+) and negative (-). DC current flows from + to -. Check both ends of each power cable before turning it on, and always double-check polarity before connecting power. Reversing polarity destroys components.
 
 ### Educational resources
 
@@ -952,31 +818,32 @@ If you want to go further on this subject, you can also follow this [basic Elect
 
 ### Practical application to Smoothieboard
 
-**When wiring your machine, you'll need to:**
+When wiring your machine, you'll need to:
 
-- Choose appropriate power supply voltage (12V vs 24V)
-- Calculate total current requirements (motors + heaters + electronics)
-- Select correct wire gauge based on current
-- Understand polarity for stepper motors, thermistors, and power inputs
-- Calculate power dissipation for MOSFETs and heaters
+- Choose the power supply voltage (12 V vs 24 V) that matches your parts.
+- Calculate the total current requirements (motors + heaters + electronics).
+- Select the correct wire gauge based on the current they carry.
+- Understand polarity for stepper motors, thermistors and power inputs, and check polarity on each connector.
+- Calculate the power dissipation of MOSFETs and heaters, and give them room to get rid of their heat. See [How to wire](/how-to-wire) for the diagrams and safety instructions.
 
-**Common voltage levels in CNC**:
-- 5V: Logic level, some sensors
-- 12V: Common for motors, heaters, fans
-- 24V: Often used for motors and heaters
-- 120V/230V AC: Main power input (dangerous - respect it)
+Common voltage levels in CNC:
 
-**Why 24V is often used instead of 12V**:
-- Higher voltage = lower current for same power
-- Lower current = less voltage drop in wires
-- Better performance for steppers (higher speeds possible)
-- Less heat generation in wiring
+- 5 V: logic level, some sensors.
+- 12 V: common for motors, heaters and fans.
+- 24 V: often used for motors and heaters.
+- 120 V / 230 V AC: main power input. This is mains wiring and it is dangerous, so respect it and follow the [mains warnings](/warning).
 
-For detailed wiring instructions and safety, see [How to Wire](how-to-wire).
+Check the actual rating of each part before connecting it.
+
+Why 24 V is often used instead of 12 V:
+
+- A higher voltage means a lower current for the same power.
+- A lower current means less voltage drop in the wires, and less heat generation in the wiring.
+- It gives better performance for steppers: higher speeds are possible if the driver and motor are set up for it.
 
 ## Further Reading
 
-**Now that you understand the concepts, explore the details**:
+Use the links below when you are ready to set up your board or look up a command.
 
 **Core documentation**:
 - [Getting Started](getting-started) - Step-by-step setup guide

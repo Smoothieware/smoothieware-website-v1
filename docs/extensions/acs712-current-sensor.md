@@ -11,8 +11,8 @@ permalink: /extensions/acs712-current-sensor
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Sensors and inputs</p>
-    <h1 id="acs712-current-sensor">ACS712 current sensor</h1>
-    <p class="xb-lead">Measures the current in a low-voltage DC wire, such as a spindle or heater supply, and reports it as a voltage the controller can read. The measured circuit stays isolated from the signal side inside the sensor.</p>
+    <span id="acs712-current-sensor"></span>
+    <p class="xb-lead">Put the sensor in one wire of a low-voltage DC load, such as a spindle or heater supply, to see how much current it draws; it reports the current as a voltage the controller can read. The sensor keeps the load circuit separate from the signal side. Before connecting the signal socket, check what voltage your input can take.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
       <a class="xb-btn" href="#pinout">Pinout</a>
@@ -32,23 +32,6 @@ permalink: /extensions/acs712-current-sensor
   <div class="xb-stat"><b>1.25 V</b><span>output at zero current</span></div>
   <div class="xb-stat"><b>60 &times; 40</b><span>millimetres, four M3 holes</span></div>
 </div>
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#options">Solder links</a>
-  <a href="#chaining">Chaining</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-  <a href="#simulation">Simulation</a>
-  <a href="#datasheets">Datasheets</a>
-</nav>
 <sl-alert variant="danger" open>
   <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
   <strong>High current hazard.</strong> A loose terminal or thin wire can overheat and start a fire. Never connect mains or any circuit above 30&nbsp;V DC. Fuse the measured circuit at 15&nbsp;A or less.
@@ -78,7 +61,7 @@ permalink: /extensions/acs712-current-sensor
 </table></div>
 {:/nomarkdown}
 
-Every figure with its basis is in the [electrical specifications](#electrical) appendix; hole positions are in the [mounting dimensions](#mounting) appendix.
+See the [electrical specifications](#electrical) for where the numbers come from. If you are making a mount, see the [hole positions](#mounting).
 
 ## Board tour {#tour}
 
@@ -119,7 +102,7 @@ The numbers on the drawing match the list below it. The board is shown from the 
 
 ## Pinout {#pinout}
 
-The terminal side and the socket side must never be connected to each other.
+Keep the fan circuit on the screw terminal side. Keep the controller wires on the socket side. Do not join the grounds across the sensor: the terminal side and the socket side must never be connected to each other.
 
 ### J3: measured conductor
 
@@ -170,7 +153,7 @@ lead before using that option.
 
 ![Smoothieboard Prime reads the ACS712 while a separately powered 12 V enclosure fan draws current through its positive terminal.](/images/extensions/acs712-current-sensor/fan-wiring.png)
 
-Put the ACS712 in series with the positive lead of a 12 V enclosure fan. Use a regulated 12 V DC brick and a polarized output adapter rated for the fan current. Size the fuse for the fan and wiring. Connect the load return directly to the supply and connect Prime G_H (J39) to the board’s A IN socket.
+Put the ACS712 in series with the positive lead of a 12 V enclosure fan. Use a regulated 12 V DC brick and a polarized output adapter rated for the fan current. Size the fuse for the fan and wiring. Run the fan’s return wire straight back to the supply. Before plugging Prime G_H (J39) into A IN, check the two analog voltages as described below.
 
 {::nomarkdown}
 <ol class="xb-steps">
@@ -180,11 +163,11 @@ Put the ACS712 in series with the positive lead of a 12 V enclosure fan. Use a r
   </li>
   <li class="xb-step">
     <h3>Insert the board</h3>
-    <p>Break one conductor; supply side to IN, load side to OUT. Tighten firmly and relieve strain.</p>
+    <p>Break one conductor of the load circuit; the supply side goes to IN and the load side to OUT. Tighten firmly and relieve strain. Run the wire from the fuse to IN. Run a second wire from OUT to the fan. Tighten the screws and secure the wires so they cannot pull on the terminal.</p>
   </li>
   <li class="xb-step">
     <h3>Connect the signal side</h3>
-    <p>First check that both signal voltages remain within the controller input limits over the entire supply range; do not connect J1 until this is established.</p>
+    <p>Before plugging in J1, check that I_OUT and V_MON stay within the controller’s input limits over the whole supply range, including startup and shutdown.</p>
   </li>
   <li class="xb-step">
     <h3>Read zero</h3>
@@ -210,15 +193,15 @@ Put the ACS712 in series with the positive lead of a 12 V enclosure fan. Use a r
 </table></div>
 {:/nomarkdown}
 
-Software can compute current as `(V3 / V4 - zero_ratio) / slope`. Measure `zero_ratio` with no current and obtain `slope` with a known current. The nominal ratio is 0.50 at zero current and changes by 0.020 per ampere. Sample both contacts with the sensor powered and discard readings when the supply monitor is near zero.
+This board revision uses equal 10 kΩ resistors in both dividers. Read contact 3 as `V3` and contact 4 as `V4`. Work out the current in amps with `(V3 / V4 - zero_ratio) / slope`. Record `zero_ratio` with the load off and measure `slope` with a known current. The nominal ratio is 0.50 at zero current and rises by 0.020 per ampere. Take both readings with the sensor powered. If `V4` is near zero, discard the sample.
 
 ### Check whether the fan is drawing current {#config-fan-current}
 
-Use the fan wiring above. With the load switched off, record the zero reading. With the fan at a steady speed, record its running current and check that the two readings are far enough apart to distinguish reliably. A custom monitor can compare both readings after the start-up period. It cannot tell whether a motor is turning just because the motor draws current.
+Read the sensor with the fan off, then again with it running at a steady speed. Check that the readings are far enough apart to tell which is which. In software, let the fan start before comparing the reading. Current tells you the motor is drawing power. To know if it is turning, you need a separate signal.
 
 ### Flag an unexpected load {#config-current-alarm}
 
-For a custom overcurrent alarm, calibrate with a known load in the same direction as the intended current. Choose a threshold beyond normal operating variation and account for start-up peaks. Keep the correctly rated fuse in the circuit. The Temperature Switch module reads a temperature source and has no current input on this board. For firmware support, contact [wolf.arthur@gmail.com](mailto:wolf.arthur@gmail.com).
+Calibrate with a known current flowing the same way as the load. Set the alarm above normal variation and allow for the current when the load starts. Keep the fuse in the circuit. The [Temperature Switch module](/temperatureswitch) reads a temperature source and cannot read current from this board. For firmware support, [email Arthur](mailto:wolf.arthur@gmail.com).
 
 ## How it works {#how-it-works}
 
@@ -365,7 +348,7 @@ For drilling a mounting plate or designing an enclosure. Positions are hole cent
 
 ## Appendix: electrical specifications {#electrical}
 
-Every figure is a design value, a calculated or simulated value, or a manufacturer&rsquo;s data sheet value, as the last column says. A dash means no figure is given.
+Look at the last column to see where each number came from. For example, 15 A is a design target. The filter timing comes from a simulation.
 
 {::nomarkdown}
 <div class="xb-tablewrap"><table class="xb-elec">

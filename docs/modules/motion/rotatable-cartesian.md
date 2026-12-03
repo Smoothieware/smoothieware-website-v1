@@ -3,26 +3,6 @@ title: "Rotatable cartesian"
 permalink: /rotatable-cartesian
 ---
 
-{::nomarkdown}
-<versioned>
-<v1>
-{:/nomarkdown}
-
-{::nomarkdown}
-</v1>
-<v2>
-{:/nomarkdown}
-
-<sl-alert variant="danger" open>
-  <sl-icon slot="icon" name="exclamation-octagon"></sl-icon>
-  <strong>Not Available in v2:</strong> The Rotatable Cartesian arm solution has been removed in Smoothieware v2 and is not available. If you need this functionality, you must use Smoothieware v1 or consider alternative approaches such as rotating your G-code coordinates before sending them to the machine.
-</sl-alert>
-
-{::nomarkdown}
-</v2>
-</versioned>
-{:/nomarkdown}
-
 ## Rotatable Cartesian Arm Solution
 
 <!-- learning-diagram:38-rotatable-cartesian -->
@@ -35,19 +15,27 @@ permalink: /rotatable-cartesian
 </figure>
 {:/nomarkdown}
 
-Rotatable Cartesian is a variant of the standard Cartesian arm solution that allows you to rotate the entire coordinate system by a specified angle.
+Rotatable Cartesian is a variant of the standard Cartesian arm solution that allows you to rotate the entire coordinate system by a specified angle. On Smoothieware V1 you can turn the X and Y coordinates through a fixed angle. Use this if you want the tool to travel at an angle to the machine's rails.
 
 This is useful when your machine's physical frame is not aligned with the desired working coordinate system, or when you want to work at an angle without physically rotating your workpiece or machine.
 
+{::nomarkdown}
+<sl-alert variant="danger" open>
+  <sl-icon slot="icon" name="exclamation-octagon"></sl-icon>
+  <strong>Not available in V2:</strong> The Rotatable Cartesian arm solution has been removed in Smoothieware V2. If you need this functionality, you must use Smoothieware V1 or rotate your G-code coordinates before sending them to the machine.
+</sl-alert>
+{:/nomarkdown}
+
 ### What is Rotatable Cartesian?
 
-In a standard Cartesian system, the X, Y, and Z axes are fixed relative to the machine's frame. The Rotatable Cartesian solution applies a rotation transformation to the X-Y plane, effectively rotating your coordinate system by a specified angle.
+In a standard Cartesian system, the X, Y and Z axes are fixed relative to the machine's frame. The Rotatable Cartesian solution applies a rotation transformation to the X-Y plane, effectively rotating your coordinate system by a specified angle.
 
-**Key characteristics:**
-- The Z axis remains vertical (no rotation in Z)
-- The X and Y axes are rotated in the horizontal plane by the specified angle
-- All G-code coordinates are automatically transformed to the rotated frame
-- Each motor still controls a single linear axis (unlike CoreXY)
+Key characteristics:
+
+- The Z axis remains vertical (no rotation in Z).
+- The X and Y axes are rotated in the horizontal plane by the specified angle.
+- All G-code coordinates are automatically transformed to the rotated frame.
+- Each motor still moves along one of the machine's [Cartesian axes](/cartesian), unlike CoreXY. Smoothie turns the X and Y coordinates before it works out how far each motor should move.
 
 ### Mathematical Transformation
 
@@ -65,17 +53,12 @@ Where `angle` is the rotation angle specified in the configuration (converted fr
 
 Rotatable Cartesian is useful in specific scenarios:
 
-1. Misaligned Machines: Your machine frame is built at an angle, but you want to work in a standard X/Y coordinate system
-2. Angled Workpieces: You have a workpiece mounted at an angle and want to mill/cut along its natural axes
-3. Workspace Optimization: You want to maximize usable workspace when your machine is positioned at an angle to your work table
-4. Calibration Compensation: Your machine has a slight angular misalignment that you want to correct in software
+1. Misaligned machines: your machine frame is built at an angle, but you want to work in a standard X/Y coordinate system.
+2. Angled workpieces: you have a workpiece mounted at an angle and want to mill or cut along its natural axes. Say a part is clamped at an angle and you want the tool to follow its edge.
+3. Workspace optimization: you want to maximize the usable workspace when your machine is positioned at an angle to your work table.
+4. Calibration compensation: your machine has a slight angular misalignment that you want to correct in software.
 
-{::nomarkdown}
-<sl-alert variant="primary" open>
-  <sl-icon slot="icon" name="info-circle"></sl-icon>
-  <strong>Alternative Approaches:</strong> In most cases, it's better to physically align your machine or rotate your G-code coordinates before sending them to the machine. The Rotatable Cartesian solution is primarily useful for permanent angular misalignments that cannot be easily corrected mechanically.
-</sl-alert>
-{:/nomarkdown}
+In most cases it is better to physically align your machine, or to rotate your G-code coordinates (in your CAM software, for example) before sending them to the machine. The Rotatable Cartesian solution is primarily useful for permanent angular misalignments that cannot be easily corrected mechanically, or if you use the same setup every time. Check the travel along both rails after the rotation.
 
 ### Configuration
 
@@ -98,11 +81,12 @@ The rotation angle is specified using the `alpha_angle` parameter:
 alpha_angle    45.0    # Rotation angle in degrees (default: 0.0)
 ```
 
-**Important notes:**
-- The angle is specified in **degrees** (not radians)
-- Default value is 0.0 degrees (which makes it equivalent to standard Cartesian)
-- Positive angles rotate counter-clockwise when viewed from above (looking down at the X-Y plane)
-- The angle is applied to the entire coordinate system
+Important notes:
+
+- The angle is specified in **degrees** (not radians).
+- The default value is 0.0 degrees, which makes it equivalent to standard Cartesian motion.
+- Positive angles rotate counter-clockwise when viewed from above (looking down at the X-Y plane): a move along +X turns towards +Y.
+- The angle is applied to the entire coordinate system.
 
 #### Complete Configuration Example
 
@@ -236,12 +220,12 @@ alpha_angle  2.0    # Small correction angle
 {::nomarkdown}
 <sl-alert variant="danger" open>
   <sl-icon slot="icon" name="exclamation-octagon"></sl-icon>
-  <strong>Not Available in v2:</strong> The Rotatable Cartesian arm solution has been removed in Smoothieware v2. If you need similar functionality in v2, you have several alternatives:
+  The Rotatable Cartesian arm solution has been removed in Smoothieware V2. If you need similar functionality in V2, you have several alternatives:
   <ul>
-    <li><strong>Rotate G-code before sending:</strong> Use your CAM software or a post-processor to rotate coordinates</li>
-    <li><strong>Use coordinate system offsets:</strong> G-code coordinate system commands (<gcode>G54</gcode>-<gcode>G59</gcode>) can sometimes achieve similar results</li>
-    <li><strong>Physically align your machine:</strong> Mechanically correct the angular misalignment</li>
-    <li><strong>Stay on v1:</strong> If this feature is critical, continue using Smoothieware v1</li>
+    <li><strong>Rotate G-code before sending:</strong> use your CAM software or a post-processor to rotate coordinates.</li>
+    <li><strong>Use coordinate system offsets:</strong> the <gcode>G54</gcode> to <gcode>G59</gcode> work offsets can sometimes achieve similar results, but they move the origin and do not turn the axes.</li>
+    <li><strong>Physically align your machine:</strong> mechanically correct the angular misalignment.</li>
+    <li><strong>Stay on V1:</strong> if this feature is critical, continue using Smoothieware V1.</li>
   </ul>
 </sl-alert>
 {:/nomarkdown}
@@ -250,15 +234,15 @@ alpha_angle  2.0    # Small correction angle
 
 #### Problem: Movement directions are unexpected
 
-**Solution:** Remember that the rotation is counter-clockwise when viewed from above. If movements seem reversed, try using a negative angle instead of positive (e.g., use `-30` instead of `330`).
+Try a short move along +X and check which way it turns. If you have the right angle in the wrong direction, change its sign, for example use `-30` instead of `330`. Remember that the rotation is counter-clockwise when viewed from above.
 
 #### Problem: Movements are correct but distances are wrong
 
-**Solution:** Check your `alpha_steps_per_mm` and `beta_steps_per_mm` settings. The rotation transformation doesn't change distances, only directions.
+Check `alpha_steps_per_mm` and `beta_steps_per_mm` along the physical rails. The rotation transformation doesn't change distances, only directions.
 
 #### Problem: Homing doesn't work correctly
 
-**Solution:** Endstops are still in machine coordinates (not rotated). Make sure your endstop positions match your machine's physical axes, not the rotated coordinate system.
+Check the [endstops](/endstops) against the machine's physical rails. Endstops are still in machine coordinates (not rotated): make sure the endstop positions match your machine's physical axes, not the rotated coordinate system.
 
 ### Comparison with Other Solutions
 

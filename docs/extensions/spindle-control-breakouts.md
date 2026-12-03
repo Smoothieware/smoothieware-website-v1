@@ -13,7 +13,7 @@ redirect_from:
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Spindle</p>
-    <h1 id="spindle-control-breakouts">SPINDLE CONTROL BREAKOUTS (bouni)</h1>
+    <span id="spindle-control-breakouts"></span>
     <p class="xb-lead">Three boards for controlling a variable-frequency drive. Choose the one that matches the control input of your drive.</p>
   </div>
 </div>

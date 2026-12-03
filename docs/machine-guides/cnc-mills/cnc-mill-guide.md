@@ -119,62 +119,35 @@ Smoothieware V2 CNC installations can also use [slaved axes](/actuator-slaving),
 
 ## CNC firmware
 
-Smoothie firmware tries to create a single firmware for all types of machines (you then adapt the firmware to your machine type by changing the configuration).
+Smoothie firmware tries to create a single firmware for all types of machines (you then adapt the firmware to your machine type by changing the configuration). Set up Smoothie for CNC in your configuration file. See [getting Smoothie](/getting-smoothie) for the firmware files and [GRBL mode](/grbl-mode) for the changes you get with this setting.
 
 {::nomarkdown}
 <versioned orientation="vertical">
 <v1>
 {:/nomarkdown}
 
-V1 has limited flash space, so CNC users can choose an optional "CNC" firmware build. It includes a CNC version of the [Panel](/panel) screens.
+V1 has limited flash space, so CNC users can choose an optional "CNC" firmware build. It includes the spindle module and a CNC version of the [Panel](/panel) screens. GRBL mode is already on in that build, which means Smoothie interprets G-code as CNC G-code rather than 3D-printing G-code. To set it in the configuration file, use:
 
-{::nomarkdown}
-</v1>
-<v2>
-{:/nomarkdown}
-
-The V2 GRBL mode setting uses the INI-style configuration shown below.
-
-{::nomarkdown}
-</v2>
-</versioned>
-{:/nomarkdown}
-
-**GRBL Mode Configuration:**
-
-{::nomarkdown}
-<versioned orientation="vertical">
-<v1>
-{:/nomarkdown}
-
-```markdown
+```text
 grbl_mode true
 ```
 
-This setting is enabled by default in the CNC firmware build, which means Smoothie interprets G-code as CNC G-code rather than 3D-printing G-code.
-
 {::nomarkdown}
 </v1>
 <v2>
 {:/nomarkdown}
+
+The V2 GRBL mode setting uses the INI-style configuration. The CNC sample configuration turns on GRBL mode in `[general]`, which means Smoothie interprets G-code as CNC G-code rather than 3D-printing G-code:
 
 ```ini
 [general]
 grbl_mode = true
 ```
 
-This setting is enabled by default in the CNC firmware build, which means Smoothie interprets G-code as CNC G-code rather than 3D-printing G-code.
-
 {::nomarkdown}
 </v2>
 </versioned>
 {:/nomarkdown}
-
-- The Spindle module
-
-You will find information on flashing the firmware at [getting-smoothie](/getting-smoothie)
-
-You will find more information on GRBL mode on the [grbl_mode](/grbl-mode) page.
 
 {% include _includes/chapter.md file="hardware/power/logic-power-for-include.md" title="Logic Power Inputs" anchor="logic-power-inputs" %}
 
@@ -186,16 +159,14 @@ You will find more information on GRBL mode on the [grbl_mode](/grbl-mode) page.
 
 ## Endstop Configuration Differences
 
-When configuring endstops, note that the configuration syntax differs between v1 and v2:
+When configuring endstops, note that the configuration syntax differs between V1 and V2. For more details on motion control configuration differences between V1 and V2, see the [Motion Control documentation](/motion-control). The older wiki version of the V2 example is kept in [the appendix at the end of this page](#appendix-old-v2-endstop-syntax).
+
+The examples below show where to enter the pins. Use the pin names for your board, and see [Endstops](/endstops) for homing direction, pull-ups and travel limits.
 
 {::nomarkdown}
 <versioned orientation="vertical">
 <v1>
 {:/nomarkdown}
-
-**V1 Endstop Config:**
-
-In v1, endstops are configured with individual settings for each axis:
 
 ```
 alpha_min_endstop                            1.24^!
@@ -211,22 +182,22 @@ gamma_max_endstop                            1.29^
 <v2>
 {:/nomarkdown}
 
-**V2 Endstop Config:**
-
-In v2, endstops are configured using section syntax:
-
 ```ini
-[alpha endstop]
-pin = 1.24^!
-type = min
+[endstops]
+minx.enable = true
+minx.pin = PD0^
+minx.axis = X
+minx.homing_direction = home_to_min
 
-[beta endstop]
-pin = 1.26^!
-type = min
+miny.enable = true
+miny.pin = PI1^
+miny.axis = Y
+miny.homing_direction = home_to_min
 
-[gamma endstop]
-pin = 1.28^!
-type = min
+minz.enable = true
+minz.pin = PI0^
+minz.axis = Z
+minz.homing_direction = home_to_min
 ```
 
 {::nomarkdown}
@@ -234,53 +205,65 @@ type = min
 </versioned>
 {:/nomarkdown}
 
-For more details on motion control configuration differences between v1 and v2, see the [Motion Control documentation](/motion-control).
+If your V2 Prime has a free G_F header and you need more inputs for limits and a probe, see the [advanced endstop and probe board](/extensions/endstop-and-probe-inputs-advanced). Inputs 1 to 6 take switches or signals up to 5 V. Use input 7 for a probe whose signal reaches 12 or 24 V.
 
 {% include _includes/chapter.md file="modules/spindle/spindle-control-for-include.md" title="Spindle Control" anchor="spindle-control" %}
 
 {% include _includes/chapter.md file="modules/endstops-probes/z-probe-guide-for-include.md" title="Z-Probe Guide" anchor="z-probe-guide" %}
 
-{% include _includes/chapter.md file="hardware/panels/panel-guide-for-include.md" title="Panel Guide" anchor="panel-guide" %}
+## Panel guide {#panel-guide}
+
+{::nomarkdown}
+<span id="what-can-you-do-with-a-panel"></span>
+<span id="supported-panel-types"></span>
+<span id="reprapdiscount-glcd"></span>
+<span id="viki2"></span>
+<span id="reprapdiscount-full-graphic-smart-controller"></span>
+<span id="universal-panel-adapter"></span>
+<span id="getting-started-1"></span>
+<span id="next-steps"></span>
+<span id="alternative-touchscreen-control"></span>
+<span id="related-documentation-1"></span>
+{:/nomarkdown}
+
+If you want to jog the mill without a computer, you can fit a panel. See the [panel guide](/panel-guide) for the supported panels and [wiring and settings](/panel).
+
 
 ## Startup Automation
 
-For CNC mills, automating startup tasks can improve safety and workflow efficiency.
-
 ### Safe Startup Sequence
 
-You can configure your mill to automatically run a safe startup sequence when it boots. Create a file called `on_boot.gcode` in the root of your SD card.
-
-For example, a safe CNC startup might include:
+If you want the controller to start with a known set of units, coordinates and plane, put the G-code below in `on_boot.gcode` at the root of the SD card. Leave homing and spindle starts out of this file. Do those when you've checked the work area. For CNC mills, it's often safer to NOT automatically home axes on boot, especially if you have a mounted workpiece. Instead, set safe defaults and then manually home when ready.
 
 ```gcode
 G21          ; Metric units
 G90          ; Absolute positioning
 G17          ; XY plane selection
-M5           ; Ensure spindle is off
+M5           ; Ask the firmware to turn the spindle off
 ```
 
-{::nomarkdown}
-Note: For CNC mills, it's often safer to NOT automatically home axes on boot, especially if you have a mounted workpiece. Instead, you can set safe defaults and then manually home when ready.
-{:/nomarkdown}
+On V1, enable the file in your config:
 
-Enable the on_boot.gcode file in your config:
-
-```
+```text
 on_boot_gcode_enable true
 on_boot_gcode /sd/on_boot.gcode
 ```
 
-See the [on_boot.gcode documentation](/on-boot-gcode) for more details and examples specific to CNC applications.
+See [on_boot.gcode](/on-boot-gcode) for how to set the filename and enable or disable playback on your firmware. The startup file runs automatically when the board boots.
 
 ## Appendixes
 
 ### External stepper drivers
 
-When using external stepper driver, along with adding the 'o' to set the breakout pins to open drain you also need to add '!' to invert the step and enable pins.
+When using an external stepper driver, along with adding the 'o' to set the breakout pins to open drain you also need to add '!' to invert the step and enable pins. Check how your external driver expects to see STEP, DIR and ENABLE before you change the pin modifiers. See [external stepper driver wiring](/stepper-motors#external-stepper-driver) for open-drain and inversion examples.
 
-### Drilling canning cycles
+{::nomarkdown}
+<span id="drilling-canning-cycles"></span>
+{:/nomarkdown}
 
-Smoothie now supports drilling canning cycles, using the [Drillingcycles module](drillingcycles)
+### Drilling canned cycles
+
+Smoothie now supports drilling canning cycles, using the [Drillingcycles module](/drillingcycles).
 
 However, if you do not want to use the module, there are solutions to convert those into "normal" G-codes:
 
@@ -313,8 +296,32 @@ You can also contact the [Community](/irc) for help if you can't find an answer 
 
 ## bCNC configuration
 
-{% include software/host-software/bcnc-for-include.md %}
+{% include software/host-software/bcnc-for-include.md getting_started_anchor="getting-started-2" %}
 
 ## Software
 
-See the comprehensive [Software Compatibility List](software) for all software that works with Smoothieware.
+See [software](/software) for other host programs you can use with the mill.
+
+{::nomarkdown}
+<span id="appendix-old-v2-endstop-syntax"></span>
+{:/nomarkdown}
+
+## Appendix: old V2 endstop syntax
+
+The older version of this page showed the V2 endstop configuration with one section per axis. This is not the syntax the current V2 firmware reads: it uses the single `[endstops]` section with `minx.enable`, `minx.pin`, `minx.axis` and `minx.homing_direction` settings shown in the endstop chapter above. The old text is kept here as it was written, and has not been checked against any firmware.
+
+In v2, endstops are configured using section syntax:
+
+```ini
+[alpha endstop]
+pin = 1.24^!
+type = min
+
+[beta endstop]
+pin = 1.26^!
+type = min
+
+[gamma endstop]
+pin = 1.28^!
+type = min
+```

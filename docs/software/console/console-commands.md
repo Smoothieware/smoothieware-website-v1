@@ -13,9 +13,7 @@ permalink: /console-commands
 </a>
 {:/nomarkdown}
 
-In Smoothie, when connected to your board via Serial, in the same way that you can send Gcodes, you can also send some commands to manipulate the firmware's behavior and get information.
-
-Here are the different commands, grouped by module.
+Open your [serial or network console](/communication) to send these commands. If you need to change a setting, start with [config-get](#config-get) to see its current value.
 
 {::nomarkdown}
 <sl-alert variant="warning" open>
@@ -38,7 +36,7 @@ Here are the different commands, grouped by module.
 {::nomarkdown}
 <sl-alert variant="neutral" open>
   <sl-icon slot="icon" name="info-circle"></sl-icon>
-  <strong>Pronterface</strong> requires that you prefix your commands with the <code>@</code> character.
+  <a href="/pronterface">Pronterface</a> requires that you prefix your commands with the <code>@</code> character.
   <br><br>
   So for example if you want to use the <code>help</code> command, send:
   <br><br>

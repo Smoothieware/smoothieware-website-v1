@@ -11,7 +11,7 @@ permalink: /extensions/inductive-proximity-sensor-adapter
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Probes</p>
-    <h1 id="inductive-proximity-sensor-adapter">Inductive proximity sensor adapter</h1>
+    <span id="inductive-proximity-sensor-adapter"></span>
     <p class="xb-lead">A level shifter that lets a three-wire 12 to 24&nbsp;V inductive proximity sensor feed an endstop or probe input. The sensor side and the controller side have separate grounds, joined only by optocouplers. It passes a digital state, not a distance.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -34,19 +34,6 @@ permalink: /extensions/inductive-proximity-sensor-adapter
   <div class="xb-stat"><b>38 × 38.5</b><span>millimetres, two M3 mounting holes</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -201,7 +188,7 @@ Open the existing bridge before choosing the other position of SJ1 or SJ2. &ldqu
 <ol class="xb-steps">
   <li class="xb-step">
     <h3>Check the sensor</h3>
-    <p>Establish its type (NPN or PNP), its current draw and its off-state leakage. Match solder link SJ2, and confirm SJ1, against it with the power off.</p>
+    <p>Check the sensor datasheet for its output type (NPN or PNP), current draw and off-state leakage. With the power off, set SJ2 for the output type and check SJ1 against the solder-link table.</p>
   </li>
   <li class="xb-step">
     <h3>Wire the field side</h3>
@@ -209,12 +196,12 @@ Open the existing bridge before choosing the other position of SJ1 or SJ2. &ldqu
   </li>
   <li class="xb-step">
     <h3>Wire the host side</h3>
-    <p>Connect header G_F (J37) contact 3 (PB1) to J3 contact 1, contact 10 to J3 contact 2 and contact 2 (5&nbsp;V) to J3 contact 3. Check numbered continuity with the power off.</p>
+    <p>Connect header G_F (J37) contact 3 (PB1) to J3 contact 1, contact 10 to J3 contact 2 and contact 2 (5&nbsp;V) to J3 contact 3. With power off, use a meter to check each wire against the contact numbers.</p>
     <p class="xb-expect">The rail positions on the Prime&rsquo;s physical header need checking before powering; see the Prime header note in the electrical appendix.</p>
   </li>
   <li class="xb-step">
     <h3>Check the state, not a homing move</h3>
-    <p>Add the <a href="#configuration">diagnostic entry</a>, send <code>M119</code> with the target far and near, and look at the lights. Do not home on this board until the output levels are verified.</p>
+    <p>Add the <a href="#configuration">diagnostic entry</a> and keep the machine still. Send <code>M119</code> with the target away from the sensor and again with it near. Compare the readings with the lights and verify the output levels and trigger polarity before attempting to home.</p>
   </li>
 </ol>
 {:/nomarkdown}
@@ -225,13 +212,13 @@ Open the existing bridge before choosing the other position of SJ1 or SJ2. &ldqu
 <div class="xb-tablewrap"><table>
   <thead><tr><th>You want</th><th>Module</th><th>Example</th></tr></thead>
   <tbody>
-    <tr><td>Read the sensor state</td><td>Endstops (V2)</td><td>The diagnostic entry below</td></tr>
-    <tr><td>Home or probe on the sensor</td><td>Endstops or Z-probe (V2)</td><td>Check output levels and polarity first</td></tr>
+    <tr><td>Read the sensor state</td><td><a href="/endstops">Endstops</a> (V2)</td><td>The diagnostic entry below</td></tr>
+    <tr><td>Home or probe on the sensor</td><td><a href="/endstops">Endstops</a> or <a href="/zprobe">Z probe</a> (V2)</td><td>Check output levels and polarity first</td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}
 
-Reserve PB1 for this input and use an existing configured X actuator. Merge the entry into the existing `[endstops]` section; keep your other entries.
+Check that your X actuator is configured and PB1 is free. Add this entry to your existing `[endstops]` section alongside the other entries.
 
 ```ini
 [endstops]

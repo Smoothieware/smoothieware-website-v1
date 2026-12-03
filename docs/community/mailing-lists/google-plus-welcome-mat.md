@@ -7,24 +7,8 @@ permalink: /google-plus-welcome-mat
 <span id="google-plus-smoothie-community"></span>
 {:/nomarkdown}
 
-The Google+ Smoothie community is a great way to get help or discuss various topics about Smoothie.
+## Where to ask now
 
-Before posting to it, please read the following recommendations:
+The Google+ Smoothie community was a great way to get help or discuss various topics about Smoothie (Google+ has since been shut down). This was its welcome page, with recommendations to read before posting. See [getting help from the community](/getting-help-community) for where to ask now. Include your board and firmware version, your configuration and what happened. The [help guidelines](/help-guidelines) explain what to include.
 
-Before asking for help, please read the help guidelines : giving your board version, firmware version, configuration file and a clear description of the problem gets you an answer much faster.
-
-{::nomarkdown}
-<sl-alert variant="primary" open>
-  <sl-icon slot="icon" name="book"></sl-icon>
-  <strong>Learn more:</strong> <a href="/help-guidelines">Help guidelines</a>
-</sl-alert>
-{:/nomarkdown}
-
-{::nomarkdown}
-<div style="text-align:center; margin-top: 2rem;">
-  <sl-button variant="primary" size="large" href="https://plus.google.com/communities/111870450664099533727" target="_blank">
-    <sl-icon slot="prefix" name="people"></sl-icon>
-    Go to Google+ Smoothie Community
-  </sl-button>
-</div>
-{:/nomarkdown}
+The old community was at https://plus.google.com/communities/111870450664099533727 ([web.archive.org copy](https://web.archive.org/web/2019/https://plus.google.com/communities/111870450664099533727)). Its welcome page said: before asking for help, read the help guidelines: giving your board version, firmware version, configuration file and a clear description of the problem gets you an answer much faster.

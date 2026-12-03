@@ -24,15 +24,11 @@ title: 6 Axis Configuration
 </a>
 {:/nomarkdown}
 
-Smoothieboard can be made to work for more than 3 axes.
+Smoothieboard can be made to work for more than 3 axes. If your mill has a rotary table, you may need A, B or C in addition to X, Y and Z. We are not talking about extruders here (these are supported separately, see [Extruder](/extruder)), but rotational axes, like those used for 4 or 5-axis machining.
 
-We are not talking about extruders here (these are supported separately, see [Extruder](extruder)), but rotational axes, like those for example used for 4 or 5-axis machining.
+This feature is one of the rare ones that requires compiling Smoothie. Because it increases the size of the movement planning queue significantly, we were unfortunately not able to fit it in the "normal" firmware. Extra axes take more room in the [motion planner](/motion-control).
 
-This feature is one of the rare ones that requires compiling Smoothie.
-
-Because it increases the size of the movement planning queue significantly, we were unfortunately not able to fit it in the "normal" firmware.
-
-## Background Resources
+## Where this came from {#background-resources}
 
 There are two resources that were written about this feature when it was released that you might want to read:
 
@@ -55,22 +51,14 @@ There are two resources that were written about this feature when it was release
 
 ## Compiling 6-axis
 
-Before attempting this, please read [compiling smoothie](compiling-smoothie), and compile Smoothie "normally" for practice.
-
-Once that is done (and only once that is done), you need to do the same process, but instead of doing:
-
-```bash
-make
-```
-
-You now do:
+Before attempting this, read [compiling smoothie](/compiling-smoothie) and compile Smoothie "normally" for practice. Once that is done (and only once that is done), do the same process with the options below. Build the usual firmware first so you know your toolchain works. See [Compiling Smoothie](/compiling-smoothie) for the V1 setup and [Compiling V2](/compiling-v2-dev) for the V2 setup. Then use the build options below for your firmware.
 
 {::nomarkdown}
 <versioned orientation="vertical">
 <v1>
 {:/nomarkdown}
 
-**V1 Compilation:**
+For the usual build you run `make`. For six axes you now do this, after cleaning the previous build:
 
 ```bash
 make clean
@@ -86,16 +74,14 @@ It saves memory and allows you to use more of it for other things.
 <v2>
 {:/nomarkdown}
 
-**V2 Compilation:**
-
-SmoothieV2 supports up to four axes by default. Rebuild it for six-axis support. Its build system differs from V1:
+SmoothieV2 supports up to four axes by default. Rebuild it for six-axis support. Its build system (`rake`) differs from V1. To see the build options, run this.
 
 ```bash
 # V2 uses rake instead of make this will list all the options
 rake help
 ```
 
-Multi-axis support for more than 4 axis needs to be compiled as follows. Check the [SmoothieV2 repository](https://github.com/Smoothieware/SmoothieV2) for the latest build instructions.
+Multi-axis support for more than 4 axes needs to be compiled as follows. See the [SmoothieV2 repository](https://github.com/Smoothieware/SmoothieV2) for the build instructions.
 ```bash
 rake axis=6 paxis=4 -m
 ```
@@ -145,7 +131,7 @@ rake axis=5 paxis=4 -m
 </sl-alert>
 {:/nomarkdown}
 
-Once your firmware is compiled, you can now flash it to the board and start using it.
+Once the build is done, [flash the firmware](/flashing-smoothie-firmware) to your board.
 
 ## Using additional axes
 
@@ -158,7 +144,7 @@ Once your firmware is compiled, you can now flash it to the board and start usin
 
 ### Configuration
 
-You can now add the following to your configuration file:
+Put the axes you need in your [configuration file](/configuring-smoothie). Use the actual pins for your board in place of the examples.
 
 {::nomarkdown}
 <versioned orientation="vertical">

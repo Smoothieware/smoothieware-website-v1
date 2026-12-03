@@ -11,7 +11,7 @@ permalink: /extensions/historical-extraendstops
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Inputs</p>
-    <h1 id="historical-extraendstops">ExtraEndstops</h1>
+    <span id="historical-extraendstops"></span>
     <p class="xb-lead">Turns a ten-contact header into seven powered three-wire endstop inputs, each with a filter and an LED.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#pinout">Pinout</a>
@@ -34,19 +34,6 @@ permalink: /extensions/historical-extraendstops
   <div class="xb-stat"><b>4</b><span>mounting holes</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting dimensions</a>
-  <a href="#electrical">Electrical specifications</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -152,7 +139,7 @@ P3–P9 each have contact 1 +V, contact 2 ground, contact 3 signal; P3 is channe
 
 ## Get started {#get-started}
 
-The minimum wiring first, then the order to do it in. Facts about each contact are in the [pinout](#pinout).
+Start with one switch. Use the [pinout](#pinout) to find the switch connector, channel jumper and matching input on the host.
 
 {::nomarkdown}
 <figure class="xb-fig">
@@ -171,11 +158,11 @@ The minimum wiring first, then the order to do it in. Facts about each contact a
   </li>
   <li class="xb-step">
     <h3>Set up and check</h3>
-    <p>Set the voltage selector JP1 for your sensor before connecting it.</p>
+    <p>Set JP1 before connecting a sensor. Pads 1–2 select 3.3 V and pads 2–3 select 5 V. Leave the other pair open.</p>
   </li>
   <li class="xb-step">
     <h3>Check with a meter</h3>
-    <p>Check continuity and the rail voltages with a meter before connecting anything else.</p>
+    <p>Check continuity with the power off. Verify the selected supply voltage at the switch connector before connecting the sensor.</p>
   </li>
   <li class="xb-step">
     <h3>Configure and power up</h3>
@@ -188,7 +175,7 @@ The minimum wiring first, then the order to do it in. Facts about each contact a
 
 <span id="smoothieware-use"></span>
 
-A mechanical contact read as an input that does not limit motion. See [endstops](/endstops). Syntax checked against firmware commit `2a21c0108b1d095ecd8b2b9358e94055f053c003`.
+Use this example to read the switch with homing and travel limits disabled. Keep the machine still and send `M119` with the switch open and again with it closed. Once the input reads correctly, see [endstops](/endstops) for homing or travel limits. Syntax checked against firmware commit `2a21c0108b1d095ecd8b2b9358e94055f053c003`.
 
 ```ini
 [endstops]

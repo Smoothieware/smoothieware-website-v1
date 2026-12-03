@@ -20,40 +20,40 @@ permalink: /cartesian
 {::nomarkdown}
 <sl-alert variant="neutral" open>
   <sl-icon slot="icon" name="info-circle"></sl-icon>
-  <strong>Version Support:</strong> This arm solution is supported in both Smoothieware v1 ✅ and v2 ✅
+  <strong>Version Support:</strong> This arm solution is supported in both Smoothieware V1 and V2.
 </sl-alert>
 {:/nomarkdown}
 
 The Cartesian arm solution is the most common type of machine configuration used in 3D printers and CNC machines.
 
-In a Cartesian machine, each actuator (motor and linear rail) directly corresponds to an axis in Cartesian space:
+On a Cartesian machine, each axis moves on its own. Each actuator (motor and linear rail) directly corresponds to an axis in Cartesian space:
 
 - Alpha actuator controls the **X axis**
 - Beta actuator controls the **Y axis**
 - Gamma actuator controls the **Z axis**
 
-This is the simplest arm solution, as there is a direct 1:1 relationship between the motors and the movement in space - no mathematical conversion is needed.
+Move X and only the X axis should move. This is the simplest arm solution, as there is a direct 1:1 relationship between the motors and the movement in space: no mathematical conversion is needed.
 
 ## Why Cartesian?
 
+You can set the [steps per mm](/motion-control) for each axis on its own. If an axis moves the wrong way or the wrong distance, you know which motor settings to look at. The frame still needs to be square, and each axis needs to move freely.
+
 Cartesian is the default and most straightforward arm solution for several reasons:
 
-- Simple to understand: Direct motor-to-axis mapping makes troubleshooting easy
-- Easy to calibrate: Steps-per-mm calculation is straightforward for each axis
-- Predictable behavior: What you command is exactly what moves
-- Wide support: Almost all CAM software and G-code assumes Cartesian by default
-- Proven reliability: Decades of industrial and hobbyist use
+- Simple to understand: direct motor-to-axis mapping makes troubleshooting easy
+- Easy to calibrate: the steps-per-mm calculation is straightforward for each axis
+- Predictable behavior: what you command is exactly what moves
+- Wide support: almost all CAM software and G-code assumes Cartesian by default
+- Proven reliability: decades of industrial and hobbyist use
 
 ## Configuration
 
-To configure your machine to use the Cartesian arm solution, add this to your configuration file:
+Cartesian is the default setting in Smoothieware, so if you don't specify an arm solution, Cartesian will be used automatically. If you want to set it explicitly, add this to your [configuration file](/configuring-smoothie):
 
 {::nomarkdown}
 <versioned orientation="vertical">
 <v1>
 {:/nomarkdown}
-
-**V1 Configuration:**
 
 ```plaintext
 arm_solution cartesian
@@ -63,8 +63,6 @@ arm_solution cartesian
 </v1>
 <v2>
 {:/nomarkdown}
-
-**V2 Configuration:**
 
 ```ini
 [motion control]
@@ -76,8 +74,6 @@ arm_solution = cartesian
 </versioned>
 {:/nomarkdown}
 
-This is the default setting in Smoothieware, so if you don't specify an arm solution, Cartesian will be used automatically.
-
 ### Complete Configuration Example
 
 Here's a typical Cartesian configuration:
@@ -86,8 +82,6 @@ Here's a typical Cartesian configuration:
 <versioned orientation="vertical">
 <v1>
 {:/nomarkdown}
-
-**V1 Configuration:**
 
 ```plaintext
 # Cartesian arm solution (can be omitted as it's the default)
@@ -119,8 +113,6 @@ gamma_max_rate                               300
 </v1>
 <v2>
 {:/nomarkdown}
-
-**V2 Configuration:**
 
 ```ini
 [motion control]
@@ -155,36 +147,42 @@ max_rate = 300
 
 ## Common Cartesian Machines
 
-Cartesian configurations are used in:
+A printer with a bed that moves in Y and a router with a gantry that moves along the table can both be Cartesian. You will also find this arrangement on mills, laser and vinyl cutters, plasma tables and pick-and-place machines. Cartesian configurations are used in:
 
-- Most desktop 3D printers - Prusa i3, Creality Ender, Ultimaker, MakerBot, etc.
-- CNC routers and mills - ShopBot, X-Carve, Shapeoko, industrial mills
-- Laser cutters - Most CO2 and diode laser cutters
-- Pick and place machines - SMT assembly machines
-- Vinyl cutters - Cricut, Silhouette, Roland cutters
-- Plasma cutters - CNC plasma tables
+- Most desktop 3D printers: Prusa i3, Creality Ender, Ultimaker, MakerBot, etc.
+- CNC routers and mills: ShopBot, X-Carve, Shapeoko, industrial mills
+- Laser cutters: most CO2 and diode laser cutters
+- Pick and place machines: SMT assembly machines
+- Vinyl cutters: Cricut, Silhouette, Roland cutters
+- Plasma cutters: CNC plasma tables
 
 ## Advantages and Disadvantages
 
 ### Advantages ✅
 
-- Simplicity: Easiest to understand and troubleshoot
-- Direct control: Each motor controls exactly one axis
-- Easy calibration: Straightforward steps-per-mm calculation
-- Large build volume: Can be scaled easily in any direction
-- Well documented: Extensive community knowledge and resources
-- Predictable costs: Standard linear rails and components
-- Universal G-code: Works with all standard G-code without modification
+You can set up and check each axis separately. To check a calibration, command a move, measure how far the axis actually went and adjust the steps per mm.
+
+- Simplicity: easiest to understand and troubleshoot
+- Direct control: each motor controls exactly one axis
+- Easy calibration: straightforward steps-per-mm calculation
+- Large build volume: can be scaled easily in any direction
+- Well documented: extensive community knowledge and resources
+- Predictable costs: standard linear rails and components
+- Universal G-code: works with all standard G-code without modification
 
 ### Disadvantages ❌
 
-- Moving mass: Often requires moving the bed (Z) or entire gantry (X/Y)
-- Speed limitations: Limited by the mass being moved
-- Workspace shape: Rectangular workspace may not be optimal for all applications
-- Mechanical complexity: Requires precise alignment of perpendicular axes
-- Belt stretch: Long X or Y belts can stretch under acceleration
+A heavy bed or gantry limits how fast you can change speed. Long belts can stretch under load. If the frame is out of square, adjusting steps per mm will not square it.
+
+- Moving mass: often requires moving the bed (Z) or the entire gantry (X/Y)
+- Speed limitations: limited by the mass being moved
+- Workspace shape: a rectangular workspace may not be optimal for all applications
+- Mechanical complexity: requires precise alignment of perpendicular axes
+- Belt stretch: long X or Y belts can stretch under acceleration
 
 ## Comparison with Other Arm Solutions
+
+On a [CoreXY machine](/hbot), both belt motors work together to move X and Y. On a [linear delta](/delta), three carriages work together to move the tool. Use the [arm solution](/arm-solutions) that matches the mechanics of your machine.
 
 | Feature | Cartesian | Linear Delta | CoreXY | SCARA |
 |---------|-----------|--------------|--------|-------|

@@ -12,8 +12,8 @@ permalink: /extensions/cheap-uart-adapter-breakout
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Signal interfaces</p>
-    <h1 id="cheap-uart-adapter-breakout">Cheap UART adapter breakout</h1>
-    <p class="xb-lead">Turn an inexpensive six-pin USB serial module into a controller console. Two translators match the module&rsquo;s logic voltage to the controller, one in each direction.</p>
+    <span id="cheap-uart-adapter-breakout"></span>
+    <p class="xb-lead">Use this board to connect a six-pin USB serial adapter to the <a href="/uart">Smoothie serial console</a>. A pair of translators matches the logic levels in both directions.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
       <a class="xb-btn" href="#pinout">Pinout</a>
@@ -35,25 +35,11 @@ permalink: /extensions/cheap-uart-adapter-breakout
   <div class="xb-stat"><b>32 × 27.5</b><span>millimetres</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-  <a href="#datasheets">Datasheets</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
   <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
-  Plug the module in with its power off, component side as the silk shows: a reversed module is wrong. Check its pin order against the table; similar-looking modules differ.
+  Unplug USB and turn off the controller before inserting the adapter. Check the pins against the table and face the component side the way the board marking shows. Two modules that look alike can have different pin orders.
 </sl-alert>
 
 ## Tech specs {#specs}
@@ -154,7 +140,7 @@ The numbers on the drawing match the list below it.
 
 ## Get started {#get-started}
 
-This example uses the Smoothieboard V2 Prime and the SparkFun module.
+Start with a Smoothieboard V2 Prime and the SparkFun DEV-09873. If you have another USB-to-serial module, check its pinout and logic voltage before trying this example.
 
 {::nomarkdown}
 <figure class="xb-fig">
@@ -181,7 +167,7 @@ This example uses the Smoothieboard V2 Prime and the SparkFun module.
   </li>
   <li class="xb-step">
     <h3>Configure, connect USB and test</h3>
-    <p>Add the configuration below, restart, then send <code>version</code> followed by Enter.</p>
+    <p>Add the configuration below and restart Smoothie. Open the serial port on your computer, type <code>version</code>, and press Enter.</p>
     <p class="xb-expect">The controller replies with its build information.</p>
   </li>
 </ol>
@@ -215,7 +201,7 @@ With <code>console = true</code> the UART starts after the controller has finish
 
 ## How it works {#how-it-works}
 
-Each <a href="https://assets.smoothieware.org/datasheets/e6fbd84001613995/sn74lvc1t45.pdf">SN74LVC1T45</a> has one supply from the controller&rsquo;s 3.3&nbsp;V and the other from the module&rsquo;s VCC pin, so the two logic voltages stay separate. Grounds are common: the board gives no isolation.
+Each <a href="https://assets.smoothieware.org/datasheets/e6fbd84001613995/sn74lvc1t45.pdf">SN74LVC1T45</a> has one supply from the controller&rsquo;s 3.3&nbsp;V and the other from the module&rsquo;s VCC pin, so the two logic voltages stay separate. Both sides share ground. Use an isolated adapter if you need to keep the computer and controller grounds separate.
 
 {% include _includes/serial-adapter-board-comparison.html %}
 

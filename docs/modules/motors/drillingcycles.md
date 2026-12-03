@@ -14,11 +14,9 @@ title: Drilling Cycles Module
 </a>
 {:/nomarkdown}
 
-The canned drilling cycles module is a short G-Code produced by some serious CAM software to make holes.
+The canned drilling cycles module is a short G-Code produced by some serious CAM software to make holes. In addition to adding some features, this significantly reduces the number of instructions sent through the serial port.
 
-In addition to adding some features, this significantly reduces the number of instructions sent through the serial port.
-
-Currently, the drilling cycles module implements the first three options in absolute mode {::nomarkdown}<gcode>G90</gcode>{:/nomarkdown} only.
+A canned drilling cycle lets your CAM program describe a hole in a line of G-code. Smoothie expands that line into the moves for the cycle. This module handles G81, G82 and G83 in absolute mode ({::nomarkdown}<gcode>G90</gcode>{:/nomarkdown}). See the [CNC mill guide](/cnc-mill-guide#drilling-canned-cycles) if you need to expand the cycles in your CAM output instead.
 
 For a complete list/description of G-Code, see [Tormach's G81-G89 Background](http://www.tormach.com/g81_g89_background).
 
@@ -38,9 +36,10 @@ For a complete list/description of G-Code, see [Tormach's G81-G89 Background](ht
 
 ## Configuration
 
-| Option | Example Value | Explanation |
-| ------ | ------------- | ----------- |
-{% include modules/other/drillingcycles-options-for-include.md %}
+| Option | Default Value | Description |
+|--------|---------------|-------------|
+| <setting v1="drillingcycles.enable"></setting> | {::nomarkdown}<raw>false</raw>{:/nomarkdown} | Enable drillingcycles module. |
+| <setting v1="drillingcycles.dwell_units"></setting> | {::nomarkdown}<raw>`S`</raw>{:/nomarkdown} | Dwell units `S` = seconds, `P` = millis. |
 
 ## G-Code
 

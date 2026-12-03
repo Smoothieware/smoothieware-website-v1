@@ -28,7 +28,7 @@ Then move to the point the machine currently thinks is Z 0:
 G0 Z0
 ```
 
-Then move the head to the bed by jogging, using [Pronterface](pronterface)'s arrows, the panel, the web interface or whatever other method is adequate in your case.
+Then move the head to the bed by jogging, using [Pronterface](/pronterface)'s arrows, the panel, the web interface or whatever other method is adequate in your case.
 
 Finally issue the {::nomarkdown}<mcode>M306</mcode>{:/nomarkdown} Z0 command which will use the current Z position as a homing offset:
 
@@ -71,7 +71,7 @@ Then set the current Z position to 0:
 G92 Z0
 ```
 
-Then move the head to the bed by jogging, using [Pronterface](pronterface)'s arrows, the panel, the web interface or whatever other method is adequate in your case.
+Then move the head to the bed by jogging, using [Pronterface](/pronterface)'s arrows, the panel, the web interface or whatever other method is adequate in your case.
 
 Once the head is exactly at the bed, issue this command:
 
@@ -81,9 +81,9 @@ M114
 
 This will return the position of all axes. The current position of the Z axis is the value you must use as your {::nomarkdown}<setting v1="gamma_max"></setting>{:/nomarkdown} value.
 
-Now simply edit the [configuration file](configuring-smoothie) to set this value, and reset the board.
+Now simply edit the [configuration file](/configuring-smoothie) to set this value, and reset the board.
 
-Alternatively (delta only) you can use the {::nomarkdown}<mcode>M665</mcode>{:/nomarkdown} Z(distance) command to set the value in the [config override system](configuring-smoothie), and {::nomarkdown}<mcode>M500</mcode>{:/nomarkdown} to save that value to the SD card.
+Alternatively (delta only) you can use the {::nomarkdown}<mcode>M665</mcode>{:/nomarkdown} Z(distance) command to set the value in the [config override system](/configuring-smoothie), and {::nomarkdown}<mcode>M500</mcode>{:/nomarkdown} to save that value to the SD card.
 
 The {::nomarkdown}<setting v1="gamma_max"></setting>{:/nomarkdown} value in the configuration file is ignored if {::nomarkdown}<mcode>M665</mcode>{:/nomarkdown} is set and saved.
 
@@ -122,9 +122,9 @@ Your {::nomarkdown}<setting v1="gamma_max"></setting>{:/nomarkdown} value is tha
 
 For example, if you home, then do {::nomarkdown}<gcode>G30</gcode>{:/nomarkdown}, and it reports a height of 311mm, and your probe is 7mm below your hotend, then your {::nomarkdown}<setting v1="gamma_max"></setting>{:/nomarkdown} is 311 + 7 = 318mm.
 
-Simply edit the [configuration file](configuring-smoothie) to set this value, and reset the board.
+Simply edit the [configuration file](/configuring-smoothie) to set this value, and reset the board.
 
-Alternatively you can use the {::nomarkdown}<mcode>M665</mcode>{:/nomarkdown} Z(distance) command to set the value in the [config override system](configuring-smoothie), and {::nomarkdown}<mcode>M500</mcode>{:/nomarkdown} to save that value to the SD card.
+Alternatively you can use the {::nomarkdown}<mcode>M665</mcode>{:/nomarkdown} Z(distance) command to set the value in the [config override system](/configuring-smoothie), and {::nomarkdown}<mcode>M500</mcode>{:/nomarkdown} to save that value to the SD card.
 
 The {::nomarkdown}<setting v1="gamma_max"></setting>{:/nomarkdown} value in the configuration file is ignored if {::nomarkdown}<mcode>M665</mcode>{:/nomarkdown} is set and saved.
 

@@ -7,7 +7,11 @@ permalink: /steinharthart
 <span id="steinhart-hart-thermistor-configuration"></span>
 {:/nomarkdown}
 
-To add a new thermistor, you need to calculate the Steinhart Hart coefficients and then enter them into the <a href="/configuring-smoothie">configuration file</a> or using {::nomarkdown}<mcode>M305</mcode>{:/nomarkdown} and save with {::nomarkdown}<mcode>M500</mcode>{:/nomarkdown}.
+To add a new thermistor, you need to calculate the Steinhart Hart coefficients and then enter them into the [configuration file](/configuring-smoothie) or using {::nomarkdown}<mcode>M305</mcode>{:/nomarkdown} and save with {::nomarkdown}<mcode>M500</mcode>{:/nomarkdown}.
+
+If your thermistor is already in the [thermistor list](/temperaturecontrol-thermistor-choice), use its name in the [temperature control settings](/temperaturecontrol). For a different thermistor, you can enter three points from its resistance–temperature curve or enter the Steinhart–Hart coefficients yourself.
+
+Use the values for your own sensor. Check that the reported temperature makes sense before turning a heater on, and compare the readings against a reference across the range you will actually use.
 
 ## Using R-T Curve Method
 
@@ -18,8 +22,6 @@ This can be done by adding this to the configuration:
 <v1>
 {:/nomarkdown}
 
-**V1 Configuration (flat namespace):**
-
 ```plaintext
 temperature_control.hotend.rt_curve          20.0,126800,150,1360,240,206.5
 ```
@@ -28,8 +30,6 @@ temperature_control.hotend.rt_curve          20.0,126800,150,1360,240,206.5
 </v1>
 <v2>
 {:/nomarkdown}
-
-**V2 Configuration (INI sections):**
 
 ```ini
 [temperature control]
@@ -47,13 +47,13 @@ Here: 126800Ω at 20°C, 1360Ω at 150°C, and 206.5Ω at 240°C
 
 It is best to use the resistance of the thermistors at temperatures around 25, 150, 250 degrees C.
 
-These can be measured empirically or taken from the R-C tables that most thermistor data sheets contain.
+Use the resistance–temperature table in the datasheet or your own measurements. Pick three points that span the working range of your sensor. These can be measured empirically or taken from the R-C tables that most thermistor data sheets contain.
 
 ## Calculating Coefficients
 
-Alternatively, you can calculate the coefficients with a smoothie command and enter them using {::nomarkdown}<mcode>M305</mcode>{:/nomarkdown} as shown below.
+On V1, you can calculate the coefficients at the console and enter them using {::nomarkdown}<mcode>M305</mcode>{:/nomarkdown} as shown below.
 
-At a command prompt (or in [pronterface](pronterface) prefix with @) type:
+At a command prompt (or in [Pronterface](/pronterface) prefix with @) type:
 
 ```plaintext
 calc_thermistor 25,100000.0,150,1655.0,240,269.0
@@ -72,14 +72,12 @@ So either issue the command...
 
 and save with {::nomarkdown}<mcode>M500</mcode>{:/nomarkdown} to the config-override file.
 
-Or enter them in the config:
+You can also put coefficients in the config file, using the format for your firmware:
 
 {::nomarkdown}
 <versioned orientation="vertical">
 <v1>
 {:/nomarkdown}
-
-**V1 Configuration (flat namespace):**
 
 ```plaintext
 temperature_control.hotend.coefficients 0.000722376862540841,0.000216302098124288,0.000000092640163984
@@ -89,8 +87,6 @@ temperature_control.hotend.coefficients 0.000722376862540841,0.00021630209812428
 </v1>
 <v2>
 {:/nomarkdown}
-
-**V2 Configuration (INI sections):**
 
 ```ini
 [temperature control]
@@ -102,19 +98,17 @@ hotend.coefficients = 0.000722376862540841,0.000216302098124288,0.00000009264016
 </versioned>
 {:/nomarkdown}
 
-Another alternative is to issue the command:
+On V1, you can also calculate and apply the coefficients in one command:
 
 ```plaintext
 calc_thermistor -s0 25,100000.0,150,1655.0,240,269.0
 ```
 
-This will set the specified thermistor (0 is hotend) to the calculated values, which can then be saved with {::nomarkdown}<mcode>M500</mcode>{:/nomarkdown}.
+This sets the specified thermistor (0 is hotend) to the calculated values. Replace 0 with the tool number for the sensor you mean to change. Save the values with {::nomarkdown}<mcode>M500</mcode>{:/nomarkdown}.
 
 This will set up the new thermistor using the Steinhart Hart Equation to convert resistance to temperature.
 
-You can still use beta to calculate the temperature, but if you use the published beta numbers for most thermistors, the readings will be around 7-10 degrees higher than the actual temperature as the betas are for the 0-80 range rather than the 185-230 range you print at.
-
-(Using beta for the bed is fine as that is within the temperature range of the published betas).
+A beta value can also be used. Check the range it was measured over. A value from a low-temperature range can give a poor reading at hotend temperatures: published beta numbers for most thermistors are for the 0-80 range rather than the 185-230 range you print at, so the readings will be around 7-10 degrees higher than the actual temperature. Using beta for the bed is fine as that is within the temperature range of the published betas.
 
 If there is a beta specified in the config, that will be used unless overridden by {::nomarkdown}<mcode>M500</mcode>{:/nomarkdown}. {::nomarkdown}<mcode>M503</mcode>{:/nomarkdown} will show an {::nomarkdown}<mcode>M305</mcode>{:/nomarkdown} command if there is an override active.
 
@@ -127,8 +121,6 @@ You can force smoothie to continue to use the old beta settings for all predefin
 <v1>
 {:/nomarkdown}
 
-**V1 Configuration (flat namespace):**
-
 ```plaintext
 temperature_control.hotend.use_beta_table  true    # force predefined thermistors to use the old beta values
 ```
@@ -137,8 +129,6 @@ temperature_control.hotend.use_beta_table  true    # force predefined thermistor
 </v1>
 <v2>
 {:/nomarkdown}
-
-**V2 Configuration (INI sections):**
 
 ```ini
 [temperature control]

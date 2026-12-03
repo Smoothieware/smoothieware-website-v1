@@ -7,18 +7,11 @@ permalink: /logo-proposals
 <span id="logo-proposals"></span>
 {:/nomarkdown}
 
-This page lists all the logos that Smoothie community members have proposed for the project.
-
-{::nomarkdown}
-<sl-alert variant="neutral" open>
-  <sl-icon slot="icon" name="info-circle"></sl-icon>
-  While at present (July 2016) no logo has been "officially" selected, you are welcome to use any of them.
-</sl-alert>
-{:/nomarkdown}
+This page lists all the logos that Smoothie community members have proposed for the project. These are logo ideas from the Smoothie community. As of July 2016, we hadn’t picked an official one. You’re welcome to use any of them.
 
 ## Skarab
 
-These two pictures got lost, if you have a copy, please contribute it.
+These two pictures got lost. If you have a copy, [please send it in](mailto:wolf.arthur@gmail.com).
 
 ## Arthur Wolf
 

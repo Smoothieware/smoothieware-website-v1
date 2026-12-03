@@ -11,8 +11,8 @@ permalink: /extensions/historical-opto-isolated-endstop-adapter
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Inputs</p>
-    <h1 id="historical-opto-isolated-endstop-adapter">OptoIsoStop isolated endstop interface</h1>
-    <p class="xb-lead">Isolates a 3–24 V endstop-style signal from the controller with an H11L1SM optocoupler.</p>
+    <span id="historical-opto-isolated-endstop-adapter"></span>
+    <p class="xb-lead">Uses an H11L1SM optocoupler to read an endstop signal. The input voltage between 3 and 24 V determines which links to use. Check the shared supply before wiring.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#pinout">Pinout</a>
       <a class="xb-btn" href="#how-it-works">How it works</a>
@@ -30,21 +30,11 @@ permalink: /extensions/historical-opto-isolated-endstop-adapter
   <div class="xb-stat"><b>0</b><span>board layouts</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#electrical">Electrical specifications</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
   <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
-  <b>Only a schematic exists for this design: there is no board layout.</b> The schematic shares 5 V between both connectors, and the output voltage and polarity must be checked before connecting a controller. This is a design by Chris Cecil, not a current Smoothieware board.
+  <b>Only a schematic exists for this design: there is no board layout.</b> Both connectors share 5 V in the schematic. Check the output voltage and polarity with the controller disconnected. This is a design by Chris Cecil, not a current Smoothieware board.
 </sl-alert>
 
 ## Tech specs {#specs}
@@ -82,7 +72,7 @@ Take the connector pin functions from the original schematic linked under <a hre
 
 <span id="smoothieware-use"></span>
 
-A mechanical contact read as an input that does not limit motion. See [endstops](/endstops). Syntax checked against firmware commit `2a21c0108b1d095ecd8b2b9358e94055f053c003`.
+This reads the output as a mechanical-contact-style input that does not limit motion. Check the output for both input states before wiring it to PB1. Once you know the levels are safe for the controller, use this example to read the signal with motion disabled. Send `M119` in both states. See [endstops](/endstops) to set it up for homing or travel limits. Syntax checked against firmware commit `2a21c0108b1d095ecd8b2b9358e94055f053c003`.
 
 ```ini
 [endstops]
@@ -95,7 +85,7 @@ opto_contact_observation.limit_enable = false
 
 ## How it works {#how-it-works}
 
-The field signal drives the LED of the H11L1SM through the resistors; a separately powered Schmitt-trigger output reports it. It is not a passive contact. See the [H11L1 datasheet](https://www.onsemi.com/pdf/datasheet/h11l1m-d.pdf).
+The field signal drives the LED inside the H11L1SM through the input resistors. The Schmitt-trigger output needs its own power supply: this is not a passive contact. Check the shared 5 V connection in the schematic when working out what isolation your wiring provides. See the [H11L1 datasheet](https://www.onsemi.com/pdf/datasheet/h11l1m-d.pdf).
 
 {::nomarkdown}
 <figure class="xb-fig">

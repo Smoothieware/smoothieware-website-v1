@@ -13,6 +13,8 @@ permalink: /blog
 </a>
 {:/nomarkdown}
 
+These are the old Smoothie blog posts. The links go to archived copies. If you came here for board setup, start with the [getting started guide](/getting-started).
+
 ## [Smoothieboard v2 second update](https://web.archive.org/web/2020/http://smoothieware.org/blog_15)
 
 **Posted on:** Saturday, 19 November 2016
@@ -51,7 +53,7 @@ Edge now uses the current version of GCC 4.8, anyone developing on edge should d
 
 **Posted on:** Thursday, 14 August 2014
 
-Information can be found on the Extruder Page under the heading of "Filament Diameter". [Read more…](https://web.archive.org/web/2020/http://smoothieware.org/blog_10)
+See “Filament diameter” in the [extruder guide](/extruder-guide). [Read more…](https://web.archive.org/web/2020/http://smoothieware.org/blog_10)
 
 ## [Configuration Submenu Added to Panel](https://web.archive.org/web/2020/http://smoothieware.org/blog_9)
 
@@ -63,7 +65,7 @@ The latest edge now has a Configuration submenu containing adjustments for: [Rea
 
 **Posted on:** Saturday, 26 April 2014
 
-Checkout Zprobe page for more info. [Read more…](https://web.archive.org/web/2020/http://smoothieware.org/blog_8)
+See [Probing with Smoothie](/zprobe) for more. [Read more…](https://web.archive.org/web/2020/http://smoothieware.org/blog_8)
 
 ## [config: planner_queue_size](https://web.archive.org/web/2020/http://smoothieware.org/blog_7)
 

@@ -14,68 +14,46 @@
 
 Smoothie allows you to use a probe to do a variety of tasks that improve precision and automation in your CNC operations.
 
-## What is a Z-Probe?
+## What the probe does {#what-is-a-z-probe}
 
-A Z-probe is a sensor that detects when the tool (or nozzle) makes contact with a surface.
+A Z-probe is a sensor that detects when the tool (or nozzle) makes contact with a surface. This allows the machine to automatically determine positions and heights without manual measurement. A probe is a switch, much like an endstop. Smoothie moves until the probe triggers and uses that position to find where a surface is. Some probes trigger just before they touch.
 
-This allows the machine to automatically determine positions and heights without manual measurement.
+## Common uses
 
-## Common Uses
+### Machine calibration
 
-### Machine Calibration
+If you have a [delta printer](/delta), you can measure the bed at several points and use the readings to calibrate the machine geometry. This is particularly important for delta machines, where precise geometry is critical for accurate printing.
 
-Calibrate machine geometry, particularly important for [delta machines](delta) where precise geometry is critical for accurate printing.
+### Bed leveling
 
-### Bed Leveling
+On a Cartesian printer, use [three points](/three-point-strategy-options) to measure the tilt of the bed, or use a [grid](/rectangular-grid-calibration-options) to probe multiple points across the surface and create a height map. Either way, the machine can level uneven or non-level surfaces automatically.
 
-Automatically level un-even or non-level surfaces using either:
+### Tool height detection
 
-- Grid method - Probes multiple points across the surface to create a height map
-- Three-point method - Probes three points to determine the plane of the surface
+On a mill, you can find where the tool meets the workpiece. On a printer, use the probe to find the bed and check [the nozzle height](/gamma-max) for the first layer. This is essential for setting Z-zero accurately, compensating for different tool lengths, and ensuring a proper first layer height in 3D printing.
 
-### Tool Height Detection
+### Tool length detection
 
-Automatically find the distance between the tool and either the workpiece or the build surface.
+If you change cutters, probe a fixed reference to find the new tool's length before you run the next cut. The same applies when you use multiple tools: Smoothie can detect each tool's length when the tools are changed.
 
-This is essential for:
+## Types of probes
 
-- Setting Z-zero accurately
-- Compensating for different tool lengths
-- Ensuring proper first layer height in 3D printing
+Common probe types:
 
-### Tool Length Detection
+- Touch probes: physical contact sensors, triggering on contact.
+- Inductive probes: detect metal surfaces without contact.
+- Capacitive probes: can detect various materials.
+- BLTouch/servo probes: deployable mechanical probes, which also need a control signal to extend and retract the pin.
 
-Automatically detect tool lengths when using multiple tools or when tools are changed.
+## Getting started
 
-## Types of Probes
+Start with the [Z-probe configuration and wiring](/zprobe#configuration). Test the input with the tool clear of the bed before you run the first probing move. The ZProbe documentation covers the hardware connection and wiring, configuration options, calibration procedures, the G-code commands for probing, and troubleshooting tips.
 
-Common probe types include:
+If you have a V2 Prime and a probe that drives a positive signal between 3 and 45 V, the [advanced endstop and probe board](/extensions/endstop-and-probe-inputs-advanced#options) has a dedicated input for that signal. Check the probe's output and the board's pull-up link before you connect it.
 
-- Touch probes - Physical contact sensors
-- Inductive probes - Detect metal surfaces without contact
-- Capacitive probes - Can detect various materials
-- BLTouch/servo probes - Deployable mechanical probes
+## Related documentation
 
-## Getting Started
-
-{::nomarkdown}
-<sl-alert variant="primary" open>
-  <sl-icon slot="icon" name="lightbulb"></sl-icon>
-  <strong>Full Documentation:</strong> For complete information about configuring and using probes with Smoothie, read the <a href="zprobe">ZProbe module documentation</a>.
-</sl-alert>
-{:/nomarkdown}
-
-The ZProbe documentation covers:
-
-- Hardware connection and wiring
-- Configuration options
-- Calibration procedures
-- G-code commands for probing
-- Troubleshooting tips
-
-## Related Documentation
-
-- [ZProbe Module](zprobe) - Complete probe configuration guide
-- [Endstops](endstops) - Related to homing operations
-- [Delta](delta) - Delta printer calibration using probes
-- [Gamma Max](gamma-max) - Setting Z-height with and without probes
+- [Z-probe commands and leveling strategies](/zprobe), the complete probe configuration guide
+- [Endstops and homing](/endstops), related to homing operations
+- [Delta](/delta), delta printer calibration using probes
+- [Gamma Max](/gamma-max), setting Z-height with and without probes

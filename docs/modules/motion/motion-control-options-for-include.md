@@ -67,16 +67,17 @@
         </tr>
         <tr>
             <td><setting no-version v1="z_acceleration"></setting></td>
-            <td><setting no-version v2="actuator.z.acceleration"></setting></td>
+            <td><em>V1 only</em></td>
             <td class="description-cell">
                 <p>Specific acceleration for Z axis movements. When set to a valid number, overrides the default <setting v1="acceleration" v2="motion control.default_acceleration"></setting> setting for the Z axis only.</p>
                 <p>When set to <raw>NAN</raw> (not a number) or omitted, the Z axis uses the global acceleration value.</p>
                 <p>The Z axis often benefits from lower acceleration than XY, to prevent layer artifacts.</p>
+                <p>On V2, use the gamma actuator setting below if that motor drives Z directly.</p>
             </td>
         </tr>
         <tr>
             <td><setting no-version v1="alpha_acceleration"></setting></td>
-            <td><setting no-version v2="actuator.x.acceleration"></setting></td>
+            <td><code>alpha.acceleration</code> in <code>[actuator]</code></td>
             <td class="description-cell">
                 <p>Acceleration in millimetres/second/second for the alpha actuator (X axis on cartesian). Do not set on deltas.</p>
                 <p>When set to a valid number, overrides the global default <setting v1="acceleration" v2="motion control.default_acceleration"></setting> setting for moves involving the alpha motor.</p>
@@ -84,7 +85,7 @@
         </tr>
         <tr>
             <td><setting no-version v1="beta_acceleration"></setting></td>
-            <td><setting no-version v2="actuator.y.acceleration"></setting></td>
+            <td><code>beta.acceleration</code> in <code>[actuator]</code></td>
             <td class="description-cell">
                 <p>Acceleration in millimetres/second/second for the beta actuator (Y axis on cartesian). Do not set on deltas.</p>
                 <p>When set to a valid number, overrides the global default <setting v1="acceleration" v2="motion control.default_acceleration"></setting> setting for moves involving the beta motor.</p>
@@ -92,7 +93,7 @@
         </tr>
         <tr>
             <td><setting no-version v1="gamma_acceleration"></setting></td>
-            <td><setting no-version v2="actuator.z.acceleration"></setting></td>
+            <td><code>gamma.acceleration</code> in <code>[actuator]</code></td>
             <td class="description-cell">
                 <p>Acceleration in millimetres/second/second for the gamma actuator (Z axis on cartesian). Do not set on deltas.</p>
                 <p>When set to a valid number, overrides the global default <setting v1="acceleration" v2="motion control.default_acceleration"></setting> setting for moves involving the gamma motor.</p>
@@ -113,9 +114,8 @@
             <td class="description-cell">
                 <p>Junction deviation for <strong>Z only</strong> moves.</p>
                 <ul>
-                    <li><raw>-1</raw>: uses <setting v1="junction_deviation" v2="planner.junction_deviation"></setting></li>
+                    <li>Leave it unset to use the normal junction deviation. The firmware default is <raw>NaN</raw> on V1 and <raw>-1</raw> on V2.</li>
                     <li><raw>0</raw>: disables <setting v1="junction_deviation" v2="planner.junction_deviation"></setting> on Z moves</li>
-                    <li><raw>NAN</raw> (default): Z axis uses the global <setting v1="junction_deviation" v2="planner.junction_deviation"></setting> value</li>
                 </ul>
                 <p>Do not set this value if you use a delta arm solution.</p>
             </td>
@@ -144,7 +144,7 @@
             <td><setting no-version v2="system.step_frequency"></setting></td>
             <td class="description-cell">
                 <p>Base frequency for stepping — higher values give smoother movement. Do not modify unless you know exactly what you are doing; <raw>100000</raw> Hz (100 kHz) is the only officially supported value.</p>
-                <p>This is the fundamental rate at which the step generation interrupt runs — all step generation is derived from it through integer division. The maximum step rate per motor equals <setting v1="base_stepping_frequency" v2="system.step_frequency"></setting> ÷ steps_per_mm for that motor.</p>
+                <p>This is the fundamental rate at which the step generation interrupt runs — all step generation is derived from it through integer division. The actuator speed limit imposed by the step rate is <setting v1="base_stepping_frequency" v2="system.step_frequency"></setting> ÷ steps per unit for that motor. The result is in units per second.</p>
                 <p>Higher frequencies increase interrupt load and may affect response time for other operations.</p>
             </td>
         </tr>

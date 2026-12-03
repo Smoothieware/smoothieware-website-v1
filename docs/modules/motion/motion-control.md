@@ -92,7 +92,7 @@ For example, {::nomarkdown}<mcode>M204</mcode>{:/nomarkdown} S2000 sets accelera
 <sl-alert variant="neutral" open>
   <sl-icon slot="icon" name="info-circle"></sl-icon>
   On some machines, your Z axis is very different from the others and has different requirements and capabilities.<br><br>
-  On those machines, you can set the acceleration for Z separately, by editing the <code>gamma.acceleration</code> value.
+  For a machine where gamma drives Z directly, use <code>gamma_acceleration</code> on V1 or <code>gamma.acceleration</code> under <code>[actuator]</code> on V2.
 </sl-alert>
 {:/nomarkdown}
 
@@ -158,25 +158,17 @@ You can learn more about Junction Deviation in [this forum post](https://reprap.
 
 Where speeds are concerned, Smoothie makes the distinction between two very important things: axes and actuators.
 
-An actuator and an axis are two different things.
+An actuator is the thing that the motor causes to move directly. The axes are pretty much the coordinate system for the "tool", and the system the Gcode uses.
 
-An actuator is the thing that the motor causes to move directly.
+On a cartesian machine, they are the same thing (X is alpha, Y is beta, etc. See [Greek_alphabet](https://en.wikipedia.org/wiki/Greek_alphabet)). But on a linear delta machine, for example, they are different: the actuator is the linear axis that moves along a tower, while the axis (or effector) is the thing at the end of the arms that moves the tool.
 
-The axes are pretty much the coordinate system for the "tool", and the system the Gcode uses.
+In Smoothie, you can set maximum speeds for both of those systems separately. Setting a maximum speed ensures that Smoothie will never go higher than that speed for that axis or actuator. This is useful if the machine would "skip" steps or have other problems if too high a speed was required, which is the case in most machines.
 
-On a cartesian machine, they are the same thing (X is alpha, Y is beta, etc. See [Greek_alphabet](https://en.wikipedia.org/wiki/Greek_alphabet)).
+On a [Cartesian machine](/cartesian), the alpha motor usually moves X, beta moves Y and gamma moves Z. On a [linear delta](/delta), the motor moves a carriage on a tower and the three carriages together move the tool. On a [Morgan SCARA](/morgan-scara), alpha and beta turn arms. Smoothie checks the limits on both sides of that conversion.
 
-But on a linear delta machine, for example, they are different.
+To set the maximum speed for an axis, edit the `max_speed` configuration option for that axis.
 
-On a linear delta, the actuator is the linear axis that moves along a tower, while the axis (or effector) is the thing at the end of the arms that moves the tool.
-
-In Smoothie, you can set maximum speeds for both of those systems separately.
-
-Setting a maximum speed ensures that Smoothie will never go higher than that speed for that axis or actuator.
-
-This is useful if the machine would "skip" steps or have other problems if too high a speed was required, which is the case in most machines.
-
-To set the maximum speed for an axis, edit the `max_speed` configuration option for that axis:
+Here are examples of limiting the tool's X speed and the alpha actuator's speed:
 
 {::nomarkdown}
 <versioned orientation="vertical">
@@ -201,9 +193,11 @@ alpha_max_rate       30000.0         # mm/min
 {:/nomarkdown}
 
 ```ini
+[motion control]
+x_axis_max_speed = 30000  # Tool X speed in mm/min
+
 [actuator]
-x.max_speed = 30000      # mm/min - axis max speed
-alpha.max_rate = 30000.0 # mm/min - actuator max rate
+alpha.max_rate = 30000.0  # Actuator speed in mm/min on a linear actuator
 ```
 
 The units for the speed limit are millimeters per minute.
@@ -231,17 +225,17 @@ For instance, to raise the head 0.1mm:
 1. {::nomarkdown}<gcode>G10</gcode>{:/nomarkdown} P0 L2 Z0.1 - this will set the Z WCS to 0.1mm higher, however, it will NOT move the head immediately as it only takes effect on the next {::nomarkdown}<gcode>G1</gcode>{:/nomarkdown} that has a Z in it
 2. {::nomarkdown}<gcode>G0</gcode>{:/nomarkdown} Znnn - this will move the Z after the last received G-code to nnn, you will need to make sure that nnn is the actual Z height you want right now (usually the Z it is currently at, as 0.1mm will be added to that due to step 1)
 
-A better and easier way is in the very latest edge build.
+You can also use a tool offset to make the adjustment and queue the move in one command.
 
 {::nomarkdown}<gcode>G43.2</gcode>{:/nomarkdown} Z0.1 will raise the Z by 0.1mm by setting the Z tool offset and also queuing a move by 0.1mm, this is not instant but will happen when the previous G-codes have executed.
 
 It can be canceled with {::nomarkdown}<gcode>G49</gcode>{:/nomarkdown}.
 
 {::nomarkdown}
-<strong>NOTE</strong> as this uses tool offsets a multi-extruder setup executing a T0 or T1 will reset the offset to the default for that tool.
+<strong>NOTE</strong> as this uses tool offsets a <a href="/multiple-extruders">multi-extruder setup</a> executing a T0 or T1 will reset the offset to the default for that tool.
 {:/nomarkdown}
 
-If you want to do baby steps from the panel menus, you can easily do this using the custom_menu (see [panel](/panel#all-configuration-options)) feature of panels:
+On V1, if you want to do baby steps from the panel menus, you can easily do this using the custom_menu (see [panel](/panel#all-configuration-options)) feature of panels:
 
 ```plaintext
 custom_menu.babystepup.enable               true              #
@@ -277,3 +271,15 @@ Here are all the options related to motion control:
   <iframe width="100%" height="720" src="https://www.youtube.com/embed/7HsIZuj9vOs" frameborder="0" allowfullscreen></iframe>
 </div>
 {:/nomarkdown}
+
+## Appendix: older V2 maximum speed example
+
+This comes from the older wiki and has not been checked against the current V2 firmware, where the tool speed limit is `x_axis_max_speed` in `[motion control]` (see the V2 example above). The older wiki gave this V2 example, with `x.max_speed` in `[actuator]`:
+
+```ini
+[actuator]
+x.max_speed = 30000      # mm/min - axis max speed
+alpha.max_rate = 30000.0 # mm/min - actuator max rate
+```
+
+The older wiki also introduced the G43.2 baby-step command with the words "A better and easier way is in the very latest edge build."

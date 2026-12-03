@@ -1,209 +1,225 @@
 ---
 permalink: /landing-page-cnc-mill
-title: CNC Mill Controller - Affordable Professional Control
+title: "Smoothie on a CNC mill"
 ---
 
-{::nomarkdown}
 <span id="cnc-mill-controller-that-handles-your-complex-cam-files"></span>
-{:/nomarkdown}
+<span id="upgrading-or-building-a-cnc-mill"></span>
+<span id="common-controller-problems"></span>
+<span id="professional-cnc-mill-control-at-hobbyist-price"></span>
+<span id="technical-capabilities"></span>
+<span id="proven-retrofit-applications"></span>
+<span id="desktop-mills"></span>
+<span id="benchtop-mills"></span>
+<span id="industrial-conversions"></span>
+<span id="specialty-applications"></span>
+<span id="cam-software-integration"></span>
+<span id="multi-axis-milling-capability"></span>
+<span id="4-axis-rotary-milling"></span>
+<span id="5-axis-milling"></span>
+<span id="production-features-for-small-shops"></span>
+<span id="vs-commercial-controllers"></span>
+<span id="touch-probing--tool-management"></span>
+<span id="frequently-asked-questions"></span>
+<span id="ready-to-upgrade-your-mill"></span>
+<span id="smoothieboard-v2-prime---200"></span>
 
-{::nomarkdown}
-<sl-alert variant="primary" open>
-  <sl-icon slot="icon" name="gear-wide-connected"></sl-icon>
-  <strong>Convert your manual mill to CNC or upgrade your existing controller</strong> with Smoothieboard v2. Powerful 32-bit control handles complex 3D toolpaths, multi-axis operations, and production work. Used in everything from desktop mills to Bridgeport conversions. <strong>$200 vs $1000+ commercial controllers.</strong>
-</sl-alert>
-{:/nomarkdown}
+If you are converting a mill, keep the manuals for its drives and spindle nearby. Before you select a board, check which motors and drives you can reuse and how they were wired. The [CNC mill guide](/cnc-mill-guide) takes you through the setup.
 
-{::nomarkdown}
-<div style="text-align: center; margin: 2rem 0;">
-  <a href="https://www.robosprout.com/product-category/smoothieboards" style="display: inline-block; background: #686868; color: white; padding: 1rem 2rem; font-size: 1.25rem; font-weight: bold; text-decoration: none; border-radius: 2px;">
-    Control Your Mill - $200
-  </a>
-  <div style="margin-top: 1rem; font-size: 0.9rem; color: #666;">
-    ✓ 4-Axis & 5-Axis Ready | ✓ Handles Complex CAM | ✓ Production Reliable
-  </div>
-</div>
-{:/nomarkdown}
+**Convert your manual mill to CNC or upgrade your existing controller** with Smoothieboard v2. A 32-bit controller handles complex 3D toolpaths, multi-axis operations and production work. It is used in everything from desktop mills to Bridgeport conversions. The board costs $200, against $1000 and more for commercial controllers.
 
-## Upgrading or Building a CNC Mill?
+[Smoothieboard v2 Prime at Robosprout - $200](https://www.robosprout.com/product-category/smoothieboards)
 
-### Common Controller Problems:
+- 4-axis and 5-axis ready
+- Handles complex CAM files
+- Production reliable
+- $200 vs $1000+ commercial controllers
+- Touch probe support
 
-- ❌ **GRBL Memory Constraints** - 2KB RAM limits motion planning buffer depth; documented "out of program storage space" errors with complex toolpaths
-- ❌ **Limited to 3-Axis** - Many budget controllers lack native 4-axis or 5-axis support
-- ❌ **Expensive Commercial Options** - LinuxCNC setups cost $800+ (PC + cards), commercial controllers $1000-3000
-- ❌ **Parallel Port Complexity** - LinuxCNC requires dedicated PC, HAL configuration files, driver troubleshooting
-- ❌ **Configuration Difficulty** - GRBL requires firmware recompilation for many changes; commercial controllers have proprietary interfaces
+## Upgrading or building a CNC mill
 
-**For Production-Quality Results on Hobby/Small Shop Budget:**
+### Common controller problems
+
+- **GRBL memory constraints**: 2KB of RAM limits the motion planning buffer depth, and "out of program storage space" errors are documented with complex toolpaths.
+- **Limited to 3 axes**: many budget controllers lack native 4-axis or 5-axis support.
+- **Expensive commercial options**: LinuxCNC setups cost $800+ (PC plus cards), commercial controllers $1000-3000.
+- **Parallel port complexity**: LinuxCNC requires a dedicated PC, HAL configuration files and driver troubleshooting.
+- **Configuration difficulty**: GRBL requires firmware recompilation for many changes, and commercial controllers have proprietary interfaces.
+
+### What a hobby or small shop mill needs
 
 You need:
-- Sufficient processing power (handle complex toolpaths)
-- Reliability (can't crash mid-aluminum cut)
+
+- Sufficient processing power (to handle complex toolpaths)
+- Reliability (it can't crash mid-aluminum cut)
 - Expandability (probes, tool changers, multi-axis)
 - Affordability (not $1000+)
 
-**Smoothieboard v2 delivers all of this at $200.**
+Smoothieboard v2 aims to deliver all of this at $200.
 
-## Professional CNC Mill Control at Hobbyist Price
+## Professional CNC mill control at hobbyist price
 
-### Technical Capabilities:
+### Technical capabilities
 
-**Processing Power:**
+**Processing power:**
+
 - 32-bit STM32H745 dual-core @ 400MHz
-- 1MB RAM - loads massive CAM files from Fusion 360, HSMWorks, etc.
+- 1MB RAM: loads massive CAM files from Fusion 360, HSMWorks, etc.
 - Advanced lookahead planning for smooth motion
 - Smooth acceleration profiles
 - Jerk control for clean surface finishes
 
-**Multi-Axis Support:**
-- 3-Axis: X, Y, Z (standard milling)
-- 4-Axis: Add A-axis for rotary indexing or wrapped engraving
-- 5-Axis: A+B or A+C for full 5-axis simultaneous machining
-- Native support - no firmware hacks or modifications needed
+**Multi-axis support:**
 
-**CNC Milling Features:**
+- 3-axis: X, Y, Z (standard milling)
+- 4-axis: add an A-axis for rotary indexing or wrapped engraving
+- 5-axis: A+B or A+C for full 5-axis simultaneous machining
+- Native support, no firmware hacks or modifications needed
+
+**CNC milling features:**
+
 - Full RS274/NGC G-code interpreter
-- GRBL Compatibility Mode - Can parse GRBL-style G-code; works with bCNC, UGS, Candle
+- [GRBL compatibility mode](/grbl-mode): can parse GRBL-style G-code, works with bCNC, UGS, Candle
 - Work coordinate systems ({::nomarkdown}<gcode>G54</gcode>{:/nomarkdown}-{::nomarkdown}<gcode>G59</gcode>{:/nomarkdown} for multiple setups)
 - Tool length offsets (G43/G49)
 - Canned drilling cycles (G81-G89)
 - Touch probe support (G38.x for part setup and tool measurement)
-- Console Commands - Telnet/USB access for real-time control and debugging
-- Web Interface - HTTP server for file upload, job monitoring, and control
+- Console commands: telnet/USB access for real-time control and debugging
+- Web interface: HTTP server for file upload, job monitoring and control
 - Spindle control (PWM or relay for VFD)
 - Coolant control (M7/M8/{::nomarkdown}<mcode>M9</mcode>{:/nomarkdown})
 
-**Motion Quality:**
+**Motion quality:**
+
 - Advanced trajectory planning
 - Smooth cornering at speed
 - Minimal tool marks
-- Consistent surface finish across entire job
+- Consistent surface finish across the entire job
 
-## Proven Retrofit Applications
+## Proven retrofit applications
 
-### Desktop Mills:
+### Desktop mills
+
 - Sherline mills (5400 series)
 - Taig micro mills
 - Sieg X1/X2/X3 mills
 - Proxxon MF70
 - Custom desktop builds
 
-### Benchtop Mills:
+### Benchtop mills
+
 - Grizzly G0704 (very popular conversion)
 - Sieg X2/SX2
 - Harbor Freight 44991
 - Bolton Tools mills
 - PM-25 / PM-30 mills
 
-### Industrial Conversions:
+### Industrial conversions
+
 - Bridgeport Series 1 (classic retrofit)
 - Lagun mills
 - Webb mills
 - Generic knee mills
 - Custom industrial retrofits
 
-### Specialty Applications:
+### Specialty applications
+
 - PCB milling machines
 - Engraving machines
 - Jewelry mills
 - Dental milling
 
-## CAM Software Integration
-
-{::nomarkdown}
-<sl-alert variant="success" open>
-  <sl-icon slot="icon" name="check-circle"></sl-icon>
-  <strong>Works with Professional CAM Software</strong>
-</sl-alert>
-{:/nomarkdown}
+## CAM software integration
 
 **Fusion 360 / HSMWorks:**
-- ✅ Smoothie post-processor available (or use generic G-code)
-- ✅ Adaptive clearing toolpaths work perfectly
-- ✅ 3D contour and surfacing operations supported
-- ✅ Multi-axis toolpaths (4-axis, 5-axis)
-- ✅ Large, complex files load without issue
+
+- Smoothie post-processor available (or use generic G-code), see the [Fusion 360 notes](/fusion360)
+- Adaptive clearing toolpaths work perfectly
+- 3D contour and surfacing operations supported
+- Multi-axis toolpaths (4-axis, 5-axis)
+- Large, complex files load without issue
 
 **Vectric (VCarve Pro, Aspire):**
-- ✅ Standard G-code output fully compatible
-- ✅ 3D carving toolpaths
-- ✅ V-carving for signage
-- ✅ Rotary (4-axis) operations
 
-**Other CAM Software:**
-- ✅ SolidCAM, Mastercam (G-code export)
-- ✅ FreeCAD Path workbench
-- ✅ PyCAM
-- ✅ EstlCAM
-- ✅ FlatCAM (PCB milling)
+- Standard G-code output fully compatible
+- 3D carving toolpaths
+- V-carving for signage
+- Rotary (4-axis) operations
 
-**G-Code Senders:**
-- ✅ **bCNC** - Popular choice for mills, excellent Smoothie support
-- ✅ **CNCjs** - Modern web-based control
-- ✅ **Universal G-Code Sender (UGS)** - Java-based, cross-platform
-- ✅ Any standard G-code sender
+**Other CAM software:**
 
-## Multi-Axis Milling Capability
+- SolidCAM, Mastercam (G-code export)
+- FreeCAD Path workbench
+- PyCAM
+- EstlCAM
+- FlatCAM (PCB milling)
 
-### 4-Axis Rotary Milling:
+**G-code senders:**
+
+- **bCNC**: popular choice for mills, excellent Smoothie support
+- **CNCjs**: modern web-based control
+- **Universal G-Code Sender (UGS)**: Java-based, cross-platform
+- Any standard G-code sender
+
+## Multi-axis milling
+
+### 4-axis rotary milling
 
 **Applications:**
+
 - Indexing operations (drill hole patterns around cylinders)
 - Wrapped engraving (text/logos around parts)
 - Cam lobe machining
 - Rotary fixtures for complex parts
 
-**Setup:**
-Simple config file addition:
+**Setup:** a simple addition to the config file, see [6-axis setup](/6axis):
+
 ```
 delta_steps_per_mm     50      # A-axis steps per degree
 delta_max_rate         30000   # A-axis rotary speed
 ```
 
-### 5-Axis Milling:
+### 5-axis milling
 
 **Applications:**
+
 - Complex sculpted surfaces (aerospace, medical)
 - Undercuts and overhangs without repositioning
 - Single-setup complete parts
 - Impeller and turbine machining
 - Die and mold work
 
-**Smoothie Supports:**
+**Smoothie supports:**
+
 - A+B axis configuration (tilt+rotate kinematics)
 - A+C axis configuration (rotate+swivel)
 - Native 5-axis trajectory calculation
 - Works with 5-axis CAM post-processors
 
-## Production Features for Small Shops
-
-{::nomarkdown}
-<sl-alert variant="primary" open>
-  <sl-icon slot="icon" name="briefcase"></sl-icon>
-  <strong>Reliable Enough for Client Work</strong>
-</sl-alert>
-{:/nomarkdown}
+## Production features for small shops
 
 **Reliability:**
+
 - Run 8-10 hour roughing operations on aluminum
 - No crashes during deep cutting operations
 - Proven in small production environments
 - Repairable hardware (open-source, parts available)
 
-**Workflow Efficiency:**
-- Network control - queue jobs remotely via Ethernet
+**Workflow efficiency:**
+
+- Network control: queue jobs remotely via Ethernet
 - Automatic tool length sensing (with touch probe)
-- Multiple work coordinate systems - handle multiple part setups
+- Multiple work coordinate systems: handle multiple part setups
 - Repeat jobs easily from saved G-code
 
-**Quality Consistency:**
+**Quality consistency:**
+
 - Smooth motion = better surface finish
-- Consistent feedrates across entire job
+- Consistent feedrates across the entire job
 - Advanced acceleration control prevents jerking
 - Minimal tool marks on finished parts
 
-## vs Commercial Controllers
+## Compared to other controllers
 
 | Feature | Parallel Port (LinuxCNC) | GRBL Controllers | Commercial ($1000+) | Smoothieboard v2 |
 |---------|--------------------------|------------------|---------------------|------------------|
@@ -219,84 +235,80 @@ delta_max_rate         30000   # A-axis rotary speed
 | **Documentation** | Scattered | Good | Vendor-specific | 250+ pages |
 | **Open Source** | Yes (software) | Yes (firmware) | No | Yes (HW + FW) |
 
-## Touch Probing & Tool Management
+## Touch probing and tool management
 
-**Touch Probe Support:**
+**Touch probe support:**
+
 - {::nomarkdown}<gcode>G38.2</gcode>{:/nomarkdown}/{::nomarkdown}<gcode>G38.3</gcode>{:/nomarkdown} probing G-codes for part alignment
 - Part edge finding and zero-setting
 - Surface mapping for uneven stock
 - Tool length measurement
 
-**Tool Change:**
+**Tool change:**
+
 - Manual tool change prompts (M6 with pause)
 - Automatic tool changer support (via GPIO and custom scripts)
 - Tool length offset tables (store multiple tools)
 - Tool wear compensation
 
-**Work Coordinate Systems:**
+**Work coordinate systems:**
+
 - {::nomarkdown}<gcode>G54</gcode>{:/nomarkdown}-{::nomarkdown}<gcode>G59</gcode>{:/nomarkdown} (six work coordinate offsets)
 - {::nomarkdown}<gcode>G92</gcode>{:/nomarkdown} temporary coordinate offsets
 - Multiple part setups on one fixture
 - Fixture offset management
 
-## Frequently Asked Questions
+## Frequently asked questions
 
-**Q: Can Smoothie handle rigid tapping?**
+**Can Smoothie handle rigid tapping?**
 
-A: No, not natively. Smoothie is excellent for general milling but doesn't support synchronized rigid tapping. Use floating tap holders instead.
+No, not natively. Smoothie is excellent for general milling but doesn't support synchronized rigid tapping. Use floating tap holders instead.
 
-**Q: Will it work with my VFD spindle?**
+**Will it work with my VFD spindle?**
 
-A: Yes. Smoothie provides PWM output or relay control that can interface with most VFDs via their analog or digital inputs.
+Yes. Smoothie provides PWM output or relay control that can interface with most VFDs via their analog or digital inputs.
 
-**Q: Is it powerful enough for aluminum milling?**
+**Is it powerful enough for aluminum milling?**
 
-A: Absolutely. The 32-bit processor is more than capable. Motion is smooth and reliable. Proven in aluminum production work by small shops.
+Yes. The 32-bit processor is more than capable. Motion is smooth and reliable, and it is used in aluminum production work by small shops.
 
-**Q: Can I add a 4th axis later?**
+**Can I add a 4th axis later?**
 
-A: Yes. Just add the configuration for the A-axis when you're ready. No firmware recompilation needed.
+Yes. Just add the configuration for the A-axis when you're ready. No firmware recompilation needed.
 
-**Q: How does it compare to Mach3/Mach4?**
+**How does it compare to Mach3/Mach4?**
 
-A: Smoothie is open-source and standalone (no PC needed). Mach3/4 require a Windows PC and specific motion controllers. For hobby/small shop use, Smoothie offers better value and simpler setup.
+Smoothie is open-source and standalone (no PC needed). Mach3/4 require a Windows PC and specific motion controllers. For hobby and small shop use, Smoothie offers better value and simpler setup.
 
-## Ready to Upgrade Your Mill?
+## Smoothieboard v2 Prime - $200
 
-### Smoothieboard v2 Prime - $200
+**What's included:**
 
-**What's Included:**
 - Smoothieboard v2 Prime board
 - Choice of TMC2660 or TMC2590 stepper drivers
 - Pre-flashed firmware
 - Quick start guide
 
-**Free CNC Mill Resources:**
+**Free CNC mill resources:**
+
 - CNC mill wiring diagrams
 - Configuration examples (3/4/5-axis)
 - Fusion 360 post-processor
 - bCNC setup guide
 - Touch probe configuration examples
 
-**Where to Buy:**
-- **[Robosprout (USA)](https://www.robosprout.com/product-category/smoothieboards)** - In stock, ships internationally
+**Where to buy:** [Robosprout (USA)](https://www.robosprout.com/product-category/smoothieboards), in stock, ships internationally.
 
-{::nomarkdown}
-<div style="text-align: center; margin: 3rem 0;">
-  <a href="https://www.robosprout.com/product-category/smoothieboards" style="display: inline-block; background: #28a745; color: white; padding: 1.5rem 3rem; font-size: 1.5rem; font-weight: bold; text-decoration: none; border-radius: 2px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
-    Control Your CNC Mill - $200
-  </a>
-  <div style="margin-top: 1.5rem;">
-    <strong>✓ 4-Axis & 5-Axis Ready</strong><br>
-    ✓ Production Reliable<br>
-    ✓ $200 vs $1000+ Commercial Controllers<br>
-    ✓ Handles Complex CAM Files<br>
-    ✓ Touch Probe Support
-  </div>
-</div>
-{:/nomarkdown}
+**Related pages:**
 
-**Related Pages:**
-- [CNC Mill Installation Guide](cnc-mill-guide)
-- [General CNC Configuration](configuring-smoothie)
-- [Multi-Axis Setup (6-Axis)](6axis)
+- [CNC mill installation guide](/cnc-mill-guide)
+- [General CNC configuration](/configuring-smoothie)
+- [Multi-axis setup (6-axis)](/6axis)
+
+## Bring up one part at a time
+
+Start with [motor wiring](/stepper-motors), then check [endstops and homing](/guide-endstops). Home the machine before setting a work origin with [G54 and the other work coordinate systems](/g54). If you are fitting a touch plate, see [Z probe setup](/zprobe) for wiring and limits. Check each extra axis against the available drivers and the firmware configuration before you buy hardware.
+
+## Run a job from CAM
+
+Use a post-processor that emits commands your firmware supports. Check [GRBL mode](/grbl-mode) if your sender expects it. Run the first path clear of the work and with the tool off. Then check [spindle setup](/spindle-module) and the machine's separate [emergency stop](/emergencystop) before cutting.

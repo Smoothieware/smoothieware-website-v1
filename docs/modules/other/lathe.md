@@ -13,33 +13,25 @@ title: Lathe Module
 <v2>
 {:/nomarkdown}
 
-{::nomarkdown}
-<sl-alert variant="primary" open>
-  <sl-icon slot="icon" name="info-circle"></sl-icon>
-  <strong>Lathe module:</strong> Configure spindle synchronization and threading for a CNC lathe.
-</sl-alert>
-{:/nomarkdown}
+Lathe module: configure spindle synchronization and threading for a CNC lathe. The Lathe module enables spindle-synchronized turning operations on CNC lathes. It uses a quadrature encoder attached to the spindle to track its rotation, and the carriage movement (typically the Z axis) is then synchronized to the spindle position. With a spindle encoder, Smoothie can move the carriage along Z as the spindle turns. This allows:
+
+- Threading operations: cut threads at a specified pitch (mm per revolution)
+- Spindle-synchronized feeds: move the tool at a rate proportional to spindle speed
+- Manual "half-nut" mode: engage and disengage the electronic leadscrew like a traditional lathe
+
+ Set the distance per turn to the pitch you want to cut. You can also use direct synchronization as an electronic half-nut.
 
 {::nomarkdown}
 <sl-alert variant="warning" open>
   <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
-  <strong>Work in progress:</strong> Lathe support is present in the current V2 source, but its direct-synchronization path still has documented limitations. Prove direction, stopping, and thread registration at low speed before using it on a machine.
+  Lathe support is present in the current V2 source, but its direct-synchronization path still has documented limitations, so it is still a work in progress. Prove direction, stopping and thread registration at low speed. Test the direction of travel, stopping, and the start of each pass at low speed before you cut a thread.
 </sl-alert>
+<span id="overview"></span>
 {:/nomarkdown}
-
-The Lathe module enables spindle-synchronized turning operations on CNC lathes. It allows the carriage (typically Z-axis) to move in precise synchronization with the spindle rotation, enabling threading and other turning operations.
-
-## Overview
-
-The Lathe module uses a quadrature encoder attached to the spindle to track its rotation. The carriage movement is then synchronized to the spindle position, allowing for:
-
-- Threading operations - Cut threads at a specified pitch (mm per revolution)
-- Spindle-synchronized feeds - Move the tool at a rate proportional to spindle speed
-- Manual "half-nut" mode - Engage/disengage the electronic leadscrew like a traditional lathe
 
 ## G-code support
 
-The current firmware has two different motion paths. They are not interchangeable:
+The current firmware has two different motion paths. They are not interchangeable. Choose the command based on how you want the carriage to follow the spindle.
 
 | Command | Encoder | Behaviour |
 |---------|---------|-----------|
@@ -80,7 +72,7 @@ G33.1 K1.0       ; Manual electronic half-nut mode
 
 ### Spindle Encoder
 
-A quadrature encoder is required for `G33.1`. On Smoothieboard V2 Prime it uses the fixed hardware quadrature inputs `PJ8` and `PJ10`; defining PWM2 conflicts with that hardware timer and must be avoided.
+A quadrature encoder is required for `G33.1`. On [Smoothieboard V2 Prime](/smoothieboard-v2-prime) it uses the fixed hardware quadrature inputs `PJ8` and `PJ10`; defining PWM2 conflicts with that hardware timer and must be avoided.
 
 | Specification | Recommended Value |
 |---------------|-------------------|
@@ -205,11 +197,10 @@ If threads don't align on multi-pass operations:
 - Ensure spindle is actually rotating
 - Confirm PWM2 is not configured when using the hardware quadrature encoder
 
-## Related Modules
+## Other lathe modules {#related-modules}
 
-- [ELS (Electronic Leadscrew)](/els) - Advanced UI for lathe operations with TM1638 display
-- [TM1638 Display](/tm1638-display) - 7-segment display module used by ELS
-- [Spindle Control](/spindle-module) - Spindle motor control
+- [ELS (Electronic Leadscrew)](/els): advanced UI for lathe operations with a TM1638 display, and the [TM1638 display](/tm1638-display) (7-segment display module used by ELS).
+- To control the spindle motor from Smoothie, see [Spindle Control](/spindle-module).
 
 {::nomarkdown}
 <sl-alert variant="neutral" open>

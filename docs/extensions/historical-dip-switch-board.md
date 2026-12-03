@@ -13,7 +13,7 @@ redirect_from:
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Inputs</p>
-    <h1 id="historical-dip-switch-board">DIP-switch and debounced-input board</h1>
+    <span id="historical-dip-switch-board"></span>
     <p class="xb-lead">Four DIP switches and three filtered, protected external inputs give seven digital states on one header.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#pinout">Pinout</a>
@@ -36,19 +36,6 @@ redirect_from:
   <div class="xb-stat"><b>10</b><span>header contacts</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting dimensions</a>
-  <a href="#electrical">Electrical specifications</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -140,7 +127,7 @@ J3, J4, J5: contact 1 selected supply, contact 2 ground, contact 3 input (to hea
 
 ## Get started {#get-started}
 
-The minimum wiring first, then the order to do it in. Facts about each contact are in the [pinout](#pinout).
+Use the [pinout](#pinout) to check which host input goes to each switch. Try the DIP switches first, then add any external sensors.
 
 {::nomarkdown}
 <figure class="xb-fig">
@@ -159,7 +146,7 @@ The minimum wiring first, then the order to do it in. Facts about each contact a
   </li>
   <li class="xb-step">
     <h3>Set up and check</h3>
-    <p>Connect only contacts or 3.3 V-safe sensor outputs to J3 to J5.</p>
+    <p>Use dry contacts or sensor outputs safe for 3.3 V at J3 to J5. Check the pull-up voltage jumpers before connecting anything to a 3.3 V host input.</p>
   </li>
   <li class="xb-step">
     <h3>Configure and power up</h3>
@@ -172,9 +159,9 @@ The minimum wiring first, then the order to do it in. Facts about each contact a
 
 <span id="smoothieware-use"></span>
 
-Example for the switch on header contact 3, wired to PB1. Repeat with PJ4, PA4 and PG0 for contacts 4–6.
+Use this example to read the switch on header contact 3 with PB1. Repeat with PJ4, PA4 and PG0 for contacts 4–6.
 
-A mechanical contact read as an input that does not limit motion. See [endstops](/endstops). Syntax checked against firmware commit `2a21c0108b1d095ecd8b2b9358e94055f053c003`.
+This example lets you read the switch without enabling homing or travel limits. With motion disabled, send `M119` in both switch positions and check that the reading changes. See [endstops](/endstops) for the other options. Syntax checked against firmware commit `2a21c0108b1d095ecd8b2b9358e94055f053c003`.
 
 ```ini
 [endstops]

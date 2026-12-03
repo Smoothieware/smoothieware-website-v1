@@ -7,14 +7,7 @@ permalink: /lpc1769-pin-usage
 <span id="lpc1769-pin-usage"></span>
 {:/nomarkdown}
 
-This page documents all pin assignments for the LPC1769 microcontroller on Smoothieboard.
-
-{::nomarkdown}
-<sl-alert variant="primary" open>
-  <sl-icon slot="icon" name="cpu"></sl-icon>
-  This comprehensive reference shows how every pin on the LPC1769 is assigned on Smoothieboard. Use this to identify available pins for custom functionality.
-</sl-alert>
-{:/nomarkdown}
+Use this pin list with [Smoothieboard V1](/smoothieboard-v1). If you are wiring a V2 Prime, use the [STM32H7 pin list](/stm32h7-pin-usage#pin-list).
 
 {::nomarkdown}
 <versioned orientation="vertical">
@@ -128,7 +121,7 @@ The LPC1769 pin list does not apply to V2 Prime. See [STM32H7 pin usage](/stm32h
 <v1>
 {:/nomarkdown}
 
-**V1 Pin Format:** `port.pin` with optional modifiers
+Write the port and pin number with a dot between them. See [Pin configuration](/pin-configuration) for the full list of modifiers.
 
 - Basic format: `1.24`, `2.0`, `0.11`
 - Pull-up modifier: `1.24^` (enable internal pull-up)
@@ -138,24 +131,12 @@ The LPC1769 pin list does not apply to V2 Prime. See [STM32H7 pin usage](/stm32h
 
 {::nomarkdown}
 </v1>
-<v2>
-{:/nomarkdown}
-
-**V2 Pin Format:** Similar `port.pin` format with additional options
-
-- Basic format: `PA.0`, `PB.5`, or numeric `1.24`, `2.0`
-- Named pins: Board-specific named pins may be available
-- Modifiers: Similar to V1 (pull-up `^`, inverted `!`, open-drain `o`)
-- Check board-specific documentation for exact pin names and available features
-
-{::nomarkdown}
-</v2>
 </versioned>
 {:/nomarkdown}
 
-## Migration Guide: V1 to V2 Pin Configuration
+## Moving a configuration to V2 {#migration-guide-v1-to-v2-pin-configuration}
 
-This section shows real-world examples of converting V1 pin configurations to V2 format.
+The examples below are for Smoothieboard V1. When moving a machine to V2 Prime, pick the pins from the [STM32H7 pin list](/stm32h7-pin-usage) and write them in [the format for that function](/stm32h7-pin-usage#pin-naming-convention). For example, a GPIO pin can be written as `PG0`, and an analog input for a thermistor as `ADC1_1`. Copy the wiring function over from your old setup, then check the pin and the setting for that function on the new board.
 
 ### Stepper Motor Pin Configuration
 
@@ -178,26 +159,6 @@ beta_en_pin                         0.10
 
 {::nomarkdown}
 </v1>
-<v2>
-{:/nomarkdown}
-
-```
-# Alpha (X) axis motor configuration
-alpha_step_pin                      2.0
-alpha_dir_pin                       0.5
-alpha_en_pin                        0.4
-
-# Beta (Y) axis motor configuration
-beta_step_pin                       2.1
-beta_dir_pin                        0.11
-beta_en_pin                         0.10
-
-# V2 maintains backward compatibility with numeric pin format
-# Named pin aliases may be available depending on board
-```
-
-{::nomarkdown}
-</v2>
 </versioned>
 {:/nomarkdown}
 
@@ -222,25 +183,6 @@ gamma_max_endstop                   1.29!
 
 {::nomarkdown}
 </v1>
-<v2>
-{:/nomarkdown}
-
-```
-# Min endstops with pull-up resistors
-alpha_min_endstop                   1.24^
-beta_min_endstop                    1.26^
-gamma_min_endstop                   1.28^
-
-# Max endstops inverted logic
-alpha_max_endstop                   1.25!
-beta_max_endstop                    1.27!
-gamma_max_endstop                   1.29!
-
-# Modifier syntax remains the same in V2
-```
-
-{::nomarkdown}
-</v2>
 </versioned>
 {:/nomarkdown}
 
@@ -263,23 +205,6 @@ temperature_control.bed.thermistor_pin   0.24
 
 {::nomarkdown}
 </v1>
-<v2>
-{:/nomarkdown}
-
-```
-# Hotend configuration
-temperature_control.hotend.heater_pin    2.7
-temperature_control.hotend.thermistor_pin 0.23
-
-# Heated bed configuration
-temperature_control.bed.heater_pin       2.5
-temperature_control.bed.thermistor_pin   0.24
-
-# Pin assignments remain compatible in V2
-```
-
-{::nomarkdown}
-</v2>
 </versioned>
 {:/nomarkdown}
 
@@ -303,30 +228,10 @@ switch.misc.output_pin              1.22
 
 {::nomarkdown}
 </v1>
-<v2>
-{:/nomarkdown}
-
-```
-# Cooling fan
-switch.fan.output_pin               2.6
-
-# PSU control (inverted, open-drain)
-switch.psu.output_pin               2.4!o
-
-# Auxiliary outputs
-switch.misc.output_pin              1.22
-
-# Modifier combinations (!o) work the same in V2
-```
-
-{::nomarkdown}
-</v2>
 </versioned>
 {:/nomarkdown}
 
-## Pin Format Comparison Table
-
-The following table shows common pin assignments with V1 and V2 format side-by-side:
+## Common V1 pins {#pin-format-comparison-table}
 
 {::nomarkdown}
 <versioned orientation="horizontal">
@@ -351,27 +256,6 @@ The following table shows common pin assignments with V1 and V2 format side-by-s
 
 {::nomarkdown}
 </v1>
-<v2>
-{:/nomarkdown}
-
-| Function | V2 Pin Format | Notes |
-| -------- | ------------- | ----- |
-| Alpha Step | `2.0` or `PA.0` | Numeric or named format |
-| Alpha Dir | `0.5` or `PA.5` | Board-dependent naming |
-| Alpha Enable | `0.4` or `PA.4` | Check board docs |
-| Alpha Min Endstop | `1.24^` | Modifier syntax same |
-| Alpha Max Endstop | `1.25!` | Inverted logic same |
-| Hotend Heater | `2.7` | PWM capable |
-| Hotend Thermistor | `0.23` | ADC input |
-| Bed Heater | `2.5` | PWM capable |
-| Bed Thermistor | `0.24` | ADC input |
-| Fan Output | `2.6` | Standard output |
-| PSU Control | `2.4!o` | Modifiers work same |
-| Spare I/O | `1.30^` | Pull-up syntax same |
-| LED | `1.18` | PWM capable |
-
-{::nomarkdown}
-</v2>
 </versioned>
 {:/nomarkdown}
 
@@ -404,7 +288,7 @@ The following table shows common pin assignments with V1 and V2 format side-by-s
 <v2>
 {:/nomarkdown}
 
-V2 Prime uses the STM32H745 ADC mapping; see [STM32H7 pin usage](/stm32h7-pin-usage).
+V2 Prime uses the STM32H745 ADC mapping; see [STM32H7 pin usage](/stm32h7-pin-usage). The older wiki had a V2 configuration example that ended with the comment "Pin assignments remain compatible in V2". This has not been checked, and the V2 Prime pins are different from the LPC1769 ones.
 
 {::nomarkdown}
 </v2>
@@ -416,9 +300,77 @@ V2 Prime uses the STM32H745 ADC mapping; see [STM32H7 pin usage](/stm32h7-pin-us
 <v1>
 {:/nomarkdown}
 
+## Appendix: V2 pin format notes from the older wiki
+
+This section comes from the older wiki. It has not been checked against the current V2 firmware, and its examples reuse V1 pin numbers, which are LPC1769 pins and do not exist on the STM32H745 of V2 Prime. Use the [STM32H7 pin list](/stm32h7-pin-usage) for real V2 pins. It is kept here for reference only.
+
+The older wiki described the V2 pin format like this:
+
+- Basic format: `PA.0`, `PB.5`, or numeric `1.24`, `2.0`
+- Named pins: board-specific named pins may be available
+- Modifiers: similar to V1 (pull-up `^`, inverted `!`, open-drain `o`)
+- Check board-specific documentation for exact pin names and available features
+
+Its V1 to V2 examples kept the numeric V1 pins (V2 maintains backward compatibility with numeric pin format, and named pin aliases may be available depending on board; the modifier syntax, such as `!o`, remains the same in V2):
+
+```text
+# Alpha (X) axis motor configuration
+alpha_step_pin                      2.0
+alpha_dir_pin                       0.5
+alpha_en_pin                        0.4
+
+# Beta (Y) axis motor configuration
+beta_step_pin                       2.1
+beta_dir_pin                        0.11
+beta_en_pin                         0.10
+
+# Min endstops with pull-up resistors
+alpha_min_endstop                   1.24^
+beta_min_endstop                    1.26^
+gamma_min_endstop                   1.28^
+
+# Max endstops inverted logic
+alpha_max_endstop                   1.25!
+beta_max_endstop                    1.27!
+gamma_max_endstop                   1.29!
+
+# Hotend and heated bed
+temperature_control.hotend.heater_pin    2.7
+temperature_control.hotend.thermistor_pin 0.23
+temperature_control.bed.heater_pin       2.5
+temperature_control.bed.thermistor_pin   0.24
+
+# Cooling fan, PSU control (inverted, open-drain), auxiliary output
+switch.fan.output_pin               2.6
+switch.psu.output_pin               2.4!o
+switch.misc.output_pin              1.22
+```
+
+| Function | V2 Pin Format (older wiki) | Notes |
+| -------- | ------------- | ----- |
+| Alpha Step | `2.0` or `PA.0` | Numeric or named format |
+| Alpha Dir | `0.5` or `PA.5` | Board-dependent naming |
+| Alpha Enable | `0.4` or `PA.4` | Check board docs |
+| Alpha Min Endstop | `1.24^` | Modifier syntax same |
+| Alpha Max Endstop | `1.25!` | Inverted logic same |
+| Hotend Heater | `2.7` | PWM capable |
+| Hotend Thermistor | `0.23` | ADC input |
+| Bed Heater | `2.5` | PWM capable |
+| Bed Thermistor | `0.24` | ADC input |
+| Fan Output | `2.6` | Standard output |
+| PSU Control | `2.4!o` | Modifiers work same |
+| Spare I/O | `1.30^` | Pull-up syntax same |
+| LED | `1.18` | PWM capable |
+
 ## Pinout
 
-{% include _includes/chapter.md file="hardware/pins/pinout-for-include.md" anchor="pinout" %}
+{::nomarkdown}
+<span id="wiring-diagram"></span>
+<span id="pin-capabilities"></span>
+<span id="important-notes"></span>
+{:/nomarkdown}
+
+Use the [V1 wiring and pin capability diagrams](/pinout#wiring-diagram) to find the connector. The table above tells you what you can use each pin for.
 
 {::nomarkdown}
 </v1>

@@ -11,7 +11,7 @@ permalink: /extensions/historical-flambegate
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Safety add-on</p>
-    <h1 id="historical-flambegate">Flambegate — high-side heater shutoff</h1>
+    <span id="historical-flambegate"></span>
     <p class="xb-lead">A separately controlled high-side MOSFET in a DC heater supply, meant to cut the heater when an external trigger detects a fault.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#pinout">Pinout</a>
@@ -34,19 +34,6 @@ permalink: /extensions/historical-flambegate
   <div class="xb-stat"><b>2</b><span>mounting holes</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting dimensions</a>
-  <a href="#electrical">Electrical specifications</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -198,7 +185,7 @@ The minimum wiring first, then the order to do it in. Facts about each contact a
 
 <span id="smoothieware-use"></span>
 
-Hardware only: no Smoothieware setting.
+This board is hardware only and has no Smoothieware setting of its own. The external trigger controls the disconnect in hardware. Configure the heater separately in [Temperature control](/temperaturecontrol).
 
 ## How it works {#how-it-works}
 

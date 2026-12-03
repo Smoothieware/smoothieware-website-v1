@@ -12,7 +12,7 @@ permalink: /extensions/differential-step-dir-en-extender
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Motors and outputs</p>
-    <h1 id="differential-step-dir-en-extender">Differential STEP/DIR/EN extender</h1>
+    <span id="differential-step-dir-en-extender"></span>
     <p class="xb-lead">Carry one axis&rsquo;s STEP, DIR and ENABLE over a cable to a distant stepper driver. The remote board&rsquo;s outputs match the common-anode inputs of the Leadshine DM556E.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -35,20 +35,6 @@ permalink: /extensions/differential-step-dir-en-extender
   <div class="xb-stat"><b>No isolation</b><span>in the link</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-  <a href="#datasheets">Datasheets</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -73,7 +59,7 @@ permalink: /extensions/differential-step-dir-en-extender
 </table></div>
 {:/nomarkdown}
 
-Every figure with its basis is in the [electrical specifications](#electrical) appendix; hole positions are in the [mounting dimensions](#mounting) appendix.
+Check the [electrical specifications](#electrical) against your drive inputs. See the [hole positions](#mounting) if you are making a mount.
 
 ## Board tour {#tour}
 
@@ -202,7 +188,7 @@ ENABLE is on contact 3 and STEP on contact 4.
 
 ## Get started {#get-started}
 
-These steps wire the link with every supply off.
+Turn off all supplies before wiring the link. Leave the remote J3 inlet empty throughout the setup.
 
 {::nomarkdown}
 <figure class="xb-fig">
@@ -221,7 +207,7 @@ These steps wire the link with every supply off.
   </li>
   <li class="xb-step">
     <h3>Join the boards</h3>
-    <p>Cable between host J2 and remote J1.</p>
+    <p>Run the link cable from host J2 to remote J1. Plug both ends directly into these boards.</p>
   </li>
   <li class="xb-step">
     <h3>Wire the drive</h3>
@@ -248,7 +234,7 @@ These steps wire the link with every supply off.
 
 ### Setup {#config-main}
 
-These settings assign the three pins to the first axis:
+Follow the [external stepper driver setup](/stepper-motors) for the motor and driver. This example assigns STEP, DIR and ENABLE on the Prime to the first axis. Check that all three pins are free before adding it.
 
 ```ini
 [actuator]
@@ -262,7 +248,7 @@ The enable pin takes no <code>!</code>: a high request releases the drive&rsquo;
 
 ## How it works {#how-it-works}
 
-The host sends each command as a differential pair. The remote receives it and switches a transistor that pulls the matching drive input low against the 5&nbsp;V common. The link electronics can run faster than the drive, so the drive&rsquo;s limits apply.
+The host sends each command as a differential pair. The remote receives it and switches a transistor that pulls the matching drive input low against the 5&nbsp;V common. Set the step rate from the drive&rsquo;s timing limits. The link can pass pulses faster than the drive can use them.
 
 Three protection lights on the back of the remote board show fuse fault, overvoltage and reverse polarity.
 

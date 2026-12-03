@@ -19,7 +19,7 @@ The machine coordinates are the position of the machine relative to the point at
 
 This is by opposition to the workspace coordinates, which are the coordinates you use to position a job you want to do.
 
-This sets an offset valid in all coordinate systems.
+The same offset applies across [work coordinate systems](/g54).
 
 {::nomarkdown}<gcode>G92</gcode>{:/nomarkdown} makes the current point have the coordinates you want (without motion), where the axis parameters contain the axis numbers you want.
 

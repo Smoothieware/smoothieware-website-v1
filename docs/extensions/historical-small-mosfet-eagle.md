@@ -11,7 +11,7 @@ permalink: /extensions/historical-small-mosfet-eagle
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Power output</p>
-    <h1 id="historical-small-mosfet-eagle">Small MOSFET — original Eagle layout</h1>
+    <span id="historical-small-mosfet-eagle"></span>
     <p class="xb-lead">A single low-side switch: a logic input turns the negative side of a DC load on and off.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#pinout">Pinout</a>
@@ -34,19 +34,6 @@ permalink: /extensions/historical-small-mosfet-eagle
   <div class="xb-stat"><b>4</b><span>mounting holes</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting dimensions</a>
-  <a href="#electrical">Electrical specifications</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -169,7 +156,7 @@ A first test on Smoothieboard V2 Prime with a small load or none, after identify
 <ol class="xb-steps">
   <li class="xb-step">
     <h3>Identify the transistor</h3>
-    <p>Read the part fitted and compare its gate threshold with a 3.3 V logic signal.</p>
+    <p>Read the part number on the MOSFET and check its datasheet for on-resistance at the gate voltage you can supply. The threshold is where it starts conducting. Check the on-resistance at your gate voltage before choosing a load.</p>
   </li>
   <li class="xb-step">
     <h3>Wire it</h3>
@@ -178,7 +165,7 @@ A first test on Smoothieboard V2 Prime with a small load or none, after identify
   <li class="xb-step">
     <h3>Configure and switch</h3>
     <p>Add the entry from <a href="#configuration">Configuration</a>, restart, send <code>M106.9</code> then <code>M107.9</code>.</p>
-    <p class="xb-expect">The load and LED switch on, then off.</p>
+    <p class="xb-expect">The LED should turn on and then off. If you connected a test load, check that it follows both commands.</p>
   </li>
 </ol>
 {:/nomarkdown}
@@ -187,7 +174,7 @@ A first test on Smoothieboard V2 Prime with a small load or none, after identify
 
 <span id="smoothieware-use"></span>
 
-See [switch](/switch). Syntax checked against firmware commit `2a21c0108b1d095ecd8b2b9358e94055f053c003`.
+Use the [Switch module](/switch) to control the output pin wired to the MOSFET board. Syntax checked against firmware commit `2a21c0108b1d095ecd8b2b9358e94055f053c003`.
 
 ```ini
 [switch]
@@ -221,7 +208,7 @@ The input drives the transistor gate through 10 Ω, and 100 kΩ holds it off whe
 <div class="xb-tablewrap"><table>
   <thead><tr><th>Symptom</th><th>Check</th></tr></thead>
   <tbody>
-    <tr><td>Load never turns on</td><td>Check the supply, the common ground with the controller and that the input reaches the gate threshold.</td></tr>
+    <tr><td>Load never turns on</td><td>Check the supply and common ground. Measure the gate voltage when on and compare it with the voltage at which the datasheet specifies on-resistance.</td></tr>
     <tr><td>Load always on</td><td>Check for a shorted transistor and for load wiring directly to ground.</td></tr>
     <tr><td>Transistor runs hot</td><td>The gate voltage or the cooling is insufficient for the current. Stop and check.</td></tr>
   </tbody>

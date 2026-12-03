@@ -11,7 +11,7 @@ permalink: /extensions/rgb-led-board
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Controls and displays</p>
-    <h1 id="rgb-led-board">RGB LED board</h1>
+    <span id="rgb-led-board"></span>
     <p class="xb-lead">Four bright RGB LEDs that all show the same colour, mixed from three controller PWM pins. Use it as a coloured machine status light or workspace accent.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -32,23 +32,6 @@ permalink: /extensions/rgb-led-board
   <div class="xb-stat"><b>2 sockets</b><span>type P input and chain</span></div>
   <div class="xb-stat"><b>80 &times; 80</b><span>millimetres, four M3 holes</span></div>
 </div>
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#options">Solder links</a>
-  <a href="#chaining">Chaining</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-  <a href="#simulation">Simulation</a>
-  <a href="#datasheets">Datasheets</a>
-</nav>
 <sl-alert variant="warning" open>
   <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
   Do not look directly into the LEDs at full power for long.
@@ -168,15 +151,15 @@ Check contact numbering with the power removed before wiring by hand.
 <ol class="xb-steps">
   <li class="xb-step">
     <h3>Mount the board</h3>
-    <p>Face the LEDs where the colour should be seen.</p>
+    <p>Face the LEDs where the colour should be seen. Mount the board with the LEDs facing the panel opening or the place you want to light.</p>
   </li>
   <li class="xb-step">
     <h3>Connect with the power off</h3>
-    <p>Plug J1 into header GD.</p>
+    <p>With power off, connect J1 to header GD. Match contact 1 at each end.</p>
   </li>
   <li class="xb-step">
     <h3>Add the configuration</h3>
-    <p>Use the entry below and restart.</p>
+    <p>Add the switch entries below and restart Smoothie. Check that the LEDs stay off at startup.</p>
     <p class="xb-expect">By design the LEDs stay off at start.</p>
   </li>
   <li class="xb-step">
@@ -193,7 +176,7 @@ Check contact numbering with the power removed before wiring by hand.
 <div class="xb-tablewrap"><table>
   <thead><tr><th>You want</th><th>Module</th><th>Example</th></tr></thead>
   <tbody>
-    <tr><td>Set each colour by command</td><td>Switch with hardware PWM</td><td>The entry below</td></tr>
+    <tr><td>Set each colour by command</td><td><a href="/switch">Switch</a> with hardware PWM</td><td>The entry below</td></tr>
     <tr><td>Change colour with machine state</td><td>None</td><td>Send the commands from your own macros</td></tr>
   </tbody>
 </table></div>

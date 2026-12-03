@@ -12,7 +12,7 @@ permalink: /extensions/uart-breakout
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Signal interfaces</p>
-    <h1 id="uart-breakout">UART breakout</h1>
+    <span id="uart-breakout"></span>
     <p class="xb-lead">Bring a controller UART out to the familiar six-contact serial-cable header. Lights show traffic in both directions, and a second socket passes the other signals on.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -35,20 +35,6 @@ permalink: /extensions/uart-breakout
   <div class="xb-stat"><b>34.6 × 30</b><span>millimetres</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-  <a href="#datasheets">Datasheets</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -198,11 +184,11 @@ This example opens a command console on the Smoothieboard V2 Prime.
 <ol class="xb-steps">
   <li class="xb-step">
     <h3>Wire the controller with the power off</h3>
-    <p>Prime GB/J33 contacts 1, 4, 5 and 10 to J1 contacts 1, 4, 5 and 10. Leave the others unconnected.</p>
+    <p>With power off, match contacts 1, 4, 5 and 10 on Prime GB (J33) to the same contact numbers on J1. Leave the others unconnected.</p>
   </li>
   <li class="xb-step">
     <h3>Wire the serial adapter</h3>
-    <p>Adapter ground to J3 contact 1, adapter receive to contact 5, adapter transmit to contact 4. Leave JP10 open.</p>
+    <p>Connect adapter ground to J3 contact 1, receive to contact 5 and transmit to contact 4. Leave JP10 open.</p>
   </li>
   <li class="xb-step">
     <h3>Configure and restart</h3>
@@ -210,7 +196,7 @@ This example opens a command console on the Smoothieboard V2 Prime.
   </li>
   <li class="xb-step">
     <h3>Send a command</h3>
-    <p>Type <code>version</code> followed by Enter (line feed).</p>
+    <p>Once Smoothie has started, send <code>version</code> followed by a line feed. Check that the controller replies with its firmware version.</p>
     <p class="xb-expect">The controller replies with its build information and both lights blink.</p>
   </li>
 </ol>
@@ -222,7 +208,7 @@ This example opens a command console on the Smoothieboard V2 Prime.
 <div class="xb-tablewrap"><table>
   <thead><tr><th>You want</th><th>Module</th><th>Example</th></tr></thead>
   <tbody>
-    <tr><td>A command console on a serial port</td><td>UART console</td><td><a href="#config-main">Setup</a></td></tr>
+    <tr><td>A command console on a serial port</td><td><a href="/uart">UART console</a></td><td><a href="#config-main">Setup</a></td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}

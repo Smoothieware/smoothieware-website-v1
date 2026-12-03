@@ -9,6 +9,8 @@ permalink: /embroidery
 
 ## Introduction
 
+These are notes for an embroidery controller project. If you are building the moving frame, see [motion control](/motion-control) for setting motor direction, travel and speed on a Smoothie machine.
+
 Embroidery machines are a combination of an industrial sewing machine and a computer-controlled XY frame or pantograph.
 
 There are a large number of machine manufacturers, each with their own internal machine formats.

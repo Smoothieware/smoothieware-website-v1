@@ -13,46 +13,24 @@ The power must be low enough in both voltage and current, **including** any curr
 
 ## Overview
 
-MOSFETs are present on-board, but have limited current capacity (up to 12A).
+MOSFETs are present on-board, but have limited current capacity (up to 12A). Check the [MOSFET output table](/mosfets-table) for your board. A motor can draw much more current at startup or when it stalls than it does while running. If the motor exceeds the output rating, use a separate motor controller.
 
-They need to be protected by a 'flyback' diode when controlling a motor, electromechanical relay or other inductive load.
+A motor keeps current flowing for a short time when the MOSFET switches off. Give that current a path through a flyback diode, or it can make a voltage spike that damages the board. On this low-side circuit, the diode goes across the motor, with the marked end (cathode) toward the positive supply and the anode toward the switched terminal. Choose a diode rated for the expected current, voltage and PWM switching conditions. See [MOSFET wiring](/mosfets) for the supply and output connections.
 
-For more information, see:
+A flyback diode is needed when controlling a motor, an electromechanical relay or any other inductive load. For more information, see:
 
 - [Wikipedia: Flyback diode](https://en.wikipedia.org/wiki/Flyback_diode)
 - [Driving inductive load, Electronics StackExchange](https://electronics.stackexchange.com/questions/358210/driving-inductive-load-from-ic-with-mosfet)
 
-Motors have the property of inductance, which is the electrical equivalent of inertia.
+Motors have the property of inductance, which is the electrical equivalent of inertia. The motor current will continue to flow after the MOSFET is switched off, because the energy stored in the inductor by the current does not instantly disappear. The current will decrease as the stored energy is dissipated.
 
-The motor current will continue to flow after the MOSFET is switched off, because the energy stored in the inductor by the current does not instantly disappear.
+This current flow results in the voltage across the motor reversing and increasing (or "spiking") until the current finds a path to flow. An appropriately connected flyback diode with sufficient voltage and current ratings will provide a safe, **intended** path for the motor current. Without a diode, when the MOSFET turns off the motor voltage will spike up until the current finds an **unintended** path. Typically this degrades or immediately destroys the MOSFET and perhaps other circuitry such as that driving the MOSFET gate.
 
-The current will decrease as the stored energy is dissipated.
+Connect the diode in reverse across the motor (when the MOSFET is on, it must **NOT** cause power to flow through the diode). Connect the anode ('arrow') to the MOSFET Drain terminal and the cathode ('bar', often marked by a line on the package) to the motor power supply.
 
-This current flow results in the voltage across the motor reversing and increasing (or "spiking") until the current finds a path to flow.
-
-An appropriately connected 'flyback' diode with sufficient voltage and current ratings will provide a safe, **intended** path for the motor current.
-
-Without a diode, when the MOSFET turns off the motor voltage will spike up until the current finds an **unintended** path.
-
-Typically this degrades or immediately destroys the MOSFET and perhaps other circuitry such as that driving the MOSFET gate.
-
-Connect the diode in reverse across the motor (when the MOSFET is on, it must **NOT** cause power to flow through the diode).
-
-Connect the anode ('arrow') to the MOSFET Drain terminal and the cathode ('bar', often marked by a line on the package) to the motor power supply.
-
-The diode rating should be rated with Voltage exceeding the maximum expected supply voltage by at least 20% (usually low cost to get a higher voltage rating).
-
-And (conservatively) Current at least equal to half the motor current (the current through the diode will not be continuous).
-
-An example part number is 6A4-T, rated 6A and 400V, under $1 USD.
+The diode should be rated for a voltage exceeding the maximum expected supply voltage by at least 20% (a higher voltage rating usually costs little), and (conservatively) a current at least equal to half the motor current (the current through the diode will not be continuous). An example part number is 6A4-T, rated 6A and 400V, under $1 USD.
 
 The same considerations apply to other inductive loads such as solenoid valves and relay coils.
-
-[Solid state relays](general-appendixes#solidstaterelay) are controlled via a GPIO pin, and can control higher loads.
-
-But are on/off only (no control of the exact amount of power sent via PWM).
-
-For more information about SSRs, [see this appendix](general-appendixes#solidstaterelay).
 
 {::nomarkdown}
 <sl-alert variant="danger" open>
@@ -60,6 +38,8 @@ For more information about SSRs, [see this appendix](general-appendixes#solidsta
   <strong>Critical Warning:</strong> It is critical that you add a diode across your motor if you are going to control it with a Smoothieboard. If you do not do this, you are absolutely guaranteed to destroy the MOSFET, and possibly the Smoothieboard.
 </sl-alert>
 {:/nomarkdown}
+
+[Solid state relays](/general-appendixes#solid-state-relays) are controlled via a GPIO pin, and can control higher loads, but are on/off only (no control of the exact amount of power sent via PWM). For a separate drive that only needs an on/off signal, see [spindle control](/spindle-control) and the [relay section of the appendixes](/general-appendixes#solid-state-relays).
 
 ## Important Note
 
@@ -108,8 +88,6 @@ Add this to your configuration file:
 <v1>
 {:/nomarkdown}
 
-**V1 Configuration (flat namespace):**
-
 ```gcode
 # Spindle control Switch module
 switch.spindle.enable                            true             #
@@ -125,7 +103,9 @@ switch.spindle.max_pwm                           255              # set max pwm 
 <v2>
 {:/nomarkdown}
 
-**V2 Configuration (INI sections):**
+See the [Switch module](/switch) for the configuration format and supported output types. Use the pin for the output on your board revision. The pin and PWM values in the other example are for V1.
+
+The older wiki gave this V2 example. It has not been checked against the current V2 firmware, so compare the pin and the setting names with the [Switch module](/switch) page before you use it.
 
 ```ini
 # Spindle control Switch module
@@ -161,9 +141,9 @@ Simply do:
 M3 S128
 ```
 
-To set the spindle to half power/speed.
+To set the spindle to half power/speed: in the example above, this gives about half duty cycle. It does not set the spindle to half its rated RPM.
 
-PWM values go from 0 to 255.
+With the V1 example, PWM values go from 0 to 255.
 
 0 means no power to the spindle, and 255 means full power to the spindle.
 
@@ -175,7 +155,7 @@ See notes in the first section above.
 
 ## PID Loopback Spindle Control
 
-To get more accurate RPM control, you can use a feedback sensor.
+The V1 CNC build can use a feedback sensor to control spindle RPM. See the [PWM spindle module](/spindle-module#pwm-spindle) for setup.
 
 This can be optical or a hall effect sensor, which senses the rotation of the spindle.
 

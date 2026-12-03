@@ -10,24 +10,11 @@ permalink: /lpc4337-pin-usage
 {::nomarkdown}
 <sl-alert variant="warning" open>
   <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
-  <strong>Outdated Design</strong>
-  <br><br>
-  This page documents an early Smoothie v2 prototype design that used the LPC4337 microcontroller. This design has been superseded - <strong>Smoothie v2 boards now use the STM32H7 microcontroller</strong>. This page is kept for historical reference only.
+  <strong>Outdated design:</strong> This page documents an early Smoothie V2 prototype design that used the LPC4337 microcontroller. This design has been superseded: <strong>Smoothie V2 boards now use the STM32H7 microcontroller</strong>. This page is kept for historical reference only.
 </sl-alert>
 {:/nomarkdown}
 
-This page documents the pin assignments for the LPC4337 microcontroller used in early Smoothie v2 prototypes.
-
-The table below shows how each ARM pin is mapped to GPIO pins and their usage in different board versions.
-
-{::nomarkdown}
-<sl-alert variant="neutral" open>
-  <sl-icon slot="icon" name="info-circle"></sl-icon>
-  <strong>For Smoothie v1 Users</strong>
-  <br><br>
-  If you're using Smoothie v1 with the LPC1769, see the <a href="lpc1769-pin-usage">LPC1769 Pin Usage</a> page instead.
-</sl-alert>
-{:/nomarkdown}
+This is the pin list for the early LPC4337 prototype. The table below shows how each ARM pin is mapped to GPIO pins and their usage in different board versions. For a production board, use the [LPC1769 pin list](/lpc1769-pin-usage) for Smoothieboard V1 or the [STM32H7 pin list](/stm32h7-pin-usage) for Smoothieboard V2 Prime.
 
 ## Pin Reference Table
 

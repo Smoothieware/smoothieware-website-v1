@@ -4,7 +4,7 @@ layout: default
 title: SmoothK40 Guide
 ---
 
-( See also [Smoothiebox Guide](bluebox-guide) )
+This is Stephane Buisson’s SmoothK40 build log. For a walkthrough starting with the original machine, see the [Blue Box retrofit guide](/bluebox-guide). (See also the [Smoothiebox guide](/bluebox-guide).)
 
 ## SmoothK40 Guide
 
@@ -69,7 +69,7 @@ But I made it work with this schema:
 
 ### Connecting Endstops and Motors
 
-From the factory, I identified 2 original wirings, very similar.
+From the factory, I identified 2 original wirings, very similar. See [Endstops](/endstops) and [Stepper motors](/stepper-motors) for the corresponding Smoothie settings.
 
 Flat connector (CN3) or cables (CN21 CN22 CN4) doing the same thing.
 
@@ -243,26 +243,31 @@ Command: tracing ({::nomarkdown}<gcode>G1</gcode>{:/nomarkdown}) a line from you
 
 ### Laser G-code Examples
 
-Understanding basic laser-specific G-code commands will help you control your laser cutter effectively:
+Understanding basic laser-specific G-code commands will help you control your laser cutter effectively. Read the [laser safety checks](/laser-warning) before you run anything that can fire the tube. Run the file with the laser disabled first so you can check the path.
 
 #### Laser Control Commands
 
-**Turn Laser On/Off:**
+Turn the laser on and off:
+
 ```gcode
 M3 S0.5    ; Turn laser on at 50% power (S value 0.0 to 1.0)
 M5         ; Turn laser off
 ```
 
-**Movement with Laser:**
+Movement with the laser:
+
 ```gcode
 G0 X10 Y10      ; Rapid move to position (laser automatically off during G0)
 G1 X50 Y50 S0.8 ; Linear move with laser at 80% power
 G1 X100 F3000   ; Linear move at 3000mm/min feed rate (laser power unchanged)
 ```
 
+In the Smoothieware laser module, put the `S` value on a cutting move. The scale comes from the [laser settings](/laser). On this build the scale runs from 0 to 1. The laser module switches the beam off during rapid moves.
+
 #### Practical Examples
 
-**Cut a 50mm square at 60% power:**
+Cut a 50mm square at 60% power:
+
 ```gcode
 G28              ; Home all axes
 G0 X10 Y10       ; Move to start position (laser off)
@@ -274,12 +279,22 @@ G1 Y10           ; Cut bottom edge
 M5               ; Turn laser off
 ```
 
-**Engrave a line with variable power:**
+Engrave a line with variable power:
+
 ```gcode
 G0 X0 Y0         ; Move to start
 G1 X50 S0.3      ; Engrave at 30% power
 G1 X100 S0.6     ; Continue at 60% power
 M5               ; Turn laser off
+```
+
+This file traces two sections at different settings. The coordinates and feed rate are examples. Check the travel and choose settings for your machine and material before running a job.
+
+```gcode
+G0 X10 Y10
+G1 X50 Y10 F1200 S0.3
+G1 X100 Y10 S0.6
+G0 X10 Y10
 ```
 
 {::nomarkdown}
@@ -293,81 +308,102 @@ M5               ; Turn laser off
 
 #### Laser Won't Fire
 
-**Check Power Supply Connections:**
+Start with the door and other interlocks. Keep them in circuit while you check them. With power off, check the signal wiring and the connections to the level shifter. See [the laser module settings](/laser) for enabling the module and choosing the PWM pin and polarity for your power supply.
+
+Check the power supply connections:
+
 - Verify all PSU connections are secure (G, P, L, IN, 5V)
 - Ensure door switch and laser switch conditions are satisfied
-- Test with manual fire button if available
-- Verify level shifter is working (check 5V output with multimeter)
+- Test with the manual fire button if available
+- Verify the level shifter is working (check the 5V output with a multimeter)
 
-**Check Smoothie Configuration:**
+Check the Smoothie configuration:
+
 - Confirm `laser_module_enable` is set to `true`
-- Verify correct PWM pin (<pin>2.5</pin> or other PWM-capable pin)
-- Check if pin needs inversion (`!` symbol) - try toggling this
+- Verify the correct PWM pin (<pin>2.5</pin> or another PWM-capable pin)
+- Check if the pin needs inversion (`!` symbol): try toggling this
 - Test with manual G-code: `M3 S1.0` then `M5`
 
-**Check Wiring:**
-- Verify Pin <pin>2.5</pin> output voltage with multimeter
-- Ensure level shifter is properly powered
-- Check for loose connections at PSU terminals
+Check the wiring:
+
+- Verify the output voltage on pin <pin>2.5</pin> with a multimeter
+- Ensure the level shifter is properly powered
+- Check for loose connections at the PSU terminals
 
 #### Inconsistent Laser Power
 
-**Symptoms:** Laser power varies unexpectedly or doesn't match S values
+Check the `S` values on the moves the software sends. Check the configured maximum power and PWM period against your power supply requirements, and inspect the signal ground and level shifter wiring.
 
-**Solutions:**
-- Check `laser_module_maximum_power` setting (should be 1.0 for full range)
-- Verify `laser_module_pwm_period` is appropriate (20 microseconds typical)
-- Ensure your G-code includes S values in moves (<gcode>G1</gcode> X10 Y10 S0.5)
-- Check PSU potentiometer setting if equipped
-- Verify clean 5V signal from level shifter
+Symptoms: laser power varies unexpectedly or doesn't match the S values. Things to check:
+
+- `laser_module_maximum_power` (should be 1.0 for the full range)
+- `laser_module_pwm_period` is appropriate (20 microseconds typical)
+- Your G-code includes S values in moves (<gcode>G1</gcode> X10 Y10 S0.5)
+- The PSU potentiometer setting, if equipped
+- A clean 5V signal from the level shifter
 
 #### Positioning Errors
 
-**Steps per mm calibration:**
-- Cut test lines (100mm in X and Y directions)
-- Measure actual distance with calipers
-- Calculate new steps: `new_steps = current_steps * (desired_mm / actual_mm)`
-- Example: If 100mm commanded gives 95mm actual: `157.575 * (100/95) = 165.868`
+With the laser disabled, ask for a known move in X or Y and measure how far the machine goes. Multiply the old steps per mm by the distance you asked for and divide by the distance you measured. If steps are missing or a motor gets hot, check [motor current](/currentcontrol) against the motor rating.
 
-**Motor current issues:**
-- If motors skip steps: increase current (but stay below motor rating)
-- If motors run hot: decrease current slightly
-- Check motor datasheet for maximum current rating
+Steps per mm calibration:
+
+- Cut test lines (100mm in the X and Y directions)
+- Measure the actual distance with calipers
+- Calculate the new steps: `new_steps = current_steps * (desired_mm / actual_mm)`
+- Example: if 100mm commanded gives 95mm actual: `157.575 * (100/95) = 165.868`
+
+Motor current issues:
+
+- If motors skip steps: increase the current (but stay below the motor rating)
+- If motors run hot: decrease the current slightly
+- Check the motor datasheet for the maximum current rating
 
 #### Network Connection Issues
 
-**Can't connect to board:**
-- Verify network cable is connected
-- Check if DHCP assigned IP (view on LCD if installed)
-- Try manual IP configuration in config file
-- Ping the hostname: `ping SmoothK40` (or whatever you set)
-- Check router's DHCP client list
+Check that the Ethernet cable is connected and that the board has an address. The router's list of DHCP leases or the LCD may show it. For a fixed address and more checks, see [network setup](/network). If the connection drops when the motors run, move the network cable away from motor wiring.
 
-**Slow or dropped connections:**
-- Ensure Ethernet cable is CAT5e or better
-- Check for EMI interference (route network cable away from stepper wires)
-- Verify router/switch supports the connection speed
+Can't connect to the board:
+
+- Verify the network cable is connected
+- Check if DHCP assigned an IP (view it on the LCD if installed)
+- Try manual IP configuration in the config file
+- Ping the hostname: `ping SmoothK40` (or whatever you set)
+- Check your router's DHCP client list
+
+Slow or dropped connections:
+
+- Ensure the Ethernet cable is CAT5e or better
+- Check for EMI interference (route the network cable away from stepper wires)
+- Verify the router/switch supports the connection speed
 
 #### Stepper Motor Problems
 
-**Motors won't move:**
-- Check enable pins are set correctly
-- Verify motor current is not too low (minimum 0.3A for most motors)
-- Test motors individually with jog commands
-- Check wiring matches motor coil pairs
+If a motor just buzzes, power off and check the coil pairs. If it won't move at all, check the enable pin and current setting. See [stepper wiring](/stepper-motors) for how to identify the coils and check the driver settings.
 
-**Motors vibrate but don't turn:**
+Motors won't move:
+
+- Check the enable pins are set correctly
+- Verify the motor current is not too low (minimum 0.3A for most motors)
+- Test the motors individually with jog commands
+- Check the wiring matches the motor coil pairs
+
+Motors vibrate but don't turn:
+
 - Incorrect wiring (swap one coil pair)
 - Current too low or too high
 - Microstepping configuration issue
 
 #### Endstop Issues
 
-**Endstops not triggering:**
-- Test endstop continuity with multimeter
-- Verify correct pin configuration in config
-- Check if endstop needs pull-up resistor
-- Try inverting endstop pin with `!`
+Check the switch with a meter and compare the input pin with the setting. Use the [endstop guide](/endstops) to check pull-up and inversion, then verify the switch state before homing.
+
+Endstops not triggering:
+
+- Test endstop continuity with a multimeter
+- Verify the correct pin configuration in the config
+- Check if the endstop needs a pull-up resistor
+- Try inverting the endstop pin with `!`
 
 ## Software
 

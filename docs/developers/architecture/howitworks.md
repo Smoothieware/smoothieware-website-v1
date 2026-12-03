@@ -13,6 +13,8 @@ permalink: /howitworks
 
 ## Basics
 
+See [communication](/communication) for the ways a host can send commands to Smoothie.
+
 {::nomarkdown}
 <a href="/images/board.png">
   <img src="/images/board.png" alt="Smoothieboard" style="width: 240px; float: right; margin: 0 0 1rem 1rem;"/>

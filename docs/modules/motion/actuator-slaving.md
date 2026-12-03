@@ -57,7 +57,7 @@ During ordinary Y moves, Smoothie steps both `beta` and `delta`. Commands for th
 
 ## Squaring with a second endstop
 
-Add an endstop assigned to the secondary actuator's axis letter. For the `delta` example, assign it to A. Do not enable that endstop as a hard limit; `G28.7` refuses an endstop with `limit_enable = true`.
+Set up the primary [endstop](/endstops) first. Then add an endstop assigned to the secondary actuator's axis letter. For the `delta` example, assign it to A. Do not enable that endstop as a hard limit; `G28.7` refuses an endstop with `limit_enable = true`.
 
 ```ini
 [endstops]

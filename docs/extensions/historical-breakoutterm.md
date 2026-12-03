@@ -11,8 +11,8 @@ permalink: /extensions/historical-breakoutterm
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Wiring</p>
-    <h1 id="historical-breakoutterm">BreakoutTerm</h1>
-    <p class="xb-lead">Moves a ten-contact host header to a row of screw terminals and repeats it on a second header.</p>
+    <span id="historical-breakoutterm"></span>
+    <p class="xb-lead">Use this board if you need to land wires from a ten-contact host header on screw terminals. The second header carries the same signals.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#pinout">Pinout</a>
       <a class="xb-btn" href="#how-it-works">How it works</a>
@@ -34,20 +34,6 @@ permalink: /extensions/historical-breakoutterm
   <div class="xb-stat"><b>2</b><span>mounting holes</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#chaining">Chaining</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting dimensions</a>
-  <a href="#electrical">Electrical specifications</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -181,8 +167,8 @@ A button test on Smoothieboard V2 Prime, using four leads.
   </li>
   <li class="xb-step">
     <h3>Configure and test</h3>
-    <p>Disable machine loads, add the entry from <a href="#configuration">Configuration</a>, restart and press the button.</p>
-    <p class="xb-expect">The machine halts when the button is pressed.</p>
+    <p>Disable machine loads. Add the entry from <a href="#configuration">Configuration</a> and restart the controller. Press the button with the machine still.</p>
+    <p class="xb-expect">Smoothie should report a halt and stay halted after you release the button.</p>
   </li>
 </ol>
 {:/nomarkdown}
@@ -191,7 +177,7 @@ A button test on Smoothieboard V2 Prime, using four leads.
 
 <span id="smoothieware-use"></span>
 
-A grounded push button on PB1 that requests a halt. Merge the entry into your existing `[button box]` section; do not reuse a pin or button name.
+This button pulls PB1 to ground and asks Smoothie to halt. Add it under `[button box]` and make sure PB1 and the button name are free. Use a separate [emergency stop](/emergencystop) where machinery safety requires it.
 
 ```ini
 [button box]
@@ -204,7 +190,7 @@ raw_button.press = KILL
 
 ## How it works {#how-it-works}
 
-P1 and P3 are wired straight through. P2 carries the same nets in the opposite order. There are no jumpers, active parts or protection.
+Each contact on P1 connects to the same contact on P3. At the screw terminals the order is reversed. Use the pinout table when you move a wire from a header to a terminal. The board has no jumpers, active parts or protection.
 
 {::nomarkdown}
 <figure class="xb-fig">

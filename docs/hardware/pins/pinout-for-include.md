@@ -2,7 +2,7 @@
 <span id="pinout"></span>
 {:/nomarkdown}
 
-This page shows the pinout diagrams for the board.
+Use these diagrams to find a pin before you wire it. The diagrams under V1 are for Smoothieboard V1. For V2, use the pin reference and the connector drawings for your board revision.
 
 {::nomarkdown}
 <versioned orientation="vertical">
@@ -21,7 +21,7 @@ This page shows the pinout diagrams for the board.
 {::nomarkdown}
 <div style="text-align:center;margin:20px 0;">
   <a href="https://raw.githubusercontent.com/Bouni/smoothieboard-graphics/master/smoothieboard-wiring.png" target="_blank">
-    <img src="https://github.com/Bouni/smoothieboard-graphics/blob/master/smoothieboard-wiring.png?raw=true" alt="Smoothieboard Wiring" style="min-width:640px;max-width:100%;height:auto;background-color:#f8f8f8;"/>
+    <img src="https://raw.githubusercontent.com/Bouni/smoothieboard-graphics/master/smoothieboard-wiring.png" alt="Smoothieboard Wiring" style="max-width:100%;height:auto;background-color:#f8f8f8;"/>
   </a>
   <p><em>Smoothieboard wiring diagram - click to enlarge</em></p>
 </div>
@@ -33,29 +33,32 @@ This page shows the pinout diagrams for the board.
 
 {::nomarkdown}
 <div style="text-align:center;margin:20px 0;">
-  <a href="https://github.com/Bouni/smoothieboard-graphics/blob/master/smoothieboard-pin-capabilities.png?raw=true" target="_blank">
-    <img src="https://github.com/Bouni/smoothieboard-graphics/blob/master/smoothieboard-pin-capabilities.png?raw=true" alt="Smoothieboard Pin Capabilities" style="min-width:640px;max-width:100%;height:auto;background-color:#f8f8f8;"/>
+  <a href="https://raw.githubusercontent.com/Bouni/smoothieboard-graphics/master/smoothieboard-pin-capabilities.png" target="_blank">
+    <img src="https://raw.githubusercontent.com/Bouni/smoothieboard-graphics/master/smoothieboard-pin-capabilities.png" alt="Smoothieboard Pin Capabilities" style="max-width:100%;height:auto;background-color:#f8f8f8;"/>
   </a>
   <p><em>Smoothieboard pin capabilities - click to enlarge</em></p>
 </div>
 {:/nomarkdown}
 
-[View full size pin capabilities diagram](https://github.com/Bouni/smoothieboard-graphics/blob/master/smoothieboard-pin-capabilities.png?raw=true)
+[View full size pin capabilities diagram](https://raw.githubusercontent.com/Bouni/smoothieboard-graphics/master/smoothieboard-pin-capabilities.png)
 
-Also see the [pin usage table](lpc1769-pin-usage) for detailed information about each pin.
+Also see the [pin usage table](/lpc1769-pin-usage) for detailed information about each pin.
 
 {::nomarkdown}
 </v1>
 <v2>
 {:/nomarkdown}
 
+## V2 pin maps
+
 {::nomarkdown}
 <sl-alert variant="warning" open>
   <sl-icon slot="icon" name="tools"></sl-icon>
-  <strong>Work in Progress</strong><br>
-  The V2 pinout diagrams are still being created. Check back soon for updated wiring and pin capability diagrams for V2 boards.
+  <strong>Work in progress:</strong> The V2 pinout diagrams are still being created. Check back soon for updated wiring and pin capability diagrams for V2 boards.
 </sl-alert>
 {:/nomarkdown}
+
+See the [STM32H7 pin reference](/stm32h7-pin-usage) for pin names and capabilities. For actual connector positions and signal voltages, use the drawings in the [V2 Prime board guide](/smoothieboard-v2-prime#gadgeteer-expansion-headers), or the [original V2 board guide](/smoothieboard-v2-original) if that is the board you have.
 
 {::nomarkdown}
 </v2>

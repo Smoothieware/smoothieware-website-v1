@@ -46,6 +46,8 @@ Before asking for help, please read the help guidelines : giving your board vers
 
 ## Connecting
 
+If you are joining to ask about a problem, see the [help guidelines](/help-guidelines) for the details to have handy.
+
 Smoothie's room is on the [Libera IRC](https://libera.chat/) server, the channel is: `#smoothieware` (moved there from its historical home at Freenode after [trouble](https://hackaday.com/2021/05/22/irc-will-never-die/))
 
 If you don't have an IRC client, you can use the web-based one [here](https://libera.chat/guides/clients)

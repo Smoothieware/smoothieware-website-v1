@@ -39,7 +39,7 @@ Smoothie moves the motors, and the Laser module talks to the laser power supply 
 
   Though the normal (edge) version will work fine.
 
-  See <a href="flashing-smoothie-firmware">flashing the firmware</a> and choose the file called <code>firmware-cnc.bin</code>.
+  See <a href="/flashing-smoothie-firmware">flashing the firmware</a> and choose the file called <code>firmware-cnc.bin</code>.
 </sl-alert>
 
 ## Wiring
@@ -156,7 +156,7 @@ Save the file, reset the board, you are now ready for laser testing.
 
 ### All options
 
-{% include modules/laser/laser-options-for-include.md %}
+See [Laser options](/laser-options) for the settings and their defaults.
 
 ## Example setup
 

@@ -16,11 +16,9 @@ redirect_from:
 </a>
 {:/nomarkdown}
 
-Pick and Place machines are specialized CNC machines that automate the placement of electronic components onto printed circuit boards (PCBs).
+Pick and Place machines are specialized CNC machines that automate the placement of electronic components onto printed circuit boards (PCBs). A Pick and Place machine is essentially a very fast and precise CNC machine without a spindle, but with vacuum nozzles to pick up and place components. A pick-and-place machine moves a vacuum nozzle over a circuit board and sets components down where they go.
 
-A Pick and Place machine is essentially a very fast and precise CNC machine without a spindle, but with vacuum nozzles to pick up and place components.
-
-This is a step-by-step guide to connecting your board to the various components of the Pick and Place machine, configuring everything, from the beginning to actually placing components.
+This is a step-by-step guide to connecting your board to the various components of the Pick and Place machine, configuring everything, from the beginning to actually placing components. This guide takes you from connecting your Smoothieboard to picking up and placing your first part.
 
 This guide is a [community](/irc) effort, and this page is a Wiki. Please don't hesitate to [edit it](#_editpage) to fix mistakes and add information, any help is very welcome.
 
@@ -109,15 +107,9 @@ At the end of this guide, you should have a fully working machine.
 
 ## Pick and Place firmware
 
-Smoothie firmware tries to create a single firmware for all types of machines (you then adapt the firmware to your machine type by changing the configuration).
+Smoothie firmware tries to create a single firmware for all types of machines (you then adapt the firmware to your machine type by changing the configuration). However, for Pick and Place machines, we recommend using the special "CNC" build of the firmware, which includes a special CNC version of the [Panel](/panel) screens and gives better support for the precise positioning and fast movements typical of Pick and Place operations. You will find information on flashing the firmware at [getting-smoothie](/getting-smoothie).
 
-However, for Pick and Place machines, we recommend using the special "CNC" build of the firmware.
-
-The CNC build includes:
-
-- A special CNC version of the [Panel](/panel) screens
-
-**GRBL Mode Configuration:**
+On either version, check the [GRBL mode](/grbl-mode) setting before you set up your host software.
 
 {::nomarkdown}
 <versioned orientation="vertical">
@@ -140,30 +132,20 @@ This setting is enabled by default in the CNC firmware build, which means Smooth
 grbl_mode = true
 ```
 
-This setting is enabled by default in the CNC firmware build, which means Smoothie interprets G-code as CNC G-code rather than 3D-printing G-code.
+GRBL mode is off by default. Add this to your config if your host expects it.
 
 {::nomarkdown}
 </v2>
 </versioned>
 {:/nomarkdown}
 
-- Better support for precise positioning and fast movements typical of Pick and Place operations
-
-You will find information on flashing the firmware at [getting-smoothie](/getting-smoothie)
-
-You will find more information on GRBL mode on the [grbl_mode](/grbl-mode) page.
-
 ### Including Temperature Control for Vacuum Sensors
 
-If you are using vacuum sensors to detect component pickup, those sensors require you to use the [Temperature Control](temperaturecontrol) module, which is not enabled by default in the CNC build.
+If you are using vacuum sensors to detect component pickup, those sensors require you to use the [Temperature Control](/temperaturecontrol) module, which is not enabled by default in the CNC build (it's more typical of 3D printer builds, so the flash space for it would be wasted). On V1, you need to include it in your CNC build, so you will need to build your own firmware, which is very easy if you follow [this simple guide](/compiling-smoothie). Make sure you compile the "CNC build" (`make CNC=1`), not the normal/default build, this is explained in the simple guide.
 
-Therefore, you will need to build your own firmware, which is very easy if you follow [this simple guide](compiling-smoothie).
+Once you have compiled your own CNC build, you need to make one small modification so the next time you compile, it will include the module. There are two ways to make it so compilation will include this module, both methods are valid, the first one (user file creation) is preferred. Use one of the methods below.
 
-Make sure you compile the "CNC build" (`make CNC=1`), not the normal/default build, this is explained in the simple guide.
-
-Once you have used this guide to compile your own CNC build, you need to make one small modification so the next time you compile, it will include the [Temperature Control](temperaturecontrol) module, which the CNC build does not include by default (it's more typical of 3D printer builds, so the flash space for it is wasted if it's included typically).
-
-There are two ways to make it so compilation will include this module, both methods are valid, the first one (user file creation) is preferred:
+On V2 Prime, the [pressure sensor board](/extensions/pressure-sensor) can supply an analog vacuum signal in the input's voltage range. The stock firmware has no pickup detection for it.
 
 #### User file method
 
@@ -173,7 +155,7 @@ Inside of it, add these lines:
 
 ```bash
 export CNC=1
-export EXCLUDE_MODULES = tools/laser tools/filamentdetector tools/scaracal tools/extruder
+export EXCLUDE_MODULES = tools/filamentdetector tools/scaracal tools/temperatureswitch tools/extruder
 ```
 
 By default, the version of the second line that is present in the CNC build makefile contains `tools/temperaturecontrol`, so here we are removing that item so it's no longer excluded when compiling.
@@ -204,7 +186,7 @@ You instead use:
 
 ```bash
 make clean
-make CNC=1 INCLUDE_MODULES=tools/temperaturecontrol
+make CNC=1 INCLUDE_MODULE=tools/temperaturecontrol
 ```
 
 That's it! Now your firmware will compile with the temperature-control module included, and the resulting `.bin` file can be flashed to give you a CNC build with temperature-control support so you can read vacuum sensors through your ADCs.
@@ -226,17 +208,33 @@ Just remember to use the right command instead of the default one next time you 
 
 {% include _includes/chapter.md file="modules/endstops-probes/guide-endstops-for-include.md" title="Endstops" anchor="endstops" %}
 
-## Pick and Place Tool Control
+{::nomarkdown}
+<span id="pick-and-place-tool-control-1"></span>
+{:/nomarkdown}
 
-Pick and Place machines use vacuum nozzles instead of spindles or lasers to manipulate components.
-
-This section covers how to configure and control the vacuum system, sensors, and nozzles.
+Pick and Place machines use vacuum nozzles instead of spindles or lasers to manipulate components. This section covers how to configure and control the vacuum system, sensors, and nozzles.
 
 {% include _includes/chapter.md file="machine-guides/other-machines/pick-and-place-control-for-include.md" title="Pick and Place Tool Control" anchor="pick-and-place-tool-control" %}
 
 {% include _includes/chapter.md file="modules/endstops-probes/z-probe-guide-for-include.md" title="Z-Probe Guide" anchor="z-probe-guide" %}
 
-{% include _includes/chapter.md file="hardware/panels/panel-guide-for-include.md" title="Panel Guide" anchor="panel-guide" %}
+## Panel guide {#panel-guide}
+
+{::nomarkdown}
+<span id="what-can-you-do-with-a-panel"></span>
+<span id="supported-panel-types"></span>
+<span id="reprapdiscount-glcd"></span>
+<span id="viki2"></span>
+<span id="reprapdiscount-full-graphic-smart-controller"></span>
+<span id="universal-panel-adapter"></span>
+<span id="getting-started-1"></span>
+<span id="next-steps"></span>
+<span id="alternative-touchscreen-control"></span>
+<span id="related-documentation-1"></span>
+{:/nomarkdown}
+
+If you use the panel screens from the pick-and-place firmware, wire and set up the panel before trying to jog the machine. See the [panel guide](/panel-guide) for the supported panels and [wiring and settings](/panel).
+
 
 ## Appendixes
 
@@ -257,26 +255,29 @@ The appendixes cover the practical wiring work you may need along the way :
 
 Pick and Place machines typically require:
 
-- Fast acceleration: Configure your acceleration values higher than typical CNC machines for quick pick and place operations
-- Precise positioning: Ensure your steps per millimeter are accurately calibrated
-- Multiple axes: Many Pick and Place machines have 4+ axes (X, Y, Z, and rotation)
-- Vision systems: Most modern machines integrate cameras for component and fiducial recognition
+- Fast acceleration: configure your acceleration values higher than typical CNC machines for quick pick and place operations
+- Precise positioning: make sure your steps per millimeter are accurately calibrated
+- Multiple axes: many Pick and Place machines have 4+ axes (X, Y, Z, and rotation)
+- Vision systems: most modern machines integrate cameras for component and fiducial recognition
+
+Check the [steps per mm and acceleration](/motion-control) for each axis before you calibrate the cameras. A common setup has X and Y for travel, Z to raise and lower the nozzle, and an axis to turn the part.
 
 ### OpenPNP Integration
 
-OpenPNP (Open Source Pick and Place) is the most common software used to control Pick and Place machines with Smoothieboard.
-
-For detailed OpenPNP configuration, see the [OpenPNP documentation](https://github.com/openpnp/openpnp/wiki).
+OpenPNP (Open Source Pick and Place) is the most common software used to control Pick and Place machines with Smoothieboard. For detailed OpenPNP configuration, see the [OpenPNP documentation](https://github.com/openpnp/openpnp/wiki).
 
 Key integration points:
+
 - Use GcodeDriver in OpenPNP
 - Configure your axes in both Smoothie and OpenPNP
 - Set up your vacuum sensing through M-codes
 - Calibrate your cameras and nozzle offsets
 
+In [OpenPnP](https://github.com/openpnp/openpnp/wiki), set up the GcodeDriver and match the axes to your Smoothie config. Tell the driver which commands [switch the vacuum and read the sensor](#pick-and-place-tool-control), then calibrate the cameras and nozzle offsets.
+
 ### Troubleshooting
 
-If you run into trouble, something doesn't work as it should, head over to the [Troubleshooting](troubleshooting) page for a list of common problems and means of diagnosis.
+If you run into trouble, something doesn't work as it should, head over to the [Troubleshooting](/troubleshooting) page for a list of common problems and means of diagnosis.
 
 You can also contact the [Community](/irc) for help if you can't find an answer in the documentation.
 
@@ -295,11 +296,11 @@ You can also contact the [Community](/irc) for help if you can't find an answer 
 - Ensure proper homing and endstop configuration
 
 **Speed issues:**
-- Increase acceleration values in config
+- Increase acceleration values in config (check the [acceleration and speed limits](/motion-control) before raising them)
 - Verify motors have sufficient current
 - Check for mechanical binding
 - Ensure proper motor cooling
 
 ## Software
 
-See the comprehensive [Software Compatibility List](software) for all software that works with Smoothieware.
+See the comprehensive [Software Compatibility List](/software) for all software that works with Smoothieware.

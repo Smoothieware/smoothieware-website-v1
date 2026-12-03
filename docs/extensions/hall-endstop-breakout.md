@@ -11,7 +11,7 @@ permalink: /extensions/hall-endstop-breakout
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Endstops</p>
-    <h1 id="hall-endstop-breakout">Hall endstop breakout</h1>
+    <span id="hall-endstop-breakout"></span>
     <p class="xb-lead">A contactless endstop built around a DRV5033AJ Hall sensor. It detects either pole of a magnet; a host pull-up raises the signal when the magnet is detected. An unplugged signal wire also reads high.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -34,21 +34,6 @@ permalink: /extensions/hall-endstop-breakout
   <div class="xb-stat"><b>50 × 40</b><span>millimetres, four M3 mounting holes</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-  <a href="#connector-options">Connector options</a>
-  <a href="#datasheets">Datasheets</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -191,8 +176,8 @@ For a second Hall endstop on Prime header G_F (J37), the upstream board reports 
   </li>
   <li class="xb-step">
     <h3>Check the state</h3>
-    <p>With motion disabled, send <code>M119</code>, bring the magnet to the sensor and take it away, then send it again.</p>
-    <p class="xb-expect">The PB1 state changes from 0 when clear to 1 when triggered. Test a disconnected signal wire separately.</p>
+    <p>Keep the machine still. Send <code>M119</code> with the magnet away from the sensor, again with the magnet held close, and once more after you take it away.</p>
+    <p class="xb-expect">You should see PB1 go from 0 to 1 and back to 0. Check the disconnected signal wire separately with motion still disabled.</p>
   </li>
   <li class="xb-step">
     <h3>Only then consider homing</h3>
@@ -207,10 +192,10 @@ For a second Hall endstop on Prime header G_F (J37), the upstream board reports 
 <div class="xb-tablewrap"><table>
   <thead><tr><th>You want</th><th>Module</th><th>Example</th></tr></thead>
   <tbody>
-    <tr><td>Read the sensor state without homing</td><td>Endstops (V2)</td><td>The input-check entry</td></tr>
-    <tr><td>Home X towards the sensor</td><td>Endstops (V2)</td><td>The worked X-min example</td></tr>
-    <tr><td>Stop motion at the travel limit</td><td>Endstops (V2)</td><td><a href="#config-limit">Travel limit</a></td></tr>
-    <tr><td>Find a magnetic reference point</td><td>Probe (V2)</td><td><a href="#config-probe">Magnetic probe</a></td></tr>
+    <tr><td>Read the sensor state without homing</td><td><a href="/endstops">Endstops</a> (V2)</td><td>The input-check entry</td></tr>
+    <tr><td>Home X towards the sensor</td><td><a href="/endstops">Endstops</a> (V2)</td><td>The worked X-min example</td></tr>
+    <tr><td>Stop motion at the travel limit</td><td><a href="/endstops">Endstops</a> (V2)</td><td><a href="#config-limit">Travel limit</a></td></tr>
+    <tr><td>Find a magnetic reference point</td><td><a href="/zprobe">Probe</a> (V2)</td><td><a href="#config-probe">Magnetic probe</a></td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}
@@ -228,7 +213,7 @@ bench_endstop.homing_direction = none
 bench_endstop.limit_enable = false
 ```
 
-`^` turns on the input pull-up and no `!` is used because triggered is high. The entry enables neither homing nor a limit. Do not use it while PB1 is allocated elsewhere. In the SmoothieV2 source (commit 2a21c0108b1d095ecd8b2b9358e94055f053c003), the [input parser](https://github.com/Smoothieware/SmoothieV2/blob/2a21c0108b1d095ecd8b2b9358e94055f053c003/Firmware/src/modules/tools/endstops/Endstops.cpp#L130-L200) keeps `homing_direction = none` inputs and the [M119 handler](https://github.com/Smoothieware/SmoothieV2/blob/2a21c0108b1d095ecd8b2b9358e94055f053c003/Firmware/src/modules/tools/endstops/Endstops.cpp#L1013-L1030) reports their state.
+`^` turns on the input pull-up and no `!` is used because triggered is high. Use this entry to read the input while you set up the magnet. It leaves homing and travel limits disabled. Check that nothing else in your configuration uses PB1. In the SmoothieV2 source (commit 2a21c0108b1d095ecd8b2b9358e94055f053c003), the [input parser](https://github.com/Smoothieware/SmoothieV2/blob/2a21c0108b1d095ecd8b2b9358e94055f053c003/Firmware/src/modules/tools/endstops/Endstops.cpp#L130-L200) keeps `homing_direction = none` inputs and the [M119 handler](https://github.com/Smoothieware/SmoothieV2/blob/2a21c0108b1d095ecd8b2b9358e94055f053c003/Firmware/src/modules/tools/endstops/Endstops.cpp#L1013-L1030) reports their state.
 
 ### Worked X-min homing example
 
@@ -248,7 +233,7 @@ minx.retract = 2
 minx.limit_enable = false
 ```
 
-Reload the configuration, then repeat `M119` with the magnet clear and triggered. Keep an emergency stop available and the travel path clear. With `grbl_mode = false` send `G28 X0`; with `grbl_mode = true` send `G28.2 X0`, because plain `G28` is a parking command there. Stop at once if the axis moves away from the sensor or does not stop when triggered. This example deliberately leaves `limit_enable = false`, so it does not give a continuous travel limit. The firmware defines the [homing direction, rates, retract and search distance](https://github.com/Smoothieware/SmoothieV2/blob/2a21c0108b1d095ecd8b2b9358e94055f053c003/Firmware/src/modules/tools/endstops/Endstops.cpp#L196-L235) and the [mode-dependent homing commands](https://github.com/Smoothieware/SmoothieV2/blob/2a21c0108b1d095ecd8b2b9358e94055f053c003/Firmware/src/modules/tools/endstops/Endstops.cpp#L919-L938).
+Reload the configuration, then use `M119` to check both states again before moving the machine. Keep an emergency stop available and the travel path clear. With `grbl_mode = false` send `G28 X0`; with `grbl_mode = true` send `G28.2 X0`, because plain `G28` is a parking command there. Stop at once if the axis moves away from the sensor or does not stop when triggered. This example sets `limit_enable = false` and uses the sensor for homing only. The firmware defines the [homing direction, rates, retract and search distance](https://github.com/Smoothieware/SmoothieV2/blob/2a21c0108b1d095ecd8b2b9358e94055f053c003/Firmware/src/modules/tools/endstops/Endstops.cpp#L196-L235) and the [mode-dependent homing commands](https://github.com/Smoothieware/SmoothieV2/blob/2a21c0108b1d095ecd8b2b9358e94055f053c003/Firmware/src/modules/tools/endstops/Endstops.cpp#L919-L938).
 
 ### Travel limit {#config-limit}
 

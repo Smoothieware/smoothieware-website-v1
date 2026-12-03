@@ -17,31 +17,24 @@ permalink: /corexz
 </figure>
 {:/nomarkdown}
 
-{::nomarkdown}
-<sl-alert variant="neutral" open>
-  <sl-icon slot="icon" name="info-circle"></sl-icon>
-  <strong>Version Support:</strong> This arm solution is supported in both Smoothieware v1 ✅ and v2 ✅
-</sl-alert>
-{:/nomarkdown}
-
-CoreXZ is a motion system variant of CoreXY that uses a crossed-belt configuration to control the X and Z axes instead of X and Y.
-
-In a CoreXZ system, two motors work together to control both X and Z movement, while the Y axis remains independent and is controlled by a single motor.
+CoreXZ is a motion system variant of CoreXY that uses a crossed-belt configuration to control the X and Z axes instead of X and Y. In a CoreXZ system, two motors work together to control both X and Z movement, while the Y axis remains independent and is controlled by a single motor. This arm solution is supported in both Smoothieware v1 and v2.
 
 ## How CoreXZ Works
 
 Unlike traditional Cartesian systems where each motor directly controls one axis, CoreXZ uses both motors to contribute to movement in the X and Z directions:
 
-- Alpha motor (Motor 1): Controls both X and Z movement
-- Beta motor (Motor 2): Controls both X and Z movement (in a different combination)
-- Gamma motor (Motor 3): Controls Y movement independently
+- Alpha motor (Motor 1): controls both X and Z movement
+- Beta motor (Motor 2): controls both X and Z movement (in a different combination)
+- Gamma motor (Motor 3): controls Y movement independently
 
-The mathematical relationship is:
-- Alpha position = (x_reduction × X) + (z_reduction × Z)
-- Beta position = (x_reduction × X) - (z_reduction × Z)
-- Gamma position = Y
+For a move along X, alpha and beta turn together. For a move along Z, they turn in opposite directions. The firmware works out how far to turn each motor:
+
+- Alpha = `x_reduction × X + z_reduction × Z`
+- Beta = `x_reduction × X - z_reduction × Z`
+- Gamma = Y
 
 This crossed-belt configuration allows for:
+
 - Reduced moving mass on the X axis (motors can be stationary)
 - Potentially higher speeds in X direction
 - Different dynamics compared to traditional Cartesian
@@ -55,10 +48,9 @@ CoreXZ is useful for machines where:
 - You're building a machine with a fixed gantry for X/Z and moving bed for Y
 - You want the benefits of a crossed-belt system but need Y to be the fast-moving axis
 
-**Common applications:**
-- Specialized CNC routers
-- Custom 3D printer designs
-- Plotters with moving beds
+Common applications are specialized CNC routers, custom 3D printer designs and plotters with moving beds.
+
+Use it when the two motors share the belt drive for X and Z. The motors can stay on the frame while the tool moves. If each axis has a motor of its own, see [Cartesian](/cartesian).
 
 ## Configuration
 
@@ -198,20 +190,16 @@ If you find that movement is incorrect after wiring and configuring your machine
 
 | Problem | Possible Solution |
 | ------- | ----------------- |
-| My X and Z axes are swapped | Swap the alpha and beta motor cables, or swap the pin assignments |
-| One of my axes goes in the wrong direction | Invert the signal of one motor by adding or removing '!' from the dir_pin |
-| Both X and Z go the wrong direction | Invert both alpha and beta dir_pins by adding or removing '!' |
-| Movement is scaled incorrectly | Adjust the `x_reduction` and/or `z_reduction` parameters |
+| An X jog moves Z, and a Z jog moves X | Check the direction of each motor. Inverting one of the two motor directions exchanges the sum and difference in the two moves. |
+| X goes the right way, but Z goes backwards | Check whether the alpha and beta assignments are swapped. Exchanging them reverses Z while leaving X alone. |
+| X and Z both go backwards | Reverse both motor directions. |
+| Movement is scaled incorrectly | Check the motor steps per mm and the two reduction settings against the drive. |
+
+Switch the power off before changing any [motor wiring](/stepper-motors). Use short jogs and confirm both directions before homing.
 
 ## Homing
 
-If you are using homing, make sure your endstop configuration matches your CoreXZ setup:
-
-- X endstops trigger based on X position
-- Y endstops trigger based on Y position (independent)
-- Z endstops trigger based on Z position
-
-The firmware will automatically handle the coordination of the alpha and beta motors during homing operations.
+If you are using homing, make sure your endstop configuration matches your CoreXZ setup. Set up the [endstops](/endstops) by the axis they measure. The X endstops trigger based on X position, the Y endstops trigger based on Y position (independent), and the Z endstops trigger based on Z position. Smoothie works out how to move alpha and beta during homing, just as it does for a normal move.
 
 ## Comparison with Other Arm Solutions
 

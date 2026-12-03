@@ -15,33 +15,23 @@
 
 {::nomarkdown}
 <a href="https://assets.smoothieware.org/images/temporary/cnc-spindle-generic.jpg">
-  <img src="https://assets.smoothieware.org/images/temporary/cnc-spindle-generic.jpg" alt="A spindle motor" style="width: 350px; height: auto; float: right; margin-left: 1rem;"/>
+  <img src="https://assets.smoothieware.org/images/temporary/cnc-spindle-generic.jpg" alt="A spindle motor" style="width: 350px; max-width: calc(100% - 1rem); height: auto; float: right; margin-left: 1rem;"/>
 </a>
 {:/nomarkdown}
 
-The Spindle is the main effector on your CNC Mill/Router.
-
-It holds the end mill or drill bit, makes it turn and remove material.
-
-While manual control is sometimes fine (turn it on before starting your G-code, off when you are done), it is so much neater to have G-codes to control it automatically.
-
-Simply put an ON G-code at the beginning of your G-code file, and an off G-code at the end of your G-code file, and you don't have to think about it anymore.
+The spindle is the main effector on your CNC mill or router. It holds the end mill or drill bit, makes it turn and removes material. While manual control is sometimes fine (turn it on before starting your G-code, off when you are done), it is much neater to have G-codes control it automatically: put an ON G-code at the beginning of your G-code file and an OFF G-code at the end, and you don't have to think about it anymore. You can turn it on by hand, or have Smoothie do it for you with [M3](/m3) at the start of the job and [M5](/m5) at the end.
 
 ## Choosing a Control Method
 
-First thing you need to do is choose which component on the Smoothieboard is going to control your Spindle.
+First thing you need to do is choose which component on the Smoothieboard is going to control your spindle. Look at what your spindle controller takes as an input. If it only needs an on/off signal, see the [Switch module](/switch). If it also needs a speed signal, see the options below.
 
 ## Controlling using a VFD
 
-A VFD, or Variable Frequency Drive, is a box that takes mains power, transforms it into the voltage your spindle needs, and varies the frequency to control the speed of rotation of the spindle.
-
-If you are using a VFD to power your spindle, you can use your Smoothieboard to control the VFD, start the spindle and control its speed.
+A VFD, or Variable Frequency Drive, is a box that takes mains power, transforms it into the voltage your spindle needs, and varies the frequency to control the speed of rotation of the spindle. If you are using a VFD to power your spindle, you can use your Smoothieboard to control the VFD, start the spindle and control its speed. Smoothieboard connects to the drive's **control inputs**. The drive's motor outputs go to the spindle.
 
 ### Two Methods Available
 
-There are two methods, using Modbus, or using an analog signal.
-
-For information on doing so, see the [Spindle Module](spindle-module)
+On Smoothie V1, the [Spindle module](/spindle-module) can control a drive using [an analog speed signal](/spindle-module#analog-spindle) or [Modbus](/spindle-module#modbus-spindle), depending on the drive. There are two methods: Modbus, or an analog signal.
 
 {::nomarkdown}
 <sl-alert variant="primary" open>
@@ -50,8 +40,8 @@ For information on doing so, see the [Spindle Module](spindle-module)
 </sl-alert>
 {:/nomarkdown}
 
+If your drive takes 0–10 V for speed and has a separate run input, the [Analog Spindle Control Breakout](/extensions/analog-spindle-control-breakout#configuration) takes a PWM signal from Smoothieboard V2 Prime and gives you an isolated 0–10 V output and a separate run contact. Check the drive manual for both inputs before wiring them.
+
 ## Controlling using mosfets
 
-If you are not using a VFD, an alternative is to use one of the mosfets on the Smoothieboard to control the spindle.
-
-If you want to learn about this technique, go to [controlling a spindle with a mosfet](spindle-mosfet-control).
+If you are not using a VFD, an alternative is to use one of the MOSFETs on the Smoothieboard to control the spindle. If you have a small DC spindle, you may be able to switch it with a MOSFET. Check the [output limits for your board](/mosfets-table) against the spindle's voltage and current, including startup current, before trying it. See [controlling a spindle with a MOSFET](/spindle-mosfet-control) for the wiring and configuration.

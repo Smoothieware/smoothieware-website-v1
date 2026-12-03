@@ -7,13 +7,13 @@ permalink: /smoothiepanel-beta-errata
 <span id="smoothiepanel-beta-proto1-errata"></span>
 {:/nomarkdown}
 
-The limited release Smoothiepanel Beta Proto1 boards have a couple of bugs and gotchas that are being documented here.
+The limited release Smoothiepanel Beta Proto1 boards have a couple of bugs and gotchas that are documented here. These notes are for the limited-run [SmoothiePanel Beta Proto1](/smoothiepanel-beta). Check which board you have before following the wiring or rework below.
 
 ## Known Issues
 
 ### Power Requirements
 
-Only the 5V power pin is necessary as the board provides its own 3.3V power.
+The panel takes 5 V and makes its own 3.3 V. It does not need a separate 3.3 V supply.
 
 ### I2C Port Pinout
 
@@ -28,7 +28,7 @@ The pinout is listed near the JP3 connector.
 </sl-alert>
 {:/nomarkdown}
 
-On a related note, the Smoothieboard Beta run from TrinityLabs has a different I2C pinout, so watch out for that too.
+On a related note, the Smoothieboard Beta run from TrinityLabs has a different I2C pinout, so watch out for that too: check its I2C header on the [Smoothieboard Beta](/smoothieboard-beta).
 
 It is wired `3v3 sda scl gnd` instead of `3v3 gnd sda scl`.
 
@@ -36,7 +36,7 @@ It is wired `3v3 sda scl gnd` instead of `3v3 gnd sda scl`.
 
 R10 and R21 are unpopulated in the prototype.
 
-This can lead to the panel *sometimes working* and *sometimes not working* due to random static electricity related reasons.
+With those pads left floating, the panel can work intermittently: *sometimes working* and *sometimes not working*, for random static-electricity related reasons.
 
 The bottom pad of each resistor needs to be tied to ground to solve this problem.
 
@@ -54,4 +54,4 @@ The I2C port pull-ups are not populated, which may be a problem for some users.
 
 These are R7 and R8, and anything in the general vicinity of 1k to 10k should work.
 
-A smaller resistance value should generally lead to more stable communications that can be run at higher speed.
+A smaller resistance value should generally lead to more stable communications that can run at higher speed. If the bus already has pull-ups on another board, those count too when you work out the total pull-up resistance.

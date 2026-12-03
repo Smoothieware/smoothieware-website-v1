@@ -39,7 +39,7 @@ Different strategies are useful for different geometries of machines, click on o
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
   <a href="https://lh5.ggpht.com/ZRHoohRN9Q4ZsIV-apYxqMg8CH-Imum2uEhoehLqtA2PuzoeIov4MzS3NVafLcOIPGO9vkMsv3tet98HR1YVlkwYqQ">
-    <img src="https://lh5.ggpht.com/ZRHoohRN9Q4ZsIV-apYxqMg8CH-Imum2uEhoehLqtA2PuzoeIov4MzS3NVafLcOIPGO9vkMsv3tet98HR1YVlkwYqQ" alt="A servo-controlled retractable probe" style="min-width: 640px; max-width: 100%; height: auto;"/>
+    <img src="https://lh5.ggpht.com/ZRHoohRN9Q4ZsIV-apYxqMg8CH-Imum2uEhoehLqtA2PuzoeIov4MzS3NVafLcOIPGO9vkMsv3tet98HR1YVlkwYqQ" alt="A servo-controlled retractable probe" style="width: 640px; max-width: 100%; height: auto;"/>
   </a>
   <p style="margin-top: 0.5rem; font-style: italic;">Making the probe retractable allows the probe not to be in the way of the plastic when it is not used.</p>
 </div>
@@ -56,7 +56,7 @@ You will need a probe switch attached to the machine's actuator, or a bed able t
 
   Below are some instructions on how you can set the bed Z height using a probe (<gcode>G30</gcode>).
 
-  <strong>NOTE</strong> that gamma_max in the endstop configuration <strong>IS</strong> used to set the maximum default travel for a probe command (<gcode>G30</gcode>) <strong>ONLY IF</strong> zprobe.max_z is not defined.
+  On V1, <code>gamma_max</code> sets the default maximum probe travel if you leave out <code>zprobe.max_z</code>. On V2, set <code>max_travel</code> in <code>[zprobe]</code>.
 </sl-alert>
 {:/nomarkdown}
 
@@ -70,6 +70,8 @@ The point is you configure your sensor as <em>either</em> a probe or an endstop,
 ## Types of probes
 
 {% include _includes/chapter.md file="modules/temperature/sensor-types-for-include.md" %}
+
+For a nozzle that probes by pressing on the bed, see [using force-sensing resistors](/using-fsrs). If the probe has to move out of the way after probing, a [BLTouch-style probe](/extensions/bltouch-like-probe) uses one signal to lower or retract the pin and another to report contact. Check the connector and signal levels for your board before wiring it.
 
 ## Configuration
 
@@ -99,12 +101,9 @@ zprobe.max_z                 200                # maximum default travel for the
 {:/nomarkdown}
 
 ```ini
-[endstops.gamma_min]
-pin = nc                 # normally 1.28. Change to nc to prevent conflict
-
 [zprobe]
 enable = true               # set to true to enable a zprobe
-probe_pin = 1.28!^          # pin probe is attached to if NC remove the !
+probe_pin = PB10^           # example from the Prime sample config; check your wiring
 slow_feedrate = 5           # mm/sec probe feed rate
 #debounce_ms = 1            # set if noisy
 fast_feedrate = 100         # move feedrate
@@ -130,7 +129,7 @@ In V1, you need to set the endstop pin to `nc` (not connected) to avoid conflict
 <v2>
 {:/nomarkdown}
 
-**V2 Improvement:** ZProbe no longer conflicts with endstop pins. You can use any available GPIO pin for the probe without worrying about endstop assignment conflicts.
+Pick the pin for the input you wired and keep it out of the endstop assignments. The Prime example uses `PB10^`. If your switch pulls the input to ground when it trips, check whether you need `!` to invert it. Use [the pin map](/stm32h7-pin-usage) to find the pin for your connector.
 
 {::nomarkdown}
 </v2>
@@ -509,3 +508,17 @@ initial_height = 10         # Optionally an initial_height can be set that tell 
 #### Usage
 
 | <gcode>G29</gcode> | test probes in a grid pattern within the radius producing a map of offsets, this can be imported into a graphing program to visualize the bed (
+## Appendix: older V2 probe notes
+
+This comes from the older wiki and has not been checked against the current V2 firmware. The current V2 Prime configuration (see the V2 example above) uses STM32 pin names such as `PB10^` instead of the V1 pin `1.28`, and the endstop sections do not use the V1 `[endstops.gamma_min]` form. The older wiki gave this V2 example, which reuses the V1 pin number:
+
+```ini
+[endstops.gamma_min]
+pin = nc                 # normally 1.28. Change to nc to prevent conflict
+
+[zprobe]
+enable = true               # set to true to enable a zprobe
+probe_pin = 1.28!^          # pin probe is attached to if NC remove the !
+```
+
+The older wiki also said: "V2 Improvement: ZProbe no longer conflicts with endstop pins. You can use any available GPIO pin for the probe without worrying about endstop assignment conflicts." Keep the probe pin out of the endstop assignments anyway, as in the V2 text above.

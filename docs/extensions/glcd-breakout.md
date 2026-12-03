@@ -12,8 +12,8 @@ permalink: /extensions/glcd-breakout
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Displays and panels</p>
-    <h1 id="glcd-breakout">GLCD breakout</h1>
-    <p class="xb-lead">Connect a RepRapDiscount Full Graphic Smart Controller to two controller ports: display signals through a gate, a buffered SD card return, and the encoder, buttons and buzzer on their own pins.</p>
+    <span id="glcd-breakout"></span>
+    <p class="xb-lead">Use this board to connect a RepRapDiscount Full Graphic Smart Controller to two ports on the controller. It gates the display signals and buffers the SD card return. The encoder, buttons and buzzer use their own pins.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
       <a class="xb-btn" href="#pinout">Pinout</a>
@@ -35,20 +35,6 @@ permalink: /extensions/glcd-breakout
   <div class="xb-stat"><b>48 × 38</b><span>millimetres</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-  <a href="#datasheets">Datasheets</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -183,7 +169,7 @@ The numbers on the drawing match the list below it.
 
 ## Get started {#get-started}
 
-This connects the panel to Smoothieboard V2 Prime headers G_E (J36, to S IN) and G_F (J37, to Y IN) and checks the stop button.
+Connect the panel to Prime headers G_E (J36, to S IN) and G_F (J37, to Y IN). Start by checking the panel’s halt button with the motors and heaters disabled.
 
 {::nomarkdown}
 <figure class="xb-fig">
@@ -214,7 +200,7 @@ This connects the panel to Smoothieboard V2 Prime headers G_E (J36, to S IN) and
   </li>
   <li class="xb-step">
     <h3>Test the stop button</h3>
-    <p>Power up and press the panel&rsquo;s stop button.</p>
+    <p>Leave the motors and heaters disabled. Power up the controller and press the panel&rsquo;s stop button.</p>
     <p class="xb-expect">The controller halts.</p>
   </li>
 </ol>
@@ -235,7 +221,7 @@ This connects the panel to Smoothieboard V2 Prime headers G_E (J36, to S IN) and
 
 ### 1. Stop button (button box) {#config-stop}
 
-Y IN contact 7 is PJ3.
+Y IN contact 7 goes to PJ3. This button halts Smoothie in firmware. If you need to cut machine power, use an independent [emergency stop circuit](/emergencystop).
 
 ```ini
 [button box]
@@ -273,7 +259,7 @@ panel_beeper.halt_set_to = false
 
 <code>M42.2</code> drives the buzzer line high and <code>M43.2</code> low.
 
-The graphic display itself is not covered by these settings: showing a screen needs firmware that starts the ST7920 display and holds display enable, and no verified configuration for that is published here. That is why there are three examples.
+The examples above set up the buttons and buzzer. To show anything on the screen, you need firmware that initializes the ST7920 and holds display enable high. A configuration for the screen still needs to be verified.
 
 ## How it works {#how-it-works}
 

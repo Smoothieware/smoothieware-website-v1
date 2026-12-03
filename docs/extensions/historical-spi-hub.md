@@ -11,7 +11,7 @@ permalink: /extensions/historical-spi-hub
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Wiring</p>
-    <h1 id="historical-spi-hub">SPI hub</h1>
+    <span id="historical-spi-hub"></span>
     <p class="xb-lead">Shares one SPI bus among four peripherals, each with its own chip-select wire.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#pinout">Pinout</a>
@@ -34,19 +34,6 @@ permalink: /extensions/historical-spi-hub
   <div class="xb-stat"><b>4</b><span>mounting holes</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting dimensions</a>
-  <a href="#electrical">Electrical specifications</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -158,7 +145,7 @@ P3, P4 and P5 follow P2, with CS3, CS4 and CS5 on contact 6.
 
 ## Get started {#get-started}
 
-The minimum wiring first, then the order to do it in. Facts about each contact are in the [pinout](#pinout).
+Find the shared clock and data lines in the [pinout](#pinout), then look up the chip select for the port you want to use.
 
 {::nomarkdown}
 <figure class="xb-fig">
@@ -177,11 +164,11 @@ The minimum wiring first, then the order to do it in. Facts about each contact a
   </li>
   <li class="xb-step">
     <h3>Set up and check</h3>
-    <p>Use peripherals with the same logic voltage and check cables contact by contact.</p>
+    <p>Check every contact on the cable. Use devices whose logic levels match the host bus.</p>
   </li>
   <li class="xb-step">
     <h3>Check with a meter</h3>
-    <p>Check continuity and the rail voltages with a meter before connecting anything else.</p>
+    <p>Check continuity with the power off, then measure the supply at the port before plugging in the first device.</p>
   </li>
 </ol>
 {:/nomarkdown}
@@ -190,7 +177,7 @@ The minimum wiring first, then the order to do it in. Facts about each contact a
 
 <span id="smoothieware-use"></span>
 
-No setting for the hub. Each sensor needs its own Smoothieware driver entry with the <code>spi_channel</code> of the bus you wired and a distinct select pin.
+The hub itself has no setting. Give each sensor its own driver entry, with a distinct select pin. Set <code>spi_channel</code> to the bus you wired. For the select pin, use the controller pin that goes to contact 6 on that sensor’s port.
 
 ## How it works {#how-it-works}
 

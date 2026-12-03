@@ -16,7 +16,7 @@ title: MAX7219 DRO
 {::nomarkdown}
 <sl-alert variant="primary" open>
   <sl-icon slot="icon" name="info-circle"></sl-icon>
-  The MAX7219 and DRO modules are present in the V2 source checked at commit <a href="https://github.com/Smoothieware/SmoothieV2/commit/2a21c0108b1d095ecd8b2b9358e94055f053c003"><code>2a21c010</code></a>. An installed firmware build may predate them.
+  The MAX7219 and DRO modules are present in the V2 source checked at commit <a href="https://github.com/Smoothieware/SmoothieV2/commit/2a21c0108b1d095ecd8b2b9358e94055f053c003"><code>2a21c010</code></a>. If your installed firmware predates them, see <a href="/getting-smoothie">Getting Smoothie</a> for firmware downloads.
 </sl-alert>
 {:/nomarkdown}
 
@@ -34,7 +34,7 @@ The driver uses software SPI. Each display shows a signed value with three digit
 | VCC | Module supply | Use the voltage required by the display module |
 | GND | Ground | Join display and Smoothie grounds |
 
-Check the electrical levels and current requirement of your display module before connecting it. Large LED modules may need a separate regulated supply with a common ground.
+Check the input levels and supply current on your display module before you wire it. Use the [Prime pin list](/stm32h7-pin-usage) to find unused outputs. Large LED modules may need a separate regulated supply with a common ground.
 
 ## Cascaded displays
 

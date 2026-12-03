@@ -9,7 +9,7 @@ permalink: /supported-g-codes
 
 Smoothie is primarily a [G-code](http://en.wikipedia.org/wiki/G-code) interpreter.
 
-Here is a list of the G-codes that are currently supported:
+Here is a list of the G-codes that are currently supported. Look up commands by number below. For named commands, see the [console commands](/console-commands).
 
 {::nomarkdown}
 <sl-alert variant="neutral" open>
@@ -108,19 +108,17 @@ table td:nth-child(3) {
 
 | M-Code | Description | Example |
 | ------ | ----------- | ------- |
-| <gcode>M0</gcode> | Program stop - pauses execution unconditionally until user intervention | <gcode>M0</gcode> |
-| <gcode>M1</gcode> | Sleep or conditional stop - pauses execution (may be ignored if optional stop disabled) | <gcode>M1</gcode> |
-| <gcode>M3</gcode> [→](m3) | Spindle on, clockwise - starts spindle or laser at specified speed (S parameter in RPM or %) | <gcode>M3</gcode> S12000 |
-| <gcode>M5</gcode> [→](m5) | Spindle/laser/tool stop | <gcode>M5</gcode> |
+| <gcode>M3</gcode> [→](m3) | Start the configured spindle output (S depends on the module) | <gcode>M3</gcode> S12000 |
+| <gcode>M5</gcode> [→](m5) | Turn off the configured spindle output | <gcode>M5</gcode> |
 | <gcode>M9</gcode> | Turn off coolant/auxiliary output | <gcode>M9</gcode> |
 | <gcode>M17</gcode> | Enable/power all stepper motors | <gcode>M17</gcode> |
 | <gcode>M18</gcode> | Disable all stepper motors (same as M84) | <gcode>M18</gcode> |
-| <gcode>M20</gcode> [→](m20) | List SD card contents. Optional S parameter for output style, P for directory path | <gcode>M20</gcode> S0 |
-| <gcode>M21</gcode> [→](m21) | Initialize/mount SD card | <gcode>M21</gcode> |
+| <gcode>M20</gcode> [→](m20) | List the root of the SD card | <gcode>M20</gcode> |
+| <gcode>M21</gcode> [→](m21) | Reply to an SD initialization request (also remounts on V1) | <gcode>M21</gcode> |
 | <gcode>M23</gcode> [→](m23) | Select SD file for printing (must be followed by M24 to start) | <gcode>M23</gcode> filename.gcode |
 | <gcode>M24</gcode> [→](m24) | Start or resume SD print | <gcode>M24</gcode> |
 | <gcode>M25</gcode> | Pause SD print | <gcode>M25</gcode> |
-| <gcode>M26</gcode> | Abort SD print. Optional S parameter for byte position in file | <gcode>M26</gcode> S1024 |
+| <gcode>M26</gcode> | Reset the SD print to the beginning. May start it again on V2. Use [<code>abort</code>](/stopping-smoothie#abort-command-abort) to end the job. | <gcode>M26</gcode> |
 | <gcode>M27</gcode> | Report SD print progress | <gcode>M27</gcode> |
 | <gcode>M30</gcode> | Delete file from SD card | <gcode>M30</gcode> old_file.gcode |
 | <gcode>M32</gcode> | Select and immediately start SD file | <gcode>M32</gcode> print.gcode |
@@ -131,7 +129,7 @@ table td:nth-child(3) {
 | <gcode>M104</gcode> | Set extruder temperature without waiting (S parameter in °C) | <gcode>M104</gcode> S200 |
 | <gcode>M105</gcode> | Get temperature reading - reports current and target temps for all modules | <gcode>M105</gcode> |
 | <gcode>M109</gcode> | Set extruder temperature and wait until reached (S parameter in °C) | <gcode>M109</gcode> S190 |
-| <gcode>M112</gcode> | Emergency stop - instantly halts all operations, turns off heaters, loses position | <gcode>M112</gcode> |
+| <gcode>M112</gcode> | [Halt the firmware](/stopping-smoothie#kill-button--m112), turn off heaters and abort file playback. Home again after clearing the halt. | <gcode>M112</gcode> |
 | <gcode>M114</gcode> | Report current position of all axes | <gcode>M114</gcode> |
 | <gcode>M119</gcode> | Get endstop status - reports state of all endstop switches | <gcode>M119</gcode> |
 | <gcode>M140</gcode> | Set bed temperature without waiting (S parameter in °C) | <gcode>M140</gcode> S60 |
@@ -152,8 +150,8 @@ table td:nth-child(3) {
 | <gcode>M500</gcode> | Save configuration to SD card - persists calibration and config changes | <gcode>M500</gcode> |
 | <gcode>M501</gcode> | Restore settings from SD card | <gcode>M501</gcode> |
 | <gcode>M503</gcode> | Report current settings | <gcode>M503</gcode> |
-| <gcode>M600</gcode> | Suspend print - pauses execution, turns off heaters (configurable), allows jogging | <gcode>M600</gcode> |
-| <gcode>M601</gcode> | Resume print after M600 suspension | <gcode>M601</gcode> |
+| <gcode>M600</gcode> | [Suspend the print](/player#suspend) after queued moves finish. Turns off heaters by default and lets you jog. | <gcode>M600</gcode> |
+| <gcode>M601</gcode> | [Resume the print](/player#resume) after M600. | <gcode>M601</gcode> |
 | <gcode>M665</gcode> | Config override (Delta) - set Z height, diagonal rod (L), delta radius (R). Use M500 to save | <gcode>M665</gcode> L250 R140 Z297.5 |
 | <gcode>M951</gcode> | LED test - diagnostics command | <gcode>M951</gcode> |
 | <gcode>M952</gcode> | Error dump - output error statistics | <gcode>M952</gcode> |
@@ -163,9 +161,11 @@ table td:nth-child(3) {
 | <gcode>M911.1</gcode> | {::nomarkdown}<versioned><v1>Not available in V1.</v1><v2>Write a TMC register. Use S for the register and V for its value.</v2></versioned>{:/nomarkdown} | <gcode>M911.1</gcode> S<register> V<value> |
 | <gcode>M999</gcode> | Clear halt state after emergency stop (M112) or kill button. Position lost - must re-home | <gcode>M999</gcode> |
 | <gcode>M1000</gcode> | Generic command wrapper - send console commands from G-code | <gcode>M1000</gcode> fire 50 |
-| <gcode>M1234</gcode> [→](m1234) | Undocumented M-code (purpose unknown) | <gcode>M1234</gcode> |
 
 ## Additional Codes
+
+On V2, you can also group commands and call them by name with [O-word subroutines](/subroutines).
+
 The Smoothieware configuration file permits the association of additional codes with some tool functions.  For example, for a [Switch module](switch), you can specify an arbitrary command in the 'input_on_command' and 'input_off_command'.  This means that some additional codes may be available, depending on your specific configuration file.
 
 For example, if you are using servos, then you will likely have configured the following commands:
@@ -184,7 +184,7 @@ Additionally, in your configuration, you can assign sub-commands to deal with mu
 
 ## Tool change
 
-Tn will change the tool to n for all future commands, it may appear anywhere on the line or on a line by itself:
+Use `Tn` to select tool `n` for the commands that follow. See [setting up multiple extruders](/multiple-extruders) if you are adding a tool. You can put the tool number on a line by itself or on the same line as the command:
 
 `T1 M200`
 
@@ -198,3 +198,19 @@ Tn will change the tool to n for all future commands, it may appear anywhere on 
   <strong>Important:</strong> In smoothie there must be a space in front of a line that is affected by a modal G code. Some G code processors like HeeksCNC don't prefix the space neither do they prefix each line with the modal G code.
 </sl-alert>
 {:/nomarkdown}
+
+## Appendix: older table entries
+
+This comes from the older wiki and has not been checked against the current firmware. These rows were in the table above in earlier versions of this page. The V1 and V2 source do not appear to implement M0, M1 or M1234, and the descriptions of M3, M5, M20, M21, M26 and M112 in the table above were corrected from the source. They are kept here so that the earlier text is not lost.
+
+| M-Code | Earlier description | Example |
+| ------ | ------------------- | ------- |
+| <gcode>M0</gcode> | Program stop - pauses execution unconditionally until user intervention | <gcode>M0</gcode> |
+| <gcode>M1</gcode> | Sleep or conditional stop - pauses execution (may be ignored if optional stop disabled) | <gcode>M1</gcode> |
+| <gcode>M3</gcode> [→](m3) | Spindle on, clockwise - starts spindle or laser at specified speed (S parameter in RPM or %) | <gcode>M3</gcode> S12000 |
+| <gcode>M5</gcode> [→](m5) | Spindle/laser/tool stop | <gcode>M5</gcode> |
+| <gcode>M20</gcode> [→](m20) | List SD card contents. Optional S parameter for output style, P for directory path | <gcode>M20</gcode> S0 |
+| <gcode>M21</gcode> [→](m21) | Initialize/mount SD card | <gcode>M21</gcode> |
+| <gcode>M26</gcode> | Abort SD print. Optional S parameter for byte position in file | <gcode>M26</gcode> S1024 |
+| <gcode>M112</gcode> | Emergency stop - instantly halts all operations, turns off heaters, loses position | <gcode>M112</gcode> |
+| <gcode>M1234</gcode> [→](m1234) | Undocumented M-code (purpose unknown) | <gcode>M1234</gcode> |

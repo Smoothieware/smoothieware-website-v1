@@ -78,12 +78,12 @@ Retrofitting a K40 laser cutter? Start with the [K40 controller upgrade overview
 </a>
 {:/nomarkdown}
 
-- [Getting Started](getting-started): Complete guide to setting up your Smoothieboard from unboxing to first operation
-- [Basics](basics): Fundamental concepts, terminology, and technical background
-- [Glossary](glossary): Definitions of common terms used in CNC and 3D printing
-- [Migrating](migrating): Migration guides from other firmware
-  - [From GRBL](from-grbl): Porting your GRBL configuration to Smoothie
-  - [From Marlin](from-marlin): Porting your Marlin configuration to Smoothie
+- [Getting Started](getting-started): Complete guide to setting up your Smoothieboard, from unboxing to first operation. Plug in your board and talk to it for the first time.
+- [Basics](basics): Fundamental concepts, terminology and technical background. Start here if you are new to wiring or G-code.
+- [Glossary](glossary): Definitions of common terms used in CNC and 3D printing.
+- [Migrating](migrating): Migration guides from other firmware. Reuse what you can from your old setup.
+  - [From GRBL](from-grbl): Porting your GRBL configuration to Smoothie.
+  - [From Marlin](from-marlin): Porting your Marlin configuration to Smoothie.
 
 {::nomarkdown}
 <a href="/images/board.png">
@@ -113,7 +113,7 @@ Retrofitting a K40 laser cutter? Start with the [K40 controller upgrade overview
   - [Endstops](endstops): For homing
   - [Spindle](spindle-module): Control your spindle motor with G-code
   - [Switch](switch): Quickly create custom G-code ⇆ Input/Output mapping without needing to write a custom module, like to control a fan
-  - [TemperatureSwitch](temperatureswitch): Automatically turn/on a device based on a threshold temperature
+  - [TemperatureSwitch](temperatureswitch): Automatically turn a device on or off based on a threshold temperature, such as a fan or another output.
   - [Drillingcycles](drillingcycles): Canned drilling cycles support
   - [Filament-detector](filament-detector): Use an encoder to check filament is pushed correctly
 {::nomarkdown}<versioned><v1></v1><v2><div class="versioned-list-item" style="margin-left:1.25em;"><a href="lathe">Lathe</a>²: Spindle-synchronized turning and threading operations</div><div class="versioned-list-item" style="margin-left:2.5em;"><a href="els">ELS</a>²: Electronic Leadscrew with TM1638 display interface</div></v2></versioned>{:/nomarkdown}
@@ -159,8 +159,8 @@ Retrofitting a K40 laser cutter? Start with the [K40 controller upgrade overview
     - [Fusion360](fusion360): CAD/CAM software with a lot of features and a free/students tier.
     - [ROS](ros): Drive a robot with ROS and Smoothie.
 - [Troubleshooting](troubleshooting): It doesn't work (ノo益o)ノ彡┻━┻ ! What to do ∩(︶▽︶)∩.
-  - [Error Messages Reference](error-messages): Complete documentation of all firmware error messages
-  - [MRI](mri-debugging): An amazing tool to help smoothie firmware developers and hackers debug issues using a proper debugging workflow.
+  - [Error Messages Reference](error-messages): Complete documentation of all firmware error messages: look up a message from the console.
+  - [MRI](mri-debugging): An amazing tool to help Smoothie firmware developers and hackers debug issues using a proper debugging workflow.
 - [Contributing](contributing): **We need your help!**
   - [Editing the Wiki](editing-the-wiki): How to edit this documentation and improve it.
 
@@ -243,7 +243,7 @@ More: [Windows Drivers](windows-drivers), [Linux Drivers](linux-drivers), [Mac D
 - [V1 Pinout](pinout): Diagrams of all pins on the V1 board
 - [LPC1769 Pin Usage](lpc1769-pin-usage): Pin assignments for the LPC1769 microcontroller
 - [V1 Schematic](smoothieboard-schematic): Hardware schematic documentation
-- [V1 PCB Reference](smoothieboard-pcb): PCB layout and images
+- [PCB design files](/smoothieboard-pcb): PCB layout, images and schematics: V1 board layout, and V1 and V2 Prime schematics
 
 {::nomarkdown}
 </v1>
@@ -285,11 +285,11 @@ More: [Windows Drivers](windows-drivers), [Linux Drivers](linux-drivers), [Mac D
 
 - {::nomarkdown}<versioned><v1>{:/nomarkdown}Powerful (120Mhz, 32bit) [micro-controller](http://www.embeddedartists.com/products/lpcxpresso/lpc1769_xpr.php).{::nomarkdown}</v1><v2>{:/nomarkdown}Powerful (480MHz dual-core, 32bit) [micro-controller](https://www.st.com/en/microcontrollers-microprocessors/stm32h745xi.html).{::nomarkdown}</v2></versioned>{:/nomarkdown}
 - Easy to use and [configure](configuring-smoothie).
-- Smooth, jerk-free motion and enabling higher speeds
-- Can be used for CNC milling, laser cutting, and 3D printing.
+- Smooth, jerk-free motion and higher speeds: see [Motion control](/motion-control).
+- Can be used for CNC milling, laser cutting and 3D printing: runs [CNC mills](/cnc-mill-guide), [laser cutters](/laser-cutter-guide) and [3D printers](/3d-printer-guide).
 - [Opensource/hardware all-included controller board](smoothieboards)
 - [SD-Card](sd-card) support for configuration and executing G-code.
-- Composite USB Mass Storage + Serial interface to host.
+- Composite USB mass storage and serial interface to the host: connect over [USB](/usb) for the serial console and mass storage.
 - Free [email support (✿◠‿◠)](mailto:wolf.arthur@gmail.com)
 
 ### For hackers
@@ -301,13 +301,13 @@ More: [Windows Drivers](windows-drivers), [Linux Drivers](linux-drivers), [Mac D
 {:/nomarkdown}
 
 - Modular, event-driven design, allowing to add functionality easily without modifying the core. See the [ModuleExample](moduleexample)
-- Designed to support non-Cartesian machines
+- Designed to support non-Cartesian machines: see [arm solutions](/arm-solutions), such as deltas.
 - V1 (LPC1769) leaves lots of room for additional functionality. **V2 (STM32H745)** has significantly more resources.
 - The mBed [functions](http://mbed.org/handbook/Homepage) and [additional libraries](http://mbed.org/cookbook/Homepage) are available for easy and fast prototyping. But compiles off-line (using GCC), not dependent on the mBed online compiler
 - Strict process for acceptance of new code, to keep the project at high quality
 - Heavily commented code
 
-{% include project/donate-for-include.md %}
+{% include _includes/donate.md %}
 
 ## Developer documentation
 
@@ -337,7 +337,7 @@ Current edge build status: [![Build Status](https://app.travis-ci.com/Smoothiewa
 <!-- extension-board-directory:start -->
 ### Extension boards
 
-The [complete extension-board directory](/extension-boards) describes what each board does and links to its guide.
+If you need to add something to your machine, start with the [extension-board list](/extension-boards). Each board has its own guide.
 
 {::nomarkdown}
 <style>

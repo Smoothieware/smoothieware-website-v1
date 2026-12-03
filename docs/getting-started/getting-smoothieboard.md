@@ -94,6 +94,8 @@ If you want to become a reseller, please [email us](mailto:wolf.arthur@gmail.com
 </sl-alert>
 {:/nomarkdown}
 
+If you are choosing a board for a machine you already have, check the [machine guides](/guides) for the wiring and features you will need.
+
 ## Broken boards
 
 If you feel like a hacker extraordinaire, or can live with a bit of loss of functionality, you can also get partially broken boards [here](https://www.google.com/url?q=https://www.ebay.fr/itm/142933845406&sa=D&source=hangouts&ust=1537661637156000&usg=AFQjCNEqrNzH7Dl5bpKcPrc2p-jO6E5_xw) at a very serious discount.

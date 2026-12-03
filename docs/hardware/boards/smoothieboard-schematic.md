@@ -8,87 +8,38 @@ title: Smoothieboard Schematic
 <span id="smoothieboard-schematic"></span>
 {:/nomarkdown}
 
-<sl-alert variant="neutral" open>
-  <sl-icon slot="icon" name="info-circle"></sl-icon>
-  This page provides access to the Smoothieboard schematic diagrams and design files.
-</sl-alert>
-
 ## About the Schematic
 
-The Smoothieboard schematic is fully open-source hardware, licensed under the [CERN OHL v.1.2](http://www.ohwr.org/projects/cernohl/wiki).
+The Smoothieboard schematic is fully open-source hardware, licensed under the [CERN OHL v.1.2](http://www.ohwr.org/projects/cernohl/wiki). All Smoothieboard hardware files can be found on GitHub: [github.com/Smoothieware/Smoothieboard](https://github.com/Smoothieware/Smoothieboard).
 
-All design files, including schematics, PCB layouts, and bill of materials, are available on GitHub.
+This is the schematic reference for Smoothieboard V1. Check the revision printed on your PCB before using a drawing to trace a signal or find a part.
 
 ## Access the Schematic Files
 
-<sl-alert variant="primary" open>
-  <sl-icon slot="icon" name="github"></sl-icon>
-  <strong>GitHub Repository:</strong> All Smoothieboard hardware files can be found at:
-  <br/><br/>
-  <a href="https://github.com/Smoothieware/Smoothieboard" target="_blank" rel="noopener noreferrer">https://github.com/Smoothieware/Smoothieboard</a>
-</sl-alert>
+- [Schematic PDF](https://github.com/Smoothieware/Smoothieboard/blob/master/smoothieboard-5driver-schematic.pdf)
+- [Schematic source](https://github.com/Smoothieware/Smoothieboard/blob/master/smoothieboard-5driver.sch)
+- [PCB layout source](https://github.com/Smoothieware/Smoothieboard/blob/master/smoothieboard-5driver.brd)
+- [Parts and connector lists](https://github.com/Smoothieware/Smoothieboard#smoothieboard)
+- [Mounting hole template](https://github.com/Smoothieware/Smoothieboard/blob/master/mounting_hole_template.pdf) ([SVG](https://github.com/Smoothieware/Smoothieboard/blob/master/mounting_hole_template.svg))
 
-The repository includes:
-
-- Complete schematic diagrams (PDF and source files)
-- PCB layout files
-- Bill of materials (BOM)
-- Gerber files for manufacturing
-- Assembly drawings
-- 3D models
+The repository includes the schematic diagrams (PDF and source files), the PCB layout files, the bill of materials (BOM), Gerber files for manufacturing, assembly drawings and 3D models (as listed by the older wiki page, check the repository for what is there for your revision).
 
 ## Viewing the Schematic
 
-You can view the schematic in several ways:
-
-1. PDF Format - Download the PDF from the GitHub repository for easy viewing
-2. KiCad - Open the source files in KiCad (free and open-source PCB design software)
-3. Online Viewer - Use GitHub's file viewer to browse the design files
+Open the PDF if you just need to look up a signal. To inspect the tracks and parts together, open the Eagle schematic and board files in your PCB editor, or browse them with GitHub's file viewer. The older wiki page said you could open the source files in KiCad. The V1 files are Eagle files, so use Eagle (or a tool that imports Eagle files).
 
 ## Board Versions
 
-Different versions of the Smoothieboard have different schematics:
-
-- Smoothieboard v1 - The main production version
-- Smoothieboard v2 - The latest generation (see separate documentation)
-- Beta/Alpha versions - Historical development versions
-
-Make sure you're looking at the schematic for your specific board version.
-
-<sl-alert variant="warning" open>
-  <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
-  <strong>Version Check:</strong> Always verify you have the correct schematic version for your board. The version is printed on the PCB itself.
-</sl-alert>
+Different versions of the Smoothieboard have different schematics: Smoothieboard V1 is the main production version, Smoothieboard V2 is the latest generation (see its separate documentation), and there are historical alpha and beta development versions. Make sure you are looking at the schematic for your specific board version; the version is printed on the PCB itself. For the first four-axis board, see the [beta board reference](/smoothieboard-beta). For V2 Prime, use the [Prime schematic](/smoothieboard-v2-schematic). The [board guide](/smoothieboards) can help you identify which one you have.
 
 ## Additional Resources
 
-For understanding and working with the Smoothieboard hardware:
-
-- [Smoothieboard overview](smoothieboards)
-- [Pinout diagrams](pinout)
-- [Pin usage documentation](lpc1769-pin-usage)
-- [Hardware troubleshooting](troubleshooting)
-- [How to wire your board](how-to-wire)
+For wiring, start with the [pinout](/pinout) and [wiring guide](/how-to-wire). Use the [LPC1769 pin list](/lpc1769-pin-usage) if you need to match an MCU pin to a function. If a board is already wired and something isn't working, see [Troubleshooting](/troubleshooting) (hardware troubleshooting).
 
 ## Contributing
 
-If you find errors in the schematic or have improvements to suggest, please:
-
-1. Open an issue on the [Smoothieboard GitHub repository](https://github.com/Smoothieware/Smoothieboard/issues)
-2. Submit a pull request with your proposed changes
-3. Discuss on the [community forums](/community)
-
-We welcome contributions and bug reports!
+If you find a mistake in the design files, [open an issue in the hardware repository](https://github.com/Smoothieware/Smoothieboard/issues). Include the board revision and the connector or signal you checked. If you have a fix, you can send it as a pull request, or discuss it with the [community forums](/community). We welcome contributions and bug reports!
 
 ## License
 
-The Smoothieboard hardware is licensed under the [CERN Open Hardware License v.1.2](http://www.ohwr.org/projects/cernohl/wiki).
-
-This means you are free to:
-
-- Study the design
-- Make modifications
-- Distribute the original or modified designs
-- Manufacture and sell boards based on these designs
-
-See the LICENSE file in the repository for full details.
+The repository lists the hardware license as [CERN Open Hardware Licence v1.2 or later](https://github.com/Smoothieware/Smoothieboard/blob/master/cern_ohl_v_1_2.txt). This means you are free to study the design, make modifications, distribute the original or modified designs, and manufacture and sell boards based on these designs. See the license file in the repository for full details.

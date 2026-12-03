@@ -13,7 +13,7 @@ redirect_from:
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Serial</p>
-    <h1 id="historical-rs232-level-adapter">RS-232 level adapter</h1>
+    <span id="historical-rs232-level-adapter"></span>
     <p class="xb-lead">Converts host UART and handshake signals to RS-232 levels on a DE9 connector.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#pinout">Pinout</a>
@@ -36,19 +36,6 @@ redirect_from:
   <div class="xb-stat"><b>4</b><span>holes, 2 for the D-sub</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting dimensions</a>
-  <a href="#electrical">Electrical specifications</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -158,7 +145,7 @@ redirect_from:
 
 ## Get started {#get-started}
 
-The minimum wiring first, then the order to do it in. Facts about each contact are in the [pinout](#pinout).
+Check the [pinout](#pinout) at both ends of your serial cable before connecting the instrument.
 
 {::nomarkdown}
 <figure class="xb-fig">
@@ -177,11 +164,11 @@ The minimum wiring first, then the order to do it in. Facts about each contact a
   </li>
   <li class="xb-step">
     <h3>Set up and check</h3>
-    <p>Know the pinout of your RS-232 device.</p>
+    <p>Find transmit, receive and ground in your instrument manual. Check where each one goes through the cable.</p>
   </li>
   <li class="xb-step">
     <h3>Set up and check</h3>
-    <p>Connect any 3.3 V input only through level conversion you have checked.</p>
+    <p>The transceiver runs at 5 V. Use level conversion between its receive or CTS output and a 3.3 V controller input. Check the converted levels before plugging in the controller.</p>
   </li>
   <li class="xb-step">
     <h3>Configure and power up</h3>
@@ -194,7 +181,7 @@ The minimum wiring first, then the order to do it in. Facts about each contact a
 
 <span id="smoothieware-use"></span>
 
-A UART console setup. Connect the receive path only through level conversion that you have checked.
+After checking the receive path through the level converter, enable the [serial console](/uart) on Smoothie. Use the same baud rate and framing at the device end.
 
 ```ini
 [uart console]

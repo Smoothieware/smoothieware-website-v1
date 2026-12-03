@@ -7,14 +7,9 @@ title: Smoothieboard V2 vs V1 - Complete Comparison
 <span id="smoothieboard-v2-vs-v1---complete-comparison"></span>
 {:/nomarkdown}
 
-This comprehensive guide documents all the differences between Smoothieboard V2 and V1, including hardware specifications, firmware architecture, configuration changes, and migration considerations.
+If you are moving a machine from a [V1 board](/smoothieboard-v1) to [V2 Prime](/smoothieboard-v2-prime), check the wiring and config changes below before you move the cables. Use the [migration guide](/migrating) when you are ready to move the settings. The [original V2](/smoothieboard-v2-original) uses a different processor and has its own board guide.
 
-{::nomarkdown}
-<sl-alert variant="primary" open>
-  <sl-icon slot="icon" name="info-circle"></sl-icon>
-  <strong>Target Audience:</strong> Users migrating from V1 to V2, developers porting code, and anyone evaluating which version to choose. For basic V2 specifications, see <a href="/smoothieboard-v2-prime">Smoothieboard V2 Prime</a>.
-</sl-alert>
-{:/nomarkdown}
+This guide documents the differences between Smoothieboard V2 and V1, including hardware specifications, firmware architecture, configuration changes, and migration considerations. It is for users migrating from V1 to V2, developers porting code, and anyone choosing which version to use. For the basic V2 specifications, see [Smoothieboard V2 Prime](/smoothieboard-v2-prime).
 
 {::nomarkdown}
 <a href="https://assets.smoothieware.org/images/v2-prime.png">
@@ -33,7 +28,7 @@ This comprehensive guide documents all the differences between Smoothieboard V2 
 | **Microstepping** | 1/32 | 1/256 | 8x finer |
 | **SD Card Speed** | 0.4-0.5 MB/s | 10-25 MB/s | 20-50x faster |
 | **Stepper Drivers** | A5984 (basic) | TMC2660/2590 (SpreadCycle) | SPI-configurable drivers |
-| **Expansion GPIO** | Limited | 90 pins (Gadgeteer) | Extensive |
+| **Expansion GPIO** | Limited | 90 pins (nine Gadgeteer headers) | Extensive. Check which signals each connector carries |
 | **Price** | $100-150 | $230 | Higher |
 
 ## 1. Hardware Platform
@@ -197,17 +192,19 @@ Key changes:
 
 | Output | V1 | V2 |
 |--------|----|----|
-| **Low-current FETs** | 3x ~5A | 4x ~5A (hotend1, hotend2, fan1, fan2) |
-| **Bed FET** | 3x ~12A | 2x parallel ~10-12A |
-| **Safety** | None | High-side PFET watchdog on 4 low-current FETs |
-| **SSR Outputs** | None | 2x logic-level outputs |
+| **Low-current outputs** | 3x ~5A (count depends on the variant) | 4x ~5A (hotend1, hotend2, fan1, fan2) |
+| **Bed output** | 3x ~12A (check the large outputs on your variant) | Separate output with 2 parallel FETs, ~10-12A |
+| **High-side cutoff** | None | High-side PFET watchdog, switches the common supply to the four low-current outputs |
+| **SSR outputs** | None | 2x logic-level outputs |
 
 {::nomarkdown}
 <sl-alert variant="warning" open>
   <sl-icon slot="icon" name="shield-check"></sl-icon>
-  <strong>Thermal Runaway Protection:</strong> V2's high-side PFET can instantly kill all 4 low-current outputs. If a MOSFET fails shorted, the watchdog can still disconnect power - a significant safety improvement over V1.
+  <strong>Thermal runaway protection:</strong> V2's high-side PFET can instantly kill all 4 low-current outputs. If a MOSFET fails shorted, the watchdog can still disconnect power, a significant safety improvement over V1. The bed output has its own circuit and is not covered by it.
 </sl-alert>
 {:/nomarkdown}
+
+See the [MOSFET output table](/mosfets-table) for the supply and connector for each output. The Prime bed output has its own circuit. Do not count on the low-current cutoff to switch the bed off.
 
 ## 4. Inputs and Expansion
 
@@ -234,19 +231,23 @@ Key changes:
 {::nomarkdown}
 <sl-alert variant="danger" open>
   <sl-icon slot="icon" name="exclamation-octagon"></sl-icon>
-  <strong>CRITICAL WARNING:</strong> The JP7 jumper controls probe input voltage range. Default (JP7 intact) is for &lt;5V operation. For probes &gt;5V (like many inductive probes), you <strong>MUST cut JP7</strong> or you will damage the board!
+  <strong>Critical warning:</strong> The JP7 jumper controls the probe input voltage range. With JP7 intact (the default) the input is for 0 to 5V only. For probes above 5V (like many inductive probes), you <strong>must cut JP7</strong> or you will damage the board. See <a href="/stm32h7-pin-usage">STM32H7 pin usage</a> for the voltage ranges.
 </sl-alert>
 {:/nomarkdown}
 
 | Feature | V1 | V2 |
 |---------|----|----|
 | **Input Type** | Basic | Comparator-based |
-| **Voltage Range** | ~5V | 3-45V (configurable via JP7) |
+| **Voltage Range** | ~5V | 0-5V by default, up to 26V with JP7 cut |
 | **Protection** | Basic | ESD + buffering + comparator |
+
+Check the probe output and the input circuit on your board revision before you connect them. Start with [Z probe wiring](/zprobe). On Prime, check the dedicated probe connector against the [schematic](/smoothieboard-v2-schematic) before changing any jumper.
+
+If you need to connect a higher-voltage probe to a Prime expansion header, the [Advanced Endstop and Probe Inputs board](/extensions/endstop-and-probe-inputs-advanced#sensors) has one input rated for positive probe signals up to 45 V. Its other six inputs take switches or signals up to 5 V.
 
 ### 4.4 Gadgeteer Expansion Headers
 
-V2 introduces 9 standardized Gadgeteer headers (GA through GI):
+Prime has nine Gadgeteer headers (GA through GI). Check the [Prime expansion pin map](/smoothieboard-v2-prime#gadgeteer-expansion-headers) for the signals on each connector.
 
 | Per Header | Value |
 |------------|-------|
@@ -269,18 +270,15 @@ V2 introduces 9 standardized Gadgeteer headers (GA through GI):
 
 ### 5.1 Storage
 
-{::nomarkdown}
-<sl-alert variant="success" open>
-  <sl-icon slot="icon" name="speedometer"></sl-icon>
-  <strong>SD Card Speed:</strong> This was the #1 user complaint about V1 - finally fixed! V2's SDIO interface is 20-50x faster than V1's SPI interface.
-</sl-alert>
-{:/nomarkdown}
+The SD card speed was the number one user complaint about V1, and V2's SDIO interface is 20-50x faster than V1's SPI interface. Speed still depends on the card, firmware and how you access it.
 
 | Feature | V1 | V2 |
 |---------|----|----|
 | **Interface** | SPI | SDIO |
 | **Speed** | 0.4-0.5 MB/s | 10-25 MB/s |
 | **Max Capacity** | 32 GB SDHC | 32 GB SDHC |
+
+V1 reads the card over SPI. Prime uses SDIO. See [SD card setup](/sd-card) for card format, file names and safe access.
 
 ### 5.2 USB
 
@@ -383,8 +381,8 @@ alpha.max_rate = 30000
 | **Junction deviation** | {::nomarkdown}<setting v1="junction_deviation" v2="planner.xy_junction_deviation"></setting>{:/nomarkdown} |
 | **Step pin** | {::nomarkdown}<setting v1="alpha_step_pin" v2="actuator.alpha.step_pin"></setting>{:/nomarkdown} |
 | **Motor current** | {::nomarkdown}<setting v1="alpha_current" v2="tmc2660.alpha.current"></setting>{:/nomarkdown} |
-| **Heater enable** | {::nomarkdown}<setting v1="temperature_control.hotend.enable" v2="hotend.enable"></setting>{:/nomarkdown} |
-| **PID P** | {::nomarkdown}<setting v1="temperature_control.hotend.p_factor" v2="hotend.p_factor"></setting>{:/nomarkdown} |
+| **Heater enable** | {::nomarkdown}<setting v1="temperature_control.hotend.enable" v2="temperature control.enable"></setting>{:/nomarkdown} |
+| **PID P** | {::nomarkdown}<setting v1="temperature_control.hotend.p_factor" v2="temperature control.p_factor"></setting>{:/nomarkdown} |
 
 ### 7.2 V2 Configuration Sections
 
@@ -418,7 +416,7 @@ alpha.max_rate = 30000
 - `o` - Open-drain
 - `-` - No pull
 
-Example: {::nomarkdown}<pin>PG10^</pin>{:/nomarkdown} (PG10 with pullup enabled)
+Example: {::nomarkdown}<pin>PG10^</pin>{:/nomarkdown} (PG10 with pullup enabled). See [pin configuration](/pin-configuration) for the other modifiers and how to pick a free pin.
 
 ## 8. Feature Status
 
@@ -426,10 +424,10 @@ Example: {::nomarkdown}<pin>PG10^</pin>{:/nomarkdown} (PG10 with pullup enabled)
 
 | Module | Status | Notes |
 |--------|--------|-------|
-| Endstops | Working | Enhanced with slaved axis |
-| Extruder | Working | |
+| [Endstops](/endstops) | Working | Supports [slaved axes](/actuator-slaving) |
+| [Extruder](/extruder) | Working | |
 | Laser | Working | |
-| Temperature Control | Working | PID control |
+| [Temperature Control](/temperaturecontrol) | Working | PID control |
 | Temperature Switch | Working | Fan control |
 | ZProbe | Working | Bed leveling |
 | Switch | Working | I/O control |
@@ -469,23 +467,27 @@ Example: {::nomarkdown}<pin>PG10^</pin>{:/nomarkdown} (PG10 with pullup enabled)
 
 ### Choose V2 If:
 
-- Need 200 kHz step rates (fast motion, fine microstepping)
-- Want SPI-configurable Prime stepper drivers with SpreadCycle current control and StallGuard2 load detection
-- Require extensive expansion (90 GPIO pins)
-- Need fast SD card access (large G-code files)
-- Want network features (web, telnet, OTA updates)
-- Building CNC lathe (G33 threading)
-- Future-proof investment
-- Budget allows $230
+- You need 200 kHz step rates (fast motion, fine microstepping)
+- You want SPI-configurable Prime stepper drivers with SpreadCycle current control and StallGuard2 load detection
+- You need extensive expansion (90 GPIO pins on nine Gadgeteer headers)
+- You need fast SD card access (large G-code files)
+- You want network features (web, telnet, OTA updates)
+- You are building a CNC lathe ([G33 threading](/lathe))
+- You want a platform with ongoing development
+- Your budget allows $230
+
+Check the [Prime guide](/smoothieboard-v2-prime) for the hardware and firmware that go with your revision.
 
 ### Choose V1 If:
 
-- Budget limited ($100-120)
-- Need mature, stable firmware
-- Prefer extensive documentation
-- Simple application (basic 3D printer)
-- Need 5 on-board drivers (V1 5X variant)
-- Want proven reliability
+- Your budget is limited ($100-120)
+- You need mature, stable firmware
+- You prefer extensive documentation
+- You have a simple application (basic 3D printer)
+- You need 5 on-board drivers (V1 5X variant)
+- You want long-proven reliability
+
+If you already have a V1 board and it runs your machine, you can keep using it. The [5X](/smoothieboard-v1-specifications#board-variants) also has five onboard drivers if your machine needs the extra driver.
 
 ## 10. Troubleshooting Quick Reference
 
@@ -521,6 +523,10 @@ Example: {::nomarkdown}<pin>PG10^</pin>{:/nomarkdown} (PG10 with pullup enabled)
 - Check IP assignment (DHCP or static)
 - Try ping from computer
 - Test Telnet (port 23) or HTTP (port 80) individually
+
+## Appendix: older wiki figures not checked
+
+The older version of this page gave the V2 probe input voltage range as 3-45V (configurable via JP7). The table above uses 0-5V by default and up to 26V with JP7 cut. This has not been checked against the schematic; verify it before relying on either figure.
 
 ## Related Pages
 

@@ -15,7 +15,11 @@ permalink: /contribution-guidlines
 
 In order for a Pull request to be accepted it must meet certain standards and guidelines.
 
-In addition to following the [Coding Standards](coding-standards), it is suggested the following be adopted:
+Read the [coding standards](/coding-standards) before sending a pull request. If you have not sent one before, see the [GitHub guide](/github).
+
+## Before opening a pull request
+
+In addition to following the coding standards, it is suggested the following be adopted:
 
 1. There must be a detailed description of the change, why it was added, what the use case is, and a link to the documentation to use it in the wiki if applicable.
 
@@ -44,7 +48,7 @@ In addition to following the [Coding Standards](coding-standards), it is suggest
 
 11. If you must correct existing comments (like correct spelling mistakes or typos), then submit them as separate pull requests.
 
-12. Make sure your Pull request is against the current edge branch and passes the Travis CI.
+12. Make sure your pull request is against the current edge branch and passes the Travis CI. For the V1 firmware, open your pull request against `edge`. Check the automated build results (Travis CI historically) on the pull request.
 
 13. All comments and code must be in English, including names of functions.
 

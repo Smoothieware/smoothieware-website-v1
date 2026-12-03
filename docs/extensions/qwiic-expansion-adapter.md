@@ -13,7 +13,7 @@ redirect_from:
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Bus adapters</p>
-    <h1 id="qwiic-expansion-adapter">Qwiic expansion adapter</h1>
+    <span id="qwiic-expansion-adapter"></span>
     <p class="xb-lead">Plug 3.3&nbsp;V Qwiic sensors and modules into one controller I&sup2;C bus. Two Qwiic ports share the bus, and a second ten-contact socket passes it on.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -36,19 +36,6 @@ redirect_from:
   <div class="xb-stat"><b>38.5 × 36</b><span>millimetres</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -176,7 +163,7 @@ This wires the adapter to the I&sup2;C2 bus on Smoothieboard V2 Prime header GG/
   </li>
   <li class="xb-step">
     <h3>Wire four leads</h3>
-    <p>J38 contacts 1, 8, 9 and 10 to J1 contacts with the same numbers. Leave the 5&nbsp;V contact unconnected.</p>
+    <p>With power off, match J38 contacts 1, 8, 9 and 10 to the same contact numbers on J1. Leave the 5&nbsp;V contact unconnected.</p>
   </li>
   <li class="xb-step">
     <h3>Plug in the device</h3>
@@ -184,7 +171,7 @@ This wires the adapter to the I&sup2;C2 bus on Smoothieboard V2 Prime header GG/
   </li>
   <li class="xb-step">
     <h3>Check addresses and current</h3>
-    <p>Two devices must not share an address, pull-up resistors act in parallel, and the total current must stay within the controller&rsquo;s 3.3&nbsp;V limits.</p>
+    <p>Check each address before adding another device. Pull-ups on different devices are in parallel, so check the combined resistance. Add up the devices&rsquo; current draw and check it against the controller&rsquo;s 3.3&nbsp;V rail limit.</p>
   </li>
   <li class="xb-step">
     <h3>Power up and measure</h3>
@@ -207,7 +194,7 @@ This wires the adapter to the I&sup2;C2 bus on Smoothieboard V2 Prime header GG/
 
 ### Setup {#config-main}
 
-The adapter needs no configuration. Smoothieware has no general-purpose I&sup2;C module, so a device works only if Smoothieware has a driver for it. For example, there is no AS7265x spectral sensor driver in Smoothieware V2.
+Before wiring a device, check that Smoothieware has a driver for it. Configure that driver for your device and the I&sup2;C bus you wired. For example, there is no AS7265x spectral sensor driver in Smoothieware V2.
 
 ## How it works {#how-it-works}
 

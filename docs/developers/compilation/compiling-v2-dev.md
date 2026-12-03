@@ -15,7 +15,7 @@ permalink: /compiling-v2-dev
 
 This tutorial is for Ubuntu 16.04 LTS, but can be adapted for other distros.
 
-This guide will walk you through the process of compiling and installing NuttX on the Bambino 200E board.
+If you are working on this board and need to build the C++ library too, see the [Bambino libc++ build notes](/compiling-v2-libcxx-dev).
 
 ### Pre-requisites
 

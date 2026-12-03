@@ -12,7 +12,7 @@ permalink: /extensions/intel-edison-breakout
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Host adapters</p>
-    <h1 id="intel-edison-breakout">Intel Edison breakout</h1>
+    <span id="intel-edison-breakout"></span>
     <p class="xb-lead">Carry an Intel Edison module: an on-board regulator makes its supply, a level translator links its serial port to a 3.3&nbsp;V controller, and USB is brought out.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -35,20 +35,6 @@ permalink: /extensions/intel-edison-breakout
   <div class="xb-stat"><b>52.5 × 47</b><span>millimetres</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-  <a href="#datasheets">Datasheets</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -184,24 +170,24 @@ This sets up a serial link between the Edison and Smoothieboard V2 Prime.
 <ol class="xb-steps">
   <li class="xb-step">
     <h3>Fit the module</h3>
-    <p>Check J3 orientation and fit the standoffs with power off.</p>
+    <p>Turn the power off. Check the orientation of J3 before seating the module, then fit the standoffs.</p>
   </li>
   <li class="xb-step">
     <h3>Select the supply</h3>
-    <p>Set JP1 to external or host.</p>
+    <p>Set JP1 for the supply you are using. Choose the external supply on J2 or 5 V from the host.</p>
   </li>
   <li class="xb-step">
     <h3>Wire the serial link</h3>
-    <p>Prime GB/J33 contact 4 to J1 contact 4, contact 5 to contact 5, contact 10 to contact 10.</p>
+    <p>Use GB (J33) on the Prime. Match contacts 4, 5 and 10 to the same contact numbers on J1.</p>
   </li>
   <li class="xb-step">
     <h3>Configure both ends</h3>
-    <p>Add the controller settings below and enable UART1 on the Edison image at 115200 baud, 8N1.</p>
+    <p>Add the controller settings below. Enable UART1 on the Edison and set it to 115200 baud, 8 data bits, no parity and one stop bit.</p>
   </li>
   <li class="xb-step">
     <h3>Power and test</h3>
     <p>Send <code>version</code> from the Edison.</p>
-    <p class="xb-expect">The controller replies.</p>
+    <p class="xb-expect">Smoothie should reply with its firmware version.</p>
   </li>
 </ol>
 {:/nomarkdown}
@@ -212,7 +198,7 @@ This sets up a serial link between the Edison and Smoothieboard V2 Prime.
 <div class="xb-tablewrap"><table>
   <thead><tr><th>You want</th><th>Module</th><th>Example</th></tr></thead>
   <tbody>
-    <tr><td>A command host on the Edison</td><td>UART console</td><td><a href="#config-main">Setup</a></td></tr>
+    <tr><td>A command host on the Edison</td><td><a href="/uart">UART console</a></td><td><a href="#config-main">Setup</a></td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}

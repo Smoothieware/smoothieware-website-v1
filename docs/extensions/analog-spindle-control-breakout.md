@@ -13,7 +13,7 @@ redirect_from:
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Spindle</p>
-    <h1 id="analog-spindle-control-breakout">ANALOG SPINDLE CONTROL BREAKOUT (bouni)</h1>
+    <span id="analog-spindle-control-breakout"></span>
     <p class="xb-lead">Turns a PWM signal from the controller into an isolated analog speed command for a variable-frequency drive, with a separate run contact.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#pinout">Pinout</a>

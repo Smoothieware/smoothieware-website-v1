@@ -14,8 +14,8 @@ redirect_from:
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Bus adapters</p>
-    <h1 id="can-bus-adapter">CAN bus adapter</h1>
-    <p class="xb-lead">An isolated CAN physical interface: controller transmit and receive on one side, CANH, CANL and field ground on a screw terminal on the other, with its own isolated power.</p>
+    <span id="can-bus-adapter"></span>
+    <p class="xb-lead">Use this board as an isolated CAN physical interface: it connects a controller’s CAN transmit and receive pins to a CAN bus. The screw terminal has CANH, CANL and field ground, and the bus side has its own isolated power. To send messages you need firmware that handles CAN. See <a href="/communication">communication</a> for the interfaces you can use with stock Smoothie firmware.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
       <a class="xb-btn" href="#pinout">Pinout</a>
@@ -37,20 +37,6 @@ redirect_from:
   <div class="xb-stat"><b>67 × 41</b><span>millimetres</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-  <a href="#datasheets">Datasheets</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -76,7 +62,7 @@ redirect_from:
 </table></div>
 {:/nomarkdown}
 
-Every figure with its basis is in the [electrical specifications](#electrical) appendix; hole positions are in the [mounting dimensions](#mounting) appendix.
+Check the [electrical specifications](#electrical) when choosing a supply. See the [hole positions](#mounting) if you are making a mount.
 
 ## Board tour {#tour}
 
@@ -157,7 +143,7 @@ Solder links on the back: SJ10 fits the terminator (open); SJ3 to SJ5 pass conta
 
 ## Get started {#get-started}
 
-For a two-node bench bus on Smoothieboard V2 Prime pins, with your own firmware.
+Start with two nodes on the bench. You will need your own firmware to send and receive CAN frames on the Smoothieboard V2 Prime.
 
 {::nomarkdown}
 <figure class="xb-fig">
@@ -176,7 +162,7 @@ For a two-node bench bus on Smoothieboard V2 Prime pins, with your own firmware.
   </li>
   <li class="xb-step">
     <h3>Wire the host with power off</h3>
-    <p>Contacts 1, 2, 3, 4, 5 and 10. Check that the 5&nbsp;V supply can deliver pulses of 250&nbsp;mA.</p>
+    <p>Connect contacts 1, 2, 3, 4, 5 and 10 as shown in the pinout. Check that your 5&nbsp;V supply can deliver pulses of 250&nbsp;mA.</p>
   </li>
   <li class="xb-step">
     <h3>Wire the bus</h3>
@@ -184,7 +170,7 @@ For a two-node bench bus on Smoothieboard V2 Prime pins, with your own firmware.
   </li>
   <li class="xb-step">
     <h3>Terminate</h3>
-    <p>Bridge SJ10 only if this board is at an end of the bus; fit terminators at both ends and nowhere else.</p>
+    <p>Fit terminators at both ends of the bus and nowhere else; bridge SJ10 only if this board is at an end of the bus. Bridge SJ10 if this adapter is at an end and provides the terminator there. Leave SJ10 open if the end already has one or if the adapter is in the middle.</p>
   </li>
   <li class="xb-step">
     <h3>Run your firmware</h3>
@@ -211,7 +197,7 @@ There is no Smoothieware setting for this board: [SmoothieV2](https://github.com
 
 ## How it works {#how-it-works}
 
-The OR gate combines transmit data with the silent input before the transceiver. The <a href="https://assets.smoothieware.org/datasheets/552b2c30bd7b2b1b/isow1044.pdf">ISOW1044</a> carries data and its own power across the isolation barrier, so the bus side needs no external supply.
+The OR gate passes transmit data through while the silent input is low. When silent is high, the gate holds the transmit input high so the adapter stops driving the bus. The <a href="https://assets.smoothieware.org/datasheets/552b2c30bd7b2b1b/isow1044.pdf">ISOW1044</a> carries data and its own power across the isolation barrier, so the bus side needs no external supply.
 
 {::nomarkdown}
 <figure class="xb-fig">

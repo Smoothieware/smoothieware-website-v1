@@ -16,7 +16,7 @@ permalink: /accel-branch
 {::nomarkdown}
 <sl-alert variant="neutral" open>
   <sl-icon slot="icon" name="info-circle"></sl-icon>
-  This is mainly out of date now, and describes a pretty old snapshot of smoothie. Left here for historical reasons.
+  This is mainly out of date now, and describes a pretty old snapshot of Smoothie. It is left here for historical reasons. If you are setting up a machine, start with <a href="/motion-control">motion control</a> and <a href="/stepper-motors">stepper motor wiring</a>.
 </sl-alert>
 {:/nomarkdown}
 
@@ -39,7 +39,7 @@ A summary of how we get smoothie to generate steps:
 {::nomarkdown}
 <sl-alert variant="neutral" open>
   <sl-icon slot="icon" name="info-circle"></sl-icon>
-  This describes v1 architecture. See the version-specific sections below for v2 differences in step rates and capabilities.
+  This is how the old V1 code worked. See the <a href="#v1-vs-v2-step-generation-comparison">comparison below</a> for later firmware and driver settings.
 </sl-alert>
 {:/nomarkdown}
 
@@ -53,7 +53,7 @@ A summary of how we get smoothie to generate steps:
 
 5. If this is the first block we added ever, the [conveyor queue starts playing music](https://github.com/arthurwolf/Smoothie/blob/edge/src/modules/robot/Conveyor.cpp#L90): the Conveyor [calls the on_block_begin event, warning all modules that this block starts playing](https://github.com/arthurwolf/Smoothie/blob/edge/src/modules/robot/Conveyor.cpp#L113).
 
-6. Some modules, like Stepper and Extruder, like [to take responsibility for a Block](https://github.com/arthurwolf/Smoothie/blob/edge/src/modules/robot/Stepper.cpp#L120). We are here interested in Stepper as it's the one responsible for doing movements.
+6. Some modules, like Stepper and [Extruder](/extruder), like [to take responsibility for a Block](https://github.com/arthurwolf/Smoothie/blob/edge/src/modules/robot/Stepper.cpp#L120). We are here interested in Stepper as it's the one responsible for doing movements.
 
 7. Now the very interesting (for us, don't be sad, planner people) part begins: Stepper [instructs its StepperMotor objects to move](https://github.com/arthurwolf/Smoothie/blob/edge/src/modules/robot/Stepper.cpp#L131). They are instructed to [move a certain number of steps](https://github.com/arthurwolf/Smoothie/blob/edge/src/libs/StepperMotor.cpp#L110). Also, the StepperMotor is [made active](https://github.com/arthurwolf/Smoothie/blob/edge/src/libs/StepperMotor.cpp#L130) in the [StepTicker's list of active motors](https://github.com/arthurwolf/Smoothie/blob/edge/src/libs/StepTicker.cpp#L247).
 
@@ -234,57 +234,46 @@ Compared to the previous graph, we now spend significantly less time in the inte
 
 ## V1 vs V2 Step Generation Comparison
 
-The stepping and acceleration architecture has evolved significantly between V1 and V2:
+The stepping and acceleration architecture has evolved significantly between V1 and V2. Step frequency tells you how often Smoothie can send a step. The number of microsteps per motor step also depends on the driver. Look at both when you work out how fast an axis can move.
 
 {::nomarkdown}
 <versioned orientation="vertical">
 <v1>
 {:/nomarkdown}
 
-### V1 Step Generation
+### Step generation {#v1-step-generation}
 
-**Hardware Capabilities:**
-- Maximum step rate: 100 kHz
-- Microstepping: Up to 1/32
-- Processor: NXP LPC1769 (100-120 MHz)
-- Timer: Hardware timer interrupt at fixed frequency
-- Processing: Modest CPU headroom
+On the LPC1769 (100–120 MHz), a hardware timer ticks at a fixed rate. The default is 100 kHz. With a driver set to 1/32 microstepping, each full motor step takes 32 pulses. That is why raising the microstepping can reduce the top speed you can reach.
 
-**Configuration:**
-Set the step frequency and acceleration using:
+The hardware timer interrupt runs at a fixed frequency, and the CPU has modest headroom. A fixed stepping frequency of 100 kHz gives good precision but limits the maximum speed at high microstepping ratios, and the coarsest common driver setting (1/32) gives lower resolution at maximum speeds.
+
+Here are the settings for step frequency and acceleration.
 - <setting v1="base_stepping_frequency"></setting> - Default 100 kHz
 - <setting v1="acceleration"></setting> - Default acceleration in mm/s²
-
-**Limitations:**
-- Fixed stepping frequency at 100 kHz provides good precision but limits maximum speed at high microstepping ratios
-- Coarse microstepping (max 1/32) means lower resolution at maximum speeds
 
 {::nomarkdown}
 </v1>
 <v2>
 {:/nomarkdown}
 
-### V2 Step Generation
+### Step generation {#v2-step-generation}
 
-**Hardware Capabilities:**
-- Maximum step rate: 200 kHz (2× faster than V1)
-- Microstepping: Up to 1/256 with interpolation (8× finer than V1)
-- Processor: STM32H745 (480 MHz M7 core, 8.2× DMIPS faster than V1)
-- Timer: Hardware timer with <1% jitter
-- Processing: Extensive CPU headroom for advanced features
+The STM32H745 runs the M7 core at 480 MHz. The default step frequency is 200 kHz. The step timer is a hardware timer with less than 1% jitter, and the M7 core is about 8.2 times faster than the V1 processor in DMIPS, which leaves a lot of CPU headroom for advanced features. A driver that interpolates up to 1/256 can run the motor at that finer resolution without asking Smoothie to send 256 pulses per full step. See [the Prime driver section](/smoothieboard-v2-prime#stepper-drivers) for the drivers on that board.
 
-**Configuration:**
-Set the step frequency and acceleration using:
+These settings control the step frequency, acceleration and how long each step pulse stays high.
 - <setting v2="system.step_frequency"></setting> - Default 200 kHz
 - <setting v2="motion control.default_acceleration"></setting> - Default acceleration in mm/s²
 - <setting v2="system.step_pulse_us"></setting> - Configurable pulse width (1-3+ microseconds)
 
-**Improvements:**
-- 2× faster stepping (200 kHz vs 100 kHz) enables fine microstepping at full speed
-- 1/256 microstepping (vs 1/32) provides 8× finer resolution
-- Configurable step pulse width for driver compatibility
-- Lower jitter timing for more precise motion control
-- Enables: 1/64 microstepping at full speed, fast rapids (30,000 mm/min), smooth delta motion
+Set the pulse width to suit your driver. Use the actual steps per millimetre when you work out the maximum speed. For example, 200 kHz gives 30,000 mm/min at 400 steps/mm, before you account for what the motors and machine can do.
+
+Compared to V1, this has several advantages:
+
+- 2x faster stepping (200 kHz vs 100 kHz) allows fine microstepping at full speed.
+- 1/256 microstepping through driver interpolation (vs 1/32) gives 8x finer resolution.
+- The step pulse width is configurable, for driver compatibility.
+- Lower jitter timing gives more precise motion control.
+- It makes 1/64 microstepping at full speed, fast rapids (30,000 mm/min) and smooth delta motion possible.
 
 {::nomarkdown}
 </v2>
@@ -296,9 +285,9 @@ Set the step frequency and acceleration using:
 
 | Metric | V1 | V2 | Improvement |
 |--------|----|----|-------------|
-| Maximum step rate | 100 kHz | 200 kHz | 2× faster |
-| Maximum microstepping | 1/32 | 1/256 | 8× finer |
-| Processor speed | 100 MHz | 480 MHz | 4.8× faster |
+| Default step frequency | 100 kHz | 200 kHz | 2× faster |
+| Driver microstepping shown above | 1/32 | 1/256 | 8× finer |
+| Processor speed | 100 MHz in this comparison | 480 MHz | 4.8× faster |
 | CPU headroom | Limited | Extensive | Enables more features |
 
-The increased step rate and finer microstepping in V2, combined with significantly more CPU power, enables much smoother motion at higher speeds and supports advanced features like sensorless homing and dynamic load compensation on the stepper drivers.
+The increased step rate and finer microstepping in V2, combined with significantly more CPU power, enables much smoother motion at higher speeds and supports advanced features like sensorless homing and dynamic load compensation on the stepper drivers. If you need to change the driver settings or set up sensorless homing, start with the documentation for your [board](/smoothieboards) and its drivers.

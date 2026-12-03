@@ -17,14 +17,7 @@ The Smoothieware project is always looking for help.
 
 Whatever your skills are, there are things you can do to improve the project with other volunteers.
 
-Help and working together is what has made this project so advanced and precious over the years, and is very welcome.
-
-{::nomarkdown}
-<sl-alert variant="primary" open>
-  <sl-icon slot="icon" name="heart"></sl-icon>
-  We appreciate all contributions, whether it's code, documentation, bug reports, or helping other users in the community!
-</sl-alert>
-{:/nomarkdown}
+Help and working together is what has made this project so advanced and precious over the years, and is very welcome. We appreciate all contributions, whether it's code, documentation, bug reports, or helping other users in the community.
 
 ## Getting Started
 
@@ -50,21 +43,15 @@ Check the [issues of the firmware](https://github.com/Smoothieware/Smoothieware/
 
 ### Documentation
 
-Help improve this documentation by fixing errors, adding examples, or writing new guides.
-
-See [Editing the Wiki](editing-the-wiki) for instructions.
+Help improve this documentation by fixing errors, adding examples, or writing new guides. If you spot a mistake or find a step missing while setting up a machine, [edit the wiki](/editing-the-wiki) so the next person has it.
 
 ### Community Support
 
-Answer questions on [IRC](irc), the [forum](/community), or mailing lists.
-
-Helping other users is a valuable contribution!
+Helping other users is a valuable contribution. You can help answer questions on [IRC](/irc), the forum or the mailing lists. See [Community](/community) for the links.
 
 ### Testing
 
-Test new features on different hardware configurations and report your findings.
-
-Beta testing helps catch issues before releases.
+Test new features on different hardware configurations and report your findings. Beta testing helps catch issues before releases. Try a change on your machine and tell the author what you tested. Include the board, firmware and machine configuration.
 
 ## Contact
 

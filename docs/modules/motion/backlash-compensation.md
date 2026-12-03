@@ -7,7 +7,7 @@ title: Backlash Compensation (Experimental)
 <span id="backlash-compensation-experimental"></span>
 {:/nomarkdown}
 
-Mechanical backlash is free movement between reversing a drive and seeing the axis move. The experimental implementation adds extra motor steps after a direction change while keeping the reported actuator position unchanged.
+When you reverse a drive, the motor can move a little before the axis moves. That lost movement is backlash. The experimental firmware adds steps when the direction changes. The position reported by Smoothie stays the same.
 
 Repair loose couplings, worn nuts, belt play, or poor preload before testing software compensation. Compensation can reduce repeatable reversal error, but it cannot remove changing backlash or restore machine rigidity.
 
@@ -24,7 +24,7 @@ Repair loose couplings, worn nuts, belt play, or poor preload before testing sof
 
 ### V1 build requirement
 
-Check out the V1 `add/backlash` branch and build it with `BACKLASH=1`. The preprocessor flag includes the compensation code:
+Check out the V1 `add/backlash` branch and [build the firmware](/compiling-smoothie) with `BACKLASH=1`. The preprocessor flag includes the compensation code:
 
 ```shell
 make BACKLASH=1
@@ -104,7 +104,7 @@ Compensation steps do not contribute to the recorded move distance or final DRO 
 
 - The implementation adds compensation on direction changes only.
 - Use it only for repeatable mechanical play. Load-dependent or temperature-dependent error needs mechanical correction.
-- Recheck homing, probing, arcs, and short alternating moves after enabling it.
+- Recheck [homing](/g28), [probing](/zprobe), arcs, and short alternating moves after enabling it.
 - Confirm the physical position with an indicator. A correct console position does not prove that the axis moved by the intended amount.
 - Disable the feature with `M425 P0` if a test shows over-travel, chatter, or inconsistent dimensions.
 

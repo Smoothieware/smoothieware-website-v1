@@ -13,14 +13,14 @@ permalink: /advancedmotordriver
 </a>
 {:/nomarkdown}
 
-This module is used to control SPI based stepper motor driver chips, like the Panucatt Bigfoot series.
+Use this page when you need to set up a [stepper motor driver](/stepper-motors) over SPI. On V1 that means the advanced driver module, for SPI based stepper motor driver chips, like the Panucatt Bigfoot series. On V2 the setup depends on the driver chip.
 
 {::nomarkdown}
 <sl-alert variant="warning" open>
   <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
-  This does not work on Smoothieboards or Azteeg X5 Mini as is, as they do not use the required driver chips.
+  The V1 module does not drive the chips fitted to a stock Smoothieboard V1 or Azteeg X5 Mini.
   <br><br>
-  If you really know what you are doing, you can hook the drivers to the SPI bus of those old boards.
+  This does not work on Smoothieboards or Azteeg X5 Mini as is, as they do not use the required driver chips. If you really know what you are doing, you can hook the drivers to the SPI bus of those old boards. An external driver needs the matching chip and a connection to the SPI bus. Check the board and driver pinouts before wiring it.
   <br><br>
   Make sure your drivers have sufficient power filtering.
 </sl-alert>
@@ -36,6 +36,8 @@ This module is used to control SPI based stepper motor driver chips, like the Pa
   Alternatively, the Smoothieboard must be hard reset after power is on.
 </sl-alert>
 {:/nomarkdown}
+
+If you are adding one TMC2660 driver to a Smoothieboard V2 Prime, see the [Trinamic stepper driver breakout](/extensions/stepper-driver-breakout-trinamic). Its guide gives the socket, power and configuration for that board.
 
 ## Config settings
 
@@ -161,7 +163,7 @@ common.halt_on_driver_alarm = true  # Halt on alarm condition
 </versioned>
 {:/nomarkdown}
 
-Some chip-specific configs are...
+The sense resistor, gain and register settings depend on the driver chip.
 
 {::nomarkdown}
 <versioned orientation="vertical">
@@ -196,7 +198,7 @@ alpha.standstill_current = 0
 </versioned>
 {:/nomarkdown}
 
-An example of config entries is as follows, this sets two advanced drivers, one is a DRV8711 and the other is a TMC2660.
+Here are complete examples. The V1 example sets up a DRV8711 and a TMC2660.
 
 {::nomarkdown}
 <versioned orientation="vertical">
@@ -268,9 +270,7 @@ beta.standstill_current = 0
 </versioned>
 {:/nomarkdown}
 
-**NOTE:** The step and dir must be driven via the step and dir pins and cannot be driven over the SPI interface.
-
-They are configured as normal, for example...
+**NOTE:** The step and dir must be driven via the step and dir pins and cannot be driven over the SPI interface. SPI sets the driver registers. The driver still needs separate step and direction signals to move the motor. Here is how to set those pins.
 
 {::nomarkdown}
 <versioned orientation="vertical">
@@ -300,7 +300,7 @@ alpha.dir_pin = 0.5    # Pin for alpha stepper direction
 
 ## M code settings
 
-Many settings can be made on the fly with M codes, many of these are specific to certain chips:
+You can change some settings while Smoothie is running. Many of these M codes are specific to certain chips, so check the driver chip before using one.
 
 - {::nomarkdown}<mcode>M906</mcode>{:/nomarkdown} Xnnn change current to nnn in milliamps for motor designator X
 

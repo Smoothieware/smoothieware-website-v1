@@ -11,7 +11,7 @@ permalink: /extensions/historical-a5984-stepper-driver
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Motion</p>
-    <h1 id="historical-a5984-stepper-driver">Three-channel A5984 stepper driver</h1>
+    <span id="historical-a5984-stepper-driver"></span>
     <p class="xb-lead">Three A5984 stepper drivers that turn step and direction signals into motor current for three bipolar motors.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#pinout">Pinout</a>
@@ -34,19 +34,6 @@ permalink: /extensions/historical-a5984-stepper-driver
   <div class="xb-stat"><b>60 mm</b><span>fan required</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting dimensions</a>
-  <a href="#electrical">Electrical specifications</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -187,11 +174,11 @@ The minimum wiring first, then the order to do it in. Facts about each contact a
   </li>
   <li class="xb-step">
     <h3>Set up and check</h3>
-    <p>Fit the 60 mm fan under the board and keep motor current within the driver limit.</p>
+    <p>Fit the 60 mm fan under the board. Set the current for your motor and stay within the driver limit.</p>
   </li>
   <li class="xb-step">
     <h3>Set up and check</h3>
-    <p>Never touch a motor connector with power applied.</p>
+    <p>Turn power off before plugging in, unplugging or moving a motor connector.</p>
   </li>
   <li class="xb-step">
     <h3>Configure and power up</h3>
@@ -204,7 +191,7 @@ The minimum wiring first, then the order to do it in. Facts about each contact a
 
 <span id="smoothieware-use"></span>
 
-The first channel as an external driver from PB1 (step), PJ4 (direction) and PJ2 (enable). Check each wire against the C1 table first. Syntax checked against firmware commit `2a21c0108b1d095ecd8b2b9358e94055f053c003`.
+This example uses the first channel as an [external stepper driver](/stepper-motors) for alpha. Check the C1 table as you wire PB1 to step, PJ4 to direction and PJ2 to enable. The `!` on PJ2 makes enable active low. Syntax checked against firmware commit `2a21c0108b1d095ecd8b2b9358e94055f053c003`.
 
 ```ini
 [actuator]
@@ -237,7 +224,7 @@ Each A5984 takes STEP and DIR and regulates the two winding currents of one moto
   <thead><tr><th>Symptom</th><th>Check</th></tr></thead>
   <tbody>
     <tr><td>Nothing responds</td><td>With power off, check continuity along each lead and board path against the pinout tables. Confirm which end of the connector is contact 1.</td></tr>
-    <tr><td>Motor does not turn</td><td>Check supply, enable level, current setting and coil pairs.</td></tr>
+    <tr><td>Motor does not turn</td><td>Check the supply, then check whether the driver is enabled. With power off, verify that each coil pair goes to the same output pair. Check the current setting before trying again.</td></tr>
     <tr><td>Driver overheats or stalls</td><td>Check the fan and lower the current.</td></tr>
   </tbody>
 </table></div>

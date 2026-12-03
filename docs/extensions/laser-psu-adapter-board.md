@@ -11,7 +11,7 @@ permalink: /extensions/laser-psu-adapter-board
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Laser control</p>
-    <h1 id="laser-psu-adapter-board">Laser PSU adapter board</h1>
+    <span id="laser-psu-adapter-board"></span>
     <p class="xb-lead">Connect a CO2 laser power supply to your Smoothieboard, and let four switches decide whether it may fire: the lid, the cooling water, and two more of your choice. When any of them opens, logic chips on the board block the laser by themselves, without waiting for the firmware.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -34,21 +34,6 @@ permalink: /extensions/laser-psu-adapter-board
   <div class="xb-stat"><b>70 × 50</b><span>millimetres, four M3 mounting holes</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#psu">Wiring the laser supply</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#options">Options</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="danger" open>
@@ -244,11 +229,11 @@ These steps take you from an unconnected board to outputs you have checked with 
 <ol class="xb-steps">
   <li class="xb-step">
     <h3>Switch everything off</h3>
-    <p>Power down the Smoothieboard. Unplug the laser supply from the mains and leave it unplugged until the last section of this page.</p>
+    <p>Turn off the Smoothieboard and unplug the laser supply from the mains. Keep the laser supply unplugged throughout the bench test.</p>
   </li>
   <li class="xb-step">
     <h3>Connect the ribbon cable</h3>
-    <p>Connect the verified chain or harness to <b>Y IN</b>. Check the rail and ground positions and confirm that the host commands reach adapter pins 3 and 4 as shown in the pinout.</p>
+    <p>Connect the verified chain or harness to <b>Y IN</b>. Check the supply and ground contact positions. Use the pinout to verify that the two controller signals go to adapter pins 3 and 4.</p>
   </li>
   <li class="xb-step">
     <h3>Close all four loops</h3>
@@ -282,7 +267,7 @@ These steps take you from an unconnected board to outputs you have checked with 
 
 ## Configuration {#configuration}
 
-The board's two command inputs belong to Smoothieware's [laser module](/laser); its status outputs can be read by any module that watches an input pin. Three set-ups are real for this board, fewer than on other boards because only the laser module can produce its command signals:
+The two command inputs belong to the [Laser module](/laser), because only that module can produce their command signals; any module that watches an input pin can read the status outputs. Use the [Laser module](/laser) to drive the two command inputs. Use an input module to read a status output. The examples below show the laser commands and two ways to respond when a protection loop opens.
 
 {::nomarkdown}
 <div class="xb-tablewrap"><table>
@@ -381,7 +366,7 @@ The pin is checked fifty times a second. The board blocks the laser by itself an
 
 1. **Find the control terminals in your supply's manual.** Most CO2 supplies have a six-way block printed H, L, P, G, IN, 5V: H (fire when high, also printed TH), L (fire when low, TL), P (enable when connected to ground, WP), G (ground), IN (power level) and 5V.
 2. **Choose one PSU connector and connect four wires**, as in the [control-terminal diagram](#psu): board **GND** to G, **PWM** to IN, **TTL** to L, **WP** to P, as shown above. The four wires run in the same order on both ends when your supply matches the example panel. Leave the board's 5V pin unconnected unless you [power the output stage from the supply](#options).
-3. **Preserve the machine’s independent flow and enclosure interlocks.** The field loops accept isolated contacts. Use spare isolated contacts for monitoring where the machine design allows it.
+3. **Preserve the machine’s independent flow and enclosure interlocks.** The field inputs take isolated contacts. If the machine design provides spare isolated contacts, use those to monitor the interlocks and leave the machine’s own safeguards wired in.
 4. **Leave H unconnected**, and remove any link the machine's previous controller had on L.
 5. **Keep the cable short** and away from the high-voltage lead to the tube. Two holes along the board's right side take a cable tie for strain relief.
 6. **Test at low power first.** With the enclosure closed and eye protection on, send `fire 10 200` and check that the tube fires briefly. Then open each switch in turn and check that the same command no longer fires.

@@ -11,7 +11,7 @@ permalink: /extensions/position-feedback-board
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Sensors</p>
-    <h1 id="position-feedback-board">Position feedback board</h1>
+    <span id="position-feedback-board"></span>
     <p class="xb-lead">Counts the pulses of a 5&nbsp;V differential incremental encoder (A, B and Z pairs) with an LS7366R counter that the controller reads over SPI, and powers the encoder through a switch that reports faults. It is not an adapter for magnetic absolute encoders, and Smoothieware has no driver for it.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -34,20 +34,6 @@ permalink: /extensions/position-feedback-board
   <div class="xb-stat"><b>50 × 47</b><span>millimetres, two M3 mounting holes</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-  <a href="#datasheets">Datasheets</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -202,7 +188,7 @@ The drawing shows the encoder leads by function. Match the pin order in your enc
 <ol class="xb-steps">
   <li class="xb-step">
     <h3>Check the encoder</h3>
-    <p>Confirm it is a 5&nbsp;V differential ABZ type, its pinout, its supply current against the switch limit and that its outputs can drive the 120&nbsp;&Omega; termination. Do not use single-ended outputs in the terminated mode.</p>
+    <p>Check the encoder datasheet for 5&nbsp;V supply and differential ABZ outputs. Check its pinout and current draw against the supply switch limit. Before fitting the 120&nbsp;&Omega; termination, verify that the differential outputs can drive it. Keep single-ended outputs out of terminated mode.</p>
   </li>
   <li class="xb-step">
     <h3>Wire the controller</h3>
@@ -211,11 +197,11 @@ The drawing shows the encoder leads by function. Match the pin order in your enc
   </li>
   <li class="xb-step">
     <h3>Connect the encoder</h3>
-    <p>Join J3 contacts 1 to 9 to the encoder by function. Leave JPSH open unless you have a shield plan.</p>
+    <p>Match J3 contacts 1 to 9 to the encoder by function. Leave JPSH open unless your shield grounding arrangement calls for that bond.</p>
   </li>
   <li class="xb-step">
     <h3>Provide a driver</h3>
-    <p>The counter needs initialisation, index and filter setup and readout over SPI. Without a driver the board cannot report a position.</p>
+    <p>The driver has to initialise the counter, set up the index and filter, and read the count over SPI. Check that you have a driver that can do all three before relying on position feedback.</p>
   </li>
 </ol>
 {:/nomarkdown}
@@ -224,7 +210,7 @@ The drawing shows the encoder leads by function. Match the pin order in your enc
 
 ### Bench harness for a US Digital E5
 
-Use an E5 with the **D differential output option**, an index channel and a resolution below 500 cycles per revolution. This is a harness candidate for the retained board. Verify the encoder's order code and connector orientation before building the cable. [US Digital E5 pinout and electrical specifications](https://www.usdigital.com/products/e5/)
+Use an E5 with the **D differential output option**, an index channel and a resolution below 500 cycles per revolution. Check the order code and connector orientation before you make a cable for the bench test. [US Digital E5 pinout and electrical specifications](https://www.usdigital.com/products/e5/)
 
 | Position-feedback J3 | E5 differential D connector |
 | --- | --- |

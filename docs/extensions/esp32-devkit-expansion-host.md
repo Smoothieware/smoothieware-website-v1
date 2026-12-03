@@ -14,8 +14,8 @@ redirect_from:
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Host adapters</p>
-    <h1 id="esp32-devkit-expansion-host">ESP32 DevKit expansion host</h1>
-    <p class="xb-lead">Plug in an ESP32-DevKitC-32E and connect small modules: five ten-contact sockets (A, S, U, I and P) and a Qwiic or pin-header I&sup2;C connector. Your firmware does the work.</p>
+    <span id="esp32-devkit-expansion-host"></span>
+    <p class="xb-lead">Use this board to connect extension modules to an ESP32-DevKitC-32E. There are five ten-contact sockets (A, S, U, I and P), plus Qwiic and pin-header connections for I&sup2;C. Load your own firmware on the ESP32 to use the modules.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
       <a class="xb-btn" href="#pinout">Pinout</a>
@@ -37,20 +37,6 @@ redirect_from:
   <div class="xb-stat"><b>52.4 × 56</b><span>millimetres</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-  <a href="#datasheets">Datasheets</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -77,7 +63,7 @@ redirect_from:
 </table></div>
 {:/nomarkdown}
 
-Every figure with its basis is in the [electrical specifications](#electrical) appendix; hole positions are in the [mounting dimensions](#mounting) appendix.
+Check the [electrical specifications](#electrical) before plugging in a module. See the [hole positions](#mounting) if you are making a mount.
 
 ## Board tour {#tour}
 
@@ -148,7 +134,7 @@ Contact 1 is 3.3&nbsp;V, contact 2 is 5&nbsp;V and contact 10 ground on J1 to J5
 </table></div>
 {:/nomarkdown}
 
-GPIO2, 5 and 15 set the boot mode: a module on them must not disturb their level during reset.
+The ESP32 reads GPIO2, GPIO5 and GPIO15 at reset. Check that an attached module leaves those pins at the levels the DevKit needs to boot.
 
 ## What you need {#what-you-need}
 
@@ -177,7 +163,7 @@ This example sounds the [Buzzer breakout](/extensions/buzzer-breakout).
 <ol class="xb-steps">
   <li class="xb-step">
     <h3>Seat the DevKit</h3>
-    <p>Power off. Antenna at the ANTENNA mark, USB connector at the USB mark, no offset.</p>
+    <p>With power off, line up the antenna and USB connector with their markings. Check that both rows of pins line up before pressing the DevKit into place.</p>
   </li>
   <li class="xb-step">
     <h3>Prepare the module</h3>
@@ -212,7 +198,7 @@ This example sounds the [Buzzer breakout](/extensions/buzzer-breakout).
 
 ### Setup {#config-main}
 
-Smoothieware is not involved: the ESP32 is the host and runs your own firmware.
+Load your own firmware onto the ESP32. For the buzzer test, set GPIO26 low before you start toggling it. The ESP32 drives the buzzer directly.
 
 ## How it works {#how-it-works}
 

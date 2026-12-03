@@ -11,7 +11,7 @@ permalink: /extensions/stepper-driver-breakout-allegro
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Motors</p>
-    <h1 id="stepper-driver-breakout-allegro">Allegro stepper driver breakout board</h1>
+    <span id="stepper-driver-breakout-allegro"></span>
     <p class="xb-lead">One bipolar stepper driver channel on an Allegro A5984, for a single auxiliary motor controlled by STEP and DIR plus enable, reset and two microstep lines from the host. Motor power comes in on its own connector, with an input protection stage, and a trimmer sets the current reference. It is not pin-compatible with the Trinamic SPI driver board.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -34,20 +34,6 @@ permalink: /extensions/stepper-driver-breakout-allegro
   <div class="xb-stat"><b>52 × 56</b><span>millimetres, four M3 holes</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#current">Set the current</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -209,7 +195,7 @@ Never bridge a three-way selector to its 3.3&nbsp;V pad while its ground pad is 
 <ol class="xb-steps">
   <li class="xb-step">
     <h3>Wire the motor</h3>
-    <p>With all power removed, connect each coil pair to J3: one pair to contacts 1 and 2, the other to 3 and 4.</p>
+    <p>Turn all power off. Connect one coil pair to J3 contacts 1 and 2, and the other to contacts 3 and 4.</p>
   </li>
   <li class="xb-step">
     <h3>Check the links</h3>
@@ -222,7 +208,7 @@ Never bridge a three-way selector to its 3.3&nbsp;V pad while its ground pad is 
   </li>
   <li class="xb-step">
     <h3>Set the current reference</h3>
-    <p>With the motor outputs disabled, set and measure the reference at the test point as described under Set the current. Choose the motor current and thermal limits first.</p>
+    <p>Work out the motor current and thermal limits first. Keep the motor outputs disabled while you set the reference and measure it at the test point. Follow Set the current below.</p>
   </li>
   <li class="xb-step">
     <h3>Power the motor last</h3>
@@ -243,7 +229,7 @@ This is a current-setting relation, not a continuous board-current rating, and i
 <div class="xb-tablewrap"><table>
   <thead><tr><th>You want</th><th>Module</th><th>Example</th></tr></thead>
   <tbody>
-    <tr><td>One stepper axis on an external driver</td><td>Actuator with the external driver type</td><td>The first block below</td></tr>
+    <tr><td>One stepper axis on an external driver</td><td>Actuator with the <a href="/stepper-motors">external driver type</a></td><td>The first block below</td></tr>
     <tr><td>Reset and microstep lines driven by firmware</td><td>Switch, one digital output each</td><td>The second block below</td></tr>
     <tr><td>Fault return handled by firmware</td><td>None</td><td>Not provided: no fault interlock is configured by this example</td></tr>
   </tbody>

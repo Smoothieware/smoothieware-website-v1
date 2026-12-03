@@ -7,9 +7,9 @@ permalink: /compiling-v2-libcxx-dev
 <span id="compiling-smoothie-v2-with-libcxx-development"></span>
 {:/nomarkdown}
 
-This guide shows the process of setting up and compiling Smoothie V2 with the libcxx development environment.
+These are the libc++ build notes for the old Bambino 200E development board. Start with the [Bambino NuttX setup](/compiling-v2-dev). For a Smoothieboard V2 Prime, use the [current compilation guide](/compiling-smoothie).
 
-This involves cloning the necessary repositories (libcxx, NuttX apps, and NuttX), installing libcxx into the NuttX source tree, applying patches, and building the firmware for the Bambino-200e board.
+This guide shows the process of setting up and compiling Smoothie V2 with the libcxx development environment. It involves cloning the necessary repositories (libcxx, NuttX apps, and NuttX), installing libcxx into the NuttX source tree, applying patches, and building the firmware for the Bambino-200e board.
 
 ## Setup and Build Process
 

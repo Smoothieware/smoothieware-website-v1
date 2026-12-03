@@ -24,9 +24,9 @@ permalink: /hbot
 </sl-alert>
 {:/nomarkdown}
 
-H-Bot and CoreXY are two types of motion systems that use a crossed-belt configuration to move the print head or cutting tool in the X and Y directions.
+H-Bot and CoreXY are two types of motion systems that use a crossed-belt configuration to move the print head or cutting tool in the X and Y directions. Both use belts and two motors, and the belt routing differs between the two.
 
-Both systems use two motors to control X and Y movement, with each motor contributing to motion in both axes. This design reduces the moving mass and allows for faster, more precise movements compared to traditional Cartesian systems.
+Both motors contribute to motion along each axis. You can mount them on the frame, which leaves less mass for the carriage to move. This design reduces the moving mass and allows for faster, more precise movements compared to traditional Cartesian systems.
 
 ## What is H-Bot / CoreXY?
 
@@ -75,6 +75,8 @@ CoreXY and H-Bot offer several advantages:
 - Plotters and cutters - Vinyl cutters, pen plotters
 
 ## Configuration
+
+Check the [stepper wiring](/stepper-motors) first. Use the [endstop guide](/guide-endstops) when you are ready to set up homing.
 
 To configure your HBot or CoreXY machine, set the `arm_solution` parameter in your configuration file to either `corexy` or `hbot`:
 

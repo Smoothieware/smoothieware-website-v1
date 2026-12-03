@@ -11,7 +11,7 @@ permalink: /extensions/input-protector
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Isolated input</p>
-    <h1 id="input-protector">Input protector</h1>
+    <span id="input-protector"></span>
     <p class="xb-lead">Read a sensor signal that may be far above 3.3&nbsp;V with a Smoothieboard input. An isolated receiver separates the sensor side from the controller side, and a transistor gives the controller a plain open-collector signal, like an endstop.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -34,19 +34,6 @@ permalink: /extensions/input-protector
   <div class="xb-stat"><b>43.2 × 24</b><span>millimetres, two M3 mounting holes</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="danger" open>
@@ -228,11 +215,11 @@ The worked example reads a normally-open contact. Switch everything off before y
   </li>
   <li class="xb-step">
     <h3>Check before you power</h3>
-    <p>With both supplies off, check with a meter that there is no connection between H3 and F3, and none between neighbouring contacts of a plug.</p>
+    <p>Turn both supplies off. Use a meter to check that host ground (H3) and field return (F3) are separate. Check for shorts between neighbouring contacts on both plugs.</p>
   </li>
   <li class="xb-step">
     <h3>Add the input to your configuration</h3>
-    <p>Copy <a href="#config-input">example 1</a> into the configuration file on the SD card, restart the board, power the field supply, and send <code>M119</code> with the contact open and then closed.</p>
+    <p>Add <a href="#config-input">example 1</a> to the configuration file on the SD card and restart Smoothie. Turn on the field supply. With the machine still, send <code>M119</code> with the contact open and again with it closed.</p>
     <p class="xb-expect"><b>You should see:</b> the entry for <code>PB1</code> changes from 0 to 1 when the contact closes, and the green light comes on.</p>
   </li>
 </ol>
@@ -240,7 +227,7 @@ The worked example reads a normally-open contact. Switch everything off before y
 
 ## Configuration {#configuration}
 
-The board needs no module of its own: the output is an ordinary pin of the controller. The lines go into the configuration file on the controller&rsquo;s SD card.
+Use the controller pin you wired to the board’s output in your configuration file on the SD card. Choose the example below based on whether you want to check the state on the bench or use the pin for homing.
 
 {::nomarkdown}
 <div class="xb-tablewrap"><table>
@@ -283,7 +270,7 @@ How to read the result:
 
 ### 2. Homing switch (Endstops module) {#config-homing}
 
-The same input as the minimum-end switch of the X axis, searching toward it for at most 10&nbsp;mm. Start with the carriage less than 8&nbsp;mm from the switch:
+Once the input switches correctly, use it as the X minimum endstop. This example looks for the switch over at most 10&nbsp;mm of travel. Start with the carriage less than 8&nbsp;mm from the switch.
 
 ```ini
 [endstops]

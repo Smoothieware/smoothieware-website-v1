@@ -5,102 +5,157 @@ permalink: /smoothieboard-v2-original
 
 {::nomarkdown}
 <span id="smoothieboard-v2-original-lpc4330---cancelled-design"></span>
+<span id="current-status"></span>
+<span id="frequently-asked-questions"></span>
 {:/nomarkdown}
 
 {::nomarkdown}
 <sl-alert variant="danger" open>
   <sl-icon slot="icon" name="exclamation-octagon"></sl-icon>
-  <strong>This Board Was Never Manufactured</strong><br><br>
-  This page documents the <strong>original</strong> Smoothieboard v2 design based on the NXP LPC4330 microcontroller. The chip became unavailable worldwide due to the COVID-19 chip shortage, just weeks before the final production prototype was ready.<br><br>
-  <strong>Zero units were shipped to customers.</strong> The design was cancelled and replaced with the <a href="smoothieboard-v2-prime">Smoothieboard v2 Prime (STM32H745)</a>, which is more powerful than the LPC4330 would have been.
+  <strong>This board was never manufactured</strong><br><br>
+  This page documents the <strong>original</strong> Smoothieboard v2 design, based on the NXP LPC4330 microcontroller. The chip became unavailable worldwide because of the COVID-19 chip shortage, just weeks before the final production prototype was ready.<br><br>
+  <strong>Zero units were shipped to customers.</strong> The design was cancelled and replaced with the <a href="/smoothieboard-v2-prime">Smoothieboard v2 Prime (STM32H745)</a>, which is more powerful than the LPC4330 would have been.
 </sl-alert>
 {:/nomarkdown}
 
-## What Happened
+The first Smoothieboard v2 prototypes used an NXP LPC4330. We never made production boards with that chip. If you have a v2 Prime and want to wire it up or update its firmware, use the [Smoothieboard v2 Prime guide](/smoothieboard-v2-prime). That's the board we shipped, and it uses an STM32H745.
 
-The short story: Global pandemic causes chip shortage. LPC4330 goes out of stock worldwide. Team redesigns around STM32H745. Three years late but better hardware.
+The short story: a global pandemic caused a chip shortage, the LPC4330 went out of stock worldwide, and we redesigned the board around the STM32H745. It arrived about three years late, but with better hardware. The long story is more interesting.
 
-The long story is more interesting.
+## What happened
 
-### The Timeline
+{::nomarkdown}
+<span id="the-timeline"></span>
+<span id="why-lpc4330-was-cancelled"></span>
+<span id="why-stm32h745-was-chosen"></span>
+<span id="why-the-3-year-delay"></span>
+<span id="lessons-learned"></span>
+<span id="design-flexibility"></span>
+<span id="supply-chain-risk"></span>
+<span id="transparent-communication"></span>
+<span id="crisis-as-opportunity"></span>
+<span id="historical-significance"></span>
+{:/nomarkdown}
 
-**Early Development (2015-2019):**
-- 2015: Early v2 concept work begins
-- 2015-2018: Initial work with LPC4337 (similar to LPC4330)
-- 2018-2019: Design work on LPC4330-based v2
-- 2019: TMC2260 tested on prototypes
-- Mid-2019: TMC2260 supply issues, plan switch to TMC2590
+We ran the Kickstarter in 2019 with the LPC4330 design. By the time we went to order chips for the last prototype run, we couldn't get any. Without those prototypes we couldn't check the last changes, and without more chips we couldn't make boards for the backers anyway.
 
-**The Kickstarter (2019):**
-- September 2019: Kickstarter campaign launched (LPC4330 design)
-- Campaign successfully funded
-- v2 Prime pledges at $155
-- Planned delivery: April 2020
+Kliment helped redesign the board around the STM32H7. We could buy those chips at the time, and Jim Morris was able to port the firmware over and do CNC work with the new setup. There was still a new board to build and test, and we had to find parts for it. In particular, the TMC2590 drivers kept getting pushed back by suppliers, so we made a version with TMC2660 drivers as well.
 
-**The Shortage (2020):**
-- April 2020: Original delivery date comes and goes (not met)
-- 2020: COVID-19 pandemic disrupts global supply chains
-- Automotive industry panic-buys chips
-- Consumer electronics demand surges (work-from-home)
-- LPC4330 goes out of stock worldwide
-- Discovery happens **weeks before final prototype**
+Chris Cecil wrote up [the original prototype work](https://www.robosprout.com/smoothieboard-v2-prototyping-update-1/) and [the switch to the new design](https://www.robosprout.com/status-of-smoothieboard-v2-september-2021-update/) while all of this was going on.
 
-**The Pivot (2020-2021):**
-- 2020: Team decides to redesign around STM32H745
-- 2021: STM32H745 supply secured
-- 2021: Developer (wolfmanjm) prefers STM32 platform anyway
-- 2021-2022: Chip shortage continues, affects other components too
-- 2022: TMC2590 delayed, TMC2660 back in stock, decide on both variants
+### Timeline
 
-**The Delivery (2023-2025):**
-- 2022-2023: Prototyping and testing STM32H745 boards
-- Early 2023: Production begins
-- May 2023: First shipments to Kickstarter backers (v2 Prime, STM32H745)
-- Late 2023: Kickstarter fulfillment completing
-- February 2025: Retail availability announced
+**Early development (2015-2019)**
 
-**Total Delay:** ~3 years from original April 2020 planned delivery to May 2023 actual delivery.
+- 2015: early v2 concept work begins.
+- 2015-2018: initial work with the LPC4337 (similar to the LPC4330).
+- 2018-2019: design work on the LPC4330-based v2.
+- 2019: TMC2260 drivers tested on prototypes.
+- Mid-2019: TMC2260 supply issues, we plan to switch to the TMC2590.
 
-### Why LPC4330 Was Cancelled
+**The Kickstarter (2019)**
 
-**The Chip Shortage:**
-The COVID-19 pandemic caused unprecedented disruption to semiconductor manufacturing and supply chains. The automotive industry, expecting reduced demand, cancelled chip orders. When demand rebounded faster than expected, they panic-bought everything available. Consumer electronics demand surged with work-from-home adoption. The result: massive chip shortage lasting years.
+- September 2019: the Kickstarter campaign launches (LPC4330 design) and is successfully funded.
+- v2 Prime pledges are at $155.
+- Planned delivery: April 2020.
 
-**Impact on Smoothieboard:**
-- LPC4330 sold out globally
-- No new production scheduled by NXP
-- Grey market prices hit $500 per chip (if you could even find them)
-- Insufficient supply for even small production runs
-- Kickstarter deliveries would be impossible
+**The shortage (2020)**
 
-**Critical Timing:**
-The shortage was discovered **weeks before the final production prototype** was scheduled. The design was nearly complete. Functional prototypes had been tested. But with no chips available and no timeline for when they would be, continuing with LPC4330 meant indefinite delays - potentially years.
+- April 2020: the planned delivery date comes and goes, not met.
+- 2020: the COVID-19 pandemic disrupts global supply chains. The automotive industry panic-buys chips, and consumer electronics demand surges with work-from-home.
+- The LPC4330 goes out of stock worldwide. We find out **weeks before the final prototype**.
 
-**The "Escape Hatch":**
-Fortunately, the team had built design flexibility into the PCB layout. They call it an "escape hatch" - the layout allowed swapping MCUs if supply issues occurred. This foresight, which seemed paranoid at the time, saved the entire project.
+**The pivot (2020-2021)**
 
-### Why STM32H745 Was Chosen
+- 2020: we decide to redesign around the STM32H745.
+- 2021: STM32H745 supply is secured.
+- 2021: the firmware developer (wolfmanjm) prefers the STM32 platform anyway.
+- 2021-2022: the chip shortage continues and affects other components too.
+- 2022: the TMC2590 is delayed and the TMC2660 is back in stock, so we decide to make both variants.
 
-**Options Considered:**
-1. Wait for LPC4330 supply to resume - Could take years, unacceptable
-2. Find alternative NXP chip - Similar supply issues across NXP line
-3. Redesign for different MCU - Chosen option
+**The delivery (2023-2025)**
 
-**Why STM32H745:**
-- STMicroelectronics had better inventory management than NXP
-- Supply was available when NXP chips weren't
-- More powerful than LPC4330 (upgrade, not downgrade)
-- Developer (wolfmanjm) actually preferred STM32 platform
-- Active development ecosystem
-- Better specs across the board (see comparison below)
+- 2022-2023: prototyping and testing of the STM32H745 boards.
+- Early 2023: production begins.
+- May 2023: first shipments to Kickstarter backers (v2 Prime, STM32H745).
+- Late 2023: Kickstarter fulfillment completes.
+- February 2025: retail availability announced.
 
-Turns out the chip shortage forced an upgrade, not a compromise.
+Total delay: about 3 years, from the planned April 2020 delivery to the actual May 2023 delivery.
 
-## Planned Specifications (LPC4330 Design)
+### Why the LPC4330 was cancelled
 
-Most specifications were not finalized before cancellation. The following represents the design intent based on Kickstarter descriptions, prototype testing, and early development work.
+The COVID-19 pandemic caused unprecedented disruption to semiconductor manufacturing and supply chains. The automotive industry, expecting reduced demand, cancelled chip orders. When demand rebounded faster than expected, they panic-bought everything available. Consumer electronics demand surged with work-from-home adoption. The result was a chip shortage that lasted years.
+
+For the Smoothieboard this meant:
+
+- The LPC4330 was sold out globally.
+- NXP had no new production scheduled.
+- Grey market prices hit $500 per chip, if you could find them at all.
+- There wasn't enough supply even for a small production run, so Kickstarter deliveries were impossible.
+
+We found out weeks before the final production prototype was scheduled. The design was nearly complete and functional prototypes had been tested. But with no chips available and no date for when there would be any, continuing with the LPC4330 meant indefinite delays, potentially years.
+
+We had built flexibility into the PCB layout, an "escape hatch" that allowed swapping the MCU if supply issues occurred. It seemed paranoid at the time, and it saved the project.
+
+### Why the STM32H745 was chosen
+
+Options considered:
+
+1. Wait for LPC4330 supply to resume. This could take years, which was not acceptable.
+2. Find another NXP chip. The whole NXP line had similar supply issues.
+3. Redesign for a different MCU. This is what we did.
+
+Reasons for the STM32H745:
+
+- STMicroelectronics had better inventory management than NXP, so supply was available when NXP chips weren't.
+- It is more powerful than the LPC4330, so it's an upgrade, not a downgrade (see the comparison below).
+- The firmware developer (wolfmanjm) actually preferred the STM32 platform.
+- It has an active development ecosystem.
+
+The chip shortage forced an upgrade, not a compromise.
+
+### Why the 3 year delay
+
+Redesigning around a different MCU is not a simple swap, it was effectively designing a new board.
+
+- **PCB redesign:** different pin count and package, different peripheral interfaces, different power requirements, different oscillator and support circuitry, and multiple board spins to get it right.
+- **Firmware rewrite:** STM32 HAL instead of the NXP one (completely different APIs), different register maps, different peripheral drivers, different debugging tools, and extensive testing.
+- **Component sourcing:** the shortage affected many components, not just MCUs. TMC driver supply was also a problem (multiple revisions), power components were delayed, and there were multiple redesigns as components became unavailable.
+- **Prototyping and testing:** multiple prototype rounds, field testing with beta users, bug fixes and refinements, and validation of all features.
+
+Roughly:
+
+- 2020-2021: shortage discovered, redesign decision, initial PCB work.
+- 2021-2022: PCB redesign, firmware development, component sourcing.
+- 2022-2023: prototyping, testing, production setup.
+- May 2023: first shipments.
+
+Each phase took longer than expected because of the ongoing supply problems and the size of the redesign.
+
+## The LPC4330 design
+
+{::nomarkdown}
+<span id="planned-specifications-lpc4330-design"></span>
+<span id="why-lpc4330-made-sense-at-the-time"></span>
+{:/nomarkdown}
+
+Most specifications were not finalized before the cancellation. What follows is the design intent, from the Kickstarter descriptions, prototype testing and early development work.
+
+### Why the LPC4330 made sense at the time
+
+When design work began (2015-2019), choosing the LPC4330 was logical:
+
+- Smoothieboard v1 uses the NXP LPC1769, so we had years of experience with NXP's LPC series, its development tools and its programming models.
+- The LPC4330 was a natural progression from the LPC1769: same vendor, good documentation and tools, an active user community, and a dual-core architecture, which is a big upgrade from v1's single core.
+- The M4 + M0 split was attractive for separating real-time tasks (M4) from auxiliary tasks (M0), which would have improved responsiveness over v1.
+- Between 2015 and 2019 chip availability wasn't a concern. The LPC4330 was readily available from several distributors, and nobody predicted a pandemic would cause years of shortages.
+
+The choice made complete sense given the information available at the time. The chip shortage was unprecedented and unpredictable.
 
 ### Microcontroller
+
+The LPC4330 had a Cortex-M4 and a Cortex-M0. Like the LPC1769 on [Smoothieboard v1](/smoothieboard-v1), it was from NXP's LPC family, but the LPC4330 needed an external flash chip. The STM32H745 on the production Prime has a Cortex-M7 and a Cortex-M4, more RAM, and flash on the chip itself.
 
 | Component        | Specification                                     |
 | ---------------- | ------------------------------------------------- |
@@ -113,342 +168,241 @@ Most specifications were not finalized before cancellation. The following repres
 | **FPU**          | Single precision (M4 core only)                   |
 | **Package**      | BGA (exact type not finalized)                    |
 
-**Dual-Core Plan:**
-- M4 core: Main firmware, motion control, real-time tasks
-- M0 core: Networking, file I/O, auxiliary tasks, UI
-- Better multitasking than v1's single-core
+The plan for the two cores:
 
-The lack of internal flash was a design consideration - external flash would need to be added to the PCB, adding cost and complexity.
+- M4 core: main firmware, motion control, real-time tasks.
+- M0 core: networking, file I/O, auxiliary tasks, UI.
+- Better multitasking than v1's single core.
 
-### Stepper Drivers
+The lack of internal flash was a design consideration: an external flash chip would have to be added to the PCB, adding cost and complexity.
 
-The driver situation evolved during development:
+### Stepper drivers
 
-**Original Plan: TMC2260**
-- Tested on LPC4330 prototypes
-- Confirmed working via SPI/UART
-- ~2A per driver
-- 4 drivers total
-- 1/256 microstepping
-- Stealthchop, SpreadCycle, StallGuard, CoolStep all supported
+The driver situation changed during development.
 
-**Revised Plan: TMC2590**
-- Changed mid-development due to TMC2260 supply issues (even before LPC4330 shortage)
-- ~4.5A per driver for higher current applications
-- Same advanced features
-- Never actually tested on LPC4330 hardware before cancellation
+**Original plan: TMC2260**
 
-The TMC2260 testing on LPC4330 prototypes was valuable - it proved the driver interface worked, and that knowledge transferred to the STM32H745 redesign.
+- Tested on the LPC4330 prototypes, and confirmed working over SPI/UART.
+- About 2A per driver.
+- 4 drivers.
+- 1/256 microstepping.
+- StealthChop, SpreadCycle, StallGuard and CoolStep all supported.
 
-### Other Planned Features
+**Revised plan: TMC2590**
 
-**Gadgeteer Expansion:**
-- Multiple 10-pin headers (likely 8-9, not finalized)
-- 7 GPIO per header
-- ~50+ total GPIO available
-- SPI, I2C, ADC, UART on different headers
-- 3.3V, 5V, GND on each header
-- This design carried forward to v2 Prime
+- Changed mid-development because of TMC2260 supply issues, even before the LPC4330 shortage.
+- About 4.5A per driver, for higher current applications.
+- Same advanced features.
+- Never tested on LPC4330 hardware before the cancellation.
 
-**SD Card:**
-- SDIO interface (major upgrade from v1's SPI)
-- This was a huge planned improvement
-- v1's SPI SD card was slow (~400-500 kB/s)
-- SDIO would provide 10-25 MB/s
-- Addressed #1 user complaint about v1
-- **This improvement was successfully carried forward to v2 Prime**
+The TMC2260 testing on the LPC4330 prototypes was still valuable: it proved the driver interface worked, and that knowledge carried over to the STM32H745 redesign.
 
-**Ethernet:**
-- 10/100 Mbps
-- On-board PHY
-- HTTP, Telnet, and the V1-style Simple File Transfer Protocol planned for port 115
+There's a note about running drivers on an actual machine in the [Kickstarter updates](https://www.kickstarter.com/projects/arthurwolf/smoothieboard-v2/updates). The move to the TMC2590 and then to two driver options (TMC2590 and TMC2660) was part of the redesign. See the [Prime guide](/smoothieboard-v2-prime) for the driver options on the boards that shipped.
 
-**USB:**
-- USB Device (MSD + CDC) definitely planned
-- USB Host possibly planned (LPC4330 supports it)
+### Expansion and storage
 
-**Power:**
-- XT30 connectors instead of v1's screw terminals
-- On-board 5V regulator possibly standard (not confirmed)
-- Similar 12-24V input as v1
+{::nomarkdown}
+<span id="other-planned-features"></span>
+{:/nomarkdown}
 
-**MOSFETs:**
-- 4-6 outputs (exact count not finalized)
-- Small MOSFETs for hotends/fans (~5A)
-- Large MOSFETs for beds (~12A+)
-- PWM control
-- Improved thermal management over v1
+The redesign kept the Gadgeteer expansion idea. The original board also had a Raspberry Pi connector, which gave us trouble on the prototypes. We dropped it and planned to connect the Pi through an expansion board instead. For what's available on the production board, see the [expansion board list](/extension-boards) and [Smoothieboard v2 schematic](/smoothieboard-v2-schematic).
 
-**Thermistors:**
-- 4+ buffered ADC inputs planned
-- Better noise immunity than v1
-- 12-bit with oversampling (LPC4330 has 10-bit ADC)
+The other planned features of the LPC4330 design were:
 
-**Endstops:**
-- 6+ inputs (X/Y/Z min/max)
-- Improved ESD protection
-- Better noise filtering
-- Dedicated probe input likely
+**Gadgeteer expansion**
 
-The exact details of protection circuits, MOSFET configuration, and power architecture were not finalized before the project was cancelled.
+- Multiple 10-pin headers (likely 8-9, not finalized).
+- 7 GPIO per header, about 50+ GPIO in total.
+- SPI, I2C, ADC and UART on different headers.
+- 3.3V, 5V and GND on each header.
+- This design carried forward to the v2 Prime.
+
+**SD card**
+
+- SDIO interface, a major upgrade from v1's SPI.
+- v1's SPI SD card was slow (about 400-500 kB/s), SDIO would give 10-25 MB/s. That was the number one user complaint about v1.
+- This improvement was carried forward to the v2 Prime.
+
+**Ethernet**
+
+- 10/100 Mbps with an on-board PHY.
+- HTTP, Telnet, and the V1-style Simple File Transfer Protocol planned on port 115.
+
+**USB**
+
+- USB device (MSD + CDC) definitely planned.
+- USB host possibly planned (the LPC4330 supports it).
+
+**Power**
+
+- XT30 connectors instead of v1's screw terminals.
+- An on-board 5V regulator possibly standard (not confirmed).
+- Similar 12-24V input as v1.
+
+**MOSFETs**
+
+- 4-6 outputs (exact count not finalized).
+- Small MOSFETs for hotends and fans (about 5A), large MOSFETs for beds (about 12A+).
+- PWM control.
+- Improved thermal management over v1.
+
+**Thermistors**
+
+- 4+ buffered ADC inputs.
+- Better noise immunity than v1.
+- 12-bit with oversampling (the LPC4330 has a 10-bit ADC).
+
+**Endstops**
+
+- 6+ inputs (X/Y/Z min/max).
+- Improved ESD protection and better noise filtering.
+- A dedicated probe input likely.
+
+The exact details of the protection circuits, MOSFET configuration and power architecture were not finalized before the project was cancelled.
 
 ## Prototypes
 
-Functional prototypes were built and tested:
+The old firmware was far enough along to run a 3D printer and a laser on LPC4330 prototypes. That's the hardware shown in the early updates. The production board uses a different chip, so use the [current firmware instructions](/getting-smoothie) for the board you actually have.
 
-**What Was Built:**
-- LPC4330 microcontroller successfully brought up
-- TMC2260 drivers confirmed working
-- SPI/UART communication with drivers verified
-- Basic firmware validation completed
-- Enough testing to validate design direction
+What was built:
 
-**What Was NOT Completed:**
-- Final production prototype
-- Complete firmware
-- Extensive field testing
-- Production tooling and manufacturing setup
+- The LPC4330 was successfully brought up.
+- TMC2260 drivers were confirmed working, with SPI/UART communication verified.
+- Basic firmware validation was completed, enough testing to validate the design direction.
 
-**Prototype Count:**
-Likely fewer than 10 units. These are in possession of the development team and were never sold. They're not compatible with v2 Prime firmware (different MCU architecture).
+What was not completed:
+
+- The final production prototype.
+- Complete firmware.
+- Extensive field testing.
+- Production tooling and manufacturing setup.
+
+There are likely fewer than 10 prototype units. They're in the hands of the development team and were never sold. They are not compatible with the v2 Prime firmware (different MCU architecture).
 
 {::nomarkdown}
 <sl-alert variant="warning" open>
   <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
-  <strong>For Collectors:</strong> If someone claims to have an LPC4330 Smoothieboard v2, be extremely skeptical. Only a handful of development prototypes exist. Zero production boards were manufactured. Verify authenticity with RoboSprout.
+  <strong>For collectors:</strong> if someone claims to have an LPC4330 Smoothieboard v2, be extremely skeptical. Only a handful of development prototypes exist, and zero production boards were manufactured. Verify authenticity with RoboSprout.
 </sl-alert>
 {:/nomarkdown}
 
-## What Kickstarter Backers Received
-
-**Paid For:** LPC4330-based Smoothieboard v2 Prime ($155)
-
-**Received:** STM32H745-based Smoothieboard v2 Prime ($155)
-
-### The Comparison
-
-| Feature                 | LPC4330 (Paid For)         | STM32H745 (Received)                | Result                             |
-| ----------------------- | -------------------------- | ----------------------------------- | ---------------------------------- |
-| **Cores**               | M4 + M0                    | M7 + M4                             | ✅ Better (both cores more capable) |
-| **M4/M7 Speed**         | 204 MHz                    | 480 MHz                             | ✅ 2.35× faster                     |
-| **Secondary Core**      | M0 (low-power)             | M4 with FPU                         | ✅ Much more capable                |
-| **RAM**                 | 264 kB                     | 1 MB                                | ✅ 3.8× more                        |
-| **Flash**               | External                   | 2 MB internal                       | ✅ Better (simpler, faster)         |
-| **FPU**                 | Single precision (M4 only) | Double precision (M7) + Single (M4) | ✅ Better                           |
-| **Availability (2020)** | None                       | Available                           | ✅ Actually exists                  |
-| **Price**               | $155                       | $155                                | ✅ Same                             |
-| **Delivery Date**       | April 2020 (planned)       | May 2023 (actual)                   | ❌ 3+ years late                    |
-
-**The Bottom Line:**
-Backers received a free upgrade to significantly more powerful hardware. The STM32H745 is better in every technical measure. The downside was the 3-year delay.
-
-**Community Reaction:**
-- Generally positive about the hardware upgrade
-- Frustration about the delays (understandable)
-- Appreciation for transparent communication
-- Understanding of the unprecedented circumstances
-
-The team's open communication about the challenges helped maintain community trust despite the significant delays.
-
-## Kickstarter Campaign
-
-**Campaign Details:**
-- Launch: September 2019
-- Funding goal: Met (exact amount not public)
-- Planned delivery: April 2020
-- Actual delivery: Never (LPC4330 cancelled), May 2023 (STM32H745)
-
-**Variants Offered:**
-
-**v2-mini:**
-- Lower-cost entry-level variant
-- Fewer features than Prime
-- Details not finalized before cancellation
-- Never manufactured (cancelled with LPC4330 design)
-
-**v2-prime:**
-- Direct successor to v1
-- Full feature set
-- $155 USD (Kickstarter price)
-- The focus of development and this document
-- Eventually shipped as STM32H745 version
-
-**v2-pro:**
-- High-end variant with FPGA
-- Advanced features for future expansion
-- Details not finalized before cancellation
-- Never manufactured (cancelled with LPC4330 design)
-
-Only the v2-prime variant eventually shipped, and only with STM32H745. The v2-mini and v2-pro were permanently cancelled.
-
-## Why LPC4330 Made Sense (At The Time)
-
-When design work began (2015-2019), choosing the LPC4330 was logical:
-
-**Team Experience:**
-The Smoothieboard v1 used the NXP LPC1769. The team had years of experience with NXP's LPC series, development tools, and programming models.
-
-**Logical Evolution:**
-LPC4330 was a natural progression from LPC1769:
-- Same vendor (reduced learning curve)
-- Dual-core architecture (big upgrade from single-core v1)
-- Good documentation and development tools
-- Active user community
-
-**No Availability Concerns:**
-In 2015-2019, chip availability wasn't a major concern. The LPC4330 was readily available from multiple distributors. No one predicted a global pandemic would cause years-long chip shortages.
-
-**Dual-Core Appeal:**
-The M4+M0 architecture was attractive for separating real-time tasks (M4) from auxiliary tasks (M0). This would have improved responsiveness over v1's single-core design.
-
-The choice made complete sense given the information available at the time. The chip shortage was unprecedented and unpredictable.
-
-## Lessons Learned
-
-This project demonstrates several valuable principles for hardware development:
-
-### Design Flexibility
-
-The "escape hatch" in the PCB layout saved the project. The team deliberately designed in the ability to swap MCUs if needed. At the time, this seemed like paranoid over-engineering. In retrospect, it was brilliant foresight.
-
-**Takeaway:** Build flexibility into designs. Don't assume your primary component will remain available.
-
-### Supply Chain Risk
-
-The 2020-2023 chip shortage affected everyone from hobbyists to Fortune 500 companies. Automotive manufacturers, with their massive purchasing power, couldn't get chips. Small open-source projects had no chance with single-source dependencies.
-
-**Takeaway:** Supply chain risk is real and can last years. Have backup plans.
-
-### Transparent Communication
-
-The Smoothieboard team communicated openly with backers throughout the crisis. They explained the shortage, the redesign decision, the challenges, and the timeline. This honesty maintained community trust despite 3-year delays.
-
-**Takeaway:** Transparent communication during crises maintains community support.
-
-### Crisis as Opportunity
-
-The forced redesign resulted in a better product. The STM32H745 is objectively superior to the LPC4330. Without the shortage forcing the change, backers would have received less capable hardware.
-
-**Takeaway:** Sometimes constraints force improvements that wouldn't have happened otherwise.
-
-## Why The 3-Year Delay?
-
-Redesigning around a different MCU is not a simple swap. Here's what was involved:
-
-**Complete PCB Redesign:**
-- Different pin count and package
-- Different peripheral interfaces
-- Different power requirements
-- Different oscillator and support circuitry
-- Multiple board spins to get it right
-
-**Firmware Rewrite:**
-- STM32 HAL vs NXP HAL (completely different APIs)
-- Different register maps
-- Different peripheral drivers
-- Different debugging tools
-- Extensive testing required
-
-**Component Sourcing:**
-- Chip shortage affected many components, not just MCUs
-- TMC driver supply also problematic (multiple revisions)
-- Power components delayed
-- Multiple redesigns as components became unavailable
-
-**Prototyping and Testing:**
-- Multiple prototype rounds
-- Field testing with beta users
-- Bug fixes and refinements
-- Validation of all features
-
-**Timeline Breakdown:**
-- 2020-2021: Chip shortage discovery, redesign decision, initial PCB work
-- 2021-2022: PCB redesign, firmware development, component sourcing
-- 2022-2023: Prototyping, testing, production setup
-- May 2023: First shipments
-
-Each phase took longer than expected due to ongoing supply chain challenges and the complexity of the redesign.
-
-## Current Status
-
-The LPC4330 design is permanently cancelled. There will be no LPC4330 firmware, no LPC4330 support, and no revival of this design.
-
-**All current Smoothieboard v2 boards use STM32H745.**
-
-If you want a Smoothieboard v2, you want the [v2 Prime with STM32H745](smoothieboard-v2-prime).
-
-## Frequently Asked Questions
-
-**Q: Can I still buy the LPC4330 version?**
-
-A: No. It was never manufactured for customers. Only a handful of development prototypes exist.
-
-**Q: Is the LPC4330 version better than the STM32H745?**
-
-A: No. The STM32H745 is better in every measurable way:
-- Faster cores (480 MHz M7 vs 204 MHz M4)
-- More RAM (1 MB vs 264 kB)
-- More Flash (2 MB internal vs external)
-- Better FPU (double precision vs single)
-- More capable secondary core (M4 vs M0)
-
-**Q: Why did the team choose LPC4330 originally?**
-
-A: Experience with NXP from v1, logical evolution from LPC1769, good availability in 2015-2019, dual-core architecture was attractive. It was a sensible choice given available information.
-
-**Q: Could the team have predicted the chip shortage?**
-
-A: No. The COVID-19 pandemic and resulting multi-year chip shortage was unprecedented. Even major corporations with massive resources were caught off-guard. Design started years before the shortage (2015-2019).
-
-**Q: Why did it take 3 years after the redesign decision?**
-
-A: Complete PCB redesign, firmware rewrite for different architecture, ongoing component shortages affecting other parts, multiple prototyping rounds, and testing. The redesign was not a simple MCU swap - it was effectively designing a new board.
-
-**Q: Will there ever be LPC4330 firmware support?**
-
-A: No. All development is on the STM32H745 version. The LPC4330 design is permanently abandoned.
-
-**Q: What happened to v2-mini and v2-pro?**
-
-A: They were cancelled along with the LPC4330 design. Only v2-prime was eventually manufactured, and only with the STM32H745.
-
-## Historical Significance
-
-This design represents an interesting case study in open-source hardware development during unprecedented supply chain disruption.
-
-**What It Demonstrates:**
-- Impact of chip shortage on small projects
-- How open-source hardware can adapt under pressure
-- Value of design flexibility and "escape hatches"
-- Importance of transparent communication
-- Sometimes crises force upgrades that improve final products
-
-**For Developers:**
-- Build flexibility into PCB layouts
-- Don't assume component availability will remain stable
-- Have contingency plans for component shortages
-- Maintain transparent communication during crises
-- Design constraints can drive innovation
-
-**For Historians:**
-- Documents the 2020-2023 chip shortage from a small project's perspective
-- Shows real-world impact of global supply chain disruption
-- Example of successful adaptation to unforeseen circumstances
-- Demonstrates resilience of open-source hardware development
-
-## Related Pages
-
-- [Smoothieboard v2 Prime (STM32H745)](smoothieboard-v2-prime) - The current production model (what actually shipped)
-- [Smoothieboard v1 Specifications](smoothieboard-v1-specifications) - The proven, lower-cost alternative
-- [Smoothieboards Main Page](smoothieboards) - All board variants
-- [Getting a Smoothieboard](getting-smoothieboard) - Where to buy
+## What Kickstarter backers received
 
 {::nomarkdown}
-<sl-alert variant="primary" open>
-  <sl-icon slot="icon" name="lightbulb"></sl-icon>
-  <strong>Looking for actual hardware?</strong> Check out the <a href="smoothieboard-v2-prime">v2 Prime</a> for the current high-end board, or <a href="smoothieboard-v1-specifications">v1</a> for the proven, lower-cost option that's been in production since 2013.
-</sl-alert>
+<span id="kickstarter-campaign"></span>
+<span id="the-comparison"></span>
 {:/nomarkdown}
 
-*This page documents the cancelled LPC4330 design for historical purposes.*
-*Last updated: 2025-10-21*
+The campaign showed three designs, the Mini, Prime and Pro. The board that went into production was the redesigned Prime. Prime fulfillment started in May 2023 with the TMC2660 boards first. The [campaign updates](https://www.kickstarter.com/projects/arthurwolf/smoothieboard-v2/updates) have the details of the rollout.
+
+Campaign details:
+
+- Launch: September 2019.
+- Funding goal: met (exact amount not public).
+- Planned delivery: April 2020.
+- Actual delivery: May 2023, with the STM32H745 design.
+
+Variants offered:
+
+- **v2-mini:** a lower-cost entry-level variant with fewer features than the Prime. Details were not finalized, and it was never manufactured.
+- **v2-prime:** the direct successor to v1, with the full feature set, at $155 USD (Kickstarter price). It was the focus of development, and shipped with the STM32H745.
+- **v2-pro:** a high-end variant with an FPGA, for future expansion. Details were not finalized, and it was never manufactured.
+
+Only the v2-prime shipped, and only with the STM32H745. The v2-mini and v2-pro were cancelled along with the LPC4330 design.
+
+Backers paid for an LPC4330-based v2 Prime ($155) and received an STM32H745-based v2 Prime ($155). They got a free upgrade to significantly more powerful hardware, at the cost of the 3 year delay.
+
+### The comparison
+
+| Feature                 | LPC4330 (paid for)         | STM32H745 (received)                | Result                          |
+| ----------------------- | -------------------------- | ----------------------------------- | ------------------------------- |
+| **Cores**               | M4 + M0                    | M7 + M4                             | Better (both cores more capable) |
+| **M4/M7 speed**         | 204 MHz                    | 480 MHz                             | 2.35x faster                    |
+| **Secondary core**      | M0 (low-power)             | M4 with FPU                         | Much more capable               |
+| **RAM**                 | 264 kB                     | 1 MB                                | 3.8x more                       |
+| **Flash**               | External                   | 2 MB internal                       | Better (simpler, faster)        |
+| **FPU**                 | Single precision (M4 only) | Double precision (M7) + single (M4) | Better                          |
+| **Availability (2020)** | None                       | Available                           | Actually exists                 |
+| **Price**               | $155                       | $155                                | Same                            |
+| **Delivery date**       | April 2020 (planned)       | May 2023 (actual)                   | 3+ years late                   |
+
+In short, backers got a free upgrade to significantly more powerful hardware. The STM32H745 is better in every technical measure. The downside was the 3 year delay.
+
+Community reaction:
+
+- Generally positive about the hardware upgrade.
+- Frustration about the delays (understandable).
+- Appreciation for transparent communication.
+- Understanding of the unprecedented circumstances.
+
+Our open communication about the challenges helped maintain community trust despite the significant delays.
+
+## Lessons learned
+
+- **Design flexibility.** The "escape hatch" in the PCB layout saved the project. We deliberately designed in the ability to swap MCUs, which looked like paranoid over-engineering at the time and was brilliant foresight in retrospect. Takeaway: build flexibility into designs, and don't assume your primary component will remain available.
+- **Supply chain risk.** The 2020-2023 shortage affected everyone from hobbyists to Fortune 500 companies. Automotive manufacturers, with their huge purchasing power, couldn't get chips, and a small open source project with single-source dependencies had no chance. The risk is real and can last years, so have backup plans. Takeaway: supply chain risk is real.
+- **Communication.** We explained the shortage, the redesign decision, the challenges and the timeline to backers as they happened. That honesty kept community trust despite the 3 year delay. Takeaway: transparent communication during a crisis maintains community support.
+- **Constraints can improve things.** The forced redesign resulted in a better product, and the STM32H745 is objectively superior to the LPC4330. Without the shortage forcing the change, backers would have received less capable hardware. Takeaway: sometimes constraints force improvements that wouldn't have happened otherwise.
+
+{::nomarkdown}
+<span id="historical-significance-detail"></span>
+{:/nomarkdown}
+
+### Historical significance
+
+This design is an interesting case study in open source hardware development during unprecedented supply chain disruption.
+
+What it demonstrates:
+
+- The impact of the chip shortage on small projects.
+- How open source hardware can adapt under pressure.
+- The value of design flexibility and "escape hatches".
+- The importance of transparent communication.
+- Sometimes crises force upgrades that improve final products.
+
+For developers:
+
+- Build flexibility into PCB layouts.
+- Don't assume component availability will remain stable.
+- Have contingency plans for component shortages.
+- Maintain transparent communication during crises.
+- Design constraints can drive innovation.
+
+For historians:
+
+- It documents the 2020-2023 chip shortage from a small project's perspective.
+- It shows the real-world impact of global supply chain disruption.
+- It is an example of successful adaptation to unforeseen circumstances.
+- It demonstrates the resilience of open source hardware development.
+
+## Current status
+
+The LPC4330 design is permanently cancelled. There will be no LPC4330 firmware, no LPC4330 support, and no revival of this design. All current Smoothieboard v2 boards use the STM32H745. If you want a Smoothieboard v2, you want the [v2 Prime](/smoothieboard-v2-prime).
+
+## Frequently asked questions
+
+**Can I still buy the LPC4330 version?** No. It was never manufactured for customers. Only a handful of development prototypes exist.
+
+**Is the LPC4330 version better than the STM32H745?** No. The STM32H745 is better in every measurable way: faster cores (480 MHz M7 against 204 MHz M4), more RAM (1 MB against 264 kB), internal flash (2 MB, against external), a better FPU (double against single precision), and a more capable secondary core (M4 against M0).
+
+**Why did we choose the LPC4330 originally?** Experience with NXP from v1, a logical evolution from the LPC1769, good availability in 2015-2019, and an attractive dual-core architecture. It was a sensible choice given what we knew.
+
+**Could we have predicted the chip shortage?** No. The pandemic and the multi-year shortage that followed was unprecedented, and even large corporations were caught off-guard. Design started years before the shortage (2015-2019).
+
+**Why did it take 3 years?** See [why the 3 year delay](#why-the-3-year-delay) above: a complete PCB redesign, a firmware rewrite for a different architecture, component shortages affecting other parts, multiple prototyping rounds and testing.
+
+**Will there ever be LPC4330 firmware support?** No. All development is on the STM32H745 version.
+
+**What happened to the v2-mini and v2-pro?** They were cancelled along with the LPC4330 design. Only the v2-prime was manufactured, and only with the STM32H745.
+
+## Related pages
+
+- [Smoothieboard v2 Prime](/smoothieboard-v2-prime), the current production model (what actually shipped)
+- [Smoothieboard v1](/smoothieboard-v1), the proven, lower-cost board in production since 2013
+- [Differences between Smoothieboard v1 and v2](/smoothieboard-v2-differences)
+- [Smoothieboards](/smoothieboards), all board variants
+- [Getting a Smoothieboard](/getting-smoothieboard), where to buy
+
+Looking for actual hardware? The [v2 Prime](/smoothieboard-v2-prime) is the current high-end board, and [v1](/smoothieboard-v1) is the lower-cost option that has been in production since 2013.
+
+This page documents the cancelled LPC4330 design for historical purposes (last updated 2025-10-21).

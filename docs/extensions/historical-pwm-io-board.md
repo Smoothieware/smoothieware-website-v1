@@ -13,7 +13,7 @@ redirect_from:
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Interface</p>
-    <h1 id="historical-pwm-io-board">Four-PWM/two-input/probe interface</h1>
+    <span id="historical-pwm-io-board"></span>
     <p class="xb-lead">Four MOSFET-buffered PWM outputs, two filtered switch inputs and a comparator probe input on one header.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#pinout">Pinout</a>
@@ -36,19 +36,6 @@ redirect_from:
   <div class="xb-stat"><b>40 × 50 mm</b><span>board size</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting dimensions</a>
-  <a href="#electrical">Electrical specifications</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -155,7 +142,7 @@ J3 and J4: contact 2 ground; contacts 1 and 3 are the switch supply and signal. 
 
 ## Get started {#get-started}
 
-The minimum wiring first, then the order to do it in. Facts about each contact are in the [pinout](#pinout).
+Use the [pinout](#pinout) to wire a switch and one output for the bench test. Leave the machine loads unplugged.
 
 {::nomarkdown}
 <figure class="xb-fig">
@@ -174,7 +161,7 @@ The minimum wiring first, then the order to do it in. Facts about each contact a
   </li>
   <li class="xb-step">
     <h3>Set up and check</h3>
-    <p>Check the supply-selector jumpers and logic levels with a meter.</p>
+    <p>Check the supply jumpers, then use a meter to verify the supply and signal voltages before connecting a device.</p>
   </li>
   <li class="xb-step">
     <h3>Configure and power up</h3>
@@ -187,7 +174,7 @@ The minimum wiring first, then the order to do it in. Facts about each contact a
 
 <span id="smoothieware-use"></span>
 
-A contact on switch input 1 (PB1) and a digital test of one output on PG0. See [switch](/switch) and [endstops](/endstops). Syntax checked against firmware commit `2a21c0108b1d095ecd8b2b9358e94055f053c003`.
+With motion disabled, send `M119` with the switch on input 1 (PB1) open and again with it closed. To test the output controlled by PG0, send `M42.18` and `M43.18`. With a suitable pull-up fitted, the output should read low and then high. See [switch](/switch) and [endstops](/endstops). Syntax checked against firmware commit `2a21c0108b1d095ecd8b2b9358e94055f053c003`.
 
 ```ini
 [endstops]
@@ -211,7 +198,7 @@ pwmboard_sink_diagnostic.ignore_on_halt = false
 
 ## How it works {#how-it-works}
 
-Each output is a 2N7002 that connects its output to ground when the PWM signal is high; a selectable pull-up raises it again. Without the pull-up the output is open drain. The probe input is compared by an LMV331 with a clamp network on J5. See the [LMV331 datasheet](https://www.ti.com/lit/ds/symlink/lmv331.pdf).
+When the PWM input goes high, the 2N7002 pulls the output to ground. When the input goes low, the transistor releases the output and the selected pull-up raises it again. Without the pull-up the output is open drain. The probe input is compared by an LMV331 with a clamp network on J5. See the [LMV331 datasheet](https://www.ti.com/lit/ds/symlink/lmv331.pdf).
 
 {::nomarkdown}
 <figure class="xb-fig">

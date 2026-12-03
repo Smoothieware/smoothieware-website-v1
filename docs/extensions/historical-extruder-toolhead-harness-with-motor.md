@@ -11,7 +11,7 @@ permalink: /extensions/historical-extruder-toolhead-harness-with-motor
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Wiring</p>
-    <h1 id="historical-extruder-toolhead-harness-with-motor">Extruder toolhead harness with motor provision</h1>
+    <span id="historical-extruder-toolhead-harness-with-motor"></span>
     <p class="xb-lead">Gathers heater, fan, thermistor, probe, servo and 5 V wiring of a printer toolhead into one harness.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#pinout">Pinout</a>
@@ -34,19 +34,6 @@ permalink: /extensions/historical-extruder-toolhead-harness-with-motor
   <div class="xb-stat"><b>0</b><span>active parts</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting dimensions</a>
-  <a href="#electrical">Electrical specifications</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -215,7 +202,7 @@ permalink: /extensions/historical-extruder-toolhead-harness-with-motor
 
 ## Get started {#get-started}
 
-The minimum wiring first, then the order to do it in. Facts about each contact are in the [pinout](#pinout).
+Trace each wire from the controller to the toolhead using the [pinout](#pinout). Keep the heater, fans and motor unplugged while you check the harness.
 
 {::nomarkdown}
 <figure class="xb-fig">
@@ -234,11 +221,11 @@ The minimum wiring first, then the order to do it in. Facts about each contact a
   </li>
   <li class="xb-step">
     <h3>Set up and check</h3>
-    <p>Use toolhead wiring rated for the heater current and check the mating parts.</p>
+    <p>Check that the wires and both halves of each heater connector can carry the heater current.</p>
   </li>
   <li class="xb-step">
     <h3>Check with a meter</h3>
-    <p>Check continuity and the rail voltages with a meter before connecting anything else.</p>
+    <p>With power off, check that each wire reaches the right contact at the toolhead. Before plugging in the loads, check the supply voltages at their connectors.</p>
   </li>
 </ol>
 {:/nomarkdown}
@@ -247,7 +234,7 @@ The minimum wiring first, then the order to do it in. Facts about each contact a
 
 <span id="smoothieware-use"></span>
 
-This passive board needs no setting of its own. Configure the pin each signal comes from as you would without the board.
+Start at the controller end of the harness. Note which controller pins you used, then use those pins to configure the [extruder](/extruder), [heater and thermistor](/temperaturecontrol), and [probe](/zprobe).
 
 ## How it works {#how-it-works}
 

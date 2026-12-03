@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "AC SSR board"
-description: "A solid-state relay for one AC mains load, switched by a Gadgeteer enable signal: pinout, wiring, configuration and limits."
+description: "A study for switching one AC load, with a schematic and Smoothieboard V2 Prime control pinout."
 permalink: /extensions/ac-ssr-board
 ---
 
@@ -11,8 +11,8 @@ permalink: /extensions/ac-ssr-board
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Solid-state mains output</p>
-    <h1 id="ac-ssr-board">AC SSR board</h1>
-    <p class="xb-lead">Switch the live wire of one mains load silently, from one Gadgeteer output: a heater, for example. A triac does the switching, an optotriac keeps your controller isolated from the mains, and an external thermostat can cut the command.</p>
+    <span id="ac-ssr-board"></span>
+    <p class="xb-lead">One output on your Smoothieboard would switch one AC load, like a heater. This board is still a design study. Leave J2, the load terminal, disconnected. As designed, a triac does the switching, an optotriac keeps your controller isolated from the mains, and an external thermostat can cut the command.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
       <a class="xb-btn" href="#pinout">Pinout</a>
@@ -34,20 +34,6 @@ permalink: /extensions/ac-ssr-board
   <div class="xb-stat"><b>110 × 60</b><span>millimetres, four M3 mounting holes</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#loads">Wiring the load</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="danger" open>
@@ -58,6 +44,11 @@ permalink: /extensions/ac-ssr-board
 <sl-alert variant="warning" open>
   <sl-icon slot="icon" name="cone-striped"></sl-icon>
   <strong>This board is marked not for mains use.</strong> Do not connect it to mains. It has no load rating and is not certified to any electrical safety standard.
+</sl-alert>
+
+<sl-alert variant="danger" open>
+  <sl-icon slot="icon" name="lightning-charge"></sl-icon>
+  <strong>Do not connect this board to mains or fabricate it for use.</strong> The design has no qualified load rating. The voltage, frequency and fuse values below are markings or part values, and do not rate the assembled board.
 </sl-alert>
 
 ## Tech specs {#specs}
@@ -194,7 +185,7 @@ The board is marked <b>EXTERNAL NC THERMOSTAT REQUIRED</b>: the command circuit 
 <div class="xb-cards">
   <div class="xb-card"><b>Smoothieboard V2 Prime</b><span>Running Smoothieware V2, with one free output pin on header G_F (J37).</span></div>
   <div class="xb-card"><b>A Gadgeteer cable</b><span>A 10-contact cable between the controller and J1.</span></div>
-  <div class="xb-card"><b>A normally-closed thermostat</b><span>With a 2-pin cable for J3. Its model and temperature setting are yours to choose.</span></div>
+  <div class="xb-card"><b>A normally-closed thermostat</b><span>With a 2-pin cable for J3. The pinout shows where the thermostat would go in the control circuit. Its model and temperature setting are yours to choose.</span></div>
   <div class="xb-card"><b>Mains cable and load</b><span>Rated for the load and the fuse. AC resistive loads only.</span></div>
   <div class="xb-card"><b>A closed, earthed enclosure</b><span>Finger-safe, with strain relief on every mains cable. Neutral and earth do not pass through the board; wire them around it.</span></div>
   <div class="xb-card"><b>A heat sink for the triac</b><span>The board has none, and its marking says it must be earthed. Size it for your load.</span></div>
@@ -203,7 +194,14 @@ The board is marked <b>EXTERNAL NC THERMOSTAT REQUIRED</b>: the command circuit 
 
 ## Get started {#get-started}
 
-These steps check the control side first, with no mains connected. Mains wiring comes last.
+The control-side details below explain how the design was meant to work. J1 carries the enable signal and J3 is the thermostat loop. Leave J2 disconnected. See [Pinout](#pinout) for the connector labels.
+
+<sl-alert variant="danger" open>
+  <sl-icon slot="icon" name="lightning-charge"></sl-icon>
+  <strong>Design study, not for mains.</strong> This board has no qualified load rating. Do not connect mains to it. The control-side steps (connect J1 and J3, test with <code>M64.1</code>) can be followed with J2 left empty. The mains steps are kept so the intended wiring is documented.
+</sl-alert>
+
+The steps below are the wiring sequence the design was drawn for. They check the control side first, with no mains connected. Mains wiring comes last.
 
 {::nomarkdown}
 <figure class="xb-fig">
@@ -271,7 +269,7 @@ These steps check the control side first, with no mains connected. Mains wiring 
   </li>
   <li class="xb-step">
     <h3>Wire the mains and the load</h3>
-    <p>Follow <a href="#loads">Wiring the load</a>, with the mains unplugged and the enclosure open.</p>
+    <p>Follow <a href="#loads">Wiring the load</a>, with the mains unplugged and the enclosure open. This step is only for a board that has been qualified for mains, which this one has not.</p>
     <p class="xb-warn"><b>Mains work.</b> Never touch the terminal, the fuse or the triac while the mains is connected, even when the amber light is dark.</p>
   </li>
 </ol>
@@ -279,7 +277,7 @@ These steps check the control side first, with no mains connected. Mains wiring 
 
 ## Configuration {#configuration}
 
-Smoothieware has no setting called &ldquo;AC SSR board&rdquo;. The board follows one output pin of the controller, and the Switch module or the Temperature control module can drive it. The lines go into the configuration file on the controller&rsquo;s SD card.
+Smoothieware has no setting called &ldquo;AC SSR board&rdquo;. The board follows one output pin of the controller, and the Switch module or the Temperature control module can drive it. These examples show how to drive the 5&nbsp;V control circuit from a Smoothieboard V2 Prime with J2 disconnected. Add the lines to the configuration file on your SD card. Use Switch to turn the output on and off yourself, or Temperature control to see how a heater would be controlled.
 
 {::nomarkdown}
 <div class="xb-tablewrap"><table>
@@ -291,7 +289,7 @@ Smoothieware has no setting called &ldquo;AC SSR board&rdquo;. The board follows
 </table></div>
 {:/nomarkdown}
 
-A pin can be claimed by one entry only, so a pin that moves to example 2 loses its entry from example 1.
+Pick one example. Both use PB1, and only one module can use the pin at a time. A pin can be claimed by one entry only, so a pin that moves to example 2 loses its entry from example 1.
 
 ### 1. On and off (Switch module) {#config-onoff}
 
@@ -333,10 +331,12 @@ chamber.hysteresis          = 2           # degrees C either side of the target
 
 - **Remove the `acssr` lines from `[switch]`** when you do this: the pin can belong to one entry only.
 - **The name `chamber` and the codes `M141` and `M191` are examples.** A heater with a name of your own would otherwise answer to `M140` and `M190`, the same codes as the heated bed.
-- **The firmware watches the sensor** and halts with an alarm when the reading leaves its limits. That is a help, not a safety device: a triac can fail shorted and keep the heater on. Use the thermostat connector with a thermostat that works without the controller.
+- **The firmware watches the sensor** and halts with an alarm when the reading leaves its limits. That is a help, not a safety device: a triac can fail shorted and keep the heater on. The thermostat loop cuts the command to the triac. A separate device would have to cut power to the heater if the triac failed closed. Use the thermostat connector with a thermostat that works without the controller.
 - **Use on/off regulation.** Do not use slow PWM or PID regulation with this board.
 
 ## Wiring the load {#loads}
+
+**Caution: this board is a design study and is marked not for mains use. Leave the load terminal disconnected.** The [pinout](#pinout) identifies the intended line and load connections for reading the schematic. The steps below record the intended mains wiring of the design. They are kept as documentation and do not qualify the board for mains.
 
 <sl-alert variant="danger" open>
   <sl-icon slot="icon" name="lightning-charge"></sl-icon>
@@ -350,6 +350,8 @@ chamber.hysteresis          = 2           # degrees C either side of the target
 5. **AC resistive loads only.** Never use the board with DC. Do not connect inductive loads (motors, transformers).
 6. **Start small.** Start with a small resistive load, and measure the temperature of the triac and its heat sink before you go higher.
 7. **Close the enclosure** and fit strain relief on every mains cable before you plug anything in.
+
+For the firmware side, see the [Switch module](/switch). If you are setting up an emergency stop, see [Emergency Stop](/emergencystop) for the independent stop circuit.
 
 What the light tells you:
 
@@ -365,7 +367,7 @@ What the light tells you:
 </table></div>
 {:/nomarkdown}
 
-Three things this board does not do:
+If you are following the circuit on the schematic, keep these limits in mind:
 
 - **It is not a disconnect and not a safety device.** A triac can fail shorted and keep a load running after the command to stop. Emergency stops must cut the mains independently of this board.
 - **It has no mains indicator.** The amber light shows the control side only. Never treat a dark light as a safe-to-touch state.

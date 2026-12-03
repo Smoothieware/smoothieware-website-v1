@@ -12,7 +12,7 @@ redirect_from:
 {::nomarkdown}
 <div class="xb-hero">
   <div>
-    <h1 id="rs232-breakout">RS232 BREAKOUT (bouni)</h1>
+    <span id="rs232-breakout"></span>
     <p class="xb-lead">Connect your controller's serial port to a spindle drive with a three-wire RS-232 interface, using a nine-pin cable or individual wires.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Check your cable</a>
@@ -120,7 +120,7 @@ Check your controller's socket chart for a type U or K socket with hardware seri
 
 ## Configuration {#configuration}
 
-Set the baud rate, data bits, parity and stop bits from your drive's manual.
+Set the baud rate, data bits, parity and stop bits in the host software. Use the values from your drive's manual.
 Turn hardware flow control off. The board passes serial data in both
 directions. The host software supplies the commands and interprets the
 drive's replies.

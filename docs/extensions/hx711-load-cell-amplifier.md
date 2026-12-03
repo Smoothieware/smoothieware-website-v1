@@ -11,8 +11,8 @@ permalink: /extensions/hx711-load-cell-amplifier
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Sensors</p>
-    <h1 id="hx711-load-cell-amplifier">HX711 load-cell amplifier</h1>
-    <p class="xb-lead">Reads a resistive Wheatstone-bridge load cell with an AVIA HX711 and reports signed 24-bit conversions over a data and a clock line (it is not I2C). It suits weighing, such as a filament spool, and slow force measurements. It is not an overload interlock.</p>
+    <span id="hx711-load-cell-amplifier"></span>
+    <p class="xb-lead">Use this board with a Wheatstone-bridge load cell to weigh something like a filament spool or to measure a slowly changing force. An AVIA HX711 reads a resistive Wheatstone-bridge load cell and reports signed 24-bit conversions over a data and a clock line (it is not I2C). It is not an overload interlock: use a separate device for overload protection.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
       <a class="xb-btn" href="#pinout">Pinout</a>
@@ -34,21 +34,6 @@ permalink: /extensions/hx711-load-cell-amplifier
   <div class="xb-stat"><b>60 × 48</b><span>millimetres, four M3 holes and two cable-tie holes</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-  <a href="#connector-revision">Connector revision</a>
-  <a href="#datasheets">Datasheets</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -234,7 +219,7 @@ For two independent scales on Prime header G_F (J37), connect the controller to 
 <ol class="xb-steps">
   <li class="xb-step">
     <h3>Check the load cell</h3>
-    <p>Read its data sheet: bridge resistance, rated excitation and wire functions. A three-wire half bridge needs an external combiner that this board does not have.</p>
+    <p>Look up the bridge resistance, excitation rating and wire assignments in the load cell’s datasheet. If yours is a three-wire half bridge, you will need an external combiner.</p>
   </li>
   <li class="xb-step">
     <h3>Wire the controller</h3>
@@ -263,9 +248,9 @@ For two independent scales on Prime header G_F (J37), connect the controller to 
 </table></div>
 {:/nomarkdown}
 
-For custom firmware, start with channel A at gain 128 and the board's default rate of 10 samples per second. Verify that the clock idles low and wait for DOUT to fall before each read. Use an unloaded reading as the zero offset and a known load within the cell's rating to determine the conversion factor. Repeat the unloaded and loaded readings to check repeatability before relying on the result.
+In your firmware, start with channel A at gain 128. The board defaults to 10 samples per second. Keep the clock low between reads and wait for DOUT to go low before each read. Use an unloaded reading as the zero offset, then add a known load within the cell’s rating and use the change to determine the conversion factor. Remove and replace the mass a few times to see whether you get the same readings.
 
-For a filament scale, tare the empty holder, then record the change in counts with a known mass placed where the spool bears on the holder. Divide the change in counts by the known mass to get counts per gram. After weighing the loaded spool, subtract the mass of the empty spool to estimate the filament remaining. Let the reading settle and keep feeder tension and cable pull off the scale while taking each measurement.
+For a filament scale, zero the reading with the holder empty. Put a known mass where the spool rests. Divide the change in counts by the mass in grams to get counts per gram. Weigh the loaded spool and subtract the weight of an empty spool to estimate how much filament is left. Let each reading settle and keep the feeder and cables from pulling on the scale.
 
 ## How it works {#how-it-works}
 

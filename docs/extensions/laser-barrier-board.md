@@ -11,7 +11,7 @@ permalink: /extensions/laser-barrier-board
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Sensors</p>
-    <h1 id="laser-barrier-board">Laser barrier board</h1>
+    <span id="laser-barrier-board"></span>
     <p class="xb-lead">Two small boards that watch a beam of modulated infrared light across a gap. The emitter sends pulses, the receiver checks that it sees them, and it tells the Smoothieboard whether the beam is unbroken. Use it to check that a tool is present, for example. Despite the name there is no laser: the light source is an infrared LED.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -33,24 +33,11 @@ permalink: /extensions/laser-barrier-board
   <div class="xb-stat"><b>44 × 34 and 34 × 20</b><span>millimetres, receiver and emitter</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="danger" open>
   <sl-icon slot="icon" name="exclamation-octagon"></sl-icon>
-  <strong>Not for protecting people.</strong> This is not a certified light curtain or emergency stop. Use it for tool-presence checks or as a supplementary interlock on a machine that is protected in other ways. A beam that is blocked, an emitter that is unplugged and a receiver that has lost power may not read the same way: test each before you rely on it.
+  <strong>Not for protecting people.</strong> Use a certified light curtain or another suitable safeguard where people need protection. Use this board to check for a tool or as an extra interlock on a machine that already has its own safeguards. With motion disabled, check what the input reads with the beam blocked, with the emitter unplugged and with the receiver unpowered. Those faults can give different readings.
 </sl-alert>
 
 ## Tech specs {#specs}
@@ -257,15 +244,15 @@ Do these steps with the machine&rsquo;s motion disabled.
   </li>
   <li class="xb-step">
     <h3>Record the two states</h3>
-    <p>Send <code>M43.21</code> then <code>M119</code>, then <code>M42.21</code> and <code>M119</code> with the path clear, then again with the path blocked.</p>
-    <p class="xb-expect"><b>You should see:</b> a different <code>(X)PB1</code> reading for a clear path and for a blocked one. This shows you which value means which. The green light should come on when the receiver reports a valid beam.</p>
+    <p>Keep the machine still. Send <code>M43.21</code> to turn off the emitter and record the input with <code>M119</code>. Turn it back on with <code>M42.21</code>. Send <code>M119</code> with the path clear, then block the beam and read it again.</p>
+    <p class="xb-expect"><b>You should see:</b> the <code>(X)PB1</code> reading should change when you block the beam. Write down which value goes with each state. The green light should come on when the receiver reports a valid beam.</p>
   </li>
 </ol>
 {:/nomarkdown}
 
 ## Configuration {#configuration}
 
-The boards need no module of their own. The emitter enable is an output pin the Switch module can drive and the beam state is an input pin the Endstops module can report. The lines go into the configuration file on the controller&rsquo;s SD card.
+Use a Switch output to turn on the emitter. Use an Endstops input to see whether the receiver sees the beam. The lines go into the configuration file on the controller&rsquo;s SD card.
 
 {::nomarkdown}
 <div class="xb-tablewrap"><table>

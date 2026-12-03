@@ -11,7 +11,7 @@ permalink: /extensions/filament-encoder-board
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Sensors</p>
-    <h1 id="filament-encoder-board">Filament encoder board</h1>
+    <span id="filament-encoder-board"></span>
     <p class="xb-lead">Reads a small diametrically magnetised wheel turned by the filament with an AS5047P magnetic encoder, and sends conditioned A, B and index pulses to the controller. The firmware counts the A pulses to notice commanded extrusion with no filament movement. It does not measure filament diameter, force or print quality.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -34,20 +34,6 @@ permalink: /extensions/filament-encoder-board
   <div class="xb-stat"><b>28 × 40</b><span>millimetres, four M3 mounting holes</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-  <a href="#datasheets">Datasheets</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -204,7 +190,7 @@ Contact 1 is at the lower left of the socket in the tour (the arrow marks the lo
 <div class="xb-tablewrap"><table>
   <thead><tr><th>You want</th><th>Module</th><th>Example</th></tr></thead>
   <tbody>
-    <tr><td>Notice a jam or break while extruding</td><td>Filament detector (V2)</td><td>The configuration below</td></tr>
+    <tr><td>Notice a jam or break while extruding</td><td><a href="/filament-detector">Filament detector</a> (V2)</td><td>The configuration below</td></tr>
     <tr><td>Direction sensing or quadrature decoding</td><td>None</td><td>Not provided by this firmware</td></tr>
   </tbody>
 </table></div>
@@ -221,7 +207,7 @@ seconds_per_check = 2
 leave_heaters_on = false
 ```
 
-The module starts with checking active and there is no separate start-inactive field, so keep automatic extrusion inactive while setting up and send `M405` before the calibration below. Look at the start-up output for interrupt-allocation errors. Do not combine this PB1 allocation with button or endstop examples elsewhere, or another interrupt on line 1. Choose a check interval long enough to contain meaningful pulses at your lowest feed rate.
+The module starts checking as soon as it loads. Keep automatic extrusion off during setup and send `M405` before you measure the pulses per millimetre. Look at the start-up output for interrupt-allocation errors. Do not combine this PB1 allocation with button or endstop examples elsewhere, or another interrupt on line 1. Choose a check interval long enough to contain meaningful pulses at your lowest feed rate.
 
 ### Commands
 
@@ -248,7 +234,7 @@ With the machine idle, heaters and motion off, no filament alarm pending and the
 3. Send `M407` and divide the reported pulse count by the travel in millimetres. Repeat, sending `M405` before each measurement.
 4. Do not send `M406` until you have checked the calibration and the alarm for your installation.
 
-A halt or restart resets the count. The test counts A rising edges in either direction, so it does not give signed travel.
+A halt or restart resets the count. The count goes up even if you pull the filament backwards, so move it in one direction during each measurement.
 
 ## How it works {#how-it-works}
 
@@ -344,7 +330,7 @@ Both selectors default to LOCAL so the encoder retains its B and index outputs. 
 
 For a bench check with motion and heaters disabled, connect the encoder's input to the Prime G_E header (J36). The filament detector counts A pulses on PE8, which is J36 contact 3. With power off, put the B selector on CHAIN and leave index on LOCAL. That sends PJ7 from J36 contact 4 to the encoder's downstream contact 3.
 
-Use a three-wire harness from the encoder chain to the retained [Hall endstop breakout](/extensions/hall-endstop-breakout).
+Use three wires from the encoder chain socket to the [Hall endstop breakout](/extensions/hall-endstop-breakout).
 
 | Encoder chain contact | Hall board contact | Function |
 | --- | --- | --- |
@@ -352,7 +338,7 @@ Use a three-wire harness from the encoder chain to the retained [Hall endstop br
 | 10 | J1.2 | Ground |
 | 2 | J1.3 | 5 V |
 
-For this pairing, use `encoder_pin = PE8` in the calibrated filament-detector example below. Use `bench_endstop.pin = PJ7^` in the Hall guide's input-check example, with homing and limit motion disabled. Check the encoder pulse count and Hall input independently. Keep the optional index output local in this example: if you later route PJ8 to the chain, its interrupt line number is already used by PE8 on the inspected Smoothieware source. The wiring and pin assignments are checked against the design sources. This combination still needs a bench test on the intended firmware build and hardware.
+For this pairing, use `encoder_pin = PE8` in the [filament detector example above](#configuration). Use `bench_endstop.pin = PJ7^` in the Hall guide's input-check example, with homing and limit motion disabled. Check the encoder pulse count and Hall input independently. Keep the optional index output local in this example: if you later route PJ8 to the chain, its interrupt line number is already used by PE8 on the inspected Smoothieware source. The wiring and pin assignments are checked against the design sources. This combination still needs a bench test on the intended firmware build and hardware.
 
 ## Troubleshooting {#troubleshooting}
 

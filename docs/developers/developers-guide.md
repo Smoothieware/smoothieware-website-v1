@@ -180,7 +180,83 @@ If you want Smoothie to die if no config value is set in the config file, you ca
 <v2>
 {:/nomarkdown}
 
-### V2: Python Configuration System
+{::nomarkdown}
+<span id="v2-python-configuration-system"></span>
+<span id="yaml-configuration-format"></span>
+{:/nomarkdown}
+
+### Reading settings with ConfigReader
+
+#### Reading Configuration
+
+Modules are written in C++. Read the section you need from `config.ini` in the module’s setup code. If the section is optional, check whether it exists before using it.
+
+#### INI configuration
+
+For example, the file can contain a section like this:
+
+```ini
+[my module]
+enable = true
+maximum_power = 100
+motor_type = stepper
+step_pin = PG0
+```
+
+#### Configuration Access Patterns
+
+```cpp
+ConfigReader::section_map_t settings;
+if (!cr.get_section("my module", settings)) {
+    return false;
+}
+
+const bool enabled = cr.get_bool(settings, "enable", false);
+const float power = cr.get_float(settings, "maximum_power", 100.0F);
+const std::string motor = cr.get_string(settings, "motor_type", "stepper");
+```
+
+##### String Values
+
+`get_string` gives you the text of the value. Copy it to a string if you need to keep it after the section map goes away.
+
+##### Numeric Values
+
+Use `get_float` or `get_int` for numbers. Check the range your module can accept before using the value.
+
+##### Boolean Values
+
+`get_bool` treats `true`, `t` and `1` as true.
+
+##### Pin Configuration
+
+Read the pin as a string, then pass it to the firmware’s pin handling code. See [Pin Configuration](/pin-configuration) for names such as `PG0` and for the suffixes. V2 pin syntax uses STM32 naming conventions (for example `PG0`, `PJ2`) instead of V1's numeric format (for example `2.0`, `0.5`).
+
+#### Configuration Defaults
+
+Pass a default to the getter for a missing key, for example `cr.get_float(settings, "acceleration", 1.0F)`. See the [firmware configuration reader](https://github.com/Smoothieware/SmoothieV2/blob/master/Firmware/src/ConfigReader.cpp) for the other getters.
+
+{::nomarkdown}
+</v2>
+</versioned>
+{:/nomarkdown}
+
+{::nomarkdown}
+<span id="v2-python-configuration-system"></span>
+<versioned orientation="vertical">
+<v2>
+{:/nomarkdown}
+
+## Appendix: older wiki text on V2 modules and configuration
+
+{::nomarkdown}
+<sl-alert variant="warning" open>
+  <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
+  This section comes from the older wiki and has not been checked against the current firmware. It describes V2 modules as Python with YAML configuration. The V2 source differs: modules are written in C++ and read <code>config.ini</code> with ConfigReader, as described in the chapter above. Where the two disagree, the chapter above and the V2 source win.
+</sl-alert>
+{:/nomarkdown}
+
+### Python configuration system (older wiki text)
 
 **Language:** Python
 

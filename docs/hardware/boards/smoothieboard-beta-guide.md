@@ -16,9 +16,7 @@ permalink: /smoothieboard-beta-guide
   For current information, see the main <a href="smoothieboards">Smoothieboard</a> documentation.
 </sl-alert>
 
-The original beta status of the first batch of [Smoothieboards](smoothieboards) led to new users having many of the same questions, which were not fully answered in the documentation at the time.
-
-This is a guide for new users of Smoothieboard in general, with specific information about what was specific to that first beta batch.
+The original beta status of the first batch of [Smoothieboards](/smoothieboards) led to new users having many of the same questions, which were not fully answered in the documentation at the time. This is a guide for new users of Smoothieboard in general, with specific information about what was specific to that first beta batch. If you have one of the first four-axis boards, this guide shows what you need to get it running. See the [beta board reference](/smoothieboard-beta) if you need to identify the board or find a connector.
 
 ## Unpacking
 
@@ -45,7 +43,7 @@ A great way to see what connector options you have for each connection is to loo
 - Green screw terminals: 2.54mm screw terminals. They are nice but more difficult to come by.
 - Black 2.54mm pins: Much cheaper alternative for 2.54mm connections.
 
-You can find links to buy those connectors on the [Smoothieboard](smoothieboards) page, in the "border connectors" section.
+See the [beta board connector drawings](/smoothieboard-beta#border-connectors) to find where each connector goes. You can find links to buy those connectors on the [Smoothieboard](/smoothieboards) page, in the "border connectors" section.
 
 The cheapest option is simply to use 2.54mm pins for everything (except power), but your choice really depends on what is at the end of the wires on your printer: screw terminals are a more "universal" option.
 
@@ -129,7 +127,7 @@ Plug Smoothieboard in using the USB-mini cable.
 
 You will see a USB mass-storage device (much like USB flash drives) pop up.
 
-It shows you the contents of the microSD card. You can use it at any time to access/modify files, drop G-code files, etc.
+It shows you the contents of the microSD card. You can use it at any time to access/modify files, drop G-code files, etc. You can use it to copy config and G-code files. Eject it when you finish, then reset the board. See [SD card access](/sd-card#important-warning-about-sd-card-access) before running a job.
 
 ### Serial Terminal Software
 
@@ -137,7 +135,7 @@ Now you will want to install a serial terminal program to talk to your Smoothieb
 
 - Windows: [Teraterm](http://ttssh2.sourceforge.jp/index.html.en) works well
 - Linux, FreeBSD, Mac OS X: [Cutecom](http://cutecom.sourceforge.net/) is pretty nice
-- All platforms: [Pronterface](https://github.com/kliment/Printrun) provides a more "control-oriented" interface and lets you start printing right away
+- All platforms: [Pronterface](https://github.com/kliment/Printrun) ([page](/pronterface)) provides a more "control-oriented" interface and lets you start printing right away
 
 ### Connecting
 

@@ -7,11 +7,11 @@ permalink: /new-features
 <span id="new-features"></span>
 {:/nomarkdown}
 
-This page records feature announcements by date. Topic pages provide the configuration and operating instructions.
+Here's what was added to Smoothie, with links to the setup instructions.
 
 ## Fall 2026
 
-The table reconciles the [SmoothieV2 New features wiki](https://github.com/Smoothieware/SmoothieV2/wiki/New-features) and the [2026-09-13 Maker Forums announcement](https://forum.makerforums.info/t/new-and-upcoming-features-for-smoothieware-fall-2026/95442) with firmware source. The V2 source check used commit [`2a21c010`](https://github.com/Smoothieware/SmoothieV2/commit/2a21c0108b1d095ecd8b2b9358e94055f053c003), dated 2026-08-17. The 2026-10-05 wiki changes and V2 backlash PR #9 were checked on 2026-10-06. Source presence confirms an implementation, but it does not confirm that an older installed firmware build contains it.
+These are the features from the [SmoothieV2 wiki](https://github.com/Smoothieware/SmoothieV2/wiki/New-features) and the [September announcement](https://forum.makerforums.info/t/new-and-upcoming-features-for-smoothieware-fall-2026/95442). The source check used [the 17 August V2 revision](https://github.com/Smoothieware/SmoothieV2/commit/2a21c0108b1d095ecd8b2b9358e94055f053c003), with a follow-up on 6 October for the wiki changes and backlash pull request. Check the linked guide before changing your config. Your installed build may be older than the feature. The table reconciles the SmoothieV2 New features wiki and the 2026-09-13 Maker Forums announcement with firmware source. The V2 source check used commit [`2a21c010`](https://github.com/Smoothieware/SmoothieV2/commit/2a21c0108b1d095ecd8b2b9358e94055f053c003), dated 2026-08-17. The 2026-10-05 wiki changes and V2 backlash PR #9 were checked on 2026-10-06. Source presence confirms an implementation, but it does not confirm that an older installed firmware build contains it.
 
 {::nomarkdown}
 <versioned orientation="vertical">
@@ -57,7 +57,7 @@ Firmware development can change these statuses. Check each linked page's source 
 
 ## 2013/04
 
-- Implemented support for [Octoprint](https://github.com/foosel/octoprint) host software.
+- Implemented support for [Octoprint](https://github.com/foosel/octoprint) host software. See [OctoPrint](/octoprint) for setup.
 
 ## 2013/03
 
@@ -73,7 +73,7 @@ Firmware development can change these statuses. Check each linked page's source 
 
 - `reset` and `dfu` commands added to SimpleShell.
 
-- Added support for [onboot.gcode](https://github.com/arthurwolf/smoothie/pull/124/files) to run automatically at power up by setting {::nomarkdown}<versioned><v1><setting v1="on_boot_gcode_enable"></setting></v1><v2>Not supported in v2</v2></versioned>{:/nomarkdown} to true in config. The name of the file to be run can also be changed by setting {::nomarkdown}<versioned><v1><setting v1="on_boot_gcode"></setting></v1><v2>Not supported in v2</v2></versioned>{:/nomarkdown}.
+- Added support for [starting a G-code file at boot](/on-boot-gcode) ([original pull request](https://github.com/arthurwolf/smoothie/pull/124/files)) to run automatically at power up by setting {::nomarkdown}<versioned><v1><setting v1="on_boot_gcode_enable"></setting></v1><v2>Not supported in v2</v2></versioned>{:/nomarkdown} to true in config. The name of the file to be run can also be changed by setting {::nomarkdown}<versioned><v1><setting v1="on_boot_gcode"></setting></v1><v2>Not supported in v2</v2></versioned>{:/nomarkdown}.
 
 - Added [button](https://github.com/arthurwolf/smoothie/pull/123/files), which in a sense is the other half of the Switch module. This module will trigger custom m-codes when a pin is toggled. The combination of Button and Switch modules allows for 'programming' of basic behaviors with only simple config changes. An example would be a physical button that turns a fan, heater, or other tool on and off.
 
@@ -83,7 +83,7 @@ Firmware development can change these statuses. Check each linked page's source 
 
 - Added per axis [homing direction](https://github.com/arthurwolf/smoothie/pull/114/files) config option.
 
-- Added initial [Rostock](https://github.com/arthurwolf/smoothie/pull/110/files) support!
+- Added initial [Rostock](https://github.com/arthurwolf/smoothie/pull/110/files) support. See the [Delta guide](/delta) for setup.
 
 - Now to enable the second usb serial port set {::nomarkdown}<setting v1="second_usb_serial_enable" v2="consoles.second_usb_serial_enable"></setting>{:/nomarkdown} to true in config.
 

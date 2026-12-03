@@ -53,7 +53,7 @@ Some possible uses for the Jogger module:
 
 You will need some kind of joystick-like device that the Jogger module will use to tell your steppers where to go.
 
-See the [joystick](joystick) page for information on how to set up an analog joystick.
+See [joystick setup](/joystick) for the analogue inputs. If you have a pulse handwheel, see the [MPG module](/mpg).
 
 Once you have the [joystick](joystick) modules set up, you will need to know the [module names](module-name) of the joystick axes you want to link to the jogger.
 
@@ -61,7 +61,7 @@ Once you have the [joystick](joystick) modules set up, you will need to know the
 
 ### All Configuration Options
 
-{% include modules/input-controls/jogger-options-for-include.md %}
+See [jogger options](/jogger-options) for the settings and their defaults.
 
 ### Mapping Joystick Position to Jog Speed
 

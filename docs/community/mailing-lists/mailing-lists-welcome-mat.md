@@ -7,50 +7,18 @@ permalink: /mailing-lists-welcome-mat
 <span id="smoothie-mailing-lists"></span>
 {:/nomarkdown}
 
-{::nomarkdown}
-<sl-alert variant="primary" open>
-  <sl-icon slot="icon" name="envelope"></sl-icon>
-  Mailing lists are a great way to get help or discuss various topics about Smoothie with the community.
-</sl-alert>
-{:/nomarkdown}
+Mailing lists are a great way to get help or discuss various topics about Smoothie with the community.
 
-Before posting to the mailing lists, please read the following recommendations:
+Before posting to the mailing lists, please read the following recommendations. Before asking for help, read the [help guidelines](/help-guidelines). Giving your board version, firmware version, configuration file and a clear description of the problem gets you an answer much faster. Include your board and firmware versions, your configuration file, and what you expected the machine to do.
 
-Before asking for help, please read the help guidelines : giving your board version, firmware version, configuration file and a clear description of the problem gets you an answer much faster.
+## The mailing lists
 
-{::nomarkdown}
-<sl-alert variant="primary" open>
-  <sl-icon slot="icon" name="book"></sl-icon>
-  <strong>Learn more:</strong> <a href="/help-guidelines">Help guidelines</a>
-</sl-alert>
-{:/nomarkdown}
+Smoothie has two different mailing lists, each serving a specific purpose.
 
-## The Mailing Lists
+### Support mailing list
 
-Smoothie has two different mailing lists, each serving a specific purpose:
+Use the [support list](https://groups.google.com/group/smoothieware-support) for questions about wiring, configuration, or running your machine. This is the right place to ask about configuration issues, hardware problems, software troubleshooting and general usage questions.
 
-### Support Mailing List
+### Developer mailing list
 
-The [support mailing list](http://groups.google.com/group/smoothieware-support) is for getting help with problems.
-
-This is the right place to ask questions about:
-
-- Configuration issues
-- Hardware problems
-- Software troubleshooting
-- General usage questions
-
-[Visit the support mailing list](http://groups.google.com/group/smoothieware-support)
-
-### Developer Mailing List
-
-The [developer mailing list](http://groups.google.com/group/smoothie-dev) is for discussing Smoothie coding and development.
-
-This is the right place for:
-
-- Code contributions
-- Feature proposals
-- Architecture discussions
-- Development coordination
-
-[Visit the developer mailing list](http://groups.google.com/group/smoothie-dev)
+Use the [developer list](https://groups.google.com/group/smoothie-dev) for questions about the firmware code or changes you want to make. See [Contributing](/contributing) if you'd like to send a patch. This is the right place for code contributions, feature proposals, architecture discussions and development coordination.

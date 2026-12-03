@@ -13,9 +13,11 @@ permalink: /dokuwiki
 </a>
 {:/nomarkdown}
 
+This page is about DokuWiki. For changes to the Smoothieware site, see [Editing the Wiki](/editing-the-wiki).
+
 DokuWiki is a simple to use and highly versatile Open Source [wiki](https://en.wikipedia.org/wiki/Wiki) software that doesn't require a database.
 
-It is loved by users for its clean and readable [syntax](editing-the-wiki).
+It is loved by users for its clean and readable [syntax](https://www.dokuwiki.org/wiki:syntax).
 
 The ease of maintenance, backup and integration makes it an administrator's favorite.
 
@@ -29,7 +31,7 @@ DokuWiki is available at [http://download.dokuwiki.org/](http://download.dokuwik
 
 ## Read More
 
-All documentation and additional information besides the [syntax description](editing-the-wiki) is maintained in the DokuWiki at [www.dokuwiki.org](http://www.dokuwiki.org).
+All documentation and additional information besides the [syntax description](https://www.dokuwiki.org/wiki:syntax) is maintained in the DokuWiki at [www.dokuwiki.org](http://www.dokuwiki.org).
 
 **About DokuWiki**
 
@@ -78,4 +80,4 @@ All documentation and additional information besides the [syntax description](ed
 
 The DokuWiki engine is licensed under [GNU General Public License](http://www.gnu.org/licenses/gpl.html) Version 2.
 
-If you use DokuWiki in your company, consider [donating](donate) a few bucks ;-).
+If you use DokuWiki in your company, see the [DokuWiki project](https://www.dokuwiki.org/) for ways to help.

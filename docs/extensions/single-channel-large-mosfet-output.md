@@ -11,7 +11,7 @@ permalink: /extensions/single-channel-large-mosfet-output
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Power output</p>
-    <h1 id="single-channel-large-mosfet-output">Single-channel large mosfet output</h1>
+    <span id="single-channel-large-mosfet-output"></span>
     <p class="xb-lead">Switch a heated bed, heater or bank of fans from a 3.3 V controller output. Use a three-pin header or a Gadgeteer type-Y socket. An optocoupler separates the selected command from the load circuit.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -32,9 +32,6 @@ permalink: /extensions/single-channel-large-mosfet-output
   <div class="xb-stat"><b>7</b><span>outputs per type-Y socket</span></div>
   <div class="xb-stat"><b>74 × 76</b><span>millimetres, four M3 holes</span></div>
 </div>
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#compare-mosfet-boards">Compare boards</a><a href="#specs">Tech specs</a><a href="#tour">Board tour</a><a href="#pinout">Pinout</a><a href="#what-you-need">What you need</a><a href="#get-started">Get started</a><a href="#configuration">Configuration</a><a href="#loads">Wiring the load</a><a href="#how-it-works">How it works</a><a href="#options">Source selector</a><a href="#chaining">Chaining</a><a href="#troubleshooting">Troubleshooting</a><a href="#downloads">Downloads</a><a href="#mounting">Mounting</a><a href="#electrical">Electrical</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -157,10 +154,10 @@ CHAIN pin 9 is unconnected. The passed-through rails and ground belong to the co
 </figure>
 {:/nomarkdown}
 
-1. Power down. Choose one local command source at [SJ14](#options).
+1. Turn the power off. Set [SJ14](#options) for the command input you intend to use.
 2. For Gadgeteer, plug the controller's type-Y ribbon into **Y IN**. For the three-pin harness, wire controller ground to pin 1 and the command to pin 3. Leave pin 2 empty.
-3. Connect the external supply to **J2** and the load to **J3** using the polarity in the pinout. Keep the field and controller returns separate to preserve isolation.
-4. Configure the chosen controller pin to start and halt low. Bring up the board with a current-limited supply and a small test load.
+3. Check polarity against the pinout before connecting the supply to **J2** and the load to **J3**. Keep the controller ground separate from the field return so the isolation stays in place.
+4. Set the controller output to go low at startup and on halt. Use a current-limited supply and a small load for the first test.
 
 
 ## Configuration {#configuration}
@@ -169,7 +166,7 @@ CHAIN pin 9 is unconnected. The passed-through rails and ground belong to the co
 <div class="xb-tablewrap"><table>
   <thead><tr><th>You want</th><th>Module</th><th>Example</th></tr></thead>
   <tbody>
-    <tr><td>To switch the load from G-code</td><td>Switch, output</td><td><a href="#config-load">1</a></td></tr>
+    <tr><td>To switch the load from G-code</td><td><a href="/switch">Switch</a>, output</td><td><a href="#config-load">1</a></td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}

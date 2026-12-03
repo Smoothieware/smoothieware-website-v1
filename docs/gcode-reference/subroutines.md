@@ -20,7 +20,7 @@ title: O-word Subroutines
 </sl-alert>
 {:/nomarkdown}
 
-Subroutines group several commands under one alphanumeric name. Define a routine with `o <name> sub`, finish it with `o <name> endsub`, then run it with `o <name> call`.
+Subroutines group several commands under one alphanumeric name. If you keep sending the same group of commands, give it a name and call it when you need it. Start with `o <name> sub` and finish with `o <name> endsub`. To run those lines, send `o <name> call`.
 
 ```gcode
 o park sub
@@ -48,9 +48,9 @@ Smoothie stores definitions in RAM. They disappear on reset unless you save and 
 
 ## Loading saved routines
 
-`o park save` creates `park.sub` with the `sub` and `endsub` lines included. Use the [Player module](/player) to play that file after each reset and restore the definition into RAM. Playing the definition records its lines; it does not call the routine.
+`o park save` creates `park.sub` with the `sub` and `endsub` lines included. After a reset, use the [Player module](/player) (`play`) to read the file back into RAM, then call the routine when you need it. Playing the definition records its lines; it does not call the routine.
 
-The `save` command overwrites a file of the same name in the current working directory. Change to the intended directory with `cd` before saving.
+The `save` command overwrites a file of the same name in the current working directory. Use [`cd`](/console-commands#cd) to choose the directory before saving.
 
 ## Limits
 
@@ -58,7 +58,7 @@ The `save` command overwrites a file of the same name in the current working dir
 - Defining a name again replaces its old lines.
 - Calling an undefined name reports an error.
 - Calls dispatch stored commands without waiting for each move to finish before dispatching the next line. Normal planner ordering still applies.
-- Parameters and nested language constructs from LinuxCNC are unsupported.
+- LinuxCNC parameters, expressions, conditionals, and loops are unavailable, and so are nested language constructs from LinuxCNC.
 
 ## Source
 

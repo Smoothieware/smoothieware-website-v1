@@ -7,26 +7,17 @@ permalink: /override-warning
 <span id="config-override-warning"></span>
 {:/nomarkdown}
 
-{::nomarkdown}
-<sl-alert variant="warning" open>
-  <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
-  <strong>Override doing its job but the user not realizing the full extents of its effects</strong>
+**Override doing its job but the user not realizing the full extents of its effects**
 
-  If you are here because you are editing your configuration file, but none of the changes you make to the file seem to have any effect on the machine's behavior, it's possible your config-override file is "overriding" (it's its job) the "main" config file's settings, and so you are seeing those override settings in action, not the settings you are modifying.
+If you are here because you are editing your configuration file, but none of the changes you make seem to have any effect on the machine's behavior, it's possible your config-override file is "overriding" (it's its job) the main config file's settings, so you are seeing those override settings in action, not the settings you are modifying. Check `config-override` on the SD card.
 
-  This is a fairly common situation for users who have set everything up, then go back to try to change something in config, only to see no effect, but they do not remember/realize they have a config-override set up, and do not realize the effect it is having.
+This is a fairly common situation for users who have set everything up, then go back to change something in the config, only to see no effect, because they do not remember or realize they have a config-override set up. So if you are modifying the config, think about the override and its effects, and if at all possible, while debugging issues, simply remove your config-override file (save it first, of course).
 
-  So if you are modifying config, make sure you think about the override and its effects.
-
-  And if at all possible, while debugging issues, simply remove your config override file (save it first of course).
-</sl-alert>
-{:/nomarkdown}
+If you changed a setting in the main config and the machine still uses the old value, the reason is that Smoothie loads `config-override` after the main config, and puts the saved value back.
 
 ## What is Config Override?
 
-The config-override file is a special file that Smoothie uses to store settings that should take precedence over your main configuration file.
-
-This is particularly useful when you want to save calibration values or other settings that shouldn't be in your main config file.
+The config-override file is a special file that Smoothie uses to store settings that should take precedence over your main configuration file. This is particularly useful when you want to save calibration values or other settings that shouldn't be in your main config file. Use the override to keep things you set from the console, such as calibration values. See [configuration overrides](/configuring-smoothie#config-overrides) for the commands that save and load it.
 
 ### Enabling Config Override
 
@@ -35,21 +26,21 @@ This is particularly useful when you want to save calibration values or other se
 <v1>
 {:/nomarkdown}
 
-In **Smoothieware V1**, the config-override file is **automatically active** if it exists on your SD card. You do not need to enable it—if the file is present, it will override settings from your main config file.
+In Smoothieware V1, the config-override file is automatically active if it exists on your SD card: you do not need to enable it. If the SD card has a file called `config-override`, Smoothie loads it at startup.
 
 {::nomarkdown}
 </v1>
 <v2>
 {:/nomarkdown}
 
-In **Smoothieware V2**, config-override functionality must be **explicitly enabled** by adding this setting to your `config.ini`:
+To have Smoothie load `config-override` at startup, set this in `config.ini`:
 
 ```
 [general]
 config-override = true
 ```
 
-Without this setting, any existing `config-override.ini` file will be ignored, and only your main config file will be used.
+In Smoothieware V2, config-override must be explicitly enabled. Without this setting any existing override file is ignored, and only your main config file is used. Leave the setting off if you want to start with just the main config. The file is called `config-override`, with no extension.
 
 {::nomarkdown}
 </v2>
@@ -66,9 +57,9 @@ If your configuration changes aren't taking effect:
 {:/nomarkdown}
 
 1. Check if you have a `config-override` file on your SD card (no extension)
-2. If it exists, the override is **automatically active**—it will be loaded on every boot
+2. If it exists, Smoothie loads it on every boot
 3. Review its contents to see what settings are being overridden
-4. Either modify the override file or temporarily remove it for testing
+4. Copy the file somewhere safe, then temporarily move it off the card and reset the board
 5. Remember to save a backup before removing any files
 
 {::nomarkdown}
@@ -77,9 +68,9 @@ If your configuration changes aren't taking effect:
 {:/nomarkdown}
 
 1. First check if `general.config-override` is set to `true` in your `[general]` section—if `false` or missing, config-override is disabled
-2. If enabled, check if you have a `config-override.ini` file on your SD card
+2. If enabled, check if you have a `config-override` file on your SD card
 3. Review its contents to see what settings are being overridden
-4. Either modify the override file or temporarily disable it by setting `config-override = false`
+4. Set `config-override = false` and reset the board to test with just the main config
 5. Remember to save a backup before removing any files
 
 {::nomarkdown}
@@ -93,7 +84,7 @@ Config override is most useful for:
 
 - Storing calibration values that you've dialed in
 - Keeping machine-specific settings separate from your main config
-- Allowing <mcode>M500</mcode> command to save settings without editing the main config file
+- Saving supported settings with `M500` without editing the main config file
 
 ## Best Practices
 

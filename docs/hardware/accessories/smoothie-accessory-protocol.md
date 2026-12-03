@@ -7,28 +7,17 @@ permalink: /smoothie-accessory-protocol
 <span id="smoothie-accessory-protocol-notes"></span>
 {:/nomarkdown}
 
-This document describes the protocol for communicating with Smoothie accessories and peripherals.
-
-{::nomarkdown}
-<sl-alert variant="neutral" open>
-  <sl-icon slot="icon" name="info-circle"></sl-icon>
-  <strong>Technical Documentation:</strong> This page contains detailed technical specifications for developers implementing Smoothie accessory communication protocols.
-  <br><br>
-  If you're just using Smoothieboard, you don't need to read this. This is for advanced users and developers creating custom accessories.
-</sl-alert>
-{:/nomarkdown}
+This document describes the protocol for communicating with Smoothie accessories and peripherals. It is technical documentation for developers implementing accessory communication; if you are just using a Smoothieboard, you don't need to read it. These are the design notes for the Smoothie accessory protocol. Use them if you are working on the messages that go between the controller and an accessory. If you are wiring an existing board, start with the [accessory guide](/accessory) for its connectors and signals.
 
 ## Protocol Overview
 
 The Smoothie Accessory Protocol has the following key characteristics:
 
-- Master/Slave relationship - The protocol is based on a master/slave relationship
-- Master initiates - The master always initiates communications, and slaves have IRQ lines to get the master's attention
-  - UART exception - For UART, the slave sends `\0` on a timer to assert an IRQ
-    - This IRQ timer should be stopped when the master begins to send a command and restarted after the reply (assuming it was not a Clear IRQ command)
-- Boot IRQ - Slaves should assert an IRQ at boot once ready to accept commands
-- Always reply - All Commands from the master receive a Reply from the slave, even if it is just to say OK with no data
-- Buffer limitations - The protocol allows for describing messages of great length but this is limited by the practicality of buffer sizes. For now, all simple (not relayed or queued) binary commands should keep their command data under 16 bytes. I plan to use 32-byte buffers in early implementations and this needs to allow room for relaying queued messages to downstream devices. This will help enforce a level of economy in the core protocol. Later this cap can be raised.
+- Master/slave relationship: the protocol is based on a master/slave relationship. The master (the controller) always initiates communications, and slaves have IRQ lines to get the master's attention.
+- On [UART](/uart) the accessory sends `\0` on a timer instead of using a separate IRQ line. Stop the timer when the controller starts sending a command. Restart it after the reply, except after a Clear IRQ command.
+- An accessory should raise its IRQ at boot when it is ready for commands.
+- Reply to every command, even when the reply is just OK.
+- Buffer limitations: the protocol allows for describing messages of great length, but this is limited by the practicality of buffer sizes. For now, all simple (not relayed or queued) binary commands should keep their command data under 16 bytes. 32-byte buffers are planned for early implementations, and this needs to allow room for relaying queued messages to downstream devices. This helps enforce a level of economy in the core protocol. Later this cap can be raised.
 
 ## Hardware Protocols
 

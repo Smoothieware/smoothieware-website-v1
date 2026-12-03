@@ -1,46 +1,65 @@
 ---
-title: "GRBL alternative"
 permalink: /landing-page-grbl-alternative
+title: "Switching from GRBL to Smoothie"
 ---
 
-{::nomarkdown}
 <span id="32-bit-motion-control-everything-grbl-does-plus-what-it-cant"></span>
-{:/nomarkdown}
+<span id="youve-pushed-grbl-as-far-as-it-can-go"></span>
+<span id="youre-hitting-these-walls"></span>
+<span id="everything-grbl-does-without-the-limitations"></span>
+<span id="technical-comparison"></span>
+<span id="what-this-means-in-practice"></span>
+<span id="easy-transition-for-grbl-users"></span>
+<span id="you-already-know-most-of-this"></span>
+<span id="whats-different-better"></span>
+<span id="migration-time"></span>
+<span id="grbl-to-smoothie-config-translator"></span>
+<span id="need-more-than-3-axes-smoothies-got-you"></span>
+<span id="native-6-axis-support"></span>
+<span id="use-cases"></span>
+<span id="in-grbl-world"></span>
+<span id="in-smoothie-world"></span>
+<span id="use-your-existing-cnc-software"></span>
+<span id="works-with-popular-grbl-senders"></span>
+<span id="cam-software-integration"></span>
+<span id="you-dont-need-to-change-your-workflow"></span>
+<span id="still-open-source-just-more-powerful"></span>
+<span id="oshwa-certified-open-hardware"></span>
+<span id="unlike-closed-source-alternatives"></span>
+<span id="for-grbl-users-who-value-open-source"></span>
+<span id="common-questions-from-grbl-users"></span>
+<span id="ready-to-leave-grbls-limits-behind"></span>
+<span id="smoothieboard-v2-prime---200"></span>
+<span id="what-you-get"></span>
+<span id="resources-for-grbl-migrants"></span>
+<span id="where-to-buy"></span>
+<span id="upgrade-from-grbl-to-professional-32-bit-control"></span>
 
-**Hitting GRBL's limits on memory, axes, or processing power?** Smoothieboard v2 offers 32-bit performance, 1MB RAM, 6-axis support, and text-file configuration. Keep the open-source values, ditch the 8-bit limitations. Used by CNC operators who outgrew GRBL.
+Smoothieboard v2 is a 32-bit board with 1MB of RAM, six axes and a text-file configuration. If you are hitting GRBL's limits on memory, axes or processing power, it keeps the open-source values and drops the 8-bit limitations. It is used by CNC operators who outgrew GRBL (older page claim, not counted).
 
-**Upgrade from GRBL to Smoothieboard - $200**
+Smoothieboard v2 Prime costs $200 (price as listed by the reseller, check the shop for the current one). It is sold by [Robosprout](https://www.robosprout.com), who ship worldwide.
 
-[Shop Now - $200 at Robosprout](https://www.robosprout.com)
+- 1MB RAM, against the limited memory of an 8-bit board
+- Native 6-axis support, against GRBL's focus on 3 axes
+- Text-file configuration, no firmware recompilation
+- Open-source firmware and OSHWA certified hardware
 
-✅ **1MB RAM vs Limited 8-Bit Memory**
-✅ **Native 6-Axis Support (vs GRBL's 3-Axis Focus)**
-✅ **Text-File Configuration - No Firmware Recompilation**
-✅ **Still Open-Source + OSHWA Certified Hardware**
+## You've pushed GRBL as far as it can go
 
-## You've Pushed GRBL as Far as It Can Go
+### You're hitting these walls
 
-### You're Hitting These Walls:
-- ❌ **Out of Memory** - Can't load large G-code files from CAM
-- ❌ **Processor Maxed** - Complex curves cause stuttering/faceting
-- ❌ **3-Axis Limit** - Need rotary or 5-axis but GRBL wasn't designed for it
-- ❌ **Firmware Recompile** - Every config change needs recompile + reflash
-- ❌ **Arc Tolerance Issues** - Circles look like octagons
-- ❌ **No Expansion** - Arduino out of pins, can't add features
+- Out of memory: you can't load large G-code files from your CAM software
+- Processor maxed out: complex curves cause stuttering or faceting
+- 3-axis limit: you need a rotary or 5-axis machine and GRBL wasn't designed for it
+- Firmware recompile: every configuration change needs a recompile and a reflash
+- Arc tolerance issues: circles look like octagons
+- No expansion: the Arduino is out of pins and you can't add features
 
-**Sound Familiar?**
+**Sound familiar?** You have probably tried splitting G-code files manually, lowering the CAM resolution to fit in memory, hacking multi-axis support into GRBL, or living with sub-optimal results. There's a better way.
 
-You've probably tried:
-- Splitting G-code files manually
-- Lowering CAM resolution to fit memory
-- Hacking multi-axis support into GRBL
-- Living with sub-optimal results
+## Everything GRBL does, without the limitations
 
-**There's a Better Way.**
-
-## Everything GRBL Does, Without the Limitations
-
-### Technical Comparison:
+### Technical comparison
 
 | Capability | GRBL (8-bit) | Smoothieboard v2 (32-bit) |
 |------------|--------------|---------------------------|
@@ -55,135 +74,149 @@ You've probably tried:
 | **Lookahead** | Limited | Advanced planning |
 | **Open Source** | Firmware only | OSHWA HW+FW (FR000021) |
 
-### What This Means in Practice:
+### What this means in practice
+
 - Run complex 3D surfacing that chokes GRBL
 - Load huge CAM files without splitting
 - Add 4th/5th rotary axes natively
-- Change config in seconds not hours
-- Network your machine - no USB cable limits
-- Expand with sensors/tools using abundant GPIO
+- Change the configuration in seconds, not hours
+- Network your machine, no USB cable limits
+- Expand with sensors and tools using the abundant GPIO
 
-## Easy Transition for GRBL Users
+## Easy transition for GRBL users
 
-### You Already Know Most of This:
-- ✅ **Same G-Code** - Standard RS274/NGC G-code
-- ✅ **Familiar Commands** - {::nomarkdown}<gcode>G0</gcode>{:/nomarkdown}, {::nomarkdown}<gcode>G1</gcode>{:/nomarkdown}, {::nomarkdown}<gcode>G2</gcode>{:/nomarkdown}, {::nomarkdown}<gcode>G3</gcode>{:/nomarkdown}, {::nomarkdown}<mcode>M3</mcode>{:/nomarkdown}, {::nomarkdown}<mcode>M5</mcode>{:/nomarkdown}, etc. all work
-- ✅ **Compatible Software** - bCNC, CNCjs, Universal G-Code Sender
-- ✅ **Similar Workflow** - Same CAM → controller → machine process
+### You already know most of this
 
-### What's Different (Better):
-- Config in Text File - Open `config.txt`, edit, save, reboot. No compiling.
-- More Options - More axes, more features, more expansion
-- Networking - Can use Ethernet (optional, USB still works)
-- Better Documentation - 250+ pages vs GRBL wiki
+- Same G-code: standard RS274/NGC G-code
+- Familiar commands: {::nomarkdown}<gcode>G0</gcode>{:/nomarkdown}, {::nomarkdown}<gcode>G1</gcode>{:/nomarkdown}, {::nomarkdown}<gcode>G2</gcode>{:/nomarkdown}, {::nomarkdown}<gcode>G3</gcode>{:/nomarkdown}, {::nomarkdown}<mcode>M3</mcode>{:/nomarkdown}, {::nomarkdown}<mcode>M5</mcode>{:/nomarkdown} and so on all work
+- Compatible software: bCNC, CNCjs, Universal G-Code Sender
+- Similar workflow: the same CAM, controller, machine process
 
-### Migration Time:
+### What's different
+
+- Configuration is in a text file: open `config.txt`, edit, save, reboot. No compiling.
+- More options: more axes, more features, more expansion
+- Networking: you can use Ethernet (optional, USB still works)
+- Better documentation: 250+ pages, against the GRBL wiki
+
+### Migration time
+
 - Wiring: 2-4 hours (similar to GRBL Arduino wiring)
-- Configuration: 30-60 minutes (guided by docs)
-- Learning curve: Minimal if you know GRBL
+- Configuration: 30-60 minutes (guided by the documentation)
+- Learning curve: minimal if you know GRBL
 
-### GRBL to Smoothie Config Translator:
-We provide a tool/guide to convert your GRBL $$ settings to Smoothie config.
+### GRBL to Smoothie config translator
 
-## Need More Than 3 Axes? Smoothie's Got You
+We provide a tool/guide to convert your GRBL `$$` settings to Smoothie config. [Migrating from GRBL](/from-grbl) shows which Smoothie setting corresponds to each GRBL `$$` setting.
 
-### Native 6-Axis Support:
-- X, Y, Z - Primary linear axes (like GRBL)
-- **A** - Rotary around X (4th axis)
-- **B** - Rotary around Y (5th axis)
-- **C** - Rotary around Z (6th axis)
+## Need more than 3 axes
 
-### Use Cases:
+### Native 6-axis support
+
+- X, Y, Z: the primary linear axes (like GRBL)
+- **A**: rotary around X (4th axis)
+- **B**: rotary around Y (5th axis)
+- **C**: rotary around Z (6th axis)
+
+### Use cases
+
 - 4-axis rotary engraving
 - 5-axis milling
 - Custom kinematics (6DOF robots, etc.)
-- Dual Y or dual Z setups (easy config)
+- Dual Y or dual Z setups (easy to configure)
 
-### In GRBL World:
-Adding 4th axis requires:
-- Custom firmware builds
-- Hacking existing pins
-- Limited support
-- Wonky configuration
+### In GRBL world
 
-### In Smoothie World:
-Adding 4th axis:
+Adding a 4th axis requires custom firmware builds, hacking existing pins, has limited support and a wonky configuration.
+
+### In Smoothie world
+
+Adding a 4th axis is two lines of configuration (see [6 axis](/6axis)):
+
 ```
 delta_steps_per_mm     50      # Add A axis config
 delta_max_rate         30000   # Set A axis speed
 ```
+
 Done. Seriously.
 
-## Use Your Existing CNC Software
+## Use your existing CNC software
 
-### Works with Popular GRBL Senders:
-- ✅ **bCNC** - Full support, popular choice
-- ✅ **CNCjs** - Web-based control
-- ✅ **Universal G-Code Sender (UGS)** - Java-based sender
-- ✅ **Easel** - Limited (web-based, GRBL-focused)
-- ✅ **Any G-Code Sender** - Standard G-code over USB/network
-- ✅ **Smoopi** - Raspberry Pi based touch interface created specifically for Smoothieboard ([GitHub](https://github.com/wolfmanjm/kivy-smoothie-host))
+### Works with popular GRBL senders
 
-### CAM Software Integration:
-- ✅ **Fusion 360** - Post-processor available
-- ✅ **Vectric (VCarve, Aspire)** - Standard G-code output works
-- ✅ **Estlcam** - Compatible
-- ✅ **FreCAD Path** - Works great
-- ✅ **FlatCAM** - PCB milling support
+- **bCNC**: full support, popular choice
+- **CNCjs**: web-based control
+- **Universal G-Code Sender (UGS)**: Java-based sender
+- **Easel**: limited (web-based, GRBL-focused)
+- **Any G-code sender**: standard G-code over USB or network
+- **Smoopi**: a Raspberry Pi based touch interface created specifically for Smoothieboard ([GitHub](https://github.com/wolfmanjm/kivy-smoothie-host))
 
-### You Don't Need to Change Your Workflow:
-Same CAM → same sender → better controller.
+### CAM software integration
 
-## Still Open-Source, Just More Powerful
+- **Fusion 360**: post-processor available
+- **Vectric (VCarve, Aspire)**: standard G-code output works
+- **Estlcam**: compatible
+- **FreeCAD Path**: works great
+- **FlatCAM**: PCB milling support
 
-### OSHWA Certified Open Hardware:
+### You don't need to change your workflow
+
+Same CAM, same sender, better controller.
+
+## Still open-source, just more powerful
+
+### OSHWA certified open hardware
+
 - Certification: FR000021
-- License: GPLv3 (firmware) + CERN-OHL (hardware)
-- Design Files: All on GitHub
-- You Can: Build it, modify it, sell it, fix it
+- License: GPLv3 (firmware) and CERN-OHL (hardware)
+- Design files: all on GitHub
+- You can build it, modify it, sell it and fix it
 - Community: 15 years of development, active contributors
 
-### Unlike Closed-Source Alternatives:
+### Unlike closed-source alternatives
+
 - No vendor lock-in
 - No proprietary formats
 - No license fees
 - Community-driven development
 - Repairable hardware
 
-### For GRBL Users Who Value Open-Source:
+### For GRBL users who value open-source
+
 You get the same open ethos, with hardware that matches the ambition of your projects.
 
-## Common Questions from GRBL Users
+## Common questions from GRBL users
 
-**Q: Is Smoothie compatible with GRBL G-code?**
-A: Yes. Standard G-code (RS274/NGC) works on both. If your CAM outputs GRBL G-code, it'll work on Smoothie.
+**Is Smoothie compatible with GRBL G-code?**
+Yes. Standard G-code (RS274/NGC) works on both. If your CAM outputs GRBL G-code, it will work on Smoothie.
 
-**Q: Will my GRBL sender (bCNC, UGS) work with Smoothie?**
-A: Yes. Most GRBL senders work fine with Smoothie. Some GRBL-specific features won't work, but core functionality is there.
+**Will my GRBL sender (bCNC, UGS) work with Smoothie?**
+Yes. Most GRBL senders work fine with Smoothie. Some GRBL-specific features won't work, but the core functionality is there. See [GRBL mode](/grbl-mode).
 
-**Q: Can I use Fusion 360 / VCarve / etc. with Smoothie?**
-A: Absolutely. Any CAM that outputs G-code works. Fusion 360 even has Smoothie post-processors.
+**Can I use Fusion 360 / VCarve / etc. with Smoothie?**
+Absolutely. Any CAM that outputs G-code works. Fusion 360 even has Smoothie post-processors.
 
-**Q: Do I need to relearn everything?**
-A: No. If you know GRBL, you know 90% of Smoothie. Main difference is text-file config instead of $$ commands.
+**Do I need to relearn everything?**
+No. If you know GRBL, you know most of Smoothie (the older page said 90%). The main difference is the text-file configuration instead of `$$` commands.
 
-**Q: What about $$ settings from GRBL?**
-A: Smoothie uses `config.txt` instead. We have a migration guide showing GRBL $$ → Smoothie config equivalents.
+**What about `$$` settings from GRBL?**
+Smoothie uses `config.txt` instead. [Migrating from GRBL](/from-grbl) shows the GRBL `$$` settings and their Smoothie equivalents.
 
-**Q: Is Smoothie harder to set up than GRBL?**
-A: No. Wiring is similar. Config is arguably easier (text file vs recompiling). Documentation is more extensive.
+**Is Smoothie harder to set up than GRBL?**
+No. Wiring is similar. Configuration is arguably easier (a text file instead of recompiling). The documentation is more extensive.
 
-**Q: Why not just use GRBL-32?**
-A: GRBL-32 exists but is less mature/supported. Smoothie has 15 years of development, larger community, better documentation.
+**Why not just use GRBL-32?**
+GRBL-32 exists but is less mature and less supported. Smoothie has 15 years of development, a larger community and more documentation.
 
-**Q: Can I go back to GRBL if I don't like it?**
-A: Technically yes (wiring is similar), but GRBL users who switch to Smoothie don't go back. You won't want to give up the extra power.
+**Can I go back to GRBL if I don't like it?**
+Technically yes, since the wiring is similar, but the older page claimed that GRBL users who switch to Smoothie don't go back, because you won't want to give up the extra power.
 
-## Ready to Leave GRBL's Limits Behind?
+## Ready to leave GRBL's limits behind
 
-### Smoothieboard v2 Prime - $200
+### Smoothieboard v2 Prime, $200
 
-#### What You Get:
+#### What you get
+
 - STM32H745 dual-core 32-bit controller
 - 1MB Flash + 1MB RAM (30x more than GRBL)
 - Native 6-axis support
@@ -192,26 +225,38 @@ A: Technically yes (wiring is similar), but GRBL users who switch to Smoothie do
 - Pre-flashed firmware
 - Comprehensive documentation
 
-#### Resources for GRBL Migrants:
-- GRBL → Smoothie config migration guide
-- $$ settings translator
-- bCNC / UGS setup guide
-- Multi-axis configuration examples
+#### Resources for GRBL migrants
+
+- [Migrating from GRBL](/from-grbl): GRBL `$$` settings and their Smoothie equivalents
+- [bCNC setup](/bcnc)
+- Universal G-Code Sender (UGS) setup guide (not written yet, as on the older page; senders in general are covered in [connecting to Smoothie](/connecting-smoothie))
+- [6 axis](/6axis): multi-axis configuration examples
 - Forum support for ex-GRBL users
 
-#### Where to Buy:
-- [Robosprout (USA) - Ships worldwide](https://www.robosprout.com)
+#### Where to buy
 
-## Upgrade from GRBL to Professional 32-Bit Control
+- [Robosprout (USA)](https://www.robosprout.com), ships worldwide
 
-**[Upgrade from GRBL to Smoothieboard - $200](https://www.robosprout.com)**
+### Summary
 
-- OSHWA Certified Open Hardware
-- 1MB RAM vs limited 8-bit memory
-- Native 6-Axis Support
-- Text-File Configuration
-- Auto-updates over Internet (can be disabled)
+- OSHWA certified open hardware (FR000021)
+- 1MB RAM against the limited memory of an 8-bit board
+- Native 6-axis support
+- Text-file configuration
+- Auto-updates over the Internet (can be disabled)
 
-*Smoothieboard v2 is OSHWA certified open hardware (FR000021). 15 years of proven performance. The logical upgrade path for GRBL users who need more power, axes, and flexibility.*
+Smoothieboard v2 is OSHWA certified open hardware (FR000021). 15 years of proven performance. The logical upgrade path for GRBL users who need more power, axes and flexibility.
 
-**Found an error on this page? [Contact us quickly](mailto:wolf.arthur@gmail.com) - we'd immensely appreciate it!**
+Found an error on this page? [Contact us](mailto:wolf.arthur@gmail.com), we'd appreciate it.
+
+## Before you change controllers
+
+Before you change controllers, make a copy of the GRBL settings and note the steps per millimeter, travel, homing direction, and speed limits for each axis. Use [migrating from GRBL](/from-grbl) to translate them into a Smoothie configuration file.
+
+## Keep the sender and firmware in agreement
+
+Use [GRBL mode](/grbl-mode) if the sender expects GRBL commands or status replies. Check [G28](/g28) before running an old job. Depending on the mode, it can home the axes or move to a stored point. Test the sender before relying on its hold or resume controls.
+
+## Check the hardware
+
+If you need extra axes, compare the motors and drives with the drivers and connectors on the [board you are considering](/smoothieboards). Use the [CNC mill guide](/cnc-mill-guide) for motor direction, endstop wiring, and spindle checks.

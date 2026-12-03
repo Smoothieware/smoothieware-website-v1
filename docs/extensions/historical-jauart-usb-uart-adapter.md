@@ -11,8 +11,8 @@ permalink: /extensions/historical-jauart-usb-uart-adapter
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Serial</p>
-    <h1 id="historical-jauart-usb-uart-adapter">jaUART CP2104 USB-UART adapter</h1>
-    <p class="xb-lead">A small CP2104 USB to logic-level UART adapter for a development console.</p>
+    <span id="historical-jauart-usb-uart-adapter"></span>
+    <p class="xb-lead">Use this CP2104 adapter to connect a computer over USB to the controller’s logic-level <a href="/uart">serial console</a>.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#pinout">Pinout</a>
       <a class="xb-btn" href="#how-it-works">How it works</a>
@@ -34,19 +34,6 @@ permalink: /extensions/historical-jauart-usb-uart-adapter
   <div class="xb-stat"><b>4</b><span>GPIO contacts</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting dimensions</a>
-  <a href="#electrical">Electrical specifications</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -178,7 +165,7 @@ permalink: /extensions/historical-jauart-usb-uart-adapter
 
 ## Get started {#get-started}
 
-A console connection to Smoothieboard V2 Prime GB/J33. USB powers the adapter, so J3 contact 1 stays open.
+Use GB (J33) on a Smoothieboard V2 Prime for this example. Power the adapter from USB and leave J3 contact 1 open.
 
 {::nomarkdown}
 <figure class="xb-fig">
@@ -193,7 +180,7 @@ A console connection to Smoothieboard V2 Prime GB/J33. USB powers the adapter, s
 <ol class="xb-steps">
   <li class="xb-step">
     <h3>Check the board</h3>
-    <p>Confirm the socket and that J3 signals are at 3.3 V.</p>
+    <p>Check the controller connector and confirm that the signals at J3 use 3.3 V logic.</p>
   </li>
   <li class="xb-step">
     <h3>Wire three leads</h3>
@@ -201,7 +188,7 @@ A console connection to Smoothieboard V2 Prime GB/J33. USB powers the adapter, s
   </li>
   <li class="xb-step">
     <h3>Open the console</h3>
-    <p>Add the <a href="#configuration">configuration</a>, restart, open the port at 115200 8N1 and send <code>version</code>.</p>
+    <p>Add the <a href="#configuration">configuration</a> and restart Smoothie. Open the serial port at 115200 baud with 8 data bits, no parity and one stop bit. Send <code>version</code> to check that you can talk to the controller.</p>
     <p class="xb-expect">The controller replies with its firmware version.</p>
   </li>
 </ol>
@@ -226,7 +213,7 @@ On Smoothieboard V2 Prime, channel 1 transmits on PB9 and receives on PH14. See 
 
 ## How it works {#how-it-works}
 
-The CP2104 turns USB serial data into UART signals. Rx on J3 goes into the bridge and Tx comes out, so cross them with the controller. USB ground is the signal ground. See the [CP2104 datasheet](https://www.silabs.com/documents/public/data-sheets/cp2104.pdf).
+The CP2104 sends and receives UART data for the USB port. J3 Rx is the adapter input, so it goes to the controller Tx. J3 Tx goes to the controller Rx. The USB and UART sides share ground. See the [CP2104 datasheet](https://www.silabs.com/documents/public/data-sheets/cp2104.pdf).
 
 {::nomarkdown}
 <figure class="xb-fig">

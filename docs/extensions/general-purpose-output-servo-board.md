@@ -11,7 +11,7 @@ permalink: /extensions/general-purpose-output-servo-board
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Motors and outputs</p>
-    <h1 id="general-purpose-output-servo-board">Additional general purpose outputs breakout / Servo board</h1>
+    <span id="general-purpose-output-servo-board"></span>
     <p class="xb-lead">Seven buffered outputs on three-pin ground, power and signal headers. Each channel follows its own host input through a UCC27524A driver and a fused supply branch. Smoothieware generates the level or pulse train; this board supplies the output stage. Typical uses are servo-style pulse inputs, solid-state relay control inputs and external-driver logic, once their voltage and current needs have been checked.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -34,24 +34,11 @@ permalink: /extensions/general-purpose-output-servo-board
   <div class="xb-stat"><b>72 × 63</b><span>millimetres, four M3 holes</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
   <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
-A servo&rsquo;s supply voltage and its signal-input tolerance are separate requirements, and changing JP2 changes the driven signal amplitude. The silk says no hot-plug: power off first.
+Check two voltages in the servo manual before plugging it in. JP1 selects the servo supply, and JP2 selects the voltage of the control pulse. A servo&rsquo;s supply voltage and its signal-input tolerance are separate requirements, and changing JP2 changes the driven signal amplitude. The silk says no hot-plug: turn off power before plugging in a servo or changing a link.
 </sl-alert>
 
 ## Tech specs {#specs}
@@ -172,7 +159,7 @@ To select pads 2&ndash;3 on JP1 or JP2, remove the 1&ndash;2 bridge first; bridg
 
 ## Get started {#get-started}
 
-Start with the no-servo pulse check: it exercises channel 1 through the normal host-powered driver path, with nothing attached to the output but an instrument.
+Start with a scope on channel 1 and leave the servo unplugged. This checks the pulse with the output driver powered by the host.
 
 {::nomarkdown}
 <figure class="xb-fig">
@@ -191,7 +178,7 @@ Start with the no-servo pulse check: it exercises channel 1 through the normal h
     <p class="xb-expect">The Prime timer output on contact 6 reaches IN1 (board J1 contact 3) through the breakout&rsquo;s remapping. A same-numbered ribbon straight to the board would send it to channel 4 instead.</p>
   </li>
   <li class="xb-step">
-    <h3>Check the links and leave the rest alone</h3>
+    <h3>Check the driver supply</h3>
     <p>Keep JP2 pads 1&ndash;2 (host power to the drivers). Leave JP1 unchanged, J10 unpowered, J2 and all rear test pads untouched and outputs J4 to J9 disconnected.</p>
   </li>
   <li class="xb-step">
@@ -212,7 +199,7 @@ Start with the no-servo pulse check: it exercises channel 1 through the normal h
 <div class="xb-tablewrap"><table>
   <thead><tr><th>You want</th><th>Module</th><th>Example</th></tr></thead>
   <tbody>
-    <tr><td>Servo-style pulses on channel 1</td><td>Switch with a hardware PWM output</td><td>Below</td></tr>
+    <tr><td>Servo-style pulses on channel 1</td><td><a href="/switch">Switch</a> with a hardware PWM output</td><td>Below</td></tr>
     <tr><td>A plain on or off level</td><td>Switch</td><td>Use a digital output type instead of <code>hwpwm</code></td></tr>
   </tbody>
 </table></div>
@@ -238,7 +225,7 @@ pulse_bench.halt_set_to = false
 pulse_bench.ignore_on_halt = false
 ```
 
-`M280.18 S7.5` requests the equivalent 7.5&nbsp;% duty at 50&nbsp;Hz; send either <code>P</code> or <code>S</code>, and <code>S</code> wins if both are given. Neither is an angle. The configuration does not establish the waveform during reset, boot or power sequencing; measure those separately. The seven buffered channels do not mean seven hardware-PWM allocations are available.
+`M280.18 S7.5` requests the equivalent 7.5&nbsp;% duty at 50&nbsp;Hz; send either <code>P</code> or <code>S</code>, and <code>S</code> wins if both are given. Neither is an angle. The configuration does not establish the waveform during reset, boot or power sequencing; measure those separately. The seven buffered channels do not mean seven hardware-PWM allocations are available. Check which pins and timers can generate hardware PWM before adding more channels.
 
 ## How it works {#how-it-works}
 

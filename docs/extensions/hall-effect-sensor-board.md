@@ -11,7 +11,7 @@ permalink: /extensions/hall-effect-sensor-board
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Sensors and inputs</p>
-    <h1 id="hall-effect-sensor-board">Hall effect sensor</h1>
+    <span id="hall-effect-sensor-board"></span>
     <p class="xb-lead">A magnetic field sensor whose output voltage rises and falls with the field of a nearby magnet, for sensing distance or a passing magnet. It sits at half supply with no magnet. No firmware module reads a general analogue input yet, so using the value takes your own driver.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -32,23 +32,6 @@ permalink: /extensions/hall-effect-sensor-board
   <div class="xb-stat"><b>3 contacts</b><span>selectable: 3, 4 or 5</span></div>
   <div class="xb-stat"><b>50 &times; 55</b><span>millimetres, four M3 holes</span></div>
 </div>
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#options">Solder links</a>
-  <a href="#chaining">Chaining</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-  <a href="#simulation">Simulation</a>
-  <a href="#datasheets">Datasheets</a>
-</nav>
 {:/nomarkdown}
 
 ## Tech specs {#specs}
@@ -186,12 +169,12 @@ Check contact numbering with the power removed before wiring by hand.
   <thead><tr><th>You want</th><th>Module</th><th>Example</th></tr></thead>
   <tbody>
     <tr><td>Read the field strength</td><td>None</td><td>No SmoothieV2 module reads a general analogue input</td></tr>
-    <tr><td>Use it as an endstop</td><td>None</td><td>Use an endstop board with an on/off output</td></tr>
+    <tr><td>Use it as an endstop</td><td>None</td><td>Use a <a href="/extensions/hall-endstop-breakout">Hall endstop</a> if you need an on/off signal</td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}
 
-There is nothing to add to `config.ini`. The analogue contacts of header GH are `ADC1_5`, `ADC1_6` and `ADC1_4` in SmoothieV2.
+To read the field, use your own code to sample the analog input. On Prime header GH, contacts 3, 4 and 5 are `ADC1_5`, `ADC1_6` and `ADC1_4` in SmoothieV2.
 
 ## How it works {#how-it-works}
 
@@ -213,7 +196,7 @@ There is nothing to add to `config.ini`. The analogue contacts of header GH are 
 </figure>
 {:/nomarkdown}
 
-The output sits at half the supply with no field and moves about 15&nbsp;mV for each millitesla. Both the rest voltage and the sensitivity scale with the supply, and so does the controller&rsquo;s converter. Field strength falls steeply and non-linearly with distance, so calibrate with your own magnet if you want millimetres. Sensitivity also rises with temperature, about 0.12&nbsp;% per degree typically.
+The output sits at half the supply with no field and moves about 15&nbsp;mV for each millitesla. Both the rest voltage and the sensitivity scale with the supply, and so does the controller&rsquo;s converter. The reading changes quickly near the magnet and more slowly farther away. To measure distance, take readings at known positions with the magnet you will actually use. Sensitivity also rises with temperature, about 0.12&nbsp;% per degree typically.
 
 ## Solder links {#options}
 
@@ -258,7 +241,7 @@ To move the sensor to contact 4: open JP23, close JP24, close JP3 so contact 3 p
 
 ## Chaining {#chaining}
 
-Further analogue boards can share the socket, each on a different contact.
+You can share the socket with another analog board if you give each output its own contact.
 
 {::nomarkdown}
 {% include _includes/extension-chain-figure.html id="xb-hall" board="Hall sensor board" in_label="A IN" chain_label="CHAIN" lane1="pin 3, sensor" lane2="pin 4, free" lane3="pin 5, free" s1="open" s2="closed" s3="closed" caption="As delivered, pin 3 stops here and pins 4 and 5 pass on." %}

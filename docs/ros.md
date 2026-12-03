@@ -7,17 +7,17 @@ title: ROS and Smoothie
 <span id="ros-and-smoothie"></span>
 {:/nomarkdown}
 
-You can use Smoothie to drive the motors of a robot that you control from ROS. Run ROS on a computer, connect that computer to Smoothie's USB serial port, and send G-code through a driver that converts your robot commands into motor coordinates.
+If you want to run a robot from ROS, you can have ROS work out where the motors need to go and have Smoothie do the actual moving. Run ROS on a computer, connect it to [Smoothie's USB port](/usb), and use a driver to turn the robot's commands into G-code.
 
-ROS, the **Robot Operating System**, provides software for robot models, sensors, visualization, planning, and communication between programs. Smoothie handles acceleration and step generation on the board. For an arm, you can use MoveIt to calculate joint angles and check the planned path against the robot's collision model.
+ROS stands for Robot Operating System. You can use it to describe the robot, read sensors and see what the robot is doing. If you have an arm, MoveIt can work out the joint angles and check whether the arm would hit something on the way. Smoothie takes care of acceleration and sending steps to the motors.
 
-This page covers a Cartesian machine and an arm with three independent rotary joints. It includes a small ROS 2 command example and a configuration outline for MoveIt. The example needs calibration for your machine. The projects below publish source for several control paths, including a historical Smoothie CNC interface. Check each project's firmware and ROS version before adapting its driver.
+Below are examples for a Cartesian machine and an arm with three independent joints. Start with the projects below if you need a driver to work from. Check which controller and version of ROS the driver was written for, and do the calibration for your own machine before sending a move. This page includes a small ROS 2 command example and a configuration outline for MoveIt. The projects below publish source for several control paths, including a historical Smoothie CNC interface.
 
 ![ROS and MoveIt on a computer, a serial G-code driver, Smoothie, and motor drivers](/images/ros/computer-to-motors.svg)
 
 ## Start with these projects
 
-These projects show several ways to connect ROS to a G-code controller. The distinction between planning a path and executing it matters when choosing code to reuse.
+Check what each project actually sends to its controller. A robot model can be useful on its own, even if the driver speaks a different protocol. The distinction between planning a path and executing it matters when choosing code to reuse.
 
 | Project | Connection and ROS version | Useful material |
 | --- | --- | --- |
@@ -75,13 +75,13 @@ Keep that conversion and the original drive setup together when studying PARA. T
 
 Kinematics describes the relationship between joint positions and the position of the tool. Forward kinematics calculates the tool position from the joints. Inverse kinematics calculates joint positions for a requested tool pose.
 
-**For a Cartesian machine**, send millimetres to Smoothie. A ROS position of `0.020 m` becomes `X20` in G-code. Smoothie can also handle a supported [arm solution](arm-solutions), such as CoreXY or Morgan SCARA. Use that machine's configuration and send tool coordinates in its expected units.
+**For a Cartesian machine**, send millimetres to Smoothie. A ROS position of `0.020 m` becomes `X20` in G-code. Smoothie can also handle a supported [arm solution](/arm-solutions), such as CoreXY or Morgan SCARA. Use that machine's configuration and send tool coordinates in its expected units.
 
 **For an articulated arm with host-side kinematics**, calculate joint angles in ROS and send one numerical coordinate per motor. For the three-joint example below, configure Smoothie's Cartesian arm solution and use X, Y, and Z as motor coordinates. Those values represent joint degrees in this application, even though Smoothie's configuration calls them millimetres. Smoothie does not know the arm's link lengths, joint limits, or collision geometry in this arrangement.
 
 Choose one conversion path. If ROS has already converted a tool position to motor angles, sending those angles through Smoothie's SCARA kinematics would apply another, incorrect conversion.
 
-For six joints, check your board's outputs, firmware build, configured actuator count, and axis names. Extra actuators and extruders require separate configuration. Thor's `X Y Z U V W` RepRapFirmware mapping and its modified-GRBL mapping do not describe Smoothie's extra axes. See [motion control](motion-control) and the [supported G-codes](supported-g-codes) for your firmware.
+For six joints, check your board's outputs, firmware build, configured actuator count, and axis names. Extra actuators and [extruders](/extruder) require separate configuration. Thor's `X Y Z U V W` RepRapFirmware mapping and its modified-GRBL mapping do not describe Smoothie's extra axes. See [motion control](/motion-control) and the [supported G-codes](/supported-g-codes) for your firmware.
 
 ## Configure the board
 
@@ -158,7 +158,7 @@ V2 uses the `[actuator]` section with names such as `alpha.steps_per_mm`. Check 
 </versioned>
 {:/nomarkdown}
 
-For a linear machine, use its real steps/mm and millimetre-based speed limits instead. See [configuring Smoothie](configuring-smoothie), [Cartesian](cartesian), and [external drivers](stepper-motors#external-stepper-driver).
+For a linear machine, use its real steps/mm and millimetre-based speed limits instead. See [configuring Smoothie](/configuring-smoothie), [Cartesian](/cartesian), and [external drivers](/stepper-motors#external-stepper-driver).
 
 ### Establish the joint zero
 
@@ -166,7 +166,7 @@ Define each joint's positive direction and physical zero in the URDF and driver 
 
 Check the firmware's homed state as well as the physical pose. If your build requires homing before motion, configure and complete a safe referencing procedure before using `G53`. Placing the arm at a known angle by hand does not satisfy that firmware guard.
 
-`G92` changes coordinate offsets. It does not find the physical zero or prove that a motor moved. Do not copy a printer's `G28` sequence onto an arm without checking the endstop directions, joint coupling, and the space through which each joint will travel. See [endstops](endstops).
+`G92` changes coordinate offsets. It does not find the physical zero or prove that a motor moved. Do not copy a printer's `G28` sequence onto an arm without checking the endstop directions, joint coupling, and the space through which each joint will travel. See [endstops](/endstops).
 
 Use a conversion such as:
 
@@ -179,15 +179,15 @@ Here `direction` is `+1` or `-1`. The offset places the URDF joint zero at the c
 
 ## Connect over USB serial
 
-Smoothie accepts text G-code over its [USB serial connection](usb). On Linux, identify the board rather than assuming that it is `/dev/ttyACM0`:
+Smoothie accepts text G-code over its [USB serial connection](/usb). On Linux, identify the board rather than assuming that it is `/dev/ttyACM0`:
 
 ```shell
 ls -l /dev/serial/by-id/
 ```
 
-Use the board's stable `/dev/serial/by-id/...` path when available. Grant your account access through the device's group or a device-specific udev rule. Close Pronterface, serial terminals, and other programs using that port before starting the ROS driver. Give one process ownership of the connection.
+Use the board's stable `/dev/serial/by-id/...` path when available. Grant your account access through the device's group or a device-specific udev rule. Close [Pronterface](/pronterface), serial terminals, and other programs using that port before starting the ROS driver. Give one process ownership of the connection.
 
-The examples use 115200 baud and newline-terminated ASCII. For a physical UART connection, match the firmware's baud rate and electrical interface; see [UART](uart). A USB CDC connection is distinct from that physical UART.
+The examples use 115200 baud and newline-terminated ASCII. For a physical UART connection, match the firmware's baud rate and electrical interface; see [UART](/uart). A USB CDC connection is distinct from that physical UART.
 
 First test commands from a serial terminal. Send each line separately and wait for its acknowledgement:
 
@@ -445,4 +445,4 @@ The sources below were checked on 2026-10-04. Their ROS versions and firmware di
 
 The computer-to-motors diagram and one-target example on this page were written for this guide. The example provides a starting point for commissioning; it has not been tested on a physical arm.
 
-For the ROS interfaces, read [ROS nodes](https://docs.ros.org/en/jazzy/Concepts/Basic/About-Nodes.html), the [joint trajectory controller](https://control.ros.org/jazzy/doc/ros2_controllers/joint_trajectory_controller/doc/userdoc.html), and [MoveIt's controller configuration](https://moveit.picknik.ai/main/doc/examples/controller_configuration/controller_configuration_tutorial.html). For the board, keep the [Smoothie configuration guide](configuring-smoothie) and [motion-control options](motion-control) beside your robot's calibration record.
+For the ROS interfaces, read [ROS nodes](https://docs.ros.org/en/jazzy/Concepts/Basic/About-Nodes.html), the [joint trajectory controller](https://control.ros.org/jazzy/doc/ros2_controllers/joint_trajectory_controller/doc/userdoc.html), and [MoveIt's controller configuration](https://moveit.picknik.ai/main/doc/examples/controller_configuration/controller_configuration_tutorial.html). For the board, keep the [Smoothie configuration guide](/configuring-smoothie) and [motion-control options](/motion-control) beside your robot's calibration record.

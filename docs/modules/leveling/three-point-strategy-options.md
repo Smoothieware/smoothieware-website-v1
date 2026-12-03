@@ -17,18 +17,18 @@ permalink: /three-point-strategy-options
 </figure>
 {:/nomarkdown}
 
-The three-point leveling strategy in Smoothieware probes three points on your bed to define a plane, then keeps the Z axis parallel to that plane during printing.
+The three-point leveling strategy probes three points on your bed to define a plane, then keeps the Z axis parallel to that plane during printing. This is useful if your Z plate/bed is not perfectly aligned with your XY gantry. Use three-point levelling if the bed is flat but tilted. Smoothie probes three places and uses that plane to correct Z as the head moves. Set up your [Z probe](/zprobe) first.
 
-This is useful if your Z plate/bed is not perfectly aligned with your XY gantry.
+On V2 Prime, the [advanced endstop and probe board](/extensions/endstop-and-probe-inputs-advanced#sensors) gives you inputs for different kinds of probes. Check the sensor type and voltage before connecting it.
 
-The following table lists the configuration options for this leveling strategy:
+## Settings
 
 | Option | Value | Description |
 | ------ | :-----: | ----------- |
-| <setting v1="leveling-strategy.three-point-leveling.enable" v2="zprobe.leveling"></setting> | {::nomarkdown}<raw>`true`</raw>{:/nomarkdown} | Set to `true` to enable the leveling strategy that probes three points to define a plane and then keeps the Z parallel to that plane. This is useful if your Z plate/bed is not perfectly aligned with your XY gantry. |
-| <setting v1="leveling-strategy.three-point-leveling.point1"></setting> | {::nomarkdown}<raw>`100.0,0.0`</raw>{:/nomarkdown} | The first probe point (X, Y). |
-| <setting v1="leveling-strategy.three-point-leveling.point2"></setting> | {::nomarkdown}<raw>`200.0,200.0`</raw>{:/nomarkdown} | The second probe point (X, Y). |
-| <setting v1="leveling-strategy.three-point-leveling.point3"></setting> | {::nomarkdown}<raw>`0.0,200.0`</raw>{:/nomarkdown} | The third probe point (X, Y). |
+| <setting v1="leveling-strategy.three-point-leveling.enable" v2="zprobe.leveling"></setting> | {::nomarkdown}<raw>`true`</raw>{:/nomarkdown} | Set this to `true` on V1 or set `leveling = three point` in the `[zprobe]` section on V2. This enables the strategy that probes three points to define a plane and then keeps the Z parallel to that plane. This is useful if your Z plate/bed is not perfectly aligned with your XY gantry. |
+| <setting v1="leveling-strategy.three-point-leveling.point1" v2="three point leveling strategy.point1"></setting> | {::nomarkdown}<raw>`100.0,0.0`</raw>{:/nomarkdown} | The first probe point (X, Y). |
+| <setting v1="leveling-strategy.three-point-leveling.point2" v2="three point leveling strategy.point2"></setting> | {::nomarkdown}<raw>`200.0,200.0`</raw>{:/nomarkdown} | The second probe point (X, Y). |
+| <setting v1="leveling-strategy.three-point-leveling.point3" v2="three point leveling strategy.point3"></setting> | {::nomarkdown}<raw>`0.0,200.0`</raw>{:/nomarkdown} | The third probe point (X, Y). |
 | <setting v1="leveling-strategy.three-point-leveling.home_first" v2="three point leveling strategy.home_first"></setting> | {::nomarkdown}<raw>`true`</raw>{:/nomarkdown} | Home the X and Y axes before probing. |
 | <setting v1="leveling-strategy.three-point-leveling.tolerance" v2="three point leveling strategy.tolerance"></setting> | {::nomarkdown}<raw>`0.03`</raw>{:/nomarkdown} | The probe tolerance in millimeters, anything less than this will be ignored, default is `0.03mm`. |
 | <setting v1="leveling-strategy.three-point-leveling.probe_offsets" v2="three point leveling strategy.probe_offsets"></setting> | {::nomarkdown}<raw>`0,0,0`</raw>{:/nomarkdown} | The probe offset from nozzle, must be X,Y,Z (Z should always be 0), default is no offset. This is used if your nozzle is not exactly at the same position as where your tool would be. |

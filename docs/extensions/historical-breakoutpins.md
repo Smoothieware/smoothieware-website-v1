@@ -11,8 +11,8 @@ permalink: /extensions/historical-breakoutpins
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Wiring</p>
-    <h1 id="historical-breakoutpins">BreakoutPins</h1>
-    <p class="xb-lead">Brings every contact of a ten-way header out to a single row of pins for prototyping, with a second header to continue the chain.</p>
+    <span id="historical-breakoutpins"></span>
+    <p class="xb-lead">Use this board to bring the ten contacts of a header out to a row of pins for prototyping. Use the second header if you need to continue the chain.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#pinout">Pinout</a>
       <a class="xb-btn" href="#how-it-works">How it works</a>
@@ -34,20 +34,6 @@ permalink: /extensions/historical-breakoutpins
   <div class="xb-stat"><b>2</b><span>mounting holes</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#chaining">Chaining</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting dimensions</a>
-  <a href="#electrical">Electrical specifications</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -163,8 +149,8 @@ A two-lead button test on Smoothieboard V2 Prime.
   </li>
   <li class="xb-step">
     <h3>Configure and test</h3>
-    <p>Add the entry from <a href="#configuration">Configuration</a>, restart, then press the button.</p>
-    <p class="xb-expect">The machine halts when the button is pressed.</p>
+    <p>Add the entry from <a href="#configuration">Configuration</a> and restart the controller. With the machine still, press the button and check that Smoothie reports a halt.</p>
+    <p class="xb-expect">Releasing the button leaves the controller halted.</p>
   </li>
 </ol>
 {:/nomarkdown}
@@ -173,7 +159,7 @@ A two-lead button test on Smoothieboard V2 Prime.
 
 <span id="smoothieware-use"></span>
 
-A grounded push button on PB1 that requests a halt. Merge the entry into your existing `[button box]` section; do not reuse a pin or button name.
+This example uses a button between PB1 and ground to request a firmware halt. Add it under `[button box]` and make sure PB1 and the button name are free. Use a separate [emergency stop](/emergencystop) where machinery safety requires it.
 
 ```ini
 [button box]
@@ -186,7 +172,7 @@ raw_button.press = KILL
 
 ## How it works {#how-it-works}
 
-Three connectors share ten copper nets. Nothing on the board converts, buffers or protects a signal: what the host puts on a contact appears unchanged on the other two.
+Each contact on P1 connects straight through to the same contact on P2 and P3. Check the voltage at the host before connecting a device. The board provides no conversion, buffering or protection.
 
 {::nomarkdown}
 <figure class="xb-fig">

@@ -7,6 +7,8 @@ permalink: /coronavirus
 <span id="coronavirus"></span>
 {:/nomarkdown}
 
+This is the Smoothie project’s notice from 2020. For current Smoothieware support, see the [community page](/community).
+
 {::nomarkdown}
 <sl-alert variant="warning" open>
   <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
@@ -24,7 +26,7 @@ permalink: /coronavirus
 
 {::nomarkdown}
 <a href="/images/rzhn6hvvwxq41.jpg">
-  <img src="/images/rzhn6hvvwxq41.jpg" alt="Reddit Post" style="display:block;margin:20px auto;min-width:640px;max-width:100%;height:auto;"/>
+  <img src="/images/rzhn6hvvwxq41.jpg" alt="Reddit Post" style="display:block;margin:20px auto;width:100%;max-width:640px;height:auto;"/>
 </a>
 {:/nomarkdown}
 

@@ -11,7 +11,7 @@ permalink: /extensions/mechanical-endstop-breakout
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Endstops</p>
-    <h1 id="mechanical-endstop-breakout">Mechanical endstop breakout</h1>
+    <span id="mechanical-endstop-breakout"></span>
     <p class="xb-lead">Reads either an onboard Omron-style microswitch or an external normally-closed contact, filters it and passes it to one 3.3&nbsp;V host input through a Schmitt buffer. A broken normally-closed circuit reads as triggered.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -34,19 +34,6 @@ permalink: /extensions/mechanical-endstop-breakout
   <div class="xb-stat"><b>34 × 29</b><span>millimetres, two M3 mounting holes</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -202,8 +189,8 @@ Contact 1 is at the lower left of the socket in the tour, contact 2 directly abo
   </li>
   <li class="xb-step">
     <h3>Check the state</h3>
-    <p>With motion disabled, send <code>M119</code>, press and release the switch, then send it again.</p>
-    <p class="xb-expect">The PB1 state changes from 0 when clear to 1 when triggered. Check a disconnected remote cable separately.</p>
+    <p>Keep motion disabled. Send <code>M119</code> with the switch released, again while holding it down, and once more after you release it.</p>
+    <p class="xb-expect">PB1 should go from 0 to 1 and back to 0. If you use a remote switch, check what the input reports with its cable disconnected.</p>
   </li>
 </ol>
 {:/nomarkdown}
@@ -214,8 +201,8 @@ Contact 1 is at the lower left of the socket in the tour, contact 2 directly abo
 <div class="xb-tablewrap"><table>
   <thead><tr><th>You want</th><th>Module</th><th>Example</th></tr></thead>
   <tbody>
-    <tr><td>Read the switch state without homing</td><td>Endstops (V2)</td><td>The bench entry below</td></tr>
-    <tr><td>Home an axis on this switch</td><td>Endstops (V2)</td><td>None supplied: direction, travel and rates are machine specific</td></tr>
+    <tr><td>Read the switch state without homing</td><td><a href="/endstops">Endstops</a> (V2)</td><td>The bench entry below</td></tr>
+    <tr><td>Home an axis on this switch</td><td><a href="/endstops">Endstops</a> (V2)</td><td>None supplied: direction, travel and rates are machine specific</td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}

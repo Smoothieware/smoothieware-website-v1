@@ -11,7 +11,7 @@ permalink: /extensions/historical-multi-motor-single-axis-splitter
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Motion</p>
-    <h1 id="historical-multi-motor-single-axis-splitter">Multi-motor single-axis command splitter</h1>
+    <span id="historical-multi-motor-single-axis-splitter"></span>
     <p class="xb-lead">Shares one axis STEP stream across four external drivers, each gated by its own enable, with common direction and enable.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#pinout">Pinout</a>
@@ -34,19 +34,6 @@ permalink: /extensions/historical-multi-motor-single-axis-splitter
   <div class="xb-stat"><b>5 V</b><span>logic supply</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting dimensions</a>
-  <a href="#electrical">Electrical specifications</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -153,7 +140,7 @@ J3, J4 and J5 follow J2 with M2, M3 and M4 STEP on contact 2.
 
 ## Get started {#get-started}
 
-The minimum wiring first, then the order to do it in. Facts about each contact are in the [pinout](#pinout).
+Use the [pinout](#pinout) to wire the controller to the splitter. Keep the drives unplugged while you check the outputs.
 
 {::nomarkdown}
 <figure class="xb-fig">
@@ -172,11 +159,11 @@ The minimum wiring first, then the order to do it in. Facts about each contact a
   </li>
   <li class="xb-step">
     <h3>Set up and check</h3>
-    <p>Check levels and pulses with an oscilloscope before connecting the drives.</p>
+    <p>Use an oscilloscope to check the output pulse width, polarity and voltage. Compare each with what your drive input requires before plugging it in.</p>
   </li>
   <li class="xb-step">
     <h3>Check with a meter</h3>
-    <p>Check continuity and the rail voltages with a meter before connecting anything else.</p>
+    <p>Check continuity with the power off. Check the supply voltages before connecting a drive.</p>
   </li>
 </ol>
 {:/nomarkdown}
@@ -185,7 +172,7 @@ The minimum wiring first, then the order to do it in. Facts about each contact a
 
 <span id="smoothieware-use"></span>
 
-Smoothieware has no verified configuration for the channel enables of this board: not specified. The shared STEP, DIR and enable follow an ordinary external-driver actuator setup.
+Set up the shared STEP, DIR and ENABLE pins as one [external stepper driver](/stepper-motors). The board can gate the STEP signal to each drive separately. The Smoothieware setup for those individual enables still needs to be verified.
 
 ## How it works {#how-it-works}
 

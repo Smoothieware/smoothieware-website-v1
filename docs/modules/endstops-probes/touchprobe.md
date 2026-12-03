@@ -18,26 +18,16 @@ title: Using the Touchprobe
 </figure>
 {:/nomarkdown}
 
-{::nomarkdown}
-<sl-alert variant="warning" open>
-  <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
-  <strong>Deprecated Module:</strong> This module is no longer supported and is not compiled in by default. If someone fixes this, please let us know. This documentation is left here for historical purposes.
-</sl-alert>
-{:/nomarkdown}
+This module is deprecated: it is no longer supported and is not compiled in by default. If someone fixes it, please let us know. This documentation is left here for historical purposes. These notes are for the old Touchprobe module and its `G31` command. The module is no longer built by default. For current firmware, set up [ZProbe](/zprobe) and use its `G38.2` straight probe command. The ZProbe module is actively maintained and supports more features.
 
-{::nomarkdown}
-<sl-alert variant="primary" open>
-  <sl-icon slot="icon" name="lightbulb"></sl-icon>
-  <strong>Alternative:</strong> For modern probing functionality, see the <a href="zprobe">ZProbe module</a> which is actively maintained and supports more features.
-</sl-alert>
-{:/nomarkdown}
+If you're wiring a probe to a V2 Prime, the [advanced endstop and probe board](/extensions/endstop-and-probe-inputs-advanced#sensors) has inputs for several sensor types. Use the input that matches your probe and its voltage.
 
 ## About Touchprobes
 
 {::nomarkdown}
 <div style="text-align: center;">
   <a href="https://www.centroidcnc.com/centroid_diy/images/kp-1_green_bore.png">
-    <img src="https://www.centroidcnc.com/centroid_diy/images/kp-1_green_bore.png" alt="Touchprobe" style="min-width: 640px; width: 640px; max-width: 100%; height: auto; margin: 2rem 0;"/>
+    <img src="https://www.centroidcnc.com/centroid_diy/images/kp-1_green_bore.png" alt="Touchprobe" style="width: 640px; max-width: 100%; height: auto; margin: 2rem 0;"/>
   </a>
   <p style="font-style: italic; margin-top: 0.5rem;">Example of a CNC touchprobe</p>
 </div>
@@ -47,9 +37,7 @@ Currently, the only operation regarding touchprobes supported by this module is 
 
 {::nomarkdown}<gcode>G31</gcode>{:/nomarkdown} works similarly to {::nomarkdown}<gcode>G1</gcode>{:/nomarkdown} codes but stops if the probe is touched.
 
-**Important limitation:** Coordinated moves are not supported.
-
-This means only moves along a single axis will work.
+**Important limitation:** coordinated moves are not supported. This means only moves along a single axis will work.
 
 ## Basic Usage Examples
 
@@ -177,7 +165,7 @@ A common CNC task is finding the center of circular holes or bosses.
 {::nomarkdown}
 <div style="text-align: center;">
   <a href="/images/midpoint.png">
-    <img src="/images/midpoint.png" alt="Finding center of round objects" style="min-width: 640px; width: 640px; max-width: 100%; height: auto; margin: 2rem 0;"/>
+    <img src="/images/midpoint.png" alt="Finding center of round objects" style="width: 640px; max-width: 100%; height: auto; margin: 2rem 0;"/>
   </a>
   <p style="font-style: italic; margin-top: 0.5rem;">Diagram showing probe points for finding center</p>
 </div>
@@ -202,7 +190,7 @@ A common CNC task is finding the center of circular holes or bosses.
 
 ## Alternatives
 
-Since this module is deprecated, consider using:
+Since this module is deprecated, consider using the following on a machine running current firmware:
 
 - [ZProbe module](zprobe) - Modern, actively maintained probing system
 - [{::nomarkdown}<gcode>G30</gcode>{:/nomarkdown} command](g30) - Built-in probing command

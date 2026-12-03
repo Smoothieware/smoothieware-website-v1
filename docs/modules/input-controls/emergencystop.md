@@ -9,6 +9,8 @@ permalink: /emergencystop
 
 This chapter should give you an idea about how to realize a proper emergency stop setup.
 
+Plan what must stop when you press the button. Use a hard-wired stop that works even if the controller fails. The firmware halt can tell Smoothie why the machine stopped.
+
 {::nomarkdown}
 <sl-alert variant="warning" open>
   <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
@@ -18,6 +20,8 @@ This chapter should give you an idea about how to realize a proper emergency sto
   There may be flaws in the code or in the board itself that cause the emergency stop (if only wired to the Smoothieboard) to not work properly.
 
   Even in industrial grade CNC controllers it is necessary to have an external emergency circuit (If the CNC controller does not provide safety integrated features).
+
+  The machine must stay stopped when you release or reset the emergency-stop button. It needs a separate deliberate restart. See the <a href="https://cdn.sick.com/media/docs/8/78/678/special_information_guide_for_safe_machinery_en_im0014678.pdf#page=89">machinery safety guide</a> when planning the stop and reset.
 </sl-alert>
 {:/nomarkdown}
 
@@ -44,7 +48,7 @@ Instead, you should rely on an external circuit that cuts the power for the step
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
   <a href="https://assets.smoothieware.org/images/temporary/emergency-stop-generic.jpg">
-    <img src="https://assets.smoothieware.org/images/temporary/emergency-stop-generic.jpg" alt="Emergency Stop Wiring 1" style="min-width: 640px; height: auto;"/>
+    <img src="https://assets.smoothieware.org/images/temporary/emergency-stop-generic.jpg" alt="Emergency Stop Wiring 1" style="width: 640px; max-width: 100%; height: auto;"/>
   </a>
 </div>
 {:/nomarkdown}
@@ -56,7 +60,7 @@ So it's a better idea to use a contactor/relay that switches the VBB and the Eme
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
   <a href="https://assets.smoothieware.org/images/temporary/emergency-stop-generic.jpg">
-    <img src="https://assets.smoothieware.org/images/temporary/emergency-stop-generic.jpg" alt="Emergency Stop Wiring 2" style="min-width: 640px; height: auto;"/>
+    <img src="https://assets.smoothieware.org/images/temporary/emergency-stop-generic.jpg" alt="Emergency Stop Wiring 2" style="width: 640px; max-width: 100%; height: auto;"/>
   </a>
 </div>
 {:/nomarkdown}
@@ -67,7 +71,7 @@ So it's a better idea to use a contactor/relay that switches the VBB and the Eme
   <strong>Logic Power Supply</strong><br><br>
   If you interrupt the VBB line for emergency stop, the Smoothieboard may be powered off as well if you use the voltage regulator on board to supply the MCU.
 
-  To avoid this, you can power it separately by supplying 5V to the same connector. For details, check out the section about <a href="main-power-input">power input</a>.
+  To avoid this, you can power it separately by supplying 5V to the same connector. If the controller needs to stay on, use the separate logic power input for your board. For details, see <a href="/logic-power">logic power</a>.
 </sl-alert>
 {:/nomarkdown}
 
@@ -98,7 +102,7 @@ We assume all stepper drivers are external ones.
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
   <a href="https://assets.smoothieware.org/images/temporary/emergency-stop-generic.jpg">
-    <img src="https://assets.smoothieware.org/images/temporary/emergency-stop-generic.jpg" alt="Emergency Stop Wiring 4" style="min-width: 640px; height: auto;"/>
+    <img src="https://assets.smoothieware.org/images/temporary/emergency-stop-generic.jpg" alt="Emergency Stop Wiring 4" style="width: 640px; max-width: 100%; height: auto;"/>
   </a>
 </div>
 {:/nomarkdown}
@@ -134,22 +138,25 @@ This has the effect that if you push an emergency stop button, the Smoothieboard
 
 So if you release the button, the machine will not start to move again.
 
+The stop and reset circuit has to prevent a restart independently of the firmware halt.
+
 ## Hardware vs Software Emergency Stop Methods
 
-It's important to understand the difference between hardware and software emergency stop methods:
+It's important to understand the difference between hardware and software emergency stop methods.
 
-**Hardware Emergency Stop (Recommended for Critical Applications):**
+**Hardware emergency stop (recommended for critical applications):**
 - External circuit that physically cuts power to stepper motors and other components
 - Works independently of the Smoothieboard firmware
 - Most reliable method as it doesn't depend on software functioning correctly
 - Examples: Emergency stop button wired to contactor/relay that interrupts VBB power
+- Can drop a contactor or remove drive enable through the machine’s safety circuit. Decide what else needs to stop, such as a spindle or heater, when you design that circuit.
 
-**Software Emergency Stop (Kill Button Module):**
+**Software emergency stop (Kill Button module):**
 - Uses Smoothieboard firmware to halt operations when a kill button is triggered
-- Configured via the Kill Button Module (see link below)
-- Depends on firmware responding correctly to the kill signal
+- Configured via the [Kill Button module](/killbutton)
+- Depends on firmware running, reading the input and responding correctly to the kill signal
 - Less reliable than hardware methods for critical safety applications
-- Can be used in combination with hardware methods for defense-in-depth
+- Can be used in combination with hardware methods for defense-in-depth: you can use it alongside the hard-wired stop to tell the controller what happened
 
 {::nomarkdown}
 <sl-alert variant="primary" open>
@@ -161,9 +168,11 @@ It's important to understand the difference between hardware and software emerge
 
 ## Kill Button Safety Configuration
 
-If you're using the software-based Kill Button Module, the `unkill_enable` configuration option controls whether the board can recover from a kill state:
+If you're using the software-based Kill Button Module, the `unkill_enable` configuration option controls whether the board can recover from a kill state. The exact button action depends on toggle mode. See [Kill Button](/killbutton) for the settings and recovery commands for your firmware. The hard-wired stop needs its own reset and restart behavior.
 
+{::nomarkdown}
 <setting v1="kill_button.unkill_enable" v2=""></setting>
+{:/nomarkdown}
 
 **When `unkill_enable` is set to `false` (safer option for critical applications):**
 - The board **cannot** recover from a kill state through software commands
@@ -187,9 +196,11 @@ If you're using the software-based Kill Button Module, the `unkill_enable` confi
 
 ## Testing Emergency Stop Functionality
 
-After configuring your emergency stop setup, it's essential to verify that it works correctly:
+Check the hardware stop and the firmware halt separately. The operator needs to know what each one does before the machine is used.
 
 ### Testing Software Kill Button
+
+With the area clear and dangerous loads disabled:
 
 1. Check endstop states using the <mcode>M119</mcode> command in the console
    - This will show the current state of all configured endstops and kill buttons
@@ -204,7 +215,7 @@ After configuring your emergency stop setup, it's essential to verify that it wo
 3. Test physical kill button
    - Press the physical kill button
    - Verify all motion stops immediately
-   - Check that the board enters kill state
+   - Check that the console reports a halt and the board enters kill state
    - Attempt to send motion commands (they should be rejected)
    - Test recovery procedure appropriate to your configuration
 
@@ -240,24 +251,24 @@ After configuring your emergency stop setup, it's essential to verify that it wo
 
 If your software kill button is not working correctly, check these common causes:
 
-**Wrong Pin Configuration:**
+**Wrong pin configuration:**
 - Verify the pin specified in your configuration matches the physical connection
 - Check the pin naming convention (format: `2.12`, not `P2.12` or `2_12`)
 - Ensure the pin supports input functionality (refer to pinout diagrams)
 
-**Inverted Logic:**
+**Inverted logic:**
 - Kill buttons typically use NC (normally closed) wiring for safety
 - If the button appears to work backwards, check the `!` (invert) prefix in your pin configuration
 - NC buttons should typically use `!` prefix (e.g., `kill_button.pin !2.12`)
 
-**Wiring Issues:**
+**Wiring issues:**
 - Verify NC (normally closed) connection for safety (cable break triggers stop)
 - Check for loose connections or damaged wiring
-- Test continuity with a multimeter
+- Test continuity with a multimeter, with power off, while pressing and releasing the switch
 - Verify pull-up/pull-down resistor configuration if needed
 
-**Configuration Not Loaded:**
-- Verify the Kill Button Module is enabled in your configuration
+**Configuration not loaded:**
+- Verify the [kill button module](/killbutton) is enabled in your configuration
 - Check that configuration changes were saved to the SD card
 - Confirm the board was reset after configuration changes
 - Look for configuration errors in the console output during boot

@@ -242,21 +242,19 @@
     <div class="wrapper">
 
       <section>
-        {% unless content contains 'class="xb-hero' %}
         {% comment %}The only H1 of a page: built from its address, exceptions in _data/page_titles.yml. Page sources start at ##.{% endcomment %}
         {% assign slug = page.url | split: '/' | last | remove: '.html' %}
         {% if page.url == '/' or page.url == '/index.html' %}{% assign slug = 'index' %}{% endif %}
         {% assign page_title = site.data.page_titles[slug] %}
         {% unless page_title %}{% assign page_title = slug | replace: '-', ' ' | replace: '_', ' ' %}{% endunless %}
         <h1 class="page-title">{{ page_title }}</h1>
-        {% endunless %}
 
         <div class="markdown-body{% if page.url contains '/extensions/' %} extension-guide{% endif %}">
 
           {{ content }}
 
           <!-- Wiki edit callout -->
-          <div class="wiki-edit-callout" style="margin-top: 3rem;">
+          <div id="_editpage" class="wiki-edit-callout" style="margin-top: 3rem;">
             <sl-alert variant="neutral" open>
               <sl-icon slot="icon" name="pencil-square"></sl-icon>
               <strong>This is a wiki!</strong> If you'd like to improve this page, you can

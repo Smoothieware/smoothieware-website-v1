@@ -5,58 +5,32 @@ permalink: /missing-web-interface/
 
 ## Why is my web interface missing?
 
-{::nomarkdown}
-<sl-alert variant="warning" open>
-  <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
-  <strong>Web Interface Not Found:</strong> You likely got to this page because you connected to your Smoothieboard over the network and expected to see the web interface, but it wasn't available.
-</sl-alert>
-{:/nomarkdown}
+If your V1 board is reachable over the [network](/network) and sent you here, it probably can't find the web interface files on the SD card.
 
-You connected to your Smoothieboard over the [Network](/network) and expected to be welcomed by the classic web interface.
+You connected to your Smoothieboard over the [network](/network) and expected to be welcomed by the classic web interface. Instead, you received a webpage explaining that it is no longer available, and directing you here for information on how to resolve the issue.
 
-Instead, you received a webpage explaining that it is no longer available, and directing you here for information on how to resolve the issue.
-
-## The Reason
+## The reason
 
 A web interface, even a small one, uses storage space on your Smoothieboard.
 
-Previously, we stored the web interface in the same place as the compiled firmware: in the flash memory of the microcontroller.
+### Flash memory limitations
 
-### Flash Memory Limitations
-
-However, that memory is limited (512kB), and as features are added to Smoothie, less and less space is available.
+Previously, we stored the web interface in the same place as the compiled firmware: in the flash memory of the microcontroller. However, that memory is limited (512 kB), and as features are added to Smoothie, less and less space is available.
 
 Removing the web interface from flash storage allows more space for compiled code and new features.
 
-### The Solution: SD Card Storage
+### The solution is to use the SD card {#the-solution-sd-card-storage}
 
-We don't want to completely remove the interface, we just need a better place to store it.
+We don't want to completely remove the interface, we just need a better place to store it. The SD card on your Smoothieboard can store thousands of times more data than the flash memory can, so it's the perfect place to store the web interface. The board can serve the files from there.
 
-The SD card on your Smoothieboard can store thousands of times more data than the flash memory can.
+### Why you're missing it
 
-So it's the perfect place to store the web interface.
+Your SD card was shipped at a time when we did not yet include the web interface on the SD card (because it was in flash). So you don't have the interface in flash, and you don't have it on the SD card.
 
-### Why You're Missing It
+## Easy fix
 
-Your SD card was shipped at a time when we did not yet include the web interface on the SD card (because it was in flash).
+The solution to this issue is simply to install the required files on your SD card. It's fast and easy: copy the Webif pack to the card.
 
-So you don't have the interface in flash, and you don't have it on the SD card.
+## Next step
 
-## Easy Fix
-
-The solution to this issue is simply to install the required files on your SD card.
-
-It's fast and easy.
-
-## Next Step
-
-{::nomarkdown}
-<div style="text-align: center; margin: 2rem 0;">
-  <sl-button variant="primary" size="large" href="/install-web-interface">
-    <sl-icon slot="prefix" name="download"></sl-icon>
-    Install the Web Interface
-  </sl-button>
-</div>
-{:/nomarkdown}
-
-You can find the complete instructions here: [Installing the web interface](/install-web-interface)
+Follow [Installing the web interface](/install-web-interface) to download the files and put them in the right folder.

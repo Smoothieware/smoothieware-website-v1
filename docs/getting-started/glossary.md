@@ -7,7 +7,7 @@ permalink: /glossary
 <span id="glossary"></span>
 {:/nomarkdown}
 
-This page provides definitions for common terms used in the Smoothieware documentation.
+This page provides definitions for common terms used in the Smoothieware documentation. If you are wiring your first board, start with [getting started](/getting-started). Use this page when you run into a term you do not know.
 
 {::nomarkdown}
 <sl-alert variant="neutral" open>

@@ -16,17 +16,17 @@ This is the case, for example, of linear delta (often just called "delta") machi
 
 ## Supported Arm Solutions
 
-Smoothieware supports multiple arm/motion solutions to accommodate different machine architectures. The table below shows which solutions are available in each firmware version:
+Smoothieware supports multiple arm/motion solutions to accommodate different machine architectures. The table below shows which solutions are available in each firmware version. Find the way your machine moves in it. Follow its link for the wiring and settings that go with it.
 
 | Setting | v1 | v2 | Description | Documentation |
 |---------|----|----|-------------|---------------|
-| <raw>cartesian</raw> | Yes | Yes | Standard X/Y/Z configuration where each motor directly controls one axis | [Cartesian](cartesian) |
-| <raw>linear_delta</raw> | Yes | Yes | Three vertical linear rails in triangular configuration (Rostock, Kossel) | [Delta](delta) |
-| <raw>corexy</raw> or <raw>hbot</raw> | Yes | Yes | Crossed-belt system where both motors contribute to X and Y movement | [HBot/CoreXY](hbot) |
-| <raw>corexz</raw> | Yes | Yes | Crossed-belt variant where both motors contribute to X and Z movement | [CoreXZ](corexz) |
-| <raw>morgan</raw> | Yes | Yes | SCARA-style robotic arm with two parallel rotary joints | [Morgan SCARA](morgan-scara) |
-| <raw>rotary_delta</raw> | Yes | Yes | Delta variant using rotating joints instead of linear slides (experimental) | [Rotary Delta](rotary-delta) |
-| <raw>rotatable_cartesian</raw> | Yes | No | Cartesian system rotated by a specified angle (v1 only) | [Rotatable Cartesian](rotatable-cartesian) |
+| <raw>cartesian</raw> | Yes | Yes | Standard X/Y/Z configuration where each motor directly controls one axis | [Cartesian](/cartesian) |
+| <raw>linear_delta</raw> | Yes | Yes | Three vertical linear rails in triangular configuration (Rostock, Kossel) | [Delta](/delta) |
+| <raw>corexy</raw> or <raw>hbot</raw> | Yes | Yes | Crossed-belt system where both motors contribute to X and Y movement | [HBot/CoreXY](/hbot) |
+| <raw>corexz</raw> | Yes | Yes | Crossed-belt variant where both motors contribute to X and Z movement | [CoreXZ](/corexz) |
+| <raw>morgan</raw> | Yes | Yes | SCARA-style robotic arm with two parallel rotary joints | [Morgan SCARA](/morgan-scara) |
+| <raw>rotary_delta</raw> | Yes | Yes | Delta variant using rotating joints instead of linear slides (experimental) | [Rotary Delta](/rotary-delta) |
+| <raw>rotatable_cartesian</raw> | Yes | No | Cartesian system rotated by a specified angle (v1 only) | [Rotatable Cartesian](/rotatable-cartesian) |
 
 {::nomarkdown}
 <sl-alert variant="primary" open>
@@ -42,16 +42,12 @@ Smoothieware supports multiple arm/motion solutions to accommodate different mac
 
 ## Configuration
 
-To configure your machine for the right type, see its specific page linked in the table above.
-
-Each arm solution has its own configuration parameters and requirements. The <setting v1="arm_solution" v2="motion control.arm_solution"></setting> setting determines the kinematics system used by your machine.
+Set <setting v1="arm_solution" v2="motion control.arm_solution"></setting> in your [configuration file](/configuring-smoothie) to tell Smoothie how the motors move the tool. Each arm solution has its own configuration parameters and requirements; use the linked page above for the rest of the settings for your machine.
 
 {::nomarkdown}
 <versioned orientation="vertical">
 <v1>
 {:/nomarkdown}
-
-**V1 Configuration (flat namespace):**
 
 ```plaintext
 arm_solution cartesian
@@ -66,8 +62,6 @@ arm_solution linear_delta
 </v1>
 <v2>
 {:/nomarkdown}
-
-**V2 Configuration (INI sections):**
 
 ```ini
 [motion control]

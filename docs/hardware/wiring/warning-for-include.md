@@ -3,9 +3,7 @@
 <span id="safety-warnings"></span>
 {:/nomarkdown}
 
-Before you start wiring your machine's elements to the board, there are several things you need to keep in mind and be careful about during all of the assembly.
-
-**Make sure you read this. Seriously. Not kidding. Do it. It's important.**
+Before you start wiring your machine's elements to the board, there are several things you need to keep in mind and be careful about during all of the assembly. **Make sure you read this. Seriously. Not kidding. Do it. It's important.**
 
 {::nomarkdown}
 <sl-alert variant="danger" open>
@@ -13,6 +11,8 @@ Before you start wiring your machine's elements to the board, there are several 
   <strong>Critical:</strong> The warnings on this page can save your equipment, prevent fires, and potentially save your life. Read every section carefully and follow all safety guidelines.
 </sl-alert>
 {:/nomarkdown}
+
+Before you power up, go through the checks below. See [how to wire](/how-to-wire) for connectors and cable routing.
 
 ## Polarity
 
@@ -36,7 +36,7 @@ Before you start wiring your machine's elements to the board, there are several 
 
   <p><strong>How to check polarity:</strong> Attach your multimeter probes to the two wires of your power source respectively. If the voltmeter reading is positive it implies that the red probe is connected to the positive wire (+) and the black probe to the negative wire (-).</p>
 
-  <p>The main (labeled VBB) power input has a reverse polarity protection, however, it will not hold forever. As soon as you notice something is wrong, turn the power supply off and check again.</p>
+  <p>The main (labeled VBB) power input has reverse polarity protection, however it will not hold forever. As soon as you notice something is wrong, turn the power supply off and check again. Check where positive and negative go on the diagram for your board revision. If something seems wrong after you turn the supply on, switch it off and check the wiring again.</p>
 </sl-alert>
 {:/nomarkdown}
 
@@ -47,9 +47,7 @@ Before you start wiring your machine's elements to the board, there are several 
   <sl-icon slot="icon" name="exclamation-octagon"></sl-icon>
   <strong>Never Disconnect Motors While Powered</strong>
 
-  <p><strong><a href="http://datacent.com/images/shots/burnt_chip.jpg">Never</a></strong> disconnect or connect stepper motors from the stepper motor drivers while the board is powered (i.e., when the Power Supply is turned on).</p>
-
-  <p>The drivers have very good protection against most possible problems and are very hard to destroy accidentally. But it is possible.</p>
+  <p><strong><a href="http://datacent.com/images/shots/burnt_chip.jpg">Never</a></strong> disconnect or connect stepper motors from the stepper motor drivers while the board is powered (i.e. when the power supply is turned on). The drivers have very good protection against most possible problems and are very hard to destroy accidentally, but it is possible. Turn off power before plugging in or unplugging a <a href="/stepper-motors">stepper motor</a>. A loose motor connection while the machine is running can also destroy the driver.</p>
 </sl-alert>
 {:/nomarkdown}
 
@@ -120,7 +118,7 @@ Before you start wiring your machine's elements to the board, there are several 
 
   <p>USB can, in some setups, be subject to interference, which causes disconnections, and can ruin your work. This is very hard to prevent if it happens even in normal conditions.</p>
 
-  <p>Ethernet, on the other hand, does not have this problem: save yourself the trouble, and use Ethernet right away. It's very nice. See <a href="network">Network</a> for information on how to set it up.</p>
+  <p>Ethernet, on the other hand, does not have this problem: if USB keeps disconnecting and your board has Ethernet, save yourself the trouble and use the <a href="/network">network connection</a> right away. See <a href="/network">Network</a> for information on how to set it up.</p>
 </sl-alert>
 {:/nomarkdown}
 
@@ -139,7 +137,7 @@ Before you start wiring your machine's elements to the board, there are several 
 
   <p><strong>Common mistakes that cause board destruction:</strong></p>
   <ul>
-    <li>Plugging 12-24v (motor power) into anything you are not supposed to. Like the 5V line, or an end-stop or thermistor input for example. Problems with the 5V or 3.3V power are not as much of a problem as the board is 5V-tolerant, so wrong connections and shorts should be okay as long as they do not last too long.</li>
+    <li>Plugging 12-24v (motor power) into anything you are not supposed to. Like the 5V line, or an end-stop or thermistor input for example. Problems with the 5V or 3.3V power are not as much of a problem, as the board is 5V-tolerant, so wrong connections and shorts should be okay as long as they do not last too long. A short on a logic supply can still damage the board. Check the <a href="/pinout">pinout</a> before connecting a 5 V signal, especially to an analog input.</li>
     <li>Shorting 12-24v to anything else, which is essentially the same as plugging it into a place you are not supposed to (see above). This can happen by dropping a metal object onto the board, bad soldering, loose wires, un-protected wires, etc ...</li>
     <li>Using an inductive load (like a motor, fan or solenoid) on a MOSFET, without a diode across (see Fan documentation).</li>
   </ul>
@@ -157,7 +155,7 @@ Before you start wiring your machine's elements to the board, there are several 
   <sl-icon slot="icon" name="fire"></sl-icon>
   <strong>Fire Hazard - Critical Safety Warning</strong>
 
-  <p>If your machine contains any heating element and uses the <a href="temperaturecontrol">temperature control module</a> to control it, please make sure you read the section about implementing all safety measures <a href="temperaturecontrol#safety">here</a>, and implement as many as you can.</p>
+  <p>If your machine contains any heating element and uses the <a href="/temperaturecontrol">temperature control module</a> to control it, please make sure you read the section about implementing all safety measures <a href="/temperaturecontrol#safety">here</a>, and implement as many as you can.</p>
 
   <p><strong>Fires will kill you if you don't.</strong></p>
 </sl-alert>

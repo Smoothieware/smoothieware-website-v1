@@ -8,10 +8,7 @@ title: Menu Icons Reference
 <span id="menu-icons-reference"></span>
 {:/nomarkdown}
 
-<sl-alert variant="warning" open>
-  <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
-  <strong>Internal Page:</strong> This page is just an internal placeholder to work on icons for the top menu. If you got here, you probably took a wrong turn somewhere. Thanks for using the project and reading the documentation!
-</sl-alert>
+This is an internal placeholder page used to work on icons for the top menu. If you got here, you probably took a wrong turn somewhere. Thanks for using the project and reading the documentation! Icon samples for the documentation menu. [Return to the documentation](/).
 
 ## Social Media Icons (24px)
 
@@ -107,4 +104,4 @@ title: Menu Icons Reference
 
 ## Navigation
 
-Return to the [documentation homepage](index).
+Return to the [documentation homepage](/).

@@ -11,7 +11,7 @@ permalink: /extensions/stepper-driver-breakout-trinamic
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Motors</p>
-    <h1 id="stepper-driver-breakout-trinamic">Trinamic stepper driver breakout board</h1>
+    <span id="stepper-driver-breakout-trinamic"></span>
     <p class="xb-lead">One bipolar stepper channel on a Trinamic TMC2660, with STEP, DIR and enable from the host and the driver registers set over SPI. Motor power comes in on its own connector through an input protection stage. The input socket combines motion and SPI functions, so it is not an ordinary peripheral ribbon, and it is not pin-compatible with the Allegro driver board.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -34,19 +34,6 @@ permalink: /extensions/stepper-driver-breakout-trinamic
   <div class="xb-stat"><b>55 × 62</b><span>millimetres, four M3 holes</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -205,7 +192,7 @@ Identify the two coil pairs of the motor with the power removed before wiring it
   </li>
   <li class="xb-step">
     <h3>Plan the two host connections</h3>
-    <p>Motion lines come from one Prime socket and SPI lines from another. Verify the headers, the rail positions and the cable orientation with the power removed, and do not push loose wires into a socket.</p>
+    <p>Use one Prime socket for motion signals and the other for SPI. With power off, check both headers, the supply contacts and cable orientation. Use proper mating connectors for both sockets.</p>
     <p class="xb-expect">Check every contact against your own Prime board.</p>
   </li>
   <li class="xb-step">
@@ -214,7 +201,7 @@ Identify the two coil pairs of the motor with the power removed before wiring it
   </li>
   <li class="xb-step">
     <h3>Initialize the driver first</h3>
-    <p>Set the current and microstep state through SPI, and verify the fault and reset behaviour with the motor unloaded, before enabling motion.</p>
+    <p>Set the current and microstepping over SPI. With the motor unloaded, verify what happens on fault and reset before enabling motion.</p>
   </li>
 </ol>
 {:/nomarkdown}
@@ -226,7 +213,7 @@ Identify the two coil pairs of the motor with the power removed before wiring it
   <thead><tr><th>You want</th><th>Module</th><th>Example</th></tr></thead>
   <tbody>
     <tr><td>One stepper axis on a TMC2660</td><td>Actuator with the tmc2660 driver type, and the tmc2660 section</td><td>The block below</td></tr>
-    <tr><td>The external enable line</td><td>Switch, one digital output</td><td>The same block</td></tr>
+    <tr><td>The external enable line</td><td><a href="/switch">Switch</a>, one digital output</td><td>The same block</td></tr>
     <tr><td>Fault return handled by firmware</td><td>None</td><td>Not provided: this example is not a fault interlock</td></tr>
   </tbody>
 </table></div>

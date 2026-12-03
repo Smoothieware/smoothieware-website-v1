@@ -13,7 +13,7 @@ redirect_from:
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Signals</p>
-    <h1 id="historical-3v3-5v-level-shifter">Fourteen-channel 3.3/5 V level shifter</h1>
+    <span id="historical-3v3-5v-level-shifter"></span>
     <p class="xb-lead">Translates fourteen digital signals between 3.3 V and 5 V in both directions.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#pinout">Pinout</a>
@@ -36,19 +36,6 @@ redirect_from:
   <div class="xb-stat"><b>3</b><span>mounting holes</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting dimensions</a>
-  <a href="#electrical">Electrical specifications</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -211,7 +198,7 @@ Check the order of J3 and J4 with a meter: the channel numbering does not run in
 
 ## Get started {#get-started}
 
-The minimum wiring first, then the order to do it in. Facts about each contact are in the [pinout](#pinout).
+Start with one channel. The drawing shows how to connect J1 to the host. Check the [pinout](#pinout) if you use the other port.
 
 {::nomarkdown}
 <figure class="xb-fig">
@@ -230,7 +217,7 @@ The minimum wiring first, then the order to do it in. Facts about each contact a
   </li>
   <li class="xb-step">
     <h3>Set up and check</h3>
-    <p>Supply both 3.3 V and 5 V from the host and verify each lead.</p>
+    <p>Wire both supplies and ground from the host. Check the 3.3 V and 5 V leads against the pinout before turning the power on.</p>
   </li>
   <li class="xb-step">
     <h3>Configure and power up</h3>
@@ -243,7 +230,7 @@ The minimum wiring first, then the order to do it in. Facts about each contact a
 
 <span id="smoothieware-use"></span>
 
-A mechanical contact read as an input that does not limit motion. See [endstops](/endstops). Syntax checked against firmware commit `2a21c0108b1d095ecd8b2b9358e94055f053c003`.
+Use this example to read a mechanical contact on the bench. See [endstops](/endstops) when you are ready to use the input for homing or travel limits. Syntax checked against firmware commit `2a21c0108b1d095ecd8b2b9358e94055f053c003`.
 
 ```ini
 [endstops]
@@ -254,11 +241,11 @@ translated_contact.homing_direction = none
 translated_contact.limit_enable = false
 ```
 
-This example reads a 5 V-side contact through channel 1 on PB1.
+For this test, wire the contact between the first signal on the 5 V side and ground. With motion disabled, send `M119` with the contact open and closed and check that the reading changes. If you use a different input on the host, replace PB1 with the pin you wired.
 
 ## How it works {#how-it-works}
 
-Each channel is the usual single-MOSFET translator: gate on 3.3 V, one pull-up per side. Either side can pull the line low; a high level comes from the resistor, so edges rise slowly on long or capacitive wires. See the [BSS138PS datasheet](https://www.nexperia.com/pip/BSS138PS).
+Each channel is the usual single-MOSFET translator: one MOSFET with its gate tied to 3.3 V and a pull-up on each side. Either side can pull the line low. The pull-up brings it back high when the line is released. Long wires add capacitance and make that rise slower. See the [BSS138PS datasheet](https://www.nexperia.com/pip/BSS138PS).
 
 {::nomarkdown}
 <figure class="xb-fig">

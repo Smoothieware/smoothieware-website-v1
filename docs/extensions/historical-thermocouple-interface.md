@@ -11,7 +11,7 @@ permalink: /extensions/historical-thermocouple-interface
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Temperature</p>
-    <h1 id="historical-thermocouple-interface">K-type thermocouple interface</h1>
+    <span id="historical-thermocouple-interface"></span>
     <p class="xb-lead">Reads a K-type thermocouple with a MAX31855 and reports the temperature over SPI.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#pinout">Pinout</a>
@@ -34,19 +34,6 @@ permalink: /extensions/historical-thermocouple-interface
   <div class="xb-stat"><b>4</b><span>mounting holes</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting dimensions</a>
-  <a href="#electrical">Electrical specifications</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -150,7 +137,7 @@ permalink: /extensions/historical-thermocouple-interface
 
 ## Get started {#get-started}
 
-The minimum wiring first, then the order to do it in. Facts about each contact are in the [pinout](#pinout).
+Check the [pinout](#pinout) for the supply and SPI signals. Use the markings on the probe terminal to get the thermocouple polarity right.
 
 {::nomarkdown}
 <figure class="xb-fig">
@@ -169,7 +156,7 @@ The minimum wiring first, then the order to do it in. Facts about each contact a
   </li>
   <li class="xb-step">
     <h3>Set up and check</h3>
-    <p>Observe the marked polarity and give the board its own chip-select pin.</p>
+    <p>Connect the positive and negative probe leads to their marked terminals. Give this board its own SPI chip-select pin.</p>
   </li>
   <li class="xb-step">
     <h3>Configure and power up</h3>
@@ -182,7 +169,7 @@ The minimum wiring first, then the order to do it in. Facts about each contact a
 
 <span id="smoothieware-use"></span>
 
-A monitoring sensor with no heater. Set the SPI channel and select pin to your wiring. See [temperature control](/temperaturecontrol). Syntax checked against firmware commit `2a21c0108b1d095ecd8b2b9358e94055f053c003`.
+Use this example to read the temperature without controlling a heater. Set the SPI channel and chip-select pin to match your wiring. Check the reading at room temperature before using the probe. See [Temperature control](/temperaturecontrol) for the sensor settings. Syntax checked against firmware commit `2a21c0108b1d095ecd8b2b9358e94055f053c003`.
 
 ```ini
 [temperature control]
