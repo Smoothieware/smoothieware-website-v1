@@ -206,9 +206,7 @@ The most important thing for DC is to respect polarity: **+** goes to **+**, **-
 On the Smoothieboard they are indicated simply as **+** and **-**.
 
 {::nomarkdown}
-<sl-alert variant = "primary" open>
-<sl-icon  slot    = "icon" name = "diagram-3"></sl-icon>
-  <versioned orientation="vertical">
+<versioned orientation="vertical">
 <v1>
 <a href="/images/smoothieboard-v1-main-power-input.png">
   <img src="/images/smoothieboard-v1-main-power-input.png" alt="Main power input wiring" loading="lazy" style="display: block; width: 100%; max-width: 900px; height: auto; margin: 1rem auto;"/>
@@ -219,9 +217,9 @@ On the Smoothieboard they are indicated simply as **+** and **-**.
 <a href="/images/smoothieboard-v2-main-power-input.png">
   <img src="/images/smoothieboard-v2-main-power-input.png" alt="Main power input wiring" loading="lazy" style="display: block; width: 100%; max-width: 900px; height: auto; margin: 1rem auto;"/>
 </a>
+  <p><strong>Wiring diagram:</strong> power supply connections to the Vmot and VFET inputs.</p>
 </v2>
 </versioned>
-</sl-alert>
 {:/nomarkdown}
 
 By convention, black (sometimes brown) wires are used for ground, and red (sometimes orange, white or yellow) wires are used for power connections.
