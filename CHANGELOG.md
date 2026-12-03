@@ -8,6 +8,10 @@ History: see CHANGELOG.archive.md.
 
 ### Changed
 
+- Redraw the older wiring diagrams and schematics (power, stepper motors, endstops, thermistors, buttons, MOSFET outputs, fans, solid state relays, external drivers, K40 wiring, VFD, pull resistors, breadboard series and others) in the current dark style, with separate Smoothieboard v1 and v2 versions where the wiring is documented for both.
+
+### Changed
+
 - Review the documentation page by page, improve links between guides, and replace whole-article embeds with local instructions where useful. Update the wiki editing guide for generated titles, headings and contents navigation.
 
 ### Fixed

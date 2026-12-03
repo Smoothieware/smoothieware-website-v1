@@ -8,8 +8,8 @@ permalink: /unboxing-fr
 {:/nomarkdown}
 
 {::nomarkdown}
-<a href="https://assets.smoothieware.org/images/recovered/usb-cable.png">
-  <img src="https://assets.smoothieware.org/images/recovered/usb-cable.png" alt="Connecteurs USB" style="width: 320px; height: auto; float: right; margin-left: 1rem;"/>
+<a href="/images/usb-connectors.png">
+  <img src="/images/usb-connectors.png" alt="Connecteurs USB" loading="lazy" style="display: block; width: 100%; max-width: 700px; height: auto; margin: 1rem auto;"/>
 </a>
 {:/nomarkdown}
 

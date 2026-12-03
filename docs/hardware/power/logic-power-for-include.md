@@ -8,8 +8,8 @@
 {:/nomarkdown}
 
 {::nomarkdown}
-<a href="/images/smoothieboard-logic-inputs.svg">
-  <img src="/images/smoothieboard-logic-inputs.svg" alt="Logic Power Inputs" style="width: 300px; float: right; margin-left: 1rem;"/>
+<a href="/images/smoothieboard-v1-logic-power-sources.png">
+  <img src="/images/smoothieboard-v1-logic-power-sources.png" alt="Logic Power Inputs" loading="lazy" style="display: block; width: 100%; max-width: 760px; height: auto; margin: 1rem auto;"/>
 </a>
 {:/nomarkdown}
 
@@ -70,6 +70,12 @@ The board's logic circuits (5V line) typically consume up to 500mA current (what
 {::nomarkdown}
 </v1>
 <v2>
+{:/nomarkdown}
+
+{::nomarkdown}
+<a href="/images/smoothieboard-v2-logic-power-sources.png">
+  <img src="/images/smoothieboard-v2-logic-power-sources.png" alt="Logic Power Inputs" loading="lazy" style="display: block; width: 100%; max-width: 760px; height: auto; margin: 1rem auto;"/>
+</a>
 {:/nomarkdown}
 
 Your board needs two sorts of power to work:

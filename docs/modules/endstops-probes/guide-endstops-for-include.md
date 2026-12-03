@@ -1,10 +1,4 @@
 {::nomarkdown}
-<a href="https://assets.smoothieware.org/images/recovered/limit-switch.png">
-  <img src="https://assets.smoothieware.org/images/recovered/limit-switch.png" alt="Guide-End Stops" style="width: 200px; height: 200px; float: right; margin-left: 1rem;"/>
-</a>
-{:/nomarkdown}
-
-{::nomarkdown}
 <span id="endstops"></span>
 {:/nomarkdown}
 
@@ -55,9 +49,18 @@ End-stops can also be used as limit switches which prevent the machine from atte
 
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
-  <a href="https://assets.smoothieware.org/images/recovered/limit-switch.png">
-    <img src="https://assets.smoothieware.org/images/recovered/limit-switch.png" alt="Six endstops" style="width: 430px;"/>
-  </a>
+  <versioned orientation="vertical">
+<v1>
+<a href="/images/smoothieboard-v1-endstop-headers.png">
+  <img src="/images/smoothieboard-v1-endstop-headers.png" alt="Six endstops" loading="lazy" style="display: block; width: 100%; max-width: 900px; height: auto; margin: 1rem auto;"/>
+</a>
+</v1>
+<v2>
+<a href="/images/smoothieboard-v2-endstop-connectors.png">
+  <img src="/images/smoothieboard-v2-endstop-connectors.png" alt="Six endstops" loading="lazy" style="display: block; width: 100%; max-width: 900px; height: auto; margin: 1rem auto;"/>
+</a>
+</v2>
+</versioned>
   <p><em>There are 6 of them, two for each axis</em></p>
 </div>
 {:/nomarkdown}
@@ -89,9 +92,18 @@ Most mechanical end-stops have 3 connection points, to which you have to attach 
 
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
-  <a href="https://assets.smoothieware.org/images/recovered/end-stops.png">
-    <img src="https://assets.smoothieware.org/images/recovered/end-stops.png" alt="Endstop wiring diagram" style="min-width: 640px; height: auto;"/>
-  </a>
+  <versioned orientation="vertical">
+<v1>
+<a href="/images/smoothieboard-v1-endstop-switch-wiring.png">
+  <img src="/images/smoothieboard-v1-endstop-switch-wiring.png" alt="Endstop wiring diagram" loading="lazy" style="display: block; width: 100%; max-width: 900px; height: auto; margin: 1rem auto;"/>
+</a>
+</v1>
+<v2>
+<a href="/images/smoothieboard-v2-endstop-switch-wiring.png">
+  <img src="/images/smoothieboard-v2-endstop-switch-wiring.png" alt="Endstop wiring diagram" loading="lazy" style="display: block; width: 100%; max-width: 900px; height: auto; margin: 1rem auto;"/>
+</a>
+</v2>
+</versioned>
   <p><em>You want to connect the <strong>Signal</strong> (green in the schematic) and <strong>Ground</strong> (blue in the schematic) pins for the end-stop on the Smoothieboard, to the <strong>C</strong> and <strong>NC</strong> connection points on the end-stop.</em></p>
 </div>
 {:/nomarkdown}

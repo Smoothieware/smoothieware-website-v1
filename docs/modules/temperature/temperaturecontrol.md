@@ -356,9 +356,20 @@ In the case of mosfets, on a [Smoothieboard](smoothieboards), a given pin is con
 
 See this schematic below or on the [Smoothieboard](smoothieboards) page to see what mosfet corresponds to what pin.
 
-<a href="/images/mosfet-input-output.svg">
-  <img src="/images/mosfet-input-output.svg" alt="Mosfet inputs and outputs"/>
+{::nomarkdown}
+<versioned orientation="vertical">
+<v1>
+<a href="/images/smoothieboard-v1-mosfet-map.png">
+  <img src="/images/smoothieboard-v1-mosfet-map.png" alt="Mosfet inputs and outputs" loading="lazy" style="display: block; width: 100%; max-width: 900px; height: auto; margin: 1rem auto;"/>
 </a>
+</v1>
+<v2>
+<a href="/images/smoothieboard-v2-mosfet-map.png">
+  <img src="/images/smoothieboard-v2-mosfet-map.png" alt="Mosfet inputs and outputs" loading="lazy" style="display: block; width: 100%; max-width: 900px; height: auto; margin: 1rem auto;"/>
+</a>
+</v2>
+</versioned>
+{:/nomarkdown}
 
 Read more about the mosfets [here](/mosfets)
 
