@@ -617,6 +617,10 @@ Historical entries appear alongside related modern boards. A similar name does n
     <td><p class="extension-board-name"><a href="/extensions/perma-proto-breadboard">Perma-proto breadboard</a></p><p>Use this passive board to solder a low-voltage prototype on existing Smoothieboard pins, with power lamps and a second connector you wire yourself.</p></td>
   </tr>
   <tr>
+    <td><a href="/extensions/tm1638-spindle-panel" aria-label="Open the TM1638 spindle panel guide"><img src="/images/extensions/tm1638-spindle-panel/tm1638-spindle-panel-diagram.png" alt="" loading="lazy" decoding="async"></a></td>
+    <td><p class="extension-board-name"><a href="/extensions/tm1638-spindle-panel">TM1638 spindle panel</a></p><p>An eight-digit display and eight-key Gadgeteer operator panel for the Smoothieware V2 electronic leadscrew.</p></td>
+  </tr>
+  <tr>
     <td><a href="/extensions/raspberry-pi-expansion-hat" aria-label="Open the Raspberry Pi 40-pin expansion HAT guide"><img src="https://assets.smoothieware.org/images/extensions/raspberry-pi-expansion-hat/guides/raspberry-pi-hat-abstract.webp" alt="" loading="lazy" decoding="async"></a></td>
     <td><p class="extension-board-name"><a href="/extensions/raspberry-pi-expansion-hat">Raspberry Pi 40-pin expansion HAT</a></p><p>A Raspberry Pi 40-pin HAT with five Gadgeteer sockets and a Qwiic port, with series resistors and ESD protection on every GPIO.</p></td>
   </tr>

@@ -6,6 +6,10 @@ History: see CHANGELOG.archive.md.
 
 ## [Unreleased]
 
+### Added
+
+- Document the TM1638 spindle panel, including Prime wiring, leadscrew setup, expansion connector mapping and enclosure dimensions.
+
 ### Changed
 
 - Review the documentation page by page, improve links between guides, and replace whole-article embeds with local instructions where useful. Update the wiki editing guide for generated titles, headings and contents navigation.

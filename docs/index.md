@@ -553,6 +553,7 @@ If you need to add something to your machine, start with the [extension-board li
 - [Papilio adapter](/extensions/papilio-adapter)
 - [Parallel port breakout](/extensions/parallel-port-breakout)
 - [Perma-proto breadboard](/extensions/perma-proto-breadboard)
+- [TM1638 spindle panel](/extensions/tm1638-spindle-panel)
 - [Raspberry Pi 40-pin expansion HAT](/extensions/raspberry-pi-expansion-hat)
 - [Raspberry Pi Zero breakout](/extensions/raspberry-pi-zero-breakout)
 - [Raw pins breakout](/extensions/raw-pins-breakout)
