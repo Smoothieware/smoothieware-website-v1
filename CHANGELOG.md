@@ -16,6 +16,8 @@ History: see CHANGELOG.archive.md.
 
 ### Fixed
 
+- Restore the Smoothieboard V2 Prime image in the TM1638 spindle panel wiring diagram.
+
 - Repair broken internal links and missing images, preserve old addresses and anchors, and fix Markdown rendering in the compilation guides.
 
 ### Changed

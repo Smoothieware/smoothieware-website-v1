@@ -27,7 +27,7 @@ The TM1638 spindle panel puts spindle speed, thread pitch and leadscrew controls
         <text x="35" y="33">Smoothieboard V2 Prime</text>
         <text x="485" y="33">TM1638 spindle panel</text>
       </g>
-      <image href="/images/extensions/external-step-dir-signal-breakout/prime-2590-top.png" x="35" y="47" width="360" height="360"/>
+      <image href="/images/extensions/tm1638-spindle-panel/prime-2590-top.png" x="35" y="47" width="360" height="360"/>
       <image href="/images/extensions/tm1638-spindle-panel/tm1638-spindle-panel-diagram.png" x="485" y="163" width="397" height="161"/>
       <path d="M207 243H394Q418 243 418 219V134Q418 109 443 109H612Q636 109 636 134V174" fill="none" stroke="#15171a" stroke-width="15"/>
       <path d="M207 243H394Q418 243 418 219V134Q418 109 443 109H612Q636 109 636 134V174" fill="none" stroke="#8a929b" stroke-width="10"/>
