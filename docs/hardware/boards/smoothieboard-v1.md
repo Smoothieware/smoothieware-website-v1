@@ -189,8 +189,8 @@ See [Pinout](pinout).
 
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
-  <a href="https://github.com/Bouni/smoothieboard-graphics/blob/master/smoothieboard-wiring.png?raw=true">
-    <img src="https://github.com/Bouni/smoothieboard-graphics/blob/master/smoothieboard-wiring.png?raw=true" alt="Smoothieboard Wiring" style="width: 80%; max-width: 100%; height: auto; background-color: #f8f8f8;"/>
+  <a href="/images/smoothieboard-v1-wiring-chart.png">
+    <img src="/images/smoothieboard-v1-wiring-chart.png" alt="Smoothieboard Wiring" style="width: 80%; max-width: 100%; height: auto; background-color: #f8f8f8;"/>
   </a>
 </div>
 {:/nomarkdown}

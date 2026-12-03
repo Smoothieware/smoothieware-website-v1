@@ -8,6 +8,8 @@ History: see CHANGELOG.archive.md.
 
 ### Changed
 
+- Redrew the Smoothieboard V1 wiring and pin capability charts, the spindle adapter layouts, the laser power supply control table, the delta geometry and the extruder drawings; added a V2 Prime connector map to the pinout page.
+
 - Redraw the older wiring diagrams and schematics (power, stepper motors, endstops, thermistors, buttons, MOSFET outputs, fans, solid state relays, external drivers, K40 wiring, VFD, pull resistors, breadboard series and others) in the current dark style, with separate Smoothieboard v1 and v2 versions where the wiring is documented for both.
 
 ### Changed

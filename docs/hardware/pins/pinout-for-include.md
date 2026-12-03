@@ -20,27 +20,27 @@ Use these diagrams to find a pin before you wire it. The diagrams under V1 are f
 
 {::nomarkdown}
 <div style="text-align:center;margin:20px 0;">
-  <a href="https://raw.githubusercontent.com/Bouni/smoothieboard-graphics/master/smoothieboard-wiring.png" target="_blank">
-    <img src="https://raw.githubusercontent.com/Bouni/smoothieboard-graphics/master/smoothieboard-wiring.png" alt="Smoothieboard Wiring" style="max-width:100%;height:auto;background-color:#f8f8f8;"/>
+  <a href="/images/smoothieboard-v1-wiring-chart.png" target="_blank">
+    <img src="/images/smoothieboard-v1-wiring-chart.png" alt="Smoothieboard Wiring" style="max-width:100%;height:auto;background-color:#f8f8f8;"/>
   </a>
-  <p><em>Smoothieboard wiring diagram - click to enlarge</em></p>
+  <p><em>Smoothieboard V1 wiring diagram, redrawn from <a href="https://github.com/Bouni/smoothieboard-graphics">Bouni's smoothieboard graphics</a> (CC BY-SA 3.0). Click to enlarge.</em></p>
 </div>
 {:/nomarkdown}
 
-[View full size wiring diagram](https://raw.githubusercontent.com/Bouni/smoothieboard-graphics/master/smoothieboard-wiring.png)
+[View full size wiring diagram](/images/smoothieboard-v1-wiring-chart.png)
 
 ## Pin Capabilities
 
 {::nomarkdown}
 <div style="text-align:center;margin:20px 0;">
-  <a href="https://raw.githubusercontent.com/Bouni/smoothieboard-graphics/master/smoothieboard-pin-capabilities.png" target="_blank">
-    <img src="https://raw.githubusercontent.com/Bouni/smoothieboard-graphics/master/smoothieboard-pin-capabilities.png" alt="Smoothieboard Pin Capabilities" style="max-width:100%;height:auto;background-color:#f8f8f8;"/>
+  <a href="/images/smoothieboard-v1-pin-capabilities.png" target="_blank">
+    <img src="/images/smoothieboard-v1-pin-capabilities.png" alt="Smoothieboard Pin Capabilities" style="max-width:100%;height:auto;background-color:#f8f8f8;"/>
   </a>
-  <p><em>Smoothieboard pin capabilities - click to enlarge</em></p>
+  <p><em>Smoothieboard V1 pin capabilities, redrawn from <a href="https://github.com/Bouni/smoothieboard-graphics">Bouni's smoothieboard graphics</a> (CC BY-SA 3.0). Click to enlarge.</em></p>
 </div>
 {:/nomarkdown}
 
-[View full size pin capabilities diagram](https://raw.githubusercontent.com/Bouni/smoothieboard-graphics/master/smoothieboard-pin-capabilities.png)
+[View full size pin capabilities diagram](/images/smoothieboard-v1-pin-capabilities.png)
 
 Also see the [pin usage table](/lpc1769-pin-usage) for detailed information about each pin.
 
@@ -50,6 +50,15 @@ Also see the [pin usage table](/lpc1769-pin-usage) for detailed information abou
 {:/nomarkdown}
 
 ## V2 pin maps
+
+{::nomarkdown}
+<div style="text-align:center;margin:20px 0;">
+  <a href="/images/smoothieboard-v2-prime-connector-map.png" target="_blank">
+    <img src="/images/smoothieboard-v2-prime-connector-map.png" alt="Smoothieboard V2 Prime connector map" style="max-width:100%;height:auto;"/>
+  </a>
+  <p><em>Smoothieboard V2 Prime (2660 variant, revision P11) connector map. Click to enlarge.</em></p>
+</div>
+{:/nomarkdown}
 
 {::nomarkdown}
 <sl-alert variant="warning" open>

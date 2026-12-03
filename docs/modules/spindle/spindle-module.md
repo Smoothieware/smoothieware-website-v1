@@ -151,8 +151,8 @@ spindle.switch_on_pin                            2.6      # the pin which is use
 
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
-  <a href="/images/analog-vfd-board-pcb.png">
-    <img src="/images/analog-vfd-board-pcb.png" alt="VFD adapter board PCB" style="min-width: 640px; width: 640px; max-width: 100%; height: auto;"/>
+  <a href="/images/spindle-analog-adapter-layout.png">
+    <img src="/images/spindle-analog-adapter-layout.png" alt="VFD adapter board PCB" style="min-width: 640px; width: 640px; max-width: 100%; height: auto;"/>
   </a>
   <p style="font-style: italic; margin-top: 0.5rem;">VFD adapter board PCB - Used to talk to your VFD via an analog signal</p>
 </div>
@@ -250,8 +250,8 @@ Like an analog spindle, the Modbus spindle needs an external circuit, but that i
 
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
-  <a href="/images/modbus-vfd-board-pcb.png">
-    <img src="/images/modbus-vfd-board-pcb.png" alt="VFD Modbus signal adapter PCB" style="min-width: 640px; width: 640px; max-width: 100%; height: auto;"/>
+  <a href="/images/spindle-modbus-adapter-layout.png">
+    <img src="/images/spindle-modbus-adapter-layout.png" alt="VFD Modbus signal adapter PCB" style="min-width: 640px; width: 640px; max-width: 100%; height: auto;"/>
   </a>
   <p style="font-style: italic; margin-top: 0.5rem;">VFD Modbus signal adapter PCB - Used to talk to your spindle over RS485 differential signals</p>
 </div>

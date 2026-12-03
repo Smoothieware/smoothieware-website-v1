@@ -44,8 +44,8 @@ Depending on the configuration:
 
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
-  <a href="https://raw.githubusercontent.com/Bouni/smoothieboard-graphics/master/smoothieboard-wiring.png">
-    <img src="https://raw.githubusercontent.com/Bouni/smoothieboard-graphics/master/smoothieboard-wiring.png" alt="Smoothie Wiring Diagram" style="width: 80%; max-width: 100%; height: auto; background-color: #f8f8f8;"/>
+  <a href="/images/smoothieboard-v1-wiring-chart.png">
+    <img src="/images/smoothieboard-v1-wiring-chart.png" alt="Smoothie Wiring Diagram" style="width: 80%; max-width: 100%; height: auto; background-color: #f8f8f8;"/>
   </a>
 </div>
 {:/nomarkdown}

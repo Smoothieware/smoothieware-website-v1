@@ -92,8 +92,8 @@ Here is a labelled schematic of a normal linear delta:
 
 {::nomarkdown}
 <div style="text-align: center; margin: 20px 0;">
-  <a href="https://reprap.org/mediawiki/images/4/40/Delta_geometry1.png">
-    <img src="https://reprap.org/mediawiki/images/4/40/Delta_geometry1.png" alt="Delta kinematics basic" style="width: 100%; max-width: 640px; height: auto;"/>
+  <a href="/images/delta-geometry.png">
+    <img src="/images/delta-geometry.png" alt="Delta kinematics basic" style="width: 100%; max-width: 640px; height: auto;"/>
   </a>
   <p><em>Delta printer geometry and terminology</em></p>
 </div>

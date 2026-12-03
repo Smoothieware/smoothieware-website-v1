@@ -52,8 +52,8 @@ PSU could label them differently ex: (G,P,L,G,IN,5v ), (TH,TL,WP,G,IN.5V ), (K+,
 Conditions for a recent PSU (not my case)
 
 {::nomarkdown}
-<a href="/images/spreadsheet.png">
-  <img src="/images/spreadsheet.png" alt="Spreadsheet" style="width:100%; max-width: 640px; display: block; margin: 1rem auto;"/>
+<a href="/images/k40-psu-control-table.png">
+  <img src="/images/k40-psu-control-table.png" alt="Laser power supply control interface table" style="width:100%; max-width: 640px; display: block; margin: 1rem auto;"/>
 </a>
 {:/nomarkdown}
 
