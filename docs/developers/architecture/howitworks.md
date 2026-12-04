@@ -94,8 +94,8 @@ In V2, the G-code dispatch system follows a similar pattern: serial input is par
 ### Robot
 
 {::nomarkdown}
-<a href="/images/howitworks6249350092_9ddb8439d8_z.jpg">
-  <img src="/images/howitworks6249350092_9ddb8439d8_z.jpg" alt="Robot" style="min-width: 640px; min-height: 400px; width: 100%; max-width: 800px; height: auto; display: block; margin: 2rem auto;"/>
+<a href="/images/smoothie-architecture-overview.png">
+  <img src="/images/smoothie-architecture-overview.png" alt="Robot" loading="lazy" style="display: block; width: 100%; max-width: 900px; height: auto; margin: 1rem auto;"/>
 </a>
 {:/nomarkdown}
 

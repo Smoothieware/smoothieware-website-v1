@@ -22,9 +22,9 @@ Before you power up, go through the checks below. See [how to wire](/how-to-wire
   <strong>Power Polarity Warning</strong>
 
   <div style="text-align: center; margin: 1rem 0;">
-    <a href="/images/polarity.png">
-      <img src="/images/polarity.png" alt="Power connections" style="max-width: 100%; height: auto;"/>
-    </a>
+    <a href="/images/smoothieboard-v1-power-polarity.png">
+  <img src="/images/smoothieboard-v1-power-polarity.png" alt="Power connections" loading="lazy" style="display: block; width: 100%; max-width: 900px; height: auto; margin: 1rem auto;"/>
+</a>
     <p style="font-style: italic; margin-top: 0.5rem;">Note the inversion between the 5mm and 3.5mm connectors</p>
   </div>
 

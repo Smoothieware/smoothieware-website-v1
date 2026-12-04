@@ -297,7 +297,7 @@ Blue-LED to P1.23
 Red-LED to P1.22
 ```
 
-This wiring uses this [smoothie pin map](https://raw.githubusercontent.com/Bouni/smoothieboard-graphics/master/smoothieboard-wiring.png) and this [Viki 2.0 wiring guide](https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/1015877726/original/Viki2_Wiring_Diagram.pdf?AWSAccessKeyId=AKIAJ2JSYZ7O3I4JO6DA&Expires=1454541217&Signature=MMRFZtl%2BpEqk7VniywwRSn7JXhI%3D&response-content-type=application%2Fpdf).
+This wiring uses this [smoothie pin map](/images/smoothieboard-v1-wiring-chart.png) and this [Viki 2.0 wiring guide](https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/1015877726/original/Viki2_Wiring_Diagram.pdf?AWSAccessKeyId=AKIAJ2JSYZ7O3I4JO6DA&Expires=1454541217&Signature=MMRFZtl%2BpEqk7VniywwRSn7JXhI%3D&response-content-type=application%2Fpdf).
 
 5 driver smoothieboard, disables buzzer and uses red led instead
 

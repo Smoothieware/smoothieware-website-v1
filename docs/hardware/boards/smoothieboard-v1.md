@@ -65,8 +65,8 @@ This allows for pretty neat things like:
 - Dropping firmware upgrade files to the board for easy [flashing](/flashing-smoothie-firmware)
 
 {::nomarkdown}
-<a href="https://assets.smoothieware.org/images/recovered/usb-cable.png">
-  <img src="https://assets.smoothieware.org/images/recovered/usb-cable.png" alt="USB Cable" style="width: 300px;"/>
+<a href="/images/usb-connectors.png">
+  <img src="/images/usb-connectors.png" alt="USB Cable" loading="lazy" style="display: block; width: 100%; max-width: 700px; height: auto; margin: 1rem auto;"/>
 </a>
 {:/nomarkdown}
 See [USB](/usb)
@@ -156,9 +156,11 @@ The board has 6 endstop inputs. These can be used for [limit switches](endstops)
 They can also be used to connect probes, for example for bed leveling or [automated machine calibration](zprobe).
 
 See [Endstops](endstops) and [Probes](zprobe).
-<a href="https://assets.smoothieware.org/images/recovered/limit-switch.png">
-  <img src="https://assets.smoothieware.org/images/recovered/limit-switch.png" alt="Limit Switches"/>
+{::nomarkdown}
+<a href="/images/smoothieboard-v1-endstop-headers.png">
+  <img src="/images/smoothieboard-v1-endstop-headers.png" alt="Limit Switches" loading="lazy" style="display: block; width: 100%; max-width: 900px; height: auto; margin: 1rem auto;"/>
 </a>
+{:/nomarkdown}
 
 ## Power Inputs
 
@@ -187,8 +189,8 @@ See [Pinout](pinout).
 
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
-  <a href="https://github.com/Bouni/smoothieboard-graphics/blob/master/smoothieboard-wiring.png?raw=true">
-    <img src="https://github.com/Bouni/smoothieboard-graphics/blob/master/smoothieboard-wiring.png?raw=true" alt="Smoothieboard Wiring" style="width: 80%; max-width: 100%; height: auto; background-color: #f8f8f8;"/>
+  <a href="/images/smoothieboard-v1-wiring-chart.png">
+    <img src="/images/smoothieboard-v1-wiring-chart.png" alt="Smoothieboard Wiring" style="width: 80%; max-width: 100%; height: auto; background-color: #f8f8f8;"/>
   </a>
 </div>
 {:/nomarkdown}

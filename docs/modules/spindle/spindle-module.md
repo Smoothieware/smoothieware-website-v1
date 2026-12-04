@@ -151,8 +151,8 @@ spindle.switch_on_pin                            2.6      # the pin which is use
 
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
-  <a href="/images/analog-vfd-board-pcb.png">
-    <img src="/images/analog-vfd-board-pcb.png" alt="VFD adapter board PCB" style="min-width: 640px; width: 640px; max-width: 100%; height: auto;"/>
+  <a href="/images/spindle-analog-adapter-layout.png">
+    <img src="/images/spindle-analog-adapter-layout.png" alt="VFD adapter board PCB" style="min-width: 640px; width: 640px; max-width: 100%; height: auto;"/>
   </a>
   <p style="font-style: italic; margin-top: 0.5rem;">VFD adapter board PCB - Used to talk to your VFD via an analog signal</p>
 </div>
@@ -162,9 +162,9 @@ This is an example of a small extension PCB that contains a circuit to convert t
 
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
-  <a href="/images/analog-vfd-board-schematic.png">
-    <img src="/images/analog-vfd-board-schematic.png" alt="VFD adapter board schematic" style="min-width: 640px; width: 640px; max-width: 100%; height: auto;"/>
-  </a>
+  <a href="/images/vfd-analog-adapter-schematic.png">
+  <img src="/images/vfd-analog-adapter-schematic.png" alt="VFD adapter board schematic" loading="lazy" style="display: block; width: 100%; max-width: 900px; height: auto; margin: 1rem auto;"/>
+</a>
   <p style="font-style: italic; margin-top: 0.5rem;">VFD adapter board schematic - For the curious</p>
 </div>
 {:/nomarkdown}
@@ -173,9 +173,9 @@ This is the related circuit diagram for the converter.
 
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
-  <a href="https://assets.smoothieware.org/images/recovered/analog-wiring.png">
-    <img src="https://assets.smoothieware.org/images/recovered/analog-wiring.png" alt="VFD adapter board wiring" style="min-width: 640px; width: 640px; max-width: 100%; height: auto;"/>
-  </a>
+  <a href="/images/smoothieboard-v1-analog-vfd-wiring.png">
+  <img src="/images/smoothieboard-v1-analog-vfd-wiring.png" alt="VFD adapter board wiring" loading="lazy" style="display: block; width: 100%; max-width: 900px; height: auto; margin: 1rem auto;"/>
+</a>
   <p style="font-style: italic; margin-top: 0.5rem;">VFD adapter board wiring - How to connect it to your Smoothieboard and VFD</p>
 </div>
 {:/nomarkdown}
@@ -250,8 +250,8 @@ Like an analog spindle, the Modbus spindle needs an external circuit, but that i
 
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
-  <a href="/images/modbus-vfd-board-pcb.png">
-    <img src="/images/modbus-vfd-board-pcb.png" alt="VFD Modbus signal adapter PCB" style="min-width: 640px; width: 640px; max-width: 100%; height: auto;"/>
+  <a href="/images/spindle-modbus-adapter-layout.png">
+    <img src="/images/spindle-modbus-adapter-layout.png" alt="VFD Modbus signal adapter PCB" style="min-width: 640px; width: 640px; max-width: 100%; height: auto;"/>
   </a>
   <p style="font-style: italic; margin-top: 0.5rem;">VFD Modbus signal adapter PCB - Used to talk to your spindle over RS485 differential signals</p>
 </div>
@@ -261,9 +261,9 @@ This is an example of a small extension PCB that contains a circuit to convert t
 
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
-  <a href="/images/modbus-vfd-board-schematic.png">
-    <img src="/images/modbus-vfd-board-schematic.png" alt="VFD Modbus signal adapter schematic" style="min-width: 640px; width: 640px; max-width: 100%; height: auto;"/>
-  </a>
+  <a href="/images/vfd-modbus-adapter-schematic.png">
+  <img src="/images/vfd-modbus-adapter-schematic.png" alt="VFD Modbus signal adapter schematic" loading="lazy" style="display: block; width: 100%; max-width: 900px; height: auto; margin: 1rem auto;"/>
+</a>
   <p style="font-style: italic; margin-top: 0.5rem;">VFD Modbus signal adapter schematic - For the curious</p>
 </div>
 {:/nomarkdown}
@@ -272,9 +272,9 @@ This is the related circuit diagram for the converter.
 
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
-  <a href="/images/rs485wiring.png">
-    <img src="/images/rs485wiring.png" alt="VFD Modbus wiring" style="min-width: 640px; width: 640px; max-width: 100%; height: auto;"/>
-  </a>
+  <a href="/images/smoothieboard-v1-modbus-vfd-wiring.png">
+  <img src="/images/smoothieboard-v1-modbus-vfd-wiring.png" alt="VFD Modbus wiring" loading="lazy" style="display: block; width: 100%; max-width: 900px; height: auto; margin: 1rem auto;"/>
+</a>
   <p style="font-style: italic; margin-top: 0.5rem;">VFD Modbus wiring - How to connect it to the Smoothieboard and the VFD</p>
 </div>
 {:/nomarkdown}

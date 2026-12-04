@@ -198,9 +198,9 @@ This shows control of an external driver using the pins on the positive side of 
 
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
-  <a href="/images/external-driver.png">
-    <img src="/images/external-driver.png" alt="External Driver" style="min-width: 640px; max-width: 100%; height: auto;"/>
-  </a>
+  <a href="/images/smoothieboard-v1-external-driver.png">
+  <img src="/images/smoothieboard-v1-external-driver.png" alt="External Driver" loading="lazy" style="display: block; width: 100%; max-width: 900px; height: auto; margin: 1rem auto;"/>
+</a>
 </div>
 {:/nomarkdown}
 
@@ -212,9 +212,9 @@ For example:
 
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
-  <a href="/images/external-driver-open-drain.png">
-    <img src="/images/external-driver-open-drain.png" alt="External Driver Open Drain" style="min-width: 640px; max-width: 100%; height: auto;"/>
-  </a>
+  <a href="/images/smoothieboard-v1-external-driver-open-drain.png">
+  <img src="/images/smoothieboard-v1-external-driver-open-drain.png" alt="External Driver Open Drain" loading="lazy" style="display: block; width: 100%; max-width: 900px; height: auto; margin: 1rem auto;"/>
+</a>
 </div>
 {:/nomarkdown}
 
@@ -356,15 +356,33 @@ Simple as that.
 
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
-  <a href="/images/ssr-basic.svg">
-    <img src="/images/ssr-basic.svg" alt="Wiring a Solid State Relay" style="min-width: 640px; max-width: 100%; height: auto;"/>
-  </a>
+  <versioned orientation="vertical">
+<v1>
+<a href="/images/smoothieboard-v1-ssr-wiring.png">
+  <img src="/images/smoothieboard-v1-ssr-wiring.png" alt="Wiring a Solid State Relay" loading="lazy" style="display: block; width: 100%; max-width: 900px; height: auto; margin: 1rem auto;"/>
+</a>
+</v1>
+<v2>
+<a href="/images/smoothieboard-v2-ssr-wiring.png">
+  <img src="/images/smoothieboard-v2-ssr-wiring.png" alt="Wiring a Solid State Relay" loading="lazy" style="display: block; width: 100%; max-width: 900px; height: auto; margin: 1rem auto;"/>
+</a>
+</v2>
+</versioned>
 </div>
 {:/nomarkdown}
 
 You will need to connect GND on the Smoothieboard to the "-" connection on the Input side of the SSR, and the GPIO pin on the Smoothieboard to the "+" connection on the Input side of the SSR.
 
-This example shows using P{::nomarkdown}<pin>1.30</pin>{:/nomarkdown}
+{::nomarkdown}
+<versioned orientation="vertical">
+<v1>
+<p>This example shows using P<pin>1.30</pin></p>
+</v1>
+<v2>
+<p>This example shows using the SSR1 header.</p>
+</v2>
+</versioned>
+{:/nomarkdown}
 
 Then simply configure the module that will be using the SSR to use that pin, for example in the case of [Switch](/switch):
 

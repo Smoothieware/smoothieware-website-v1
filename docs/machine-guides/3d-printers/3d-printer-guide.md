@@ -130,12 +130,21 @@ By reading that resistance, we can determine the temperature of a hot-end or a h
 This allows Smoothie to turn the heater on or off depending on the temperature it reads, to achieve the desired temperature.
 
 {::nomarkdown}
-<a href="/images/thermistor-inputs.png">
-  <img src="/images/thermistor-inputs.png" alt="Thermistor inputs" style="width: 300px; height: 200px; float: right; margin-left: 1rem;"/>
+<versioned orientation="vertical">
+<v1>
+<p>There are 4 thermistor inputs, close to the SD card slot.</p>
+<a href="/images/smoothieboard-v1-thermistor-inputs.png">
+  <img src="/images/smoothieboard-v1-thermistor-inputs.png" alt="Thermistor inputs" loading="lazy" style="display: block; width: 100%; max-width: 900px; height: auto; margin: 1rem auto;"/>
 </a>
+</v1>
+<v2>
+<p>There are 3 thermistor inputs, marked T1 to T3.</p>
+<a href="/images/smoothieboard-v2-thermistor-inputs.png">
+  <img src="/images/smoothieboard-v2-thermistor-inputs.png" alt="Thermistor inputs" loading="lazy" style="display: block; width: 100%; max-width: 900px; height: auto; margin: 1rem auto;"/>
+</a>
+</v2>
+</versioned>
 {:/nomarkdown}
-
-There are 4 thermistor inputs, close to the SD card slot.
 
 To wire the thermistor, take the two wires from the thermistor on your hot-end or heated bed, and connect them to one of the pairs of thermistor inputs on the Smoothieboard. Each input is two pins, one for each thermistor wire. There is no polarity to respect.
 
@@ -167,8 +176,8 @@ temperature_control.bed.thermistor_pin       0.24             # Pin for the heat
 You can, however, use any thermistor pin you want for any temperature control module you want.
 
 {::nomarkdown}
-<a href="/images/thermistor.png">
-  <img src="/images/thermistor.png" alt="A thermistor" style="width: 300px; height: 225px; float: right; margin-left: 1rem;"/>
+<a href="/images/thermistor-forms.png">
+  <img src="/images/thermistor-forms.png" alt="A thermistor" loading="lazy" style="display: block; width: 100%; max-width: 900px; height: auto; margin: 1rem auto;"/>
 </a>
 {:/nomarkdown}
 
@@ -309,9 +318,18 @@ This means we will make 4 connections:
 
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
-  <a href="/images/example-heating-setup.svg">
-    <img src="/images/example-heating-setup.svg" alt="Example wiring with a hotend and a heated bed" style="min-width: 640px; height: auto;"/>
-  </a>
+  <versioned orientation="vertical">
+<v1>
+<a href="/images/smoothieboard-v1-heating-example.png">
+  <img src="/images/smoothieboard-v1-heating-example.png" alt="Example wiring with a hotend and a heated bed" loading="lazy" style="display: block; width: 100%; max-width: 900px; height: auto; margin: 1rem auto;"/>
+</a>
+</v1>
+<v2>
+<a href="/images/smoothieboard-v2-heating-example.png">
+  <img src="/images/smoothieboard-v2-heating-example.png" alt="Example wiring with a hotend and a heated bed" loading="lazy" style="display: block; width: 100%; max-width: 900px; height: auto; margin: 1rem auto;"/>
+</a>
+</v2>
+</versioned>
   <p><em>Note how the mosfets need power provided to their power inputs</em></p>
 </div>
 {:/nomarkdown}
@@ -360,9 +378,18 @@ Now wire the fan to the output for that MOSFET (here it is the first small MOSFE
 
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
-  <a href="/images/fan-basic.svg">
-    <img src="/images/fan-basic.svg" alt="Wiring a fan to a small mosfet" style="min-width: 640px; height: auto;"/>
-  </a>
+  <versioned orientation="vertical">
+<v1>
+<a href="/images/smoothieboard-v1-fan-wiring.png">
+  <img src="/images/smoothieboard-v1-fan-wiring.png" alt="Wiring a fan to a small mosfet" loading="lazy" style="display: block; width: 100%; max-width: 900px; height: auto; margin: 1rem auto;"/>
+</a>
+</v1>
+<v2>
+<a href="/images/smoothieboard-v2-fan-wiring.png">
+  <img src="/images/smoothieboard-v2-fan-wiring.png" alt="Wiring a fan" loading="lazy" style="display: block; width: 100%; max-width: 900px; height: auto; margin: 1rem auto;"/>
+</a>
+</v2>
+</versioned>
   <p><em>The fan is wired to the output for the first small mosfet (watch the polarity, and make sure you always add a diode when wiring a fan), and the small mosfets are getting power via their power input. (NB Note - newer revisions of the Smoothieboard now come with the Diodes installed on the Small Mosfets - do a visual check to confirm)</em></p>
 </div>
 {:/nomarkdown}

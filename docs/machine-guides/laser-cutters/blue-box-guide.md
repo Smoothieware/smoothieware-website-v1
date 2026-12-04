@@ -52,8 +52,8 @@ PSU could label them differently ex: (G,P,L,G,IN,5v ), (TH,TL,WP,G,IN.5V ), (K+,
 Conditions for a recent PSU (not my case)
 
 {::nomarkdown}
-<a href="/images/spreadsheet.png">
-  <img src="/images/spreadsheet.png" alt="Spreadsheet" style="width:100%; max-width: 640px; display: block; margin: 1rem auto;"/>
+<a href="/images/k40-psu-control-table.png">
+  <img src="/images/k40-psu-control-table.png" alt="Laser power supply control interface table" style="width:100%; max-width: 640px; display: block; margin: 1rem auto;"/>
 </a>
 {:/nomarkdown}
 
@@ -62,8 +62,8 @@ Personally, I got a MYJG40W from [jnmydy.com](http://www.jnmydy.com) and I can't
 But I made it work with this schema:
 
 {::nomarkdown}
-<a href="/images/k40-wiring.png">
-  <img src="/images/k40-wiring.png" alt="K40 Wiring" style="width:100%; max-width: 640px; display: block; margin: 1rem auto;"/>
+<a href="/images/smoothieboard-v1-k40-wiring.png">
+  <img src="/images/smoothieboard-v1-k40-wiring.png" alt="K40 Wiring" loading="lazy" style="display: block; width: 100%; max-width: 900px; height: auto; margin: 1rem auto;"/>
 </a>
 {:/nomarkdown}
 

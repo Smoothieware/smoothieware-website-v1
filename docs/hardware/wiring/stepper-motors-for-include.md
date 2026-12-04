@@ -62,9 +62,18 @@ Now to connect the wires to the Smoothieboard. Let's call one coil A, and the ot
 
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
-  <a href="/images/smoothieboard-steppers-wiring.png">
-    <img src="/images/smoothieboard-steppers-wiring.png" alt="How to properly connect stepper motors" style="width: 640px; max-width: 100%; height: auto;"/>
-  </a>
+  <versioned orientation="vertical">
+<v1>
+<a href="/images/smoothieboard-v1-stepper-coil-pairs.png">
+  <img src="/images/smoothieboard-v1-stepper-coil-pairs.png" alt="How to properly connect stepper motors" loading="lazy" style="display: block; width: 100%; max-width: 900px; height: auto; margin: 1rem auto;"/>
+</a>
+</v1>
+<v2>
+<a href="/images/smoothieboard-v2-stepper-coil-pairs.png">
+  <img src="/images/smoothieboard-v2-stepper-coil-pairs.png" alt="How to properly connect stepper motors" loading="lazy" style="display: block; width: 100%; max-width: 900px; height: auto; margin: 1rem auto;"/>
+</a>
+</v2>
+</versioned>
   <p style="font-style: italic; margin-top: 0.5rem;">If you don't get it right, it won't work properly</p>
 </div>
 {:/nomarkdown}
@@ -73,10 +82,20 @@ Once your stepper motor is properly connected to your Smoothieboard, it is ready
 
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
-  <a href="/images/stepper-basic.png">
-    <img src="/images/stepper-basic.png" alt="Wiring a stepper motor to a stepper motor driver" style="width: 640px; max-width: 100%; height: auto;"/>
-  </a>
-  <p style="font-style: italic; margin-top: 0.5rem;">In this example, a stepper motor is connected to the M1 driver, and power is provided to VBB (the main power input).</p>
+  <versioned orientation="vertical">
+<v1>
+<a href="/images/smoothieboard-v1-stepper-wiring.png">
+  <img src="/images/smoothieboard-v1-stepper-wiring.png" alt="Wiring a stepper motor to a stepper motor driver" loading="lazy" style="display: block; width: 100%; max-width: 900px; height: auto; margin: 1rem auto;"/>
+</a>
+<p><em>In this example, a stepper motor is connected to the M1 driver, and power is provided to VBB (the main power input).</em></p>
+</v1>
+<v2>
+<a href="/images/smoothieboard-v2-stepper-wiring.png">
+  <img src="/images/smoothieboard-v2-stepper-wiring.png" alt="Wiring a stepper motor to a stepper motor driver" loading="lazy" style="display: block; width: 100%; max-width: 900px; height: auto; margin: 1rem auto;"/>
+</a>
+<p><em>In this example, a stepper motor is connected to MOTOR 1, and power is provided to VMOT.</em></p>
+</v2>
+</versioned>
 </div>
 {:/nomarkdown}
 

@@ -21,7 +21,7 @@ If you need to know whether a file is still running, use [Player progress](/play
 
 An [illuminated tactile button](https://www.sparkfun.com/products/10442) gives you an LED and a switch in the same part. This provides both a visual indicator (LED) and a button. If your board has the matching footprint, check its drawing before soldering it on; it solders directly to the designated pads, is easy to install and is low profile (it does not take up much space).
 
-[![Illuminated tactile button](https://assets.smoothieware.org/images/recovered/led-tactile-button.png)](https://assets.smoothieware.org/images/recovered/led-tactile-button.png)
+[![Illuminated tactile button](/images/smoothieboard-v1-led-tactile-button.png)](/images/smoothieboard-v1-led-tactile-button.png)
 
 ### Features of LED Tactile Button
 
