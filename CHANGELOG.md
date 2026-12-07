@@ -6,6 +6,9 @@ History: see CHANGELOG.archive.md.
 
 ## [Unreleased]
 
+- The PT100 guide now compares the Smoothieware V1 settings and wiring for PT100 and PT1000 probes and explains the firmware support on V2.
+- Clarify that the E3D PT100 amplifier setup uses Smoothie V1 firmware.
+
 ### Changed
 
 - Bring ten extension-board guides into alignment with shared mounting, wiring and configuration examples.
