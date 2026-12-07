@@ -11,7 +11,7 @@ permalink: /extensions/wii-nunchuck-adapter
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Controls and displays</p>
-    <h1 id="wii-nunchuck-adapter">Wii Nunchuck adapter</h1>
+    <span id="wii-nunchuck-adapter"></span>
     <p class="xb-lead">A small adapter whose board edge takes the plug of a Wii Nunchuk, putting its thumb stick, two buttons and accelerometer on an I2C bus. Reading it needs your own driver.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -32,23 +32,6 @@ permalink: /extensions/wii-nunchuck-adapter
   <div class="xb-stat"><b>1.6 mm</b><span>board thickness at the tongue</span></div>
   <div class="xb-stat"><b>40 &times; 50</b><span>millimetres, four M3 holes</span></div>
 </div>
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#options">Solder links</a>
-  <a href="#chaining">Chaining</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-  <a href="#simulation">Simulation</a>
-  <a href="#datasheets">Datasheets</a>
-</nav>
 <sl-alert variant="warning" open>
   <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
   A hand controller can disconnect at any time. Never use it for safety or emergency stop. This product is not affiliated with Nintendo.
@@ -183,11 +166,11 @@ Check contact numbering with the power removed before wiring by hand.
 <ol class="xb-steps">
   <li class="xb-step">
     <h3>Mount the adapter</h3>
-    <p>Leave the tongue accessible and relieve the controller cable.</p>
+    <p>Mount the board so you can reach the connector tongue. Support the cable so it cannot pull on the board.</p>
   </li>
   <li class="xb-step">
     <h3>Connect with the power off</h3>
-    <p>Use J1 or Qwiic.</p>
+    <p>With power off, connect J1 to the host header or use the Qwiic socket.</p>
   </li>
   <li class="xb-step">
     <h3>Plug in the controller</h3>
@@ -195,13 +178,20 @@ Check contact numbering with the power removed before wiring by hand.
   </li>
   <li class="xb-step">
     <h3>Read it</h3>
-    <p>Your driver initialises the controller and reads six bytes at address 0x52.</p>
+    <p>Have your driver initialise the controller and read six bytes from address 0x52. Move the stick or press a button and check that the data changes.</p>
     <p class="xb-expect">Moving the stick should change the first two bytes.</p>
   </li>
 </ol>
 {:/nomarkdown}
 
 ## Configuration {#configuration}
+
+{::nomarkdown}
+<sl-alert variant="primary" open>
+  <sl-icon slot="icon" name="info-circle"></sl-icon>
+  If your intended use for this board is not fully supported by Smoothieware, or the firmware support or instructions here are incomplete or unclear, email <a href="mailto:wolf.arthur@gmail.com">wolf.arthur@gmail.com</a>. Include the board name, firmware version and what you want to do.
+</sl-alert>
+{:/nomarkdown}
 
 {::nomarkdown}
 <div class="xb-tablewrap"><table>
@@ -212,7 +202,7 @@ Check contact numbering with the power removed before wiring by hand.
 </table></div>
 {:/nomarkdown}
 
-There is nothing to add to `config.ini`.
+To read the stick and buttons, you need firmware with a driver for the Nunchuck.
 
 ## How it works {#how-it-works}
 

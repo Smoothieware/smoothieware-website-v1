@@ -11,7 +11,7 @@ permalink: /extensions/single-channel-dc-mechanical-relay
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Relay output</p>
-    <h1 id="single-channel-dc-mechanical-relay">Single-channel DC mechanical relay</h1>
+    <span id="single-channel-dc-mechanical-relay"></span>
     <p class="xb-lead">Switch one low-voltage DC device from G-code: a light, a pump, a fan, a heater element. Three wires to your controller, one 12&nbsp;V supply, and the device is switched by an isolated relay.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -20,7 +20,7 @@ permalink: /extensions/single-channel-dc-mechanical-relay
     </div>
   </div>
   <figure>
-    <img src="https://assets.smoothieware.org/images/extensions/single-channel-dc-mechanical-relay/single-channel-dc-mechanical-relay-diagram.webp" alt="Top view of the single-channel DC relay board: a green three-way screw terminal at the top left, one large relay below it, and a two-way green screw terminal and a yellow XT30 connector on the left edge.">
+    <img src="/images/extensions/single-channel-dc-mechanical-relay/single-channel-dc-mechanical-relay-diagram.webp" alt="Top view of the single-channel DC relay board: a green three-way screw terminal at the top left, one large relay below it, and a two-way green screw terminal and a yellow XT30 connector on the left edge.">
     <figcaption>Top view, drawn from the board's design files. This is a drawing, not a photograph.</figcaption>
   </figure>
 </div>
@@ -34,22 +34,6 @@ permalink: /extensions/single-channel-dc-mechanical-relay
   <div class="xb-stat"><b>80 × 89.5</b><span>millimetres, four M3 mounting holes</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#loads">Wiring the load</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#options">Power options</a>
-  <a href="#chaining">Several boards</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -89,14 +73,14 @@ The numbers on the drawing match the list below it. The board is shown from the 
 <figure class="xb-tour">
   <div class="xb-tour-scroll" tabindex="0" role="region" aria-label="Annotated top view of the board">
     <div class="xb-tour-stage">
-      <img src="https://assets.smoothieware.org/images/extensions/single-channel-dc-mechanical-relay/single-channel-dc-mechanical-relay-diagram.webp" alt="Top view of the DC relay board with fifteen numbered markers that are explained in the list below.">
+      <img src="/images/extensions/single-channel-dc-mechanical-relay/single-channel-dc-mechanical-relay-diagram.webp" alt="Top view of the DC relay board with fifteen numbered markers that are explained in the list below.">
       <a class="xb-mk xb-pb xb-pl" href="#tour-1" style="left:13.4%;top:8.7%" aria-label="1: load terminal">1<span class="xb-pop"><b>Load terminal</b> — a three-way screw terminal marked <b>NO</b>, <b>NC</b> and <b>C</b> on the board. Your load&rsquo;s supply passes through it.</span></a>
       <a class="xb-mk xb-pb" href="#tour-2" style="left:35.4%;top:43.7%" aria-label="2: relay">2<span class="xb-pop"><b>Relay</b> — one soldered Finder 12&nbsp;V relay. You hear it click each time it switches.</span></a>
       <a class="xb-mk" href="#tour-3" style="left:35.4%;top:61.2%" aria-label="3: indicator light">3<span class="xb-pop"><b>Indicator light</b> — a green LED, lit while the relay coil is driven.</span></a>
       <a class="xb-mk" href="#tour-4" style="left:36.3%;top:63.9%" aria-label="4: indicator link">4<span class="xb-pop"><b>Indicator link</b> — a solder bridge, closed on delivery. Cut it to switch the green LED off for good.</span></a>
       <a class="xb-mk" href="#tour-5" style="left:42.7%;top:66.7%" aria-label="5: optocoupler">5<span class="xb-pop"><b>Optocoupler</b> — carries the on/off command as light, so there is no electrical path from your controller to the coil circuit.</span></a>
       <a class="xb-mk xb-pl" href="#tour-6" style="left:14.6%;top:88.5%" aria-label="6: control connector">6<span class="xb-pop"><b>Control connector</b> — three pins: ground, 5&nbsp;V and the command signal. <i>See the pinout.</i></span></a>
-      <a class="xb-mk xb-pl" href="#tour-7" style="left:9.8%;top:53.6%" aria-label="7: TERM 12V input">7<span class="xb-pop"><b>TERM 12V input</b> — a two-way screw terminal for the 12&nbsp;V coil supply.</span></a>
+      <a class="xb-mk xb-pl" href="#tour-7" style="left:9.8%;top:53.6%" aria-label="7: TERM 12V input">7<span class="xb-pop"><b>TERM 12V input</b> — a two-way screw terminal for the 12&nbsp;V coil supply, wires enter from the left edge. Upper screw 0&nbsp;V, lower screw +12&nbsp;V. <i>The 2.54&nbsp;mm pin pair to its lower right, marked − and +, is a not-fitted alternative in the same order.</i></span></a>
       <a class="xb-mk xb-pl" href="#tour-8" style="left:22.0%;top:67.8%" aria-label="8: XT30 12V input">8<span class="xb-pop"><b>XT30 12V input</b> — a polarised connector for the 12&nbsp;V coil supply. <b>+</b> and <b>−</b> are printed beside it.</span></a>
       <a class="xb-mk" href="#tour-9" style="left:59.8%;top:68.9%" aria-label="9: 12 V input selector">9<span class="xb-pop"><b>12&nbsp;V input selector</b> — three pins: screw terminal or XT30. <i>Delivered with no jumper fitted, so the coil has no power until you choose.</i></span></a>
       <a class="xb-mk" href="#tour-10" style="left:70.7%;top:68.9%" aria-label="10: coil source selector">10<span class="xb-pop"><b>Coil source selector</b> — three pins: external 12&nbsp;V or the board&rsquo;s own converter. Delivered on external.</span></a>
@@ -114,7 +98,7 @@ The numbers on the drawing match the list below it. The board is shown from the 
     <li id="tour-4"><span class="xb-n">4</span><div><b>Indicator link</b> — a solder bridge, closed on delivery. Cut it to switch the green LED off for good.</div></li>
     <li id="tour-5"><span class="xb-n">5</span><div><b>Optocoupler</b> — carries the on/off command as light, so there is no electrical path from your controller to the coil circuit.</div></li>
     <li id="tour-6"><span class="xb-n">6</span><div><b>Control connector</b> — three pins: ground, 5&nbsp;V and the command signal. <i>See the pinout.</i></div></li>
-    <li id="tour-7"><span class="xb-n">7</span><div><b>TERM 12V input</b> — a two-way screw terminal for the 12&nbsp;V coil supply.</div></li>
+    <li id="tour-7"><span class="xb-n">7</span><div><b>TERM 12V input</b> — a two-way screw terminal for the 12&nbsp;V coil supply, wires enter from the left edge. Upper screw 0&nbsp;V, lower screw +12&nbsp;V. <small>The 2.54&nbsp;mm pin pair to its lower right, marked − and +, is a not-fitted alternative in the same order.</small></div></li>
     <li id="tour-8"><span class="xb-n">8</span><div><b>XT30 12V input</b> — a polarised connector for the 12&nbsp;V coil supply. <b>+</b> and <b>−</b> are printed beside it.</div></li>
     <li id="tour-9"><span class="xb-n">9</span><div><b>12&nbsp;V input selector</b> — three pins: screw terminal or XT30. <i>Delivered with no jumper fitted, so the coil has no power until you choose.</i></div></li>
     <li id="tour-10"><span class="xb-n">10</span><div><b>Coil source selector</b> — three pins: external 12&nbsp;V or the board&rsquo;s own converter. Delivered on external.</div></li>
@@ -168,8 +152,10 @@ The names are printed on the board, above each screw, when it is seen from the c
 <div class="xb-tablewrap"><table>
   <thead><tr><th>Connector</th><th>Contact</th><th>Function</th></tr></thead>
   <tbody>
-    <tr><td rowspan="2">TERM 12V (two-way screw terminal, screws one above the other)</td><td>1, lower screw</td><td>+12&nbsp;V</td></tr>
-    <tr><td>2, upper screw</td><td>0&nbsp;V (coil ground)</td></tr>
+    <tr><td rowspan="2">TERM 12V (two-way screw terminal at the left edge, wires enter from the left, screws one above the other)</td><td>1, upper screw</td><td>0&nbsp;V (coil ground)</td></tr>
+    <tr><td>2, lower screw</td><td>+12&nbsp;V</td></tr>
+    <tr><td rowspan="2">TERM 12V pin pair (2.54&nbsp;mm, not fitted, to the lower right of the screw terminal)</td><td>1, upper pin (−)</td><td>0&nbsp;V (coil ground)</td></tr>
+    <tr><td>2, lower pin (+)</td><td>+12&nbsp;V</td></tr>
     <tr><td rowspan="2">XT30</td><td>2 (the lower pin on the drawing)</td><td>+12&nbsp;V</td></tr>
     <tr><td>1 (the upper pin)</td><td>0&nbsp;V (coil ground)</td></tr>
   </tbody>
@@ -193,12 +179,12 @@ The polarity of the XT30 contacts is taken from the board's design files and the
 
 ## Get started {#get-started}
 
-These steps take you from an unconnected board to a relay that clicks on command, without any load wiring. Connect your load only after step 6 works.
+Leave the load terminal empty for this test. Check that the relay follows both commands in step 6 before you wire a load.
 
 {::nomarkdown}
 <figure class="xb-fig">
   <div class="xb-fig-scroll" tabindex="0" role="region" aria-label="Wiring">
-  <svg viewBox="0 0 1000 472" role="img" aria-labelledby="xb-single-channel-dc-mechanical-relay-wire"><title id="xb-single-channel-dc-mechanical-relay-wire">Wiring: controller contact GND to Control_connector contact 1; controller contact 5V to Control_connector contact 2; controller contact command to Control_connector contact 3.</title><image href="https://assets.smoothieware.org/images/extensions/single-channel-dc-mechanical-relay/single-channel-dc-mechanical-relay-diagram.webp" x="397" y="14" width="206" height="230"/><circle cx="427" cy="218" r="17" fill="none" stroke="#ffcc33" stroke-width="3"/><rect x="342" y="237" width="170" height="19" rx="9" fill="#ffcc33" stroke="#ffcc33" stroke-width="1.5"/><text x="427" y="251" text-anchor="middle" font-size="13" font-weight="700" fill="#111">Control connector</text><text x="130" y="292" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">Controller wires</text><text x="870" y="292" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">Control connector on this board</text><image href="https://assets.smoothieware.org/images/extensions/single-channel-dc-mechanical-relay/single-channel-dc-mechanical-relay-diagram.webp" x="397" y="14" width="206" height="230"/><circle cx="427" cy="218" r="17" fill="none" stroke="#ffcc33" stroke-width="3"/><rect x="342" y="237" width="170" height="19" rx="9" fill="#ffcc33" stroke="#ffcc33" stroke-width="1.5"/><text x="427" y="251" text-anchor="middle" font-size="13" font-weight="700" fill="#111">Control connector</text><text x="130" y="292" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">Controller wires</text><text x="870" y="292" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">Control connector on this board</text><rect x="30" y="304" width="200" height="150" rx="8" fill="#1f2226" stroke="#e4e4e4" stroke-width="1.5"/><rect x="770" y="304" width="200" height="150" rx="8" fill="#2f2f2f" stroke="#a1a1a1" stroke-width="1.5"/><path d="M230 349.0H770" fill="none" stroke="#939393" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="230" cy="349" r="5" fill="#939393" stroke="#fff" stroke-width="1.5"/><circle cx="770" cy="349" r="5" fill="#939393" stroke="#fff" stroke-width="1.5"/><text x="216" y="354" text-anchor="end" font-size="14" font-weight="700" fill="#eaeaea">GND</text><text x="784" y="354" text-anchor="start" font-size="14" fill="#eaeaea">1  </text><rect x="400" y="338" width="200" height="22" rx="11" fill="#939393" stroke="#939393" stroke-width="1.5"/><text x="500" y="354" text-anchor="middle" font-size="13" font-weight="700" fill="#111">GND to 1</text><path d="M230 379.0H770" fill="none" stroke="#e8820c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="230" cy="379" r="5" fill="#e8820c" stroke="#fff" stroke-width="1.5"/><circle cx="770" cy="379" r="5" fill="#e8820c" stroke="#fff" stroke-width="1.5"/><text x="216" y="384" text-anchor="end" font-size="14" font-weight="700" fill="#eaeaea">5V</text><text x="784" y="384" text-anchor="start" font-size="14" fill="#eaeaea">2  </text><rect x="400" y="368" width="200" height="22" rx="11" fill="#e8820c" stroke="#e8820c" stroke-width="1.5"/><text x="500" y="384" text-anchor="middle" font-size="13" font-weight="700" fill="#111">5V to 2</text><path d="M230 409.0H770" fill="none" stroke="#2f7fe0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="230" cy="409" r="5" fill="#2f7fe0" stroke="#fff" stroke-width="1.5"/><circle cx="770" cy="409" r="5" fill="#2f7fe0" stroke="#fff" stroke-width="1.5"/><text x="216" y="414" text-anchor="end" font-size="14" font-weight="700" fill="#eaeaea">command</text><text x="784" y="414" text-anchor="start" font-size="14" fill="#eaeaea">3  </text><rect x="400" y="398" width="200" height="22" rx="11" fill="#2f7fe0" stroke="#2f7fe0" stroke-width="1.5"/><text x="500" y="414" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">command to 3</text></svg>
+  <svg viewBox="0 0 1000 472" role="img" aria-labelledby="xb-single-channel-dc-mechanical-relay-wire"><title id="xb-single-channel-dc-mechanical-relay-wire">Wiring: controller contact GND to Control_connector contact 1; controller contact 5V to Control_connector contact 2; controller contact command to Control_connector contact 3.</title><image href="/images/extensions/single-channel-dc-mechanical-relay/single-channel-dc-mechanical-relay-diagram.webp" x="397" y="14" width="206" height="230"/><circle cx="427" cy="218" r="17" fill="none" stroke="#ffcc33" stroke-width="3"/><rect x="342" y="237" width="170" height="19" rx="9" fill="#ffcc33" stroke="#ffcc33" stroke-width="1.5"/><text x="427" y="251" text-anchor="middle" font-size="13" font-weight="700" fill="#111">Control connector</text><text x="130" y="292" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">Controller wires</text><text x="870" y="292" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">Control connector on this board</text><image href="/images/extensions/single-channel-dc-mechanical-relay/single-channel-dc-mechanical-relay-diagram.webp" x="397" y="14" width="206" height="230"/><circle cx="427" cy="218" r="17" fill="none" stroke="#ffcc33" stroke-width="3"/><rect x="342" y="237" width="170" height="19" rx="9" fill="#ffcc33" stroke="#ffcc33" stroke-width="1.5"/><text x="427" y="251" text-anchor="middle" font-size="13" font-weight="700" fill="#111">Control connector</text><text x="130" y="292" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">Controller wires</text><text x="870" y="292" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">Control connector on this board</text><rect x="30" y="304" width="200" height="150" rx="8" fill="#1f2226" stroke="#e4e4e4" stroke-width="1.5"/><rect x="770" y="304" width="200" height="150" rx="8" fill="#2f2f2f" stroke="#a1a1a1" stroke-width="1.5"/><path d="M230 349.0H770" fill="none" stroke="#939393" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="230" cy="349" r="5" fill="#939393" stroke="#fff" stroke-width="1.5"/><circle cx="770" cy="349" r="5" fill="#939393" stroke="#fff" stroke-width="1.5"/><text x="216" y="354" text-anchor="end" font-size="14" font-weight="700" fill="#eaeaea">GND</text><text x="784" y="354" text-anchor="start" font-size="14" fill="#eaeaea">1  </text><rect x="400" y="338" width="200" height="22" rx="11" fill="#939393" stroke="#939393" stroke-width="1.5"/><text x="500" y="354" text-anchor="middle" font-size="13" font-weight="700" fill="#111">GND to 1</text><path d="M230 379.0H770" fill="none" stroke="#e8820c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="230" cy="379" r="5" fill="#e8820c" stroke="#fff" stroke-width="1.5"/><circle cx="770" cy="379" r="5" fill="#e8820c" stroke="#fff" stroke-width="1.5"/><text x="216" y="384" text-anchor="end" font-size="14" font-weight="700" fill="#eaeaea">5V</text><text x="784" y="384" text-anchor="start" font-size="14" fill="#eaeaea">2  </text><rect x="400" y="368" width="200" height="22" rx="11" fill="#e8820c" stroke="#e8820c" stroke-width="1.5"/><text x="500" y="384" text-anchor="middle" font-size="13" font-weight="700" fill="#111">5V to 2</text><path d="M230 409.0H770" fill="none" stroke="#2f7fe0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="230" cy="409" r="5" fill="#2f7fe0" stroke="#fff" stroke-width="1.5"/><circle cx="770" cy="409" r="5" fill="#2f7fe0" stroke="#fff" stroke-width="1.5"/><text x="216" y="414" text-anchor="end" font-size="14" font-weight="700" fill="#eaeaea">command</text><text x="784" y="414" text-anchor="start" font-size="14" fill="#eaeaea">3  </text><rect x="400" y="398" width="200" height="22" rx="11" fill="#2f7fe0" stroke="#2f7fe0" stroke-width="1.5"/><text x="500" y="414" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">command to 3</text></svg>
   </div>
   <figcaption>Wire the controller and a 12 V supply with everything unpowered; leave the load terminal empty for the first test.</figcaption>
 </figure>
@@ -209,14 +195,14 @@ These steps take you from an unconnected board to a relay that clicks on command
 3. **Check the coil source selector** (marker 10): it must be on external 12&nbsp;V, as delivered, and the host power link (marker 11) must be open.
 4. **Wire the controller.** Connect ground, 5&nbsp;V and the command pin as in the [pinout](#pinout).
 5. **Connect the 12&nbsp;V supply**, then power the controller. Leave the load terminal empty.
-6. **Add the configuration** from [example 1](#config-onoff) and type `switch relay1 on`. You should hear the relay click and see the green LED light. `switch relay1 off` releases it.
+6. **Add the configuration** from [example 1](#config-onoff) and type `switch relay1 on`. Listen for the relay to click and check that the green LED comes on. `switch relay1 off` should release the relay and turn the LED off.
 
 If the relay does not click, go to [troubleshooting](#troubleshooting).
 
 
 ## Configuration {#configuration}
 
-Smoothieware has no setting called "relay board". The relay follows one output pin of the controller, and several parts of the firmware, called modules, can drive an output pin. Pick the module that matches what the device has to do:
+The relay follows one output pin. Choose the firmware module based on what you are switching.
 
 {::nomarkdown}
 <div class="xb-tablewrap"><table>
@@ -440,9 +426,9 @@ Still stuck? Read [how to ask for help](/help-guidelines) or see the general [tr
 <div class="xb-tablewrap"><table>
   <thead><tr><th>File</th><th>What it is</th></tr></thead>
   <tbody>
-    <tr><td><a href="https://assets.smoothieware.org/images/extensions/single-channel-dc-mechanical-relay/single-channel-dc-mechanical-relay-schematic.pdf">Schematic (PDF)</a></td><td>The complete circuit diagram</td></tr>
-    <tr><td><a href="https://assets.smoothieware.org/images/extensions/single-channel-dc-mechanical-relay/single-channel-dc-mechanical-relay-bom.csv">Parts list (CSV)</a></td><td>Every component with its value and footprint</td></tr>
-    <tr><td><a href="https://assets.smoothieware.org/images/extensions/single-channel-dc-mechanical-relay/single-channel-dc-mechanical-relay-diagram.webp">Board drawing (WebP)</a></td><td>The top view used on this page, at full resolution</td></tr>
+    <tr><td><a href="/images/extensions/single-channel-dc-mechanical-relay/single-channel-dc-mechanical-relay-schematic.pdf">Schematic (PDF)</a></td><td>The complete circuit diagram</td></tr>
+    <tr><td><a href="/images/extensions/single-channel-dc-mechanical-relay/single-channel-dc-mechanical-relay-bom.csv">Parts list (CSV)</a></td><td>Every component with its value and footprint</td></tr>
+    <tr><td><a href="/images/extensions/single-channel-dc-mechanical-relay/single-channel-dc-mechanical-relay-diagram.webp">Board drawing (WebP)</a></td><td>The top view used on this page, at full resolution</td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}

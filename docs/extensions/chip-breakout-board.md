@@ -12,8 +12,8 @@ permalink: /extensions/chip-breakout-board
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Host computers</p>
-    <h1 id="chip-breakout-board">C.H.I.P. breakout board</h1>
-    <p class="xb-lead">Mount a C.H.I.P. v1.0 computer next to your controller: buffered serial lines on one ribbon cable, and a protected 7&ndash;24&nbsp;V input that powers the module.</p>
+    <span id="chip-breakout-board"></span>
+    <p class="xb-lead">Use this board if you want to run a C.H.I.P. v1.0 computer next to Smoothie. Power the computer through the board&rsquo;s protected 7&ndash;24&nbsp;V input and use the ribbon cable for the <a href="/uart">serial console</a>.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
       <a class="xb-btn" href="#pinout">Pinout</a>
@@ -35,25 +35,11 @@ permalink: /extensions/chip-breakout-board
   <div class="xb-stat"><b>67.8 × 43</b><span>millimetres</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-  <a href="#datasheets">Datasheets</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
   <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
-  Made for the C.H.I.P. v1.0 module only, not for other computers with a similar header. Set the power selector before fitting the module, never feed external voltage into the controller rails, and do not hot-plug anything.
+  Use this breakout with a C.H.I.P. v1.0 module. A similar-looking header can have a different pinout. Turn off both supplies and set the power selector before fitting the module. Keep external power off the controller rails.
 </sl-alert>
 
 ## Tech specs {#specs}
@@ -73,7 +59,7 @@ permalink: /extensions/chip-breakout-board
 </table></div>
 {:/nomarkdown}
 
-Every figure with its basis is in the [electrical specifications](#electrical) appendix; hole positions are in the [mounting dimensions](#mounting) appendix.
+Check the [electrical specifications](#electrical) when choosing how to power the module. See the [hole positions](#mounting) if you are making a mount.
 
 ## Board tour {#tour}
 
@@ -171,7 +157,7 @@ Contacts 3 and 6 to 9 are not used.
 
 ## Get started {#get-started}
 
-This sets up a serial console between the module and Smoothieboard V2 Prime.
+Use the C.H.I.P. to talk to a Smoothieboard V2 Prime over its [serial console](/uart). Start with a version check while the motors and heaters are disabled.
 
 {::nomarkdown}
 <figure class="xb-fig">
@@ -232,7 +218,7 @@ stop_bits = 1
 parity = none
 ```
 
-Channel 1 uses PB9 (send) and PH14 (receive) on Prime. The module needs no special driver in the controller, only a serial program ([console source](https://github.com/Smoothieware/SmoothieV2/blob/2a21c0108b1d095ecd8b2b9358e94055f053c003/Firmware/Hal/src/Uart.cpp)). The board does one job, so there is one example.
+Channel 1 uses PB9 (send) and PH14 (receive) on Prime. Open a serial program on the C.H.I.P. to talk to that port ([console source](https://github.com/Smoothieware/SmoothieV2/blob/2a21c0108b1d095ecd8b2b9358e94055f053c003/Firmware/Hal/src/Uart.cpp)).
 
 ## How it works {#how-it-works}
 

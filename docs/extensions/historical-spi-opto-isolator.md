@@ -11,7 +11,7 @@ permalink: /extensions/historical-spi-opto-isolator
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Signals</p>
-    <h1 id="historical-spi-opto-isolator">SPI opto-isolator</h1>
+    <span id="historical-spi-opto-isolator"></span>
     <p class="xb-lead">Carries six signals out and one back across two separate supply domains with 6N137 optocouplers.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#pinout">Pinout</a>
@@ -34,19 +34,6 @@ permalink: /extensions/historical-spi-opto-isolator
   <div class="xb-stat"><b>4</b><span>mounting holes</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting dimensions</a>
-  <a href="#electrical">Electrical specifications</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -181,7 +168,7 @@ permalink: /extensions/historical-spi-opto-isolator
 
 ## Get started {#get-started}
 
-The minimum wiring first, then the order to do it in. Facts about each contact are in the [pinout](#pinout).
+Check the [pinout](#pinout) for the supply and signals on each side. Leave the peripheral unplugged while you test the outputs.
 
 {::nomarkdown}
 <figure class="xb-fig">
@@ -200,20 +187,27 @@ The minimum wiring first, then the order to do it in. Facts about each contact a
   </li>
   <li class="xb-step">
     <h3>Set up and check</h3>
-    <p>Use one supply per side and check levels and polarity with a meter and oscilloscope. Every channel inverts.</p>
+    <p>Use a separate supply on each side. Use a meter to check the supply voltages and a scope to check the signal levels and polarity. Each output should show the inverse of its input.</p>
   </li>
   <li class="xb-step">
     <h3>Check with a meter</h3>
-    <p>Check continuity and the rail voltages with a meter before connecting anything else.</p>
+    <p>Check continuity with the power off. Confirm the supply at P1 and P2 before attaching a device.</p>
   </li>
 </ol>
 {:/nomarkdown}
 
 ## Configuration {#configuration}
 
+{::nomarkdown}
+<sl-alert variant="primary" open>
+  <sl-icon slot="icon" name="info-circle"></sl-icon>
+  If your intended use for this board is not fully supported by Smoothieware, or the firmware support or instructions here are incomplete or unclear, email <a href="mailto:wolf.arthur@gmail.com">wolf.arthur@gmail.com</a>. Include the board name, firmware version and what you want to do.
+</sl-alert>
+{:/nomarkdown}
+
 <span id="smoothieware-use"></span>
 
-Smoothieware has no verified configuration for this board: not specified. Because every channel inverts, an SPI device does not work through it without further inversion.
+For a standard SPI device, restore the original polarity of each signal before it reaches its destination. A Smoothieware setup for this revision still needs to be verified.
 
 ## How it works {#how-it-works}
 

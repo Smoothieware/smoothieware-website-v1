@@ -12,8 +12,8 @@ permalink: /extensions/arduino-adapter
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Host adapters</p>
-    <h1 id="arduino-adapter">Arduino adapter</h1>
-    <p class="xb-lead">A carrier for Arduino Uno-format shields: five controller sockets (GB, GD, GE, GG and GC), software-selected signal direction, a 5&nbsp;V or 3.3&nbsp;V shield voltage and two Qwiic ports.</p>
+    <span id="arduino-adapter"></span>
+    <p class="xb-lead">This board lets a controller take an Arduino Uno-format shield. Check whether your shield needs 5 V or 3.3 V. The signals need software to set their direction, and Smoothieware has no driver for that.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
       <a class="xb-btn" href="#pinout">Pinout</a>
@@ -35,26 +35,16 @@ permalink: /extensions/arduino-adapter
   <div class="xb-stat"><b>112 × 54</b><span>millimetres</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-  <a href="#datasheets">Datasheets</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
   <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
   Shield signals stay unusable until software sets the routing registers; Smoothieware has no driver for them. Check the shield&rsquo;s supply, reset and pin use before applying power, and keep it isolated until then.
 </sl-alert>
+
+The drawing, steps and downloads on this page are for v19. Check the revision printed on your board before using this pinout.
+
+If you want to connect Gadgeteer modules to an Arduino Due instead, see the [Arduino expansion shield](/extensions/arduino-expansion-shield).
 
 ## Tech specs {#specs}
 
@@ -73,7 +63,7 @@ permalink: /extensions/arduino-adapter
 </table></div>
 {:/nomarkdown}
 
-Every figure with its basis is in the [electrical specifications](#electrical) appendix; hole positions are in the [mounting dimensions](#mounting) appendix.
+See the [electrical specifications](#electrical) for the limits and the [hole positions](#mounting) if you are making a mount.
 
 ## Board tour {#tour}
 
@@ -157,7 +147,7 @@ Contact 1 is 3.3&nbsp;V, contact 2 is 5&nbsp;V and contact 10 ground on J1 to J5
 
 ## Get started {#get-started}
 
-This connects a Qwiic board to J11, with no shield fitted.
+This example connects a Qwiic device to J11 on the v19 adapter. Leave the shield sockets empty and turn off the power before you wire it.
 
 {::nomarkdown}
 <figure class="xb-fig">
@@ -172,7 +162,7 @@ This connects a Qwiic board to J11, with no shield fitted.
 <ol class="xb-steps">
   <li class="xb-step">
     <h3>Check SJ21</h3>
-    <p>Pads 1&ndash;2 (5&nbsp;V).</p>
+    <p>Check that SJ21 bridges pads 1 and 2, the 5&nbsp;V position. The Qwiic socket itself supplies 3.3&nbsp;V.</p>
   </li>
   <li class="xb-step">
     <h3>Wire the controller</h3>
@@ -192,6 +182,13 @@ This connects a Qwiic board to J11, with no shield fitted.
 ## Configuration {#configuration}
 
 {::nomarkdown}
+<sl-alert variant="primary" open>
+  <sl-icon slot="icon" name="info-circle"></sl-icon>
+  If your intended use for this board is not fully supported by Smoothieware, or the firmware support or instructions here are incomplete or unclear, email <a href="mailto:wolf.arthur@gmail.com">wolf.arthur@gmail.com</a>. Include the board name, firmware version and what you want to do.
+</sl-alert>
+{:/nomarkdown}
+
+{::nomarkdown}
 <div class="xb-tablewrap"><table>
   <thead><tr><th>You want</th><th>Module</th><th>Example</th></tr></thead>
   <tbody>
@@ -202,7 +199,7 @@ This connects a Qwiic board to J11, with no shield fitted.
 
 ### Setup {#config-main}
 
-Smoothieware has no driver for the routing registers or the analog converter, so there are no settings for shields.
+If you want to use an Arduino shield on this revision, you need software to set the routing registers and read the analog converter. Smoothieware has no driver or config settings for these parts.
 
 ## How it works {#how-it-works}
 

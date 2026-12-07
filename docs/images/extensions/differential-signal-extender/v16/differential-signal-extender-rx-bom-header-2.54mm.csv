@@ -1,0 +1,31 @@
+References,Quantity,Value,Footprint,Manufacturer,MPN,Source
+C1 C2 C11,3,100nF 50V X7R,Capacitor_SMD:C_0603_1608Metric,Murata,GRM188R71H104KA93D,
+C3 C9 C10,3,1uF 16V X7R,Capacitor_SMD:C_0603_1608Metric,Murata,GRM188R71C105KA12D,
+C4 C8,2,10uF 25V X5R,Capacitor_SMD:C_0805_2012Metric,Murata,GRM21BR61E106KA73L,
+C5,1,10nF 50V X7R,Capacitor_SMD:C_0603_1608Metric,Murata,GRM188R71H103KA01D,
+C6,1,1nF 1kV X7R,Capacitor_SMD:C_1206_3216Metric,Murata,GRM31BR73A102KW01L,
+C7,1,22uF 10V X5R,Capacitor_SMD:C_0805_2012Metric,Murata,GRM21BR61A226ME44L,
+D2,1,SMF5.0A,Diode_SMD:D_SMF,Littelfuse,SMF5.0A,https://www.littelfuse.com/assetdocs/tvs-diodes-smf-datasheet?assetguid=a4be2b40-c5bb-4c4a-a01f-3b0fb8a4ae0f
+D3,1,PESD5V0S1BA,Diode_SMD:D_SOD-323,Nexperia,"PESD5V0S1BA,115",https://assets.nexperia.com/documents/data-sheet/PESD5V0S1BA_PESD5V0S1BB.pdf
+D4,1,RED LED,LED_SMD:LED_0603_1608Metric,,,
+D5,1,BLUE LED,LED_SMD:LED_0603_1608Metric,,,
+D6,1,GREEN LED,LED_SMD:LED_0603_1608Metric,,,
+J1,1,Y OUT,SmoothieBoardgen:Samtec_SHF105_TH_LC,Samtec,SHF-105-01-L-D-TH-LC,https://suddendocs.samtec.com/catalog_english/shf.pdf
+J2H,1,G 5V S,Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical,,,
+J3,1,CABLE IN,Connector_RJ:RJ45_Amphenol_RJHSE5380,Amphenol,RJHSE-5380,https://cdn.amphenol-cs.com/media/wysiwyg/files/drawing/rjhse538x.pdf
+J4,1,CABLE OUT,Connector_RJ:RJ45_Amphenol_RJHSE5380,Amphenol,RJHSE-5380,https://cdn.amphenol-cs.com/media/wysiwyg/files/drawing/rjhse538x.pdf
+L1,1,4.7uH,Inductor_SMD:L_Wuerth_MAPI-3015,Wurth Elektronik,74438335047,https://www.we-online.com/components/products/datasheet/74438335047.pdf
+Q1,1,AO3401A,Package_TO_SOT_SMD:SOT-23,Alpha & Omega,AO3401A,https://www.aosmd.com/res/datasheets/AO3401A.pdf
+R1 R8,2,100k 1%,Resistor_SMD:R_0603_1608Metric,Yageo,RC0603FR-07100KL,
+R2,1,100R 1% 0.25W,Resistor_SMD:R_1206_3216Metric,Yageo,RC1206FR-07100RL,
+R3,1,10k 1%,Resistor_SMD:R_0603_1608Metric,Yageo,RC0603FR-0710KL,
+R4,1,2.2k 1%,Resistor_SMD:R_0603_1608Metric,Yageo,RC0603FR-072K2L,
+R5,1,3.3k 1%,Resistor_SMD:R_0603_1608Metric,Yageo,RC0603FR-073K3L,
+R6,1,1M 1%,Resistor_SMD:R_0603_1608Metric,Yageo,RC0603FR-071ML,
+R7,1,100R 1%,Resistor_SMD:R_0603_1608Metric,Yageo,RC0603FR-07100RL,
+R9,1,1k 1%,Resistor_SMD:R_0603_1608Metric,Yageo,RC0603FR-071KL,
+U1,1,THVD1451DR,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,Texas Instruments,THVD1451DR,https://www.ti.com/lit/ds/symlink/thvd1451.pdf
+U2,1,UCC27517DBVR,Package_TO_SOT_SMD:SOT-23-5,Texas Instruments,UCC27517DBVR,https://www.ti.com/lit/ds/symlink/ucc27517.pdf
+U3,1,TPS613222ADBVR,Package_TO_SOT_SMD:SOT-23-5,Texas Instruments,TPS613222ADBVR,https://www.ti.com/lit/ds/symlink/tps61322.pdf
+U4,1,AP2112K-3.3TRG1,Package_TO_SOT_SMD:SOT-23-5,Diodes Incorporated,AP2112K-3.3TRG1,https://www.diodes.com/assets/Datasheets/AP2112.pdf
+U5,1,SN74LVC1G04DBVR,Package_TO_SOT_SMD:SOT-23-5,Texas Instruments,SN74LVC1G04DBVR,https://www.ti.com/lit/ds/symlink/sn74lvc1g04.pdf

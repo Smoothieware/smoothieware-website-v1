@@ -11,7 +11,7 @@ permalink: /extensions/seven-channel-ac-mechanical-relay
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Relay output</p>
-    <h1 id="seven-channel-ac-mechanical-relay">Seven-channel AC mechanical relay</h1>
+    <span id="seven-channel-ac-mechanical-relay"></span>
     <p class="xb-lead">Switch seven mains-powered devices from G-code: lights, pumps, a vacuum, dust extraction, coolant. One ribbon cable to your Smoothieboard, one 12&nbsp;V supply, and each device gets its own isolated relay.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -20,7 +20,7 @@ permalink: /extensions/seven-channel-ac-mechanical-relay
     </div>
   </div>
   <figure>
-    <img src="https://assets.smoothieware.org/images/extensions/seven-channel-ac-mechanical-relay/seven-channel-ac-mechanical-relay-diagram.webp" alt="Top view of the seven-channel relay board: seven green three-way screw terminals along the top edge, seven relays below them, two small ribbon-cable connectors at the bottom left and two 12 volt power inputs at the bottom right.">
+    <img src="/images/extensions/seven-channel-ac-mechanical-relay/seven-channel-ac-mechanical-relay-diagram.webp" alt="Top view of the seven-channel relay board: seven green three-way screw terminals along the top edge, seven relays below them, two small ribbon-cable connectors at the bottom left and two 12 volt power inputs at the bottom right.">
     <figcaption>Top view, drawn from the board's design files. This is a drawing, not a photograph.</figcaption>
   </figure>
 </div>
@@ -34,22 +34,6 @@ permalink: /extensions/seven-channel-ac-mechanical-relay
   <div class="xb-stat"><b>220 × 100</b><span>millimetres, four M3 mounting holes</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#loads">Wiring loads</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#options">Power options</a>
-  <a href="#chaining">Chaining</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="danger" open>
@@ -65,15 +49,15 @@ permalink: /extensions/seven-channel-ac-mechanical-relay
     <tr><td>Channels</td><td>7 relays, each switched independently</td></tr>
     <tr><td>Contacts</td><td>Changeover (SPDT): common <b>C</b>, normally open <b>NO</b>, normally closed <b>NC</b>.</td></tr>
     <tr><td>Load specification</td><td>12&nbsp;A resistive at up to 250&nbsp;V&nbsp;AC, 50/60&nbsp;Hz, per channel.</td></tr>
-    <tr><td>Relay</td><td>Relpol RM85-2011-35-1012, soldered, 12&nbsp;V coil, 360&nbsp;Ω (33&nbsp;mA)</td></tr>
+    <tr><td>Relay</td><td>Relpol <a href="/images/extensions/seven-channel-ac-mechanical-relay/datasheets/rm85.pdf">RM85-2011-35-1012</a>, soldered, 12&nbsp;V coil, 360&nbsp;Ω (33&nbsp;mA)</td></tr>
     <tr><td>Load terminals</td><td>3-way screw terminals, 7.5&nbsp;mm pitch (Degson DG302-7.5-03P)</td></tr>
     <tr><td>Control inputs</td><td>7 logic inputs, on when HIGH, 3.3&nbsp;V compatible. An unconnected or LOW input keeps its relay off.</td></tr>
     <tr><td>Control connector</td><td>2×5-pin, 1.27&nbsp;mm pitch Gadgeteer socket, type Y (seven general-purpose pins). A second identical connector passes all ten pins on to another board.</td></tr>
     <tr><td>Coil supply</td><td>12&nbsp;V DC (11.4–12.6&nbsp;V), on a 2-way screw terminal or an XT30 connector. Each input has a 1.5&nbsp;A fuse and reverse-polarity protection.</td></tr>
     <tr><td>Coil current</td><td>33&nbsp;mA per relay that is on; about 0.25&nbsp;A with all seven on, indicators included. A 12&nbsp;V, 1&nbsp;A supply is recommended.</td></tr>
-    <tr><td>Current drawn from the controller</td><td>About 2&nbsp;mA from each control pin and about 6&nbsp;mA from the 5&nbsp;V pin, per relay that is on (calculated from the schematic).</td></tr>
+    <tr><td>Current drawn from the controller</td><td>About 2&nbsp;mA from each control pin and about 6&nbsp;mA from the 5&nbsp;V pin, per relay that is on, plus about 3&nbsp;mA for the red 5&nbsp;V light (calculated from the schematic).</td></tr>
     <tr><td>Isolation</td><td>One optocoupler per channel between the controller and the 12&nbsp;V coil circuit; the relay itself between the coil circuit and the load. At least 8.2&nbsp;mm of bare board between mains copper and everything else, and between neighbouring channels.</td></tr>
-    <tr><td>Indicators</td><td>One green LED per channel, lit while that relay's coil is driven</td></tr>
+    <tr><td>Indicators</td><td>One blue LED per channel, lit while that relay's coil is driven; a red light for the controller's 5&nbsp;V and a yellow light for the coils' 12&nbsp;V</td></tr>
     <tr><td>Size</td><td>220 × 100&nbsp;mm, 1.6&nbsp;mm two-layer board with 70&nbsp;µm copper, M3 mounting holes</td></tr>
     <tr><td>Works with</td><td><a href="/smoothieboard-v2-prime">Smoothieboard V2 Prime</a> and Smoothieware V2 firmware. Uses the standard <a href="/switch">Switch module</a>; nothing extra to install.</td></tr>
     <tr><td>Licence</td><td>Open hardware, CERN-OHL-S-2.0</td></tr>
@@ -81,7 +65,7 @@ permalink: /extensions/seven-channel-ac-mechanical-relay
 </table></div>
 {:/nomarkdown}
 
-Every figure with its limits and its basis is in the [electrical specifications](#electrical) appendix; the hole positions are in the [mounting dimensions](#mounting) appendix.
+Every figure with its limits and its basis is in the [electrical specifications](#electrical) appendix; the hole positions are in the [mounting dimensions](#mounting) appendix, and the datasheets of the main parts in the [datasheets](#datasheets) appendix.
 
 ## Board tour {#tour}
 
@@ -91,7 +75,7 @@ The numbers on the drawing match the list below it. The board is shown from the 
 <figure class="xb-tour">
   <div class="xb-tour-scroll" tabindex="0" role="region" aria-label="Annotated top view of the board">
     <div class="xb-tour-stage">
-      <img src="https://assets.smoothieware.org/images/extensions/seven-channel-ac-mechanical-relay/seven-channel-ac-mechanical-relay-diagram.webp" alt="Top view of the relay board with fourteen numbered markers that are explained in the list below.">
+      <img src="/images/extensions/seven-channel-ac-mechanical-relay/seven-channel-ac-mechanical-relay-diagram.webp" alt="Top view of the relay board with fourteen numbered markers that are explained in the list below.">
       <span class="xb-ch" style="left:7.8%;top:35%">RELAY 1</span>
       <span class="xb-ch" style="left:21.3%;top:35%">RELAY 2</span>
       <span class="xb-ch" style="left:34.8%;top:35%">RELAY 3</span>
@@ -101,35 +85,35 @@ The numbers on the drawing match the list below it. The board is shown from the 
       <span class="xb-ch" style="left:88.7%;top:35%">RELAY 7</span>
       <a class="xb-mk xb-pb xb-pl" href="#tour-1" style="left:2.3%;top:8.2%" aria-label="1: load terminals">1<span class="xb-pop"><b>Load terminals</b> — one three-way screw terminal per relay, marked <b>NO</b>, <b>NC</b> and <b>C</b> on the board. This is the only mains area. <i>Relay 1 is on the left, relay 7 on the right.</i></span></a>
       <a class="xb-mk xb-pb xb-pl" href="#tour-2" style="left:7.8%;top:24%" aria-label="2: relays">2<span class="xb-pop"><b>Relays</b> — seven soldered 12&nbsp;V relays. You hear a click each time one switches.</span></a>
-      <a class="xb-mk xb-pl" href="#tour-3" style="left:8.2%;top:52.9%" aria-label="3: indicator lights">3<span class="xb-pop"><b>Indicator lights</b> — a green LED per channel, lit while the coil is driven. <i>A dark LED does not prove the terminals are safe to touch.</i></span></a>
+      <a class="xb-mk xb-pl" href="#tour-3" style="left:8.2%;top:52.9%" aria-label="3: indicator lights">3<span class="xb-pop"><b>Indicator lights</b> — a blue LED per channel, lit while the coil is driven. <i>A dark LED does not prove the terminals are safe to touch.</i></span></a>
       <a class="xb-mk xb-pl" href="#tour-4" style="left:10.9%;top:58.5%" aria-label="4: optocouplers">4<span class="xb-pop"><b>Optocouplers</b> — one per channel. They carry each on/off command as light, so there is no electrical path from your controller to the coil circuit.</span></a>
       <a class="xb-mk" href="#tour-5" style="left:44.6%;top:52.6%" aria-label="5: relay driver">5<span class="xb-pop"><b>Relay driver</b> — one chip (TPL7407L) that switches all seven coils.</span></a>
       <a class="xb-mk xb-pl" href="#tour-6" style="left:5.4%;top:70%" aria-label="6: HOST Y connector">6<span class="xb-pop"><b>HOST Y</b> — the ribbon-cable connector to your Smoothieboard. <i>See the pinout.</i></span></a>
       <a class="xb-mk xb-pl" href="#tour-7" style="left:17.5%;top:73.8%" aria-label="7: CHAIN Y connector">7<span class="xb-pop"><b>CHAIN Y</b> — a copy of HOST Y, pin for pin, for a second board that should follow the same seven signals.</span></a>
-      <a class="xb-mk xb-pl" href="#tour-8" style="left:20.9%;top:66.5%" aria-label="8: channel links">8<span class="xb-pop"><b>Channel links</b> — seven small solder bridges, one per channel (labelled CUT1–CUT7 on the underside). Cut one to disconnect that relay from the cable. <i>See chaining.</i></span></a>
+      <a class="xb-mk xb-pl" href="#tour-8" style="left:20.9%;top:66.5%" aria-label="8: channel links">8<span class="xb-pop"><b>Channel links</b> — seven small solder bridges on the back of the board, one per channel (labelled CUT1–CUT7). Cut one to disconnect that relay from the cable. <i>See chaining.</i></span></a>
       <a class="xb-mk xb-pl" href="#tour-9" style="left:12%;top:89.5%" aria-label="9: host power link">9<span class="xb-pop"><b>Host power link</b> — two pins, left open. Fit a jumper only if you want the board to make its own 12&nbsp;V from the controller's 5&nbsp;V. <i>See power options.</i></span></a>
       <a class="xb-mk" href="#tour-10" style="left:43%;top:82%" aria-label="10: isolated converter">10<span class="xb-pop"><b>Isolated 5&nbsp;V to 12&nbsp;V converter</b> — used only in host-powered mode.</span></a>
       <a class="xb-mk" href="#tour-11" style="left:75.1%;top:84.5%" aria-label="11: coil source selector">11<span class="xb-pop"><b>Coil source selector</b> — three pins: external 12&nbsp;V (left) or host-powered (right). Delivered on external.</span></a>
       <a class="xb-mk xb-pr" href="#tour-12" style="left:80.9%;top:84.5%" aria-label="12: 12 volt input selector">12<span class="xb-pop"><b>12&nbsp;V input selector</b> — three pins: screw terminal (left) or XT30 (right). <i>Delivered with no jumper fitted, so the coils have no power until you choose.</i></span></a>
       <a class="xb-mk xb-pr" href="#tour-13" style="left:86.7%;top:80%" aria-label="13: XT30 12 volt input">13<span class="xb-pop"><b>XT30 12&nbsp;V input</b> — polarised connector, + and − are printed beside it.</span></a>
-      <a class="xb-mk xb-pr" href="#tour-14" style="left:97.7%;top:93%" aria-label="14: TERM 12V input">14<span class="xb-pop"><b>TERM 12V input</b> — two-way screw terminal. Left screw 0&nbsp;V, right screw +12&nbsp;V.</span></a>
+      <a class="xb-mk xb-pr" href="#tour-14" style="left:97.7%;top:93%" aria-label="14: TERM 12V input">14<span class="xb-pop"><b>TERM 12V input</b> — two-way screw terminal, wires enter from the bottom edge. Left screw 0&nbsp;V, right screw +12&nbsp;V. <i>The 2.54&nbsp;mm pin pair above it, marked − and +, is a not-fitted alternative in the same order.</i></span></a>
     </div>
   </div>
   <ol class="xb-tour-list">
     <li id="tour-1"><span class="xb-n">1</span><div><b>Load terminals</b> — one three-way screw terminal per relay, marked <b>NO</b>, <b>NC</b> and <b>C</b> on the board. This is the only mains area. <small>Relay 1 is on the left, relay 7 on the right.</small></div></li>
     <li id="tour-2"><span class="xb-n">2</span><div><b>Relays</b> — seven soldered 12&nbsp;V relays. You hear a click each time one switches.</div></li>
-    <li id="tour-3"><span class="xb-n">3</span><div><b>Indicator lights</b> — a green LED per channel, lit while the coil is driven. <small>A dark LED does not prove the terminals are safe to touch.</small></div></li>
+    <li id="tour-3"><span class="xb-n">3</span><div><b>Indicator lights</b> — a blue LED per channel, lit while the coil is driven. <small>A dark LED does not prove the terminals are safe to touch.</small></div></li>
     <li id="tour-4"><span class="xb-n">4</span><div><b>Optocouplers</b> — one per channel. They carry each on/off command as light, so there is no electrical path from your controller to the coil circuit.</div></li>
-    <li id="tour-5"><span class="xb-n">5</span><div><b>Relay driver</b> — one chip (TPL7407L) that switches all seven coils.</div></li>
+    <li id="tour-5"><span class="xb-n">5</span><div><b>Relay driver</b> — one chip (<a href="/images/extensions/seven-channel-ac-mechanical-relay/datasheets/tpl7407l.pdf">TPL7407L</a>) that switches all seven coils.</div></li>
     <li id="tour-6"><span class="xb-n">6</span><div><b>HOST Y</b> — the ribbon-cable connector to your Smoothieboard. <small>See the <a href="#pinout">pinout</a>.</small></div></li>
     <li id="tour-7"><span class="xb-n">7</span><div><b>CHAIN Y</b> — a copy of HOST Y, pin for pin, for a second board that should follow the same seven signals.</div></li>
-    <li id="tour-8"><span class="xb-n">8</span><div><b>Channel links</b> — seven small solder bridges, one per channel (labelled CUT1–CUT7 on the underside). Cut one to disconnect that relay from the cable. <small>See <a href="#chaining">chaining</a>.</small></div></li>
+    <li id="tour-8"><span class="xb-n">8</span><div><b>Channel links</b> — seven small solder bridges on the back of the board, one per channel (labelled CUT1–CUT7). Cut one to disconnect that relay from the cable. <small>See <a href="#chaining">chaining</a>.</small></div></li>
     <li id="tour-9"><span class="xb-n">9</span><div><b>Host power link</b> — two pins, left open. Fit a jumper only if you want the board to make its own 12&nbsp;V from the controller's 5&nbsp;V. <small>See <a href="#options">power options</a>.</small></div></li>
     <li id="tour-10"><span class="xb-n">10</span><div><b>Isolated 5&nbsp;V to 12&nbsp;V converter</b> — used only in host-powered mode.</div></li>
     <li id="tour-11"><span class="xb-n">11</span><div><b>Coil source selector</b> — three pins: external 12&nbsp;V (left) or host-powered (right). Delivered on external.</div></li>
     <li id="tour-12"><span class="xb-n">12</span><div><b>12&nbsp;V input selector</b> — three pins: screw terminal (left) or XT30 (right). <small>Delivered with no jumper fitted, so the coils have no power until you choose.</small></div></li>
     <li id="tour-13"><span class="xb-n">13</span><div><b>XT30 12&nbsp;V input</b> — polarised connector, + and − are printed beside it.</div></li>
-    <li id="tour-14"><span class="xb-n">14</span><div><b>TERM 12V input</b> — two-way screw terminal. Left screw 0&nbsp;V, right screw +12&nbsp;V.</div></li>
+    <li id="tour-14"><span class="xb-n">14</span><div><b>TERM 12V input</b> — two-way screw terminal, wires enter from the bottom edge. Left screw 0&nbsp;V, right screw +12&nbsp;V. <small>The 2.54&nbsp;mm pin pair above it, marked − and +, is a not-fitted alternative in the same order.</small></div></li>
   </ol>
   <figcaption>Point at a number, or tap it, to read what the part is; the same text is in the list. On a small screen, scroll the drawing sideways.</figcaption>
 </figure>
@@ -262,6 +246,8 @@ Every relay has the same three screws. They are not connected to anything else o
   <tbody>
     <tr><td rowspan="2">TERM 12V<br><span class="xb-note">screw terminal</span></td><td>Left screw</td><td><span class="xb-pill xb-p-gnd">0 V</span></td></tr>
     <tr><td style="font-weight:400;color:inherit">Right screw</td><td><span class="xb-pill xb-p-12v">+12 V</span></td></tr>
+    <tr><td rowspan="2">TERM 12V pin pair<br><span class="xb-note">2.54&nbsp;mm, not fitted, above the screw terminal</span></td><td>Left pin (−)</td><td><span class="xb-pill xb-p-gnd">0 V</span></td></tr>
+    <tr><td style="font-weight:400;color:inherit">Right pin (+)</td><td><span class="xb-pill xb-p-12v">+12 V</span></td></tr>
     <tr><td rowspan="2">XT30<br><span class="xb-note">polarised plug</span></td><td>Contact marked +</td><td><span class="xb-pill xb-p-12v">+12 V</span></td></tr>
     <tr><td style="font-weight:400;color:inherit">Contact marked −</td><td><span class="xb-pill xb-p-gnd">0 V</span></td></tr>
   </tbody>
@@ -359,7 +345,7 @@ These steps take you from an unconnected board to a relay that clicks on command
 <ol class="xb-steps">
   <li class="xb-step">
     <h3>Switch everything off</h3>
-    <p>Power down the Smoothieboard and unplug the 12&nbsp;V supply. Nothing should be connected to the load terminals yet.</p>
+    <p>Turn off the Smoothieboard and unplug the 12&nbsp;V supply. Leave the load terminals empty throughout the bench test.</p>
   </li>
   <li class="xb-step">
     <h3>Set the two selectors</h3>
@@ -372,7 +358,7 @@ These steps take you from an unconnected board to a relay that clicks on command
   </li>
   <li class="xb-step">
     <h3>Connect the ribbon cable</h3>
-    <p>Plug one end into the header labelled <b>G_F</b> on the Smoothieboard V2 Prime and the other into <b>HOST Y</b>. Pin 1 must go to pin 1: follow the red edge of the cable.</p>
+    <p>Plug one end into the header labelled <b>G_F</b> on the Smoothieboard V2 Prime and the other into <b>HOST Y</b>. Follow the red edge of the cable and check that it goes to pin 1 at each end.</p>
   </li>
   <li class="xb-step">
     <h3>Connect the 12&nbsp;V supply</h3>
@@ -387,8 +373,8 @@ These steps take you from an unconnected board to a relay that clicks on command
     <h3>Test without mains</h3>
     <p>Power the Smoothieboard, plug in the 12&nbsp;V supply, and send from your host software or console:</p>
     <pre><code>M64.1</code></pre>
-    <p class="xb-expect"><b>You should see and hear:</b> relay 1 clicks and its green LED lights. Send <code>M65.1</code>: it clicks again and the LED goes out. Repeat with <code>.2</code> to <code>.7</code> for the other relays.</p>
-    <p>If you have a multimeter, set it to continuity and check relay 1 with nothing else connected: <b>C</b> to <b>NO</b> beeps while the relay is on, <b>C</b> to <b>NC</b> while it is off.</p>
+    <p class="xb-expect"><b>You should see and hear:</b> relay 1 clicks and its blue LED lights. Send <code>M65.1</code>: it clicks again and the LED goes out. Repeat with <code>.2</code> to <code>.7</code> for the other relays.</p>
+    <p>With the load terminals still empty, set your meter to continuity. On relay 1, check <b>C</b> to <b>NO</b> with the relay on and <b>C</b> to <b>NC</b> with it off. The meter should beep in each of those two checks.</p>
     <p>If nothing happens, go to <a href="#troubleshooting">troubleshooting</a> before going any further.</p>
   </li>
   <li class="xb-step">
@@ -401,7 +387,7 @@ These steps take you from an unconnected board to a relay that clicks on command
 
 ## Configuration {#configuration}
 
-Smoothieware has no setting called "relay board". Each relay follows one output pin of the controller, and several parts of the firmware, called modules, can drive an output pin. Pick, for each relay, the module that matches what its device has to do:
+Each relay follows one output pin. Choose a firmware module for each pin based on what you are switching.
 
 {::nomarkdown}
 <div class="xb-tablewrap"><table>
@@ -607,22 +593,22 @@ What the LEDs tell you, one column per light:
 
 {::nomarkdown}
 <div class="xb-tablewrap"><table class="xb-leds">
-  <thead><tr><th>Light</th><th><span class="xb-led xb-led-green"></span>Relay 1</th><th><span class="xb-led xb-led-green"></span>Relay 2</th><th><span class="xb-led xb-led-green"></span>Relay 3</th><th><span class="xb-led xb-led-green"></span>Relay 4</th><th><span class="xb-led xb-led-green"></span>Relay 5</th><th><span class="xb-led xb-led-green"></span>Relay 6</th><th><span class="xb-led xb-led-green"></span>Relay 7</th></tr></thead>
+  <thead><tr><th>Light</th><th><span class="xb-led xb-led-red"></span>5V</th><th><span class="xb-led xb-led-yellow"></span>12V</th><th><span class="xb-led xb-led-blue"></span>Relay 1</th><th><span class="xb-led xb-led-blue"></span>Relay 2</th><th><span class="xb-led xb-led-blue"></span>Relay 3</th><th><span class="xb-led xb-led-blue"></span>Relay 4</th><th><span class="xb-led xb-led-blue"></span>Relay 5</th><th><span class="xb-led xb-led-blue"></span>Relay 6</th><th><span class="xb-led xb-led-blue"></span>Relay 7</th></tr></thead>
   <tbody>
-    <tr><td>Where</td><td colspan="7">One green light per channel, at marker 3 of the <a href="#tour">board tour</a></td></tr>
-    <tr><td>Lit means</td><td colspan="7">The coil of that relay is driven: <b>C</b> is connected to <b>NO</b>.</td></tr>
-    <tr><td>Dark means</td><td colspan="7">The coil is not driven: <b>C</b> is connected to <b>NC</b>. A dark light does not prove that a terminal is safe to touch.</td></tr>
+    <tr><td>Where</td><td>Bottom left, right of the host power link (marker 9 of the <a href="#tour">board tour</a>)</td><td>Above the two 12&nbsp;V selectors (markers 11 and 12)</td><td colspan="7">One blue light per channel, at marker 3</td></tr>
+    <tr><td>Lit means</td><td>The controller's 5&nbsp;V reaches the board through the ribbon cable and its fuse.</td><td>The relay coils have their 12&nbsp;V supply.</td><td colspan="7">The coil of that relay is driven: <b>C</b> is connected to <b>NO</b>.</td></tr>
+    <tr><td>Dark means</td><td>No 5&nbsp;V from the controller: check the ribbon cable.</td><td>No coil supply: check the 12&nbsp;V input selector jumper and the supply.</td><td colspan="7">The coil is not driven: <b>C</b> is connected to <b>NC</b>. A dark light does not prove that a terminal is safe to touch.</td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}
 
-There is no power light: with no relay on, every light is dark even when the board is powered.
+The red and yellow lights show the two supplies. With no relay on, the seven blue lights are dark even when the board is powered.
 
 Three things this board does not do, and what to do about them:
 
 - **Motors, compressors and large power supplies** draw several times their rated current when they start. The 12 A figure is for steady, resistive loads such as heaters and incandescent lamps. For a spindle, a compressor or a large vacuum, use the relay to switch a contactor rated for that motor, and let the contactor switch the motor.
 - **It is not a safety device.** A relay contact can weld shut and keep a device running after the command to stop. Emergency stops and door interlocks must cut power independently of this board.
-- **It does not tell you whether a terminal is live.** The green LED shows that a coil is being driven, nothing more. **NC** stays connected to **C** whenever the relay has not pulled in, whatever the LED shows.
+- **It does not tell you whether a terminal is live.** The blue LED shows that a coil is being driven, nothing more. **NC** stays connected to **C** whenever the relay has not pulled in, whatever the LED shows.
 
 ## How it works {#how-it-works}
 
@@ -651,7 +637,7 @@ Three things this board does not do, and what to do about them:
       <text x="87" y="128">Controller pin</text><text x="87" y="146" font-weight="400" fill="#b3b3b3">HIGH = on</text>
       <text x="229" y="128">Transistor</text><text x="229" y="146" font-weight="400" fill="#b3b3b3">draws ≈ 2 mA</text>
       <text x="342" y="128">Opto-</text><text x="342" y="146">coupler</text>
-      <text x="463" y="128">Driver chip</text><text x="463" y="146" font-weight="400" fill="#b3b3b3">+ green LED</text>
+      <text x="463" y="128">Driver chip</text><text x="463" y="146" font-weight="400" fill="#b3b3b3">+ blue LED</text>
       <text x="605" y="128">Relay coil</text><text x="605" y="146" font-weight="400" fill="#b3b3b3">12 V, 33 mA</text>
       <text x="844" y="128">Relay contacts</text><text x="844" y="146" font-weight="400" fill="#b3b3b3">C, NO, NC screws</text>
     </g>
@@ -679,7 +665,7 @@ The board has three electrically separate areas, and a command crosses from one 
 
 On the **controller side**, a HIGH level on a control pin switches on a small transistor, which lights the LED inside that channel's optocoupler. The pin itself only has to supply about 2 mA. A resistor holds each input LOW when nothing drives it, so an unplugged cable or a controller that is still starting up leaves every relay off.
 
-On the **coil side**, the optocoupler's light sensor tells the driver chip to pass 12 V through the relay coil, and the green LED lights. A diode across each coil absorbs the voltage spike when the coil switches off. The 12 V supply comes in through a fuse, reverse-polarity protection, surge protection and an electronic fuse that shuts the coil circuit down on overload.
+On the **coil side**, the optocoupler's light sensor tells the driver chip to pass 12 V through the relay coil, and the blue LED lights. A diode across each coil absorbs the voltage spike when the coil switches off. The 12 V supply comes in through a fuse, reverse-polarity protection, surge protection and an electronic fuse that shuts the coil circuit down on overload.
 
 On the **load side**, the energised coil pulls the contact from NC to NO. Each relay's contacts connect only to their own three screws.
 
@@ -729,7 +715,7 @@ Change jumpers only with every supply unplugged.
 
 **Powering the coils from the controller** saves a power supply but loads the Smoothieboard's 5 V rail: seven relays need about 3 W at 12 V, and more than that at 5 V once the converter's losses are included. Check how much current the G_F header can supply before using this mode, and use an external 12 V supply unless you have measured that your 5 V rail copes. The isolation between controller and coils is kept in both modes, because the converter is itself isolated.
 
-**Indicator LEDs.** Each green LED has a small solder link next to it. Cut the link to disable that LED, for example in a light-sensitive enclosure. The relay works the same without it.
+**Indicator LEDs.** Each light, the seven blue channel LEDs and the red and yellow power lights, has a small solder link on the back of the board, labelled with the LED's JP number. Cut the link to disable that LED, for example in a light-sensitive enclosure. The relay works the same without it.
 
 ## Chaining and channel links {#chaining}
 
@@ -744,7 +730,7 @@ It is useful for:
 - **Switching two separate circuits from one command.** Relay 1 on each board follows the same signal.
 - **Mixing board types.** Any other type-Y Gadgeteer board on CHAIN Y sees the same seven pins. A different kind of board can take over a signal that this board has released.
 
-**Releasing a signal.** Each channel has a solder link between the cable and its relay (8 in the [board tour](#tour), labelled CUT1 to CUT7 on the underside). Cut a link, and that relay ignores its signal and stays off, while the signal still continues to CHAIN Y for another board to use. To reconnect it, bridge the link with solder.
+**Releasing a signal.** Each channel has a solder link between the cable and its relay (8 in the [board tour](#tour), on the back of the board, labelled CUT1 to CUT7). Cut a link, and that relay ignores its signal and stays off, while the signal still continues to CHAIN Y for another board to use. To reconnect it, bridge the link with solder.
 
 For seven more independent relays, connect a second board to a different type-Y header on the Smoothieboard and give it its own seven switch entries.
 
@@ -754,7 +740,7 @@ For seven more independent relays, connect a second board to a different type-Y 
 <div class="xb-tablewrap"><table>
   <thead><tr><th>When you see</th><th>It means</th><th>Do this</th></tr></thead>
   <tbody>
-    <tr><td>No click and no LED on any relay</td><td>The coils have no 12&nbsp;V, or no commands arrive.</td><td>Check that the 12&nbsp;V input selector has a jumper on the input you are using: the board is delivered without one. Check the supply's polarity and that it is plugged in. Then check the ribbon cable at both ends.</td></tr>
+    <tr><td>No click and no blue LED on any relay</td><td>The coils have no 12&nbsp;V, or no commands arrive.</td><td>If the yellow 12V light is dark, the coils have no supply. Check that the 12&nbsp;V input selector has a jumper on the input you are using: the board is delivered without one. Check the supply's polarity and that it is plugged in. Then check the ribbon cable at both ends.</td></tr>
     <tr><td>No click, no LED, but <code>switch</code> reports the relay as on</td><td>The firmware is driving the pin; the signal or the coil power is not reaching the relay.</td><td>Check the ribbon cable is on header G_F and the right way round. Check the coil source selector is on EXT.</td></tr>
     <tr><td>The console rejects <code>switch relay1 on</code>, or <code>switch</code> does not list the relays</td><td>The configuration was not loaded.</td><td>Check the lines are under <code>[switch]</code>, that <code>enable</code> is <code>true</code>, and restart the board.</td></tr>
     <tr><td>The wrong relay switches</td><td>Pin names and relay numbers are mixed up, or the cable is reversed.</td><td>Compare each <code>output_pin</code> with the <a href="#pinout">pinout table</a>. Check pin 1 of the cable at both ends.</td></tr>
@@ -776,11 +762,38 @@ Still stuck? Read [how to ask for help](/help-guidelines) or see the general [tr
 <div class="xb-tablewrap"><table>
   <thead><tr><th>File</th><th>What it is</th></tr></thead>
   <tbody>
-    <tr><td><a href="https://assets.smoothieware.org/images/extensions/seven-channel-ac-mechanical-relay/seven-channel-ac-mechanical-relay-schematic.pdf">Schematic (PDF)</a></td><td>The complete circuit diagram</td></tr>
-    <tr><td><a href="https://assets.smoothieware.org/images/extensions/seven-channel-ac-mechanical-relay/seven-channel-ac-mechanical-relay-bom.csv">Parts list (CSV)</a></td><td>Every component with its value, footprint and manufacturer part number</td></tr>
-    <tr><td><a href="https://assets.smoothieware.org/images/extensions/seven-channel-ac-mechanical-relay/seven-channel-ac-mechanical-relay-diagram.webp">Board drawing (WebP)</a></td><td>The top view used on this page, at full resolution</td></tr>
+    <tr><td><a href="/images/extensions/seven-channel-ac-mechanical-relay/seven-channel-ac-mechanical-relay-schematic.pdf">Schematic (PDF)</a></td><td>The complete circuit diagram</td></tr>
+    <tr><td><a href="/images/extensions/seven-channel-ac-mechanical-relay/seven-channel-ac-mechanical-relay-bom.csv">Parts list (CSV)</a></td><td>Every component with its value, footprint and manufacturer part number</td></tr>
+    <tr><td><a href="/images/extensions/seven-channel-ac-mechanical-relay/seven-channel-ac-mechanical-relay-diagram.webp">Board drawing (WebP)</a></td><td>The top view used on this page, at full resolution</td></tr>
   </tbody>
 </table></div>
+{:/nomarkdown}
+
+## Appendix: datasheets {#datasheets}
+
+The first page of the datasheet of each important part. Click a page to open the PDF.
+
+{::nomarkdown}
+<figure class="xb-fig">
+  <a href="/images/extensions/seven-channel-ac-mechanical-relay/datasheets/rm85.pdf"><img src="/images/extensions/seven-channel-ac-mechanical-relay/datasheets/rm85-page1.png" alt="First page of the RM85 datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
+  <figcaption><a href="/images/extensions/seven-channel-ac-mechanical-relay/datasheets/rm85.pdf">RM85 miniature relays</a> — Relpol, 12 pages. The seven relays: contact ratings, coil data and insulation.</figcaption>
+</figure>
+<figure class="xb-fig">
+  <a href="/images/extensions/seven-channel-ac-mechanical-relay/datasheets/tpl7407l.pdf"><img src="/images/extensions/seven-channel-ac-mechanical-relay/datasheets/tpl7407l-page1.png" alt="First page of the TPL7407L datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
+  <figcaption><a href="/images/extensions/seven-channel-ac-mechanical-relay/datasheets/tpl7407l.pdf">TPL7407L 40 V 7-channel low-side driver</a> — Texas Instruments, 23 pages. The relay driver.</figcaption>
+</figure>
+<figure class="xb-fig">
+  <a href="/images/extensions/seven-channel-ac-mechanical-relay/datasheets/ltv-817.pdf"><img src="/images/extensions/seven-channel-ac-mechanical-relay/datasheets/ltv-817-page1.png" alt="First page of the LTV-817 datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
+  <figcaption><a href="/images/extensions/seven-channel-ac-mechanical-relay/datasheets/ltv-817.pdf">LTV-817/827/847 series photocoupler</a> — Lite-On, 18 pages. The optocoupler of each channel.</figcaption>
+</figure>
+<figure class="xb-fig">
+  <a href="/images/extensions/seven-channel-ac-mechanical-relay/datasheets/tps25947.pdf"><img src="/images/extensions/seven-channel-ac-mechanical-relay/datasheets/tps25947-page1.png" alt="First page of the TPS25947 datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
+  <figcaption><a href="/images/extensions/seven-channel-ac-mechanical-relay/datasheets/tps25947.pdf">TPS25947xx 2.7 V to 23 V, 5.5 A eFuse</a> — Texas Instruments, 75 pages. The two electronic fuses (TPS259474L): one on the 12&nbsp;V coil supply, one on the controller&rsquo;s 5&nbsp;V feed to the converter.</figcaption>
+</figure>
+<figure class="xb-fig">
+  <a href="/images/extensions/seven-channel-ac-mechanical-relay/datasheets/vrb0512ymd-10wr3.pdf"><img src="/images/extensions/seven-channel-ac-mechanical-relay/datasheets/vrb0512ymd-10wr3-page1.png" alt="First page of the VRB0512YMD-10WR3 datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
+  <figcaption><a href="/images/extensions/seven-channel-ac-mechanical-relay/datasheets/vrb0512ymd-10wr3.pdf">VRA_YMD-10WR3 and VRB_YMD-10WR3 series isolated DC-DC converters (in Chinese)</a> — EVISUN, 7 pages. The isolated 5&nbsp;V to 12&nbsp;V converter for host-powered mode.</figcaption>
+</figure>
 {:/nomarkdown}
 
 ## Appendix: mounting dimensions {#mounting}
@@ -791,33 +804,37 @@ For drilling a mounting plate or designing an enclosure. Positions are hole cent
 <figure class="xb-fig">
   <div class="xb-fig-scroll" tabindex="0" role="region" aria-label="Mounting drawing">
   <svg viewBox="0 0 1000 413" role="img" aria-labelledby="xb-rl-mount-t">
-  <title id="xb-rl-mount-t">Mounting drawing of the seven-channel relay board, component side: outline 220 by 100 millimetres with 4 mounting holes and 2 cable-tie holes. Hole positions are listed in the table below.</title>
-  <text x="480.0" y="24" text-anchor="middle" font-size="13" font-weight="700" letter-spacing="1" fill="#b3b3b3">COMPONENT SIDE · millimetres</text>
-  <rect x="180.0" y="78.0" width="600.0" height="272.7" rx="5.5" fill="#1f2226" stroke="#eaeaea" stroke-width="1.5"/>
-  <g stroke="#b3b3b3" stroke-width="1.2" fill="none"><path d="M180.0 56H780.0"/><path d="M180.0 50V62"/><path d="M780.0 50V62"/><path d="M806.0 78.0V350.7"/><path d="M800.0 78.0h12"/><path d="M800.0 350.7h12"/></g>
-  <text x="480.0" y="48" text-anchor="middle" font-size="15" font-weight="700" fill="#eaeaea">220</text>
-  <text x="818.0" y="219.4" font-size="15" font-weight="700" fill="#eaeaea">100</text>
+  <title id="xb-rl-mount-t">Mounting drawing of the seven-channel relay board, component side: outline 220 by 100 millimetres with 4 mounting holes and 6 cable-tie holes. Hole positions are listed in the table below.</title>
+  <text x="480.0" y="24" text-anchor="middle" font-size="13" font-weight="700" letter-spacing="1" fill="#a9b4c2">COMPONENT SIDE · millimetres</text>
+  <rect x="180.0" y="78.0" width="600.0" height="272.7" rx="5.5" fill="#1f2226" stroke="#e6ebf2" stroke-width="1.5"/>
+  <g stroke="#a9b4c2" stroke-width="1.2" fill="none"><path d="M180.0 56H780.0"/><path d="M180.0 50V62"/><path d="M780.0 50V62"/><path d="M806.0 78.0V350.7"/><path d="M800.0 78.0h12"/><path d="M800.0 350.7h12"/></g>
+  <text x="480.0" y="48" text-anchor="middle" font-size="15" font-weight="700" fill="#e6ebf2">220</text>
+  <text x="818.0" y="219.4" font-size="15" font-weight="700" fill="#e6ebf2">100</text>
   <circle cx="180.0" cy="78.0" r="4" fill="#ffcc33"/>
   <text x="168.0" y="83.0" text-anchor="end" font-size="14" font-weight="700" fill="#ffcc33">0, 0</text>
   <g stroke="#ffcc33" stroke-width="1.5" fill="#ffcc33"><path d="M122.0 104.0h30" fill="none"/><path d="M156.0 104.0l-8 -4v8z"/><path d="M122.0 104.0v30" fill="none"/><path d="M122.0 138.0l-4 -8h8z"/></g>
   <text x="160.0" y="109.0" font-size="12" font-weight="700" fill="#ffcc33">X</text>
   <text x="118.0" y="154.0" font-size="12" font-weight="700" fill="#ffcc33">Y</text>
-  <circle cx="766.4" cy="173.5" r="4.4" fill="#191919" stroke="#ffcc33" stroke-width="2"/>
+  <circle cx="766.4" cy="173.5" r="4.4" fill="#141920" stroke="#ffcc33" stroke-width="2"/>
   <path d="M758.0 173.5h16.7M766.4 165.1v16.7" stroke="#ffcc33" stroke-width=".8" fill="none"/>
-  <text x="770.7" y="197.8" text-anchor="end" font-size="13" fill="#eaeaea"><tspan font-weight="700" fill="#ffcc33">1</tspan>  215.00, 35.00</text>
-  <circle cx="193.6" cy="228.0" r="4.4" fill="#191919" stroke="#ffcc33" stroke-width="2"/>
+  <text x="770.7" y="197.8" text-anchor="end" font-size="13" fill="#e6ebf2"><tspan font-weight="700" fill="#ffcc33">1</tspan>  215.00, 35.00</text>
+  <circle cx="193.6" cy="228.0" r="4.4" fill="#141920" stroke="#ffcc33" stroke-width="2"/>
   <path d="M185.3 228.0h16.7M193.6 219.6v16.7" stroke="#ffcc33" stroke-width=".8" fill="none"/>
-  <text x="189.3" y="213.6" text-anchor="start" font-size="13" fill="#eaeaea"><tspan font-weight="700" fill="#ffcc33">2</tspan>  5.00, 55.00</text>
-  <circle cx="193.6" cy="337.1" r="4.4" fill="#191919" stroke="#ffcc33" stroke-width="2"/>
+  <text x="189.3" y="213.6" text-anchor="start" font-size="13" fill="#e6ebf2"><tspan font-weight="700" fill="#ffcc33">2</tspan>  5.00, 55.00</text>
+  <circle cx="193.6" cy="337.1" r="4.4" fill="#141920" stroke="#ffcc33" stroke-width="2"/>
   <path d="M185.3 337.1h16.7M193.6 328.7v16.7" stroke="#ffcc33" stroke-width=".8" fill="none"/>
-  <text x="189.3" y="317.2" text-anchor="start" font-size="13" fill="#eaeaea"><tspan font-weight="700" fill="#ffcc33">3</tspan>  5.00, 95.00</text>
-  <circle cx="384.5" cy="337.1" r="4.4" fill="#191919" stroke="#ffcc33" stroke-width="2"/>
+  <text x="189.3" y="317.2" text-anchor="start" font-size="13" fill="#e6ebf2"><tspan font-weight="700" fill="#ffcc33">3</tspan>  5.00, 95.00</text>
+  <circle cx="384.5" cy="337.1" r="4.4" fill="#141920" stroke="#ffcc33" stroke-width="2"/>
   <path d="M376.2 337.1h16.7M384.5 328.7v16.7" stroke="#ffcc33" stroke-width=".8" fill="none"/>
-  <text x="380.2" y="322.7" text-anchor="start" font-size="13" fill="#eaeaea"><tspan font-weight="700" fill="#ffcc33">4</tspan>  75.00, 95.00</text>
-  <circle cx="226.4" cy="331.6" r="3.4" fill="#191919" stroke="#b3b3b3" stroke-width="1.5"/>
-  <circle cx="240.0" cy="331.6" r="3.4" fill="#191919" stroke="#b3b3b3" stroke-width="1.5"/>
-  <text x="251.4" y="335.6" text-anchor="start" font-size="12" fill="#b3b3b3">cable tie</text>
-  <text x="480.0" y="380.7" text-anchor="middle" font-size="13" fill="#b3b3b3">Numbered rings are mounting holes. Positions are hole centres, X then Y, from the marked corner.</text>
+  <text x="380.2" y="322.7" text-anchor="start" font-size="13" fill="#e6ebf2"><tspan font-weight="700" fill="#ffcc33">4</tspan>  75.00, 95.00</text>
+  <circle cx="769.1" cy="322.1" r="3.4" fill="#141920" stroke="#a9b4c2" stroke-width="1.5"/>
+  <circle cx="226.4" cy="331.6" r="3.4" fill="#141920" stroke="#a9b4c2" stroke-width="1.5"/>
+  <circle cx="240.0" cy="331.6" r="3.4" fill="#141920" stroke="#a9b4c2" stroke-width="1.5"/>
+  <circle cx="769.1" cy="338.5" r="3.4" fill="#141920" stroke="#a9b4c2" stroke-width="1.5"/>
+  <circle cx="647.7" cy="342.5" r="3.4" fill="#141920" stroke="#a9b4c2" stroke-width="1.5"/>
+  <circle cx="661.4" cy="342.5" r="3.4" fill="#141920" stroke="#a9b4c2" stroke-width="1.5"/>
+  <text x="552.3" y="309.7" text-anchor="middle" font-size="12" fill="#a9b4c2">cable tie</text>
+  <text x="480.0" y="380.7" text-anchor="middle" font-size="13" fill="#a9b4c2">Numbered rings are mounting holes. Positions are hole centres, X then Y, from the marked corner.</text>
   </svg>
   </div>
   <figcaption>Board outline 220 × 100&nbsp;mm, corners rounded to a 2&nbsp;mm radius, board thickness 1.6&nbsp;mm. Drawn from the design files, component side up, in the same orientation as the board tour.</figcaption>
@@ -830,8 +847,12 @@ For drilling a mounting plate or designing an enclosure. Positions are hole cent
     <tr><td>2</td><td>5.00</td><td>55.00</td><td>3.2&nbsp;mm, not plated</td><td>Mounting, M3 screw</td></tr>
     <tr><td>3</td><td>5.00</td><td>95.00</td><td>3.2&nbsp;mm, not plated</td><td>Mounting, M3 screw</td></tr>
     <tr><td>4</td><td>75.00</td><td>95.00</td><td>3.2&nbsp;mm, not plated</td><td>Mounting, M3 screw</td></tr>
+    <tr><td>–</td><td>216.00</td><td>89.50</td><td>2.5&nbsp;mm, not plated</td><td>Cable tie</td></tr>
     <tr><td>–</td><td>17.00</td><td>93.00</td><td>2.5&nbsp;mm, not plated</td><td>Cable tie</td></tr>
     <tr><td>–</td><td>22.00</td><td>93.00</td><td>2.5&nbsp;mm, not plated</td><td>Cable tie</td></tr>
+    <tr><td>–</td><td>216.00</td><td>95.50</td><td>2.5&nbsp;mm, not plated</td><td>Cable tie</td></tr>
+    <tr><td>–</td><td>171.50</td><td>97.00</td><td>2.5&nbsp;mm, not plated</td><td>Cable tie</td></tr>
+    <tr><td>–</td><td>176.50</td><td>97.00</td><td>2.5&nbsp;mm, not plated</td><td>Cable tie</td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}
@@ -853,6 +874,8 @@ Every figure below is a design value, a value calculated from the design, or a v
     <tr><td>Control signal, on</td><td>IN 1 to IN 7</td><td>—</td><td>3.3 V</td><td>—</td><td>3.3&nbsp;V compatible</td></tr>
     <tr><td>Current from a control pin, relay on</td><td>IN 1 to IN 7</td><td>—</td><td>≈ 2 mA</td><td>—</td><td>Calculated from the schematic</td></tr>
     <tr><td>Current from the 5 V pin, per relay on</td><td>HOST Y pin 2</td><td>—</td><td>≈ 6 mA</td><td>—</td><td>Calculated from the schematic</td></tr>
+    <tr><td>Current from the 5 V pin, red 5 V light</td><td>HOST Y pin 2</td><td>—</td><td>≈ 3 mA</td><td>—</td><td>Calculated: 1&nbsp;kΩ, about 2&nbsp;V across the LED</td></tr>
+    <tr><td>Current of the yellow 12 V light</td><td>Coil supply</td><td>—</td><td>≈ 1.8 mA</td><td>—</td><td>Calculated: 5.6&nbsp;kΩ, about 2&nbsp;V across the LED</td></tr>
     <tr><td>Clearance around mains copper</td><td>Board</td><td>8.2 mm</td><td>—</td><td>—</td><td>Bare board between mains copper and everything else, and between channels (layout)</td></tr>
   </tbody>
 </table></div>

@@ -6,6 +6,14 @@ History: see CHANGELOG.archive.md.
 
 ## [Unreleased]
 
+- New Bounce Stop debouncer guide (successor to the 2016 BounceStop page) with wiring figures and configuration examples.
+- Added a guide and catalog entry for the redesigned multi-motor single-axis splitter, with wiring, configuration and mounting dimensions; the original board page links to it.
+- Added a contact callout at the top of 47 extension-board configuration sections where firmware support is missing or incomplete.
+- The extension-boards index now shows each board as a flat top view and a 3D view side by side, followed by its link and description.
+- Document the TM1638 spindle panel, including Prime wiring, leadscrew setup, expansion connector mapping and enclosure dimensions.
+- Document the external STEP/DIR breakout with indicators, including its contact map, shared-enable behaviour, three-drive setup and mounting drawing.
+- Use the generated page title and contents list on extension-board guides, with existing title spellings and anchors preserved.
+
 - Archived unused backup images and production originals with a Git restore manifest. Consolidated identical local PDF downloads while retaining their paths.
 
 - New ROS page at /robot-operating-system: the micro-ROS firmware for Smoothieboard V2 Prime (flashing, configuration, connecting, use, interfaces). /ros redirects to it; the previous USB and G-code ROS guide is now a chapter of it. The micro-ROS Prime firmware binary is available for download from it.

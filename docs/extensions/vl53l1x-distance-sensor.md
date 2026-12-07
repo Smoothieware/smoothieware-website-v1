@@ -11,7 +11,7 @@ permalink: /extensions/vl53l1x-distance-sensor
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Sensors and inputs</p>
-    <h1 id="vl53l1x-distance-sensor">VL53L1X distance sensor</h1>
+    <span id="vl53l1x-distance-sensor"></span>
     <p class="xb-lead">A laser distance sensor board: it times invisible light to a surface and reports the distance, up to 4&nbsp;m in the dark. It connects to an I2C socket or a Qwiic cable. Reading it needs your own driver.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -32,23 +32,6 @@ permalink: /extensions/vl53l1x-distance-sensor
   <div class="xb-stat"><b>40 mA</b><span>peak current</span></div>
   <div class="xb-stat"><b>30 &times; 40</b><span>millimetres, four M3 holes</span></div>
 </div>
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#options">Solder links</a>
-  <a href="#chaining">Chaining</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-  <a href="#simulation">Simulation</a>
-  <a href="#datasheets">Datasheets</a>
-</nav>
 <sl-alert variant="warning" open>
   <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
   This is not a safety device. Never use it as a guard, interlock or person detector.
@@ -193,16 +176,16 @@ Both carry the same four signals.
   </li>
   <li class="xb-step">
     <h3>Mount the board</h3>
-    <p>Four M3 screws, sensor facing the target.</p>
+    <p>Use four M3 screws to mount the board, with the sensor facing the target.</p>
   </li>
   <li class="xb-step">
     <h3>Connect with the power off</h3>
-    <p>Ribbon cable from header GG to I IN.</p>
+    <p>With power off, run the ribbon from header GG to I IN. Check contact 1 at both ends.</p>
     <p class="xb-expect">After power on, the green PWR light is on.</p>
   </li>
   <li class="xb-step">
     <h3>Find the device</h3>
-    <p>At I2C address 0x29, read one byte from register address 0x010F (the register address is two bytes long).</p>
+    <p>Read one byte from register 0x010F at I2C address 0x29. Send both bytes of the register address.</p>
     <p class="xb-expect">It reads 0xEA, the model ID.</p>
   </li>
   <li class="xb-step">
@@ -216,6 +199,13 @@ Both carry the same four signals.
 ## Configuration {#configuration}
 
 {::nomarkdown}
+<sl-alert variant="primary" open>
+  <sl-icon slot="icon" name="info-circle"></sl-icon>
+  If your intended use for this board is not fully supported by Smoothieware, or the firmware support or instructions here are incomplete or unclear, email <a href="mailto:wolf.arthur@gmail.com">wolf.arthur@gmail.com</a>. Include the board name, firmware version and what you want to do.
+</sl-alert>
+{:/nomarkdown}
+
+{::nomarkdown}
 <div class="xb-tablewrap"><table>
   <thead><tr><th>You want</th><th>Module</th><th>Example</th></tr></thead>
   <tbody>
@@ -224,7 +214,7 @@ Both carry the same four signals.
 </table></div>
 {:/nomarkdown}
 
-There is nothing to add to `config.ini`. The wiring and driver settings for each use are in the next section.
+To read a distance you need a driver for the sensor. See the next section for wiring and driver settings.
 
 ## Uses {#uses}
 

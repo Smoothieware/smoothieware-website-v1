@@ -11,7 +11,7 @@ permalink: /extensions/historical-pipower
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Computer</p>
-    <h1 id="historical-pipower">PiPower — Pi power, UART and button shield</h1>
+    <span id="historical-pipower"></span>
     <p class="xb-lead">A small Raspberry Pi header shield that distributes 5 V, brings out the serial pins and provides a button input.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#pinout">Pinout</a>
@@ -34,19 +34,6 @@ permalink: /extensions/historical-pipower
   <div class="xb-stat"><b>0</b><span>regulators</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting dimensions</a>
-  <a href="#electrical">Electrical specifications</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -175,7 +162,7 @@ permalink: /extensions/historical-pipower
 
 ## Get started {#get-started}
 
-The minimum wiring first, then the order to do it in. Facts about each contact are in the [pinout](#pinout).
+Check the [pinout](#pinout) against your Pi before fitting the shield. Start with the power connections and leave the button link open.
 
 {::nomarkdown}
 <figure class="xb-fig">
@@ -194,7 +181,7 @@ The minimum wiring first, then the order to do it in. Facts about each contact a
   </li>
   <li class="xb-step">
     <h3>Set up and check</h3>
-    <p>Size the supply for the Pi and check your Pi model against the header.</p>
+    <p>Use a regulated 5 V supply that can power the Pi. Check the header orientation and pin assignments for your Pi model.</p>
   </li>
   <li class="xb-step">
     <h3>Configure and power up</h3>
@@ -207,7 +194,7 @@ The minimum wiring first, then the order to do it in. Facts about each contact a
 
 <span id="smoothieware-use"></span>
 
-A UART console on the controller side. The shield does not install any shutdown service on the Pi.
+Set up the [serial console](/uart) on Smoothie. If you wire the button for shutdown, configure a service on the Pi to read the button and shut the Pi down.
 
 ```ini
 [uart console]
@@ -224,7 +211,7 @@ On Smoothieboard V2 Prime, channel 1 transmits on PB9 and receives on PH14. See 
 
 ## How it works {#how-it-works}
 
-R1 pulls the button node to 5 V and C2 filters it; SW1 or a switch on J8 grounds it. Bridging JP1 connects the node to the Pi header. The node is pulled to 5 V: check that your Pi input tolerates it before bridging.
+R1 pulls the button signal up to 5 V, and C2 filters it. Pressing SW1 or the switch on J8 pulls it to ground. Bridging JP1 puts that signal on the Pi header. Leave JP1 open if the input cannot take 5 V.
 
 {::nomarkdown}
 <figure class="xb-fig">

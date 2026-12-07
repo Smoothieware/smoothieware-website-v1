@@ -11,8 +11,8 @@ permalink: /extensions/leadshine-like-external-servo-drivers
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Motors</p>
-    <h1 id="leadshine-like-external-servo-drivers">Leadshine-like external servo drivers</h1>
-    <p class="xb-lead">A three-phase servo drive for a brushless motor. A Trinamic TMC4671 performs the servo control and a TMC6100 drives six power transistors, with current sensing, differential encoder and Hall inputs, a brake-resistor output and a 12 to 28&nbsp;V motor supply. It is a complete drive architecture of its own, not an adapter for a commercial Leadshine drive, and Smoothieware has no setup support for it.</p>
+    <span id="leadshine-like-external-servo-drivers"></span>
+    <p class="xb-lead">A three-phase servo drive for a brushless motor. A Trinamic <a href="/images/extensions/leadshine-like-external-servo-drivers/datasheets/tmc4671.pdf">TMC4671</a> performs the servo control and a <a href="/images/extensions/leadshine-like-external-servo-drivers/datasheets/tmc6100.pdf">TMC6100</a> drives six power transistors, with current sensing, differential encoder and Hall inputs, a brake-resistor output and a 12 to 28&nbsp;V motor supply on a screw terminal or an XT30 plug. It is a complete drive architecture of its own, not an adapter for a commercial Leadshine drive, and Smoothieware has no setup support for it.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
       <a class="xb-btn" href="#pinout">Pinout</a>
@@ -20,33 +20,20 @@ permalink: /extensions/leadshine-like-external-servo-drivers
     </div>
   </div>
   <figure>
-    <img src="https://assets.smoothieware.org/images/extensions/leadshine-like-external-servo-drivers/leadshine-like-external-servo-drivers-diagram.webp" alt="Top view of the servo driver board: a ten-contact socket at the top left, the TMC4671 chip at the upper centre, the TMC6100 and six transistor packages at the centre, a green four-way motor terminal at the right and a green two-way supply terminal at the left.">
+    <img src="/images/extensions/leadshine-like-external-servo-drivers/servo-foc-diagram.png" alt="Top view of the servo driver board: a ten-contact socket at the top left, a yellow XT30 plug and a green two-way supply terminal on the left, the TMC4671 and TMC6100 chips and six transistors in the middle, a green four-way motor terminal on the right and a row of seven lights below it.">
     <figcaption>Top view, drawn from the board&rsquo;s design files. This is a drawing, not a photograph.</figcaption>
   </figure>
 </div>
 
 <div class="xb-stats">
-  <div class="xb-stat"><b>TMC4671 + TMC6100</b><span>servo controller and gate driver</span></div>
-  <div class="xb-stat"><b>12 to 28 V</b><span>silk label, up to 9 A</span></div>
+  <div class="xb-stat"><b><a href="/images/extensions/leadshine-like-external-servo-drivers/datasheets/tmc4671.pdf">TMC4671</a> + <a href="/images/extensions/leadshine-like-external-servo-drivers/datasheets/tmc6100.pdf">TMC6100</a></b><span>servo controller and gate driver</span></div>
+  <div class="xb-stat"><b>12 to 28 V</b><span>XT30 or screw terminal, up to 9 A</span></div>
   <div class="xb-stat"><b>Encoder + Hall</b><span>differential ABZ and U, V, W</span></div>
   <div class="xb-stat"><b>Brake output</b><span>resistor at least 22 &Omega;, 47 W on the silk</span></div>
-  <div class="xb-stat"><b>7 lights</b><span>two green, five red</span></div>
-  <div class="xb-stat"><b>102 × 125</b><span>millimetres, four M3 holes</span></div>
+  <div class="xb-stat"><b>7 lights</b><span>in one labelled row</span></div>
+  <div class="xb-stat"><b>102.5 × 77</b><span>millimetres, four M3 holes</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -60,17 +47,17 @@ Do not energize this board until its power stage has been independently checked.
 <div class="xb-tablewrap"><table class="xb-spec">
   <tbody>
     <tr><td>Purpose</td><td>A three-phase brushless servo drive with its own control chip, current sensing and feedback inputs</td></tr>
-    <tr><td>Controller</td><td>Trinamic TMC4671-LA (U11) performing the servo control, with a TMC6100-LA (U2) gate driver</td></tr>
+    <tr><td>Controller</td><td>Trinamic <a href="/images/extensions/leadshine-like-external-servo-drivers/datasheets/tmc4671.pdf">TMC4671-LA</a> (U11) performing the servo control, with a <a href="/images/extensions/leadshine-like-external-servo-drivers/datasheets/tmc6100.pdf">TMC6100-LA</a> (U2) gate driver</td></tr>
     <tr><td>Power stage</td><td>Six CSD18540Q5B transistors (Q2 to Q7), a brake transistor (Q9), two INA240A1D current-sense amplifiers (U3, U4)</td></tr>
-    <tr><td>Motor supply</td><td>Screw terminal J2. The silk reads VM 12 to 28&nbsp;V DC and up to 9&nbsp;A, no hot-plug.</td></tr>
+    <tr><td>Motor supply</td><td>5&nbsp;mm screw terminal J2 and a horizontal XT30 plug J20 side by side; fit and use either one. The board reads VM 12 to 28&nbsp;V DC and up to 9&nbsp;A, no hot-plug.</td></tr>
     <tr><td>Brake</td><td>Connector J4 for a braking resistor between the supply and the switched brake node. The silk asks for at least 22&nbsp;&Omega; and 47&nbsp;W.</td></tr>
     <tr><td>Feedback</td><td>J5 for 5&nbsp;V differential encoder A, B and Z through an RS-422 receiver (AM26LV32, U12); J6 for Hall U, V and W</td></tr>
     <tr><td>Logic supply</td><td>An on-board 5&nbsp;V converter (LM5164, U16) or the host 5&nbsp;V, chosen by link JP1; a 3.3&nbsp;V regulator (U17)</td></tr>
     <tr><td>Input protection</td><td>A reverse-polarity transistor (Q1) with an ideal-diode controller (LM74700-Q1, U1), a SMBJ33A surge diode and an LTC4368-type stage</td></tr>
     <tr><td>Sockets and headers</td><td>One ten-contact socket J1, the encoder and Hall headers J5 and J6, an STO link J7 and a UART header J8</td></tr>
-    <tr><td>Lights</td><td>3.3&nbsp;V power and drive enable (green); motor supply live, latched fault, supply fault, over-voltage and reverse (red)</td></tr>
-    <tr><td>Size</td><td>102 &times; 124.5&nbsp;mm with four M3 mounting holes</td></tr>
-    <tr><td>Works with</td><td><a href="/smoothieboard-v2-prime">Smoothieboard V2 Prime</a> for the host signals; Smoothieware cannot set the drive up</td></tr>
+    <tr><td>Lights</td><td>One row on the right edge: 3.3&nbsp;V power and drive enable (green), motor supply live (yellow), latched fault, supply fault, over-voltage and reverse (red). Each has its own solder link on the back.</td></tr>
+    <tr><td>Size</td><td>102.5 &times; 77&nbsp;mm with four M3 mounting holes in an irregular pattern; no fan mounting holes</td></tr>
+    <tr><td>Works with</td><td><a href="/smoothieboard-v2-prime">Smoothieboard V2 Prime</a> for step, direction and enable; the drive chip is set up by a separate tool</td></tr>
     <tr><td>Licence</td><td>Open hardware, CERN-OHL-S-2.0</td></tr>
   </tbody>
 </table></div>
@@ -80,48 +67,46 @@ Every figure with its basis is in the [electrical specifications](#electrical) a
 
 ## Board tour {#tour}
 
-The numbers on the drawing match the list below it. The board is shown from the component side. The mounting holes, most small parts, the drive-enable light and the three input-protection lights are not marked.
+The numbers on the drawing match the list below it. The board is shown from the component side. The mounting holes and most small parts are not marked.
 
 {::nomarkdown}
 <figure class="xb-tour">
   <div class="xb-tour-scroll" tabindex="0" role="region" aria-label="Annotated top view of the board">
     <div class="xb-tour-stage">
-      <img src="https://assets.smoothieware.org/images/extensions/leadshine-like-external-servo-drivers/leadshine-like-external-servo-drivers-diagram.webp" alt="Top view of the Leadshine-like external servo driver board with sixteen numbered markers that are explained in the list below.">
-      <a class="xb-mk xb-pb xb-pl" href="#tour-1" style="left:11%;top:4.3%" aria-label="1: input socket">1<span class="xb-pop"><b>Input socket (J1)</b> — a ten-contact socket (Gadgeteer S) carrying enable, step, direction and four SPI lines from the host. <i>See the pinout.</i></span></a>
-      <a class="xb-mk xb-pb xb-pl" href="#tour-2" style="left:6.5%;top:24.7%" aria-label="2: motor supply terminal">2<span class="xb-pop"><b>Motor supply terminal (J2)</b> — a two-way screw terminal for the motor supply, 12 to 28&nbsp;V DC on the silk: contact 1 positive, contact 2 power ground. The silk says no hot-plug.</span></a>
-      <a class="xb-mk xb-pb xb-pr" href="#tour-3" style="left:93.5%;top:35.4%" aria-label="3: motor terminal">3<span class="xb-pop"><b>Motor terminal (J3)</b> — a four-way screw terminal: contacts 1, 2 and 3 are the motor phases U, V and W, and contact 4 is the cable shield.</span></a>
-      <a class="xb-mk xb-pb" href="#tour-4" style="left:57.8%;top:18.1%" aria-label="4: motion controller">4<span class="xb-pop"><b>Motion controller (U11)</b> — a Trinamic TMC4671 that performs the servo control. It needs motor, current-loop and encoder setup before step and direction mean anything.</span></a>
-      <a class="xb-mk xb-pb" href="#tour-5" style="left:57%;top:36.8%" aria-label="5: gate driver">5<span class="xb-pop"><b>Gate driver (U2)</b> — a Trinamic TMC6100 that drives the power transistors.</span></a>
-      <a class="xb-mk xb-pb" href="#tour-6" style="left:44.5%;top:36.5%" aria-label="6: power transistors">6<span class="xb-pop"><b>Power transistors (Q2 to Q7)</b> — six CSD18540Q5B transistors, a high-side and a low-side pair for each of the three motor phases. A seventh transistor (Q9) switches the brake resistor.</span></a>
-      <a class="xb-mk xb-pb" href="#tour-7" style="left:45.2%;top:4.5%" aria-label="7: encoder connector">7<span class="xb-pop"><b>Encoder connector (J5)</b> — an eight-pin 2.54&nbsp;mm header for 5&nbsp;V differential A, B and Z feedback.</span></a>
-      <a class="xb-mk xb-pb" href="#tour-8" style="left:66.8%;top:4.3%" aria-label="8: Hall connector">8<span class="xb-pop"><b>Hall connector (J6)</b> — a five-pin 2.54&nbsp;mm header: 5&nbsp;V, ground and Hall U, V and W.</span></a>
-      <a class="xb-mk xb-pb xb-pl" href="#tour-9" style="left:5%;top:46.6%" aria-label="9: brake connector">9<span class="xb-pop"><b>Brake resistor connector (J4)</b> — a two-pin 2.54&nbsp;mm connector for a braking resistor between the motor supply and the switched brake node.</span></a>
-      <a class="xb-mk xb-pb xb-pr" href="#tour-10" style="left:86%;top:3.3%" aria-label="10: STO link">10<span class="xb-pop"><b>STO link (J7)</b> — a two-pin header the silk calls STO LINK, with RUN marked. The label does not establish a certified STO function.</span></a>
-      <a class="xb-mk xb-pb" href="#tour-11" style="left:29.2%;top:3.3%" aria-label="11: UART header">11<span class="xb-pop"><b>UART header (J8)</b> — a three-pin 3.3&nbsp;V header: ground, transmit and receive.</span></a>
-      <a class="xb-mk xb-pb" href="#tour-12" style="left:73%;top:29.2%" aria-label="12: logic supply selector">12<span class="xb-pop"><b>Logic supply selector (JP1)</b> — a three-way solder link that selects the 5&nbsp;V logic source: the on-board converter or the host 5&nbsp;V.</span></a>
-      <a class="xb-mk xb-pb xb-pr" href="#tour-13" style="left:85.5%;top:19.3%" aria-label="13: buck inductor">13<span class="xb-pop"><b>Logic supply inductor (L1)</b> — a 47&nbsp;&micro;H inductor of the on-board 5&nbsp;V converter (an LM5164).</span></a>
-      <a class="xb-mk xb-pb" href="#tour-14" style="left:38.5%;top:20.6%" aria-label="14: 3.3 V light">14<span class="xb-pop"><b>3.3 V power light (D3)</b> — a green light for the 3.3&nbsp;V supply. Cut JP7 to disable it.</span></a>
-      <a class="xb-mk xb-pb xb-pl" href="#tour-15" style="left:9.2%;top:41.9%" aria-label="15: VM light">15<span class="xb-pop"><b>Motor supply light (D4)</b> — a red light that shows the motor supply is live. Cut JP4 to disable it.</span></a>
-      <a class="xb-mk xb-pb" href="#tour-16" style="left:24%;top:3.4%" aria-label="16: fault latch light">16<span class="xb-pop"><b>Latched fault light (D6)</b> — a red light for the latched fault. Cut JP5 to disable it.</span></a>
+      <img src="/images/extensions/leadshine-like-external-servo-drivers/servo-foc-diagram.png" alt="Top view of the Leadshine-like external servo driver board with fifteen numbered markers that are explained in the list below.">
+      <a class="xb-mk xb-pb xb-pl" href="#tour-1" style="left:12.4%;top:7%" aria-label="1: input socket">1<span class="xb-pop"><b>Input socket (J1)</b> — a ten-contact socket (Gadgeteer S) carrying enable, step, direction and four SPI lines from the host. <i>See the pinout.</i></span></a>
+      <a class="xb-mk xb-pb xb-pl" href="#tour-2" style="left:8.3%;top:37.3%" aria-label="2: motor supply terminal">2<span class="xb-pop"><b>Motor supply terminal (J2)</b> — a two-way 5&nbsp;mm screw terminal for 12 to 28&nbsp;V DC: contact 1 positive, contact 2 power ground. Use it or the XT30 plug. No hot-plug.</span></a>
+      <a class="xb-mk xb-pb xb-pl" href="#tour-3" style="left:14.5%;top:16.9%" aria-label="3: xt30 supply plug">3<span class="xb-pop"><b>XT30 supply plug (J20)</b> — the same motor supply on a horizontal XT30 plug: contact 1 power ground, contact 2 positive. Check the moulded + and &minus; of your cable.</span></a>
+      <a class="xb-mk xb-pr" href="#tour-4" style="left:84.8%;top:66.6%" aria-label="4: motor terminal">4<span class="xb-pop"><b>Motor terminal (J3)</b> — a four-way screw terminal: contacts 1, 2 and 3 are the motor phases U, V and W, and contact 4 is the cable shield.</span></a>
+      <a class="xb-mk xb-pb" href="#tour-5" style="left:53.3%;top:29.1%" aria-label="5: motion controller">5<span class="xb-pop"><b>Motion controller (U11)</b> — a Trinamic TMC4671 that performs the servo control. It needs motor, current-loop and encoder setup before step and direction mean anything.</span></a>
+      <a class="xb-mk" href="#tour-6" style="left:52.8%;top:59%" aria-label="6: gate driver">6<span class="xb-pop"><b>Gate driver (U2)</b> — a Trinamic TMC6100 that drives the power transistors.</span></a>
+      <a class="xb-mk" href="#tour-7" style="left:41.8%;top:66.8%" aria-label="7: power transistors">7<span class="xb-pop"><b>Power transistors (Q2 to Q7)</b> — six CSD18540Q5B transistors, a high-side and a low-side pair for each of the three motor phases.</span></a>
+      <a class="xb-mk xb-pb" href="#tour-8" style="left:34.8%;top:7%" aria-label="8: encoder connector">8<span class="xb-pop"><b>Encoder connector (J5)</b> — an eight-pin 2.54&nbsp;mm header for 5&nbsp;V differential A, B and Z feedback.</span></a>
+      <a class="xb-mk xb-pb" href="#tour-9" style="left:57%;top:7%" aria-label="9: hall connector">9<span class="xb-pop"><b>Hall connector (J6)</b> — a five-pin 2.54&nbsp;mm header: 5&nbsp;V, ground and Hall U, V and W.</span></a>
+      <a class="xb-mk xb-pl" href="#tour-10" style="left:7.2%;top:76.3%" aria-label="10: brake resistor connector">10<span class="xb-pop"><b>Brake resistor connector (J4)</b> — a two-pin 2.54&nbsp;mm connector for a braking resistor between the motor supply and the switched brake node.</span></a>
+      <a class="xb-mk xb-pb xb-pr" href="#tour-11" style="left:84.1%;top:5.4%" aria-label="11: sto link">11<span class="xb-pop"><b>STO link (J7)</b> — a two-pin header marked STO LINK = RUN. The label does not establish a certified STO function.</span></a>
+      <a class="xb-mk xb-pb" href="#tour-12" style="left:26.7%;top:5.4%" aria-label="12: uart header">12<span class="xb-pop"><b>UART header (J8)</b> — a three-pin 3.3&nbsp;V header: ground, transmit and receive.</span></a>
+      <a class="xb-mk xb-pb" href="#tour-13" style="left:72.7%;top:43%" aria-label="13: logic supply selector">13<span class="xb-pop"><b>Logic supply selector (JP1)</b> — a three-way solder link that selects the 5&nbsp;V logic source: the on-board converter or the host 5&nbsp;V.</span></a>
+      <a class="xb-mk xb-pb xb-pr" href="#tour-14" style="left:77.8%;top:31.1%" aria-label="14: logic supply inductor">14<span class="xb-pop"><b>Logic supply inductor (L1)</b> — a 47&nbsp;&micro;H inductor of the on-board 5&nbsp;V converter.</span></a>
+      <a class="xb-mk xb-pr" href="#tour-15" style="left:94.5%;top:85.4%" aria-label="15: light row">15<span class="xb-pop"><b>Light row (D3 to D6 and three more)</b> — seven labelled lights, from the top: 3.3&nbsp;V power, motor supply live, drive enable, latched fault, supply fault, over-voltage and reverse.</span></a>
     </div>
   </div>
   <ol class="xb-tour-list">
     <li id="tour-1"><span class="xb-n">1</span><div><b>Input socket (J1)</b> — a ten-contact socket (Gadgeteer S) carrying enable, step, direction and four SPI lines from the host. <i>See the pinout.</i></div></li>
-    <li id="tour-2"><span class="xb-n">2</span><div><b>Motor supply terminal (J2)</b> — a two-way screw terminal for the motor supply, 12 to 28&nbsp;V DC on the silk: contact 1 positive, contact 2 power ground. The silk says no hot-plug.</div></li>
-    <li id="tour-3"><span class="xb-n">3</span><div><b>Motor terminal (J3)</b> — a four-way screw terminal: contacts 1, 2 and 3 are the motor phases U, V and W, and contact 4 is the cable shield.</div></li>
-    <li id="tour-4"><span class="xb-n">4</span><div><b>Motion controller (U11)</b> — a Trinamic TMC4671 that performs the servo control. It needs motor, current-loop and encoder setup before step and direction mean anything.</div></li>
-    <li id="tour-5"><span class="xb-n">5</span><div><b>Gate driver (U2)</b> — a Trinamic TMC6100 that drives the power transistors.</div></li>
-    <li id="tour-6"><span class="xb-n">6</span><div><b>Power transistors (Q2 to Q7)</b> — six CSD18540Q5B transistors, a high-side and a low-side pair for each of the three motor phases. A seventh transistor (Q9) switches the brake resistor.</div></li>
-    <li id="tour-7"><span class="xb-n">7</span><div><b>Encoder connector (J5)</b> — an eight-pin 2.54&nbsp;mm header for 5&nbsp;V differential A, B and Z feedback.</div></li>
-    <li id="tour-8"><span class="xb-n">8</span><div><b>Hall connector (J6)</b> — a five-pin 2.54&nbsp;mm header: 5&nbsp;V, ground and Hall U, V and W.</div></li>
-    <li id="tour-9"><span class="xb-n">9</span><div><b>Brake resistor connector (J4)</b> — a two-pin 2.54&nbsp;mm connector for a braking resistor between the motor supply and the switched brake node.</div></li>
-    <li id="tour-10"><span class="xb-n">10</span><div><b>STO link (J7)</b> — a two-pin header the silk calls STO LINK, with RUN marked. The label does not establish a certified STO function.</div></li>
-    <li id="tour-11"><span class="xb-n">11</span><div><b>UART header (J8)</b> — a three-pin 3.3&nbsp;V header: ground, transmit and receive.</div></li>
-    <li id="tour-12"><span class="xb-n">12</span><div><b>Logic supply selector (JP1)</b> — a three-way solder link that selects the 5&nbsp;V logic source: the on-board converter or the host 5&nbsp;V.</div></li>
-    <li id="tour-13"><span class="xb-n">13</span><div><b>Logic supply inductor (L1)</b> — a 47&nbsp;&micro;H inductor of the on-board 5&nbsp;V converter (an LM5164).</div></li>
-    <li id="tour-14"><span class="xb-n">14</span><div><b>3.3 V power light (D3)</b> — a green light for the 3.3&nbsp;V supply. Cut JP7 to disable it.</div></li>
-    <li id="tour-15"><span class="xb-n">15</span><div><b>Motor supply light (D4)</b> — a red light that shows the motor supply is live. Cut JP4 to disable it.</div></li>
-    <li id="tour-16"><span class="xb-n">16</span><div><b>Latched fault light (D6)</b> — a red light for the latched fault. Cut JP5 to disable it.</div></li>
+    <li id="tour-2"><span class="xb-n">2</span><div><b>Motor supply terminal (J2)</b> — a two-way 5&nbsp;mm screw terminal for 12 to 28&nbsp;V DC: contact 1 positive, contact 2 power ground. Use it or the XT30 plug. No hot-plug.</div></li>
+    <li id="tour-3"><span class="xb-n">3</span><div><b>XT30 supply plug (J20)</b> — the same motor supply on a horizontal XT30 plug: contact 1 power ground, contact 2 positive. Check the moulded + and &minus; of your cable.</div></li>
+    <li id="tour-4"><span class="xb-n">4</span><div><b>Motor terminal (J3)</b> — a four-way screw terminal: contacts 1, 2 and 3 are the motor phases U, V and W, and contact 4 is the cable shield.</div></li>
+    <li id="tour-5"><span class="xb-n">5</span><div><b>Motion controller (U11)</b> — a Trinamic <a href="/images/extensions/leadshine-like-external-servo-drivers/datasheets/tmc4671.pdf">TMC4671</a> that performs the servo control. It needs motor, current-loop and encoder setup before step and direction mean anything.</div></li>
+    <li id="tour-6"><span class="xb-n">6</span><div><b>Gate driver (U2)</b> — a Trinamic <a href="/images/extensions/leadshine-like-external-servo-drivers/datasheets/tmc6100.pdf">TMC6100</a> that drives the power transistors.</div></li>
+    <li id="tour-7"><span class="xb-n">7</span><div><b>Power transistors (Q2 to Q7)</b> — six CSD18540Q5B transistors, a high-side and a low-side pair for each of the three motor phases.</div></li>
+    <li id="tour-8"><span class="xb-n">8</span><div><b>Encoder connector (J5)</b> — an eight-pin 2.54&nbsp;mm header for 5&nbsp;V differential A, B and Z feedback.</div></li>
+    <li id="tour-9"><span class="xb-n">9</span><div><b>Hall connector (J6)</b> — a five-pin 2.54&nbsp;mm header: 5&nbsp;V, ground and Hall U, V and W.</div></li>
+    <li id="tour-10"><span class="xb-n">10</span><div><b>Brake resistor connector (J4)</b> — a two-pin 2.54&nbsp;mm connector for a braking resistor between the motor supply and the switched brake node.</div></li>
+    <li id="tour-11"><span class="xb-n">11</span><div><b>STO link (J7)</b> — a two-pin header marked STO LINK = RUN. The label does not establish a certified STO function.</div></li>
+    <li id="tour-12"><span class="xb-n">12</span><div><b>UART header (J8)</b> — a three-pin 3.3&nbsp;V header: ground, transmit and receive.</div></li>
+    <li id="tour-13"><span class="xb-n">13</span><div><b>Logic supply selector (JP1)</b> — a three-way solder link that selects the 5&nbsp;V logic source: the on-board converter or the host 5&nbsp;V.</div></li>
+    <li id="tour-14"><span class="xb-n">14</span><div><b>Logic supply inductor (L1)</b> — a 47&nbsp;&micro;H inductor of the on-board 5&nbsp;V converter.</div></li>
+    <li id="tour-15"><span class="xb-n">15</span><div><b>Light row (D3 to D6 and three more)</b> — seven labelled lights, from the top: 3.3&nbsp;V power, motor supply live, drive enable, latched fault, supply fault, over-voltage and reverse.</div></li>
   </ol>
   <figcaption>Point at a number, or tap it, to read what the part is; the same text is in the list. On a small screen, scroll the drawing sideways.</figcaption>
 </figure>
@@ -157,15 +142,17 @@ Contact 1 is at the lower left of the socket, next to the small arrow below it; 
 <div class="xb-tablewrap"><table>
   <thead><tr><th>Connector</th><th>Contact</th><th>Function</th></tr></thead>
   <tbody>
-    <tr><td rowspan="2">J2 motor supply</td><td>1</td><td><span class="xb-pill xb-p-sig">VM</span> positive</td></tr>
+    <tr><td rowspan="2">J2 motor supply (screw terminal)</td><td>1</td><td><span class="xb-pill xb-p-sig">VM</span> positive</td></tr>
     <tr><td>2</td><td><span class="xb-pill xb-p-gnd">PGND</span> power ground</td></tr>
+    <tr><td rowspan="2">J20 motor supply (XT30)</td><td>1</td><td><span class="xb-pill xb-p-gnd">PGND</span> power ground</td></tr>
+    <tr><td>2</td><td><span class="xb-pill xb-p-sig">VM</span> positive</td></tr>
     <tr><td rowspan="4">J3 motor</td><td>1</td><td><span class="xb-pill xb-p-sig">U</span> motor phase</td></tr>
     <tr><td>2</td><td><span class="xb-pill xb-p-sig">V</span> motor phase</td></tr>
     <tr><td>3</td><td><span class="xb-pill xb-p-sig">W</span> motor phase</td></tr>
     <tr><td>4</td><td>Cable shield and protective earth</td></tr>
     <tr><td rowspan="2">J4 brake</td><td>1</td><td><span class="xb-pill xb-p-sig">VM</span> the motor supply</td></tr>
     <tr><td>2</td><td>The switched brake node</td></tr>
-    <tr><td rowspan="8">J5 encoder</td><td>1</td><td><span class="xb-pill xb-p-5v">ENC 5 V</span></td></tr>
+    <tr><td rowspan="5">J5 encoder</td><td>1</td><td><span class="xb-pill xb-p-5v">ENC 5 V</span></td></tr>
     <tr><td>2</td><td><span class="xb-pill xb-p-gnd">GND</span></td></tr>
     <tr><td>3, 4</td><td>A positive, A negative</td></tr>
     <tr><td>5, 6</td><td>B positive, B negative</td></tr>
@@ -177,7 +164,7 @@ Contact 1 is at the lower left of the socket, next to the small arrow below it; 
 </table></div>
 {:/nomarkdown}
 
-Check the phase order and the feedback polarity before energizing anything. The J2 and J3 orders are taken from the schematic; check them against the silk and your plugs.
+J2 and J20 are wired in parallel: connect only one supply. Check the supply polarity, phase order and feedback polarity before energizing anything.
 
 ### Solder links
 
@@ -192,12 +179,12 @@ Check the phase order and the feedback polarity before energizing anything. The 
     <tr><td>JP5</td><td>Cut to disable the latched fault light (D6)</td><td>Bridged</td></tr>
     <tr><td>JP6</td><td>Cut to disable the drive enable light (D5)</td><td>Bridged</td></tr>
     <tr><td>JP7</td><td>Cut to disable the 3.3&nbsp;V light (D3)</td><td>Bridged</td></tr>
-    <tr><td>JPF101, JPF102, JPF103</td><td>Cut to disable the fault, over-voltage and reverse lights</td><td>Bridged</td></tr>
+    <tr><td>JPF101, JPF102, JPF103</td><td>Cut to disable the supply fault, over-voltage and reverse lights</td><td>Bridged</td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}
 
-Motor bus, logic ground, shield and braking energy need a complete grounding plan before any bonding link is changed.
+The light links (JP4 to JP7 and JPF101 to JPF103) are on the back of the board; the others are on the front. Motor bus, logic ground, shield and braking energy need a complete grounding plan before any bonding link is changed.
 
 ## What you need {#what-you-need}
 
@@ -206,7 +193,7 @@ Motor bus, logic ground, shield and braking energy need a complete grounding pla
   <div class="xb-card"><b>A brushless motor</b><span>With known phase order, and an encoder, Hall sensors or both.</span></div>
   <div class="xb-card"><b>A motor supply</b><span>Current-limited, separate from the controller.</span></div>
   <div class="xb-card"><b>A braking resistor</b><span>At least 22&nbsp;&Omega; and 47&nbsp;W on the silk, if regeneration is expected.</span></div>
-  <div class="xb-card"><b>A controller that sets the drive up</b><span>Smoothieware cannot; see Configuration.</span></div>
+  <div class="xb-card"><b>A drive setup tool</b><span>Something that writes the <a href="/images/extensions/leadshine-like-external-servo-drivers/datasheets/tmc4671.pdf">TMC4671</a> registers over the UART or SPI at every power-up; see Configuration.</span></div>
 </div>
 {:/nomarkdown}
 
@@ -214,31 +201,44 @@ Motor bus, logic ground, shield and braking energy need a complete grounding pla
 
 {::nomarkdown}
 <figure class="xb-fig">
-  <div class="xb-fig-scroll" tabindex="0" role="region" aria-label="Wiring">
-  <svg viewBox="0 0 1000 666" role="img" aria-labelledby="xb-leadshine-like-external-servo-drivers-wire"><title id="xb-leadshine-like-external-servo-drivers-wire">Wiring: J3 contact 1 to U phase; J3 contact 2 to V phase; J3 contact 3 to W phase; J3 contact 4 to shield, earth; J2 contact 1 to VM positive; J2 contact 2 to power ground.</title><image href="https://assets.smoothieware.org/images/extensions/leadshine-like-external-servo-drivers/leadshine-like-external-servo-drivers-diagram.webp" x="405" y="14" width="189" height="230"/><circle cx="582" cy="95" r="17" fill="none" stroke="#ffcc33" stroke-width="3"/><rect x="563" y="114" width="38" height="19" rx="9" fill="#ffcc33" stroke="#ffcc33" stroke-width="1.5"/><text x="582" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="#111">J3</text><circle cx="418" cy="71" r="17" fill="none" stroke="#ffcc33" stroke-width="3"/><rect x="399" y="90" width="38" height="19" rx="9" fill="#ffcc33" stroke="#ffcc33" stroke-width="1.5"/><text x="418" y="104" text-anchor="middle" font-size="13" font-weight="700" fill="#111">J2</text><text x="130" y="292" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">J3 on this board</text><text x="870" y="292" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">Brushless motor</text><rect x="700" y="304" width="270" height="150" rx="8" fill="#1f2226" stroke="#e4e4e4" stroke-width="1.5"/><rect x="828" y="327" width="104" height="104" rx="10" fill="#3f3f3f" stroke="#a1a1a1" stroke-width="1.5"/><circle cx="880" cy="379" r="34" fill="#c9c9c9" stroke="#0d0f12" stroke-width="1.5"/><circle cx="880" cy="379" r="9" fill="#717171" stroke="#0d0f12" stroke-width="1.5"/><circle cx="840" cy="339" r="5" fill="#171717" stroke="#0d0f12" stroke-width="1.5"/><circle cx="840" cy="419" r="5" fill="#171717" stroke="#0d0f12" stroke-width="1.5"/><circle cx="920" cy="339" r="5" fill="#171717" stroke="#0d0f12" stroke-width="1.5"/><circle cx="920" cy="419" r="5" fill="#171717" stroke="#0d0f12" stroke-width="1.5"/><rect x="30" y="304" width="200" height="150" rx="8" fill="#2f2f2f" stroke="#a1a1a1" stroke-width="1.5"/><path d="M230 334.0H700" fill="none" stroke="#2f7fe0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="230" cy="334" r="5" fill="#2f7fe0" stroke="#fff" stroke-width="1.5"/><circle cx="700" cy="334" r="5" fill="#2f7fe0" stroke="#fff" stroke-width="1.5"/><text x="216" y="339" text-anchor="end" font-size="14" fill="#eaeaea">  1</text><text x="712" y="339" text-anchor="start" font-size="13" fill="#eaeaea">U phase</text><rect x="340" y="323" width="220" height="22" rx="11" fill="#2f7fe0" stroke="#2f7fe0" stroke-width="1.5"/><text x="450" y="339" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">1: U phase</text><path d="M230 364.0H700" fill="none" stroke="#2f7fe0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="230" cy="364" r="5" fill="#2f7fe0" stroke="#fff" stroke-width="1.5"/><circle cx="700" cy="364" r="5" fill="#2f7fe0" stroke="#fff" stroke-width="1.5"/><text x="216" y="369" text-anchor="end" font-size="14" fill="#eaeaea">  2</text><text x="712" y="369" text-anchor="start" font-size="13" fill="#eaeaea">V phase</text><rect x="340" y="353" width="220" height="22" rx="11" fill="#2f7fe0" stroke="#2f7fe0" stroke-width="1.5"/><text x="450" y="369" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">2: V phase</text><path d="M230 394.0H700" fill="none" stroke="#2f7fe0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="230" cy="394" r="5" fill="#2f7fe0" stroke="#fff" stroke-width="1.5"/><circle cx="700" cy="394" r="5" fill="#2f7fe0" stroke="#fff" stroke-width="1.5"/><text x="216" y="399" text-anchor="end" font-size="14" fill="#eaeaea">  3</text><text x="712" y="399" text-anchor="start" font-size="13" fill="#eaeaea">W phase</text><rect x="340" y="383" width="220" height="22" rx="11" fill="#2f7fe0" stroke="#2f7fe0" stroke-width="1.5"/><text x="450" y="399" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">3: W phase</text><path d="M230 424.0H700" fill="none" stroke="#2f7fe0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="230" cy="424" r="5" fill="#2f7fe0" stroke="#fff" stroke-width="1.5"/><circle cx="700" cy="424" r="5" fill="#2f7fe0" stroke="#fff" stroke-width="1.5"/><text x="216" y="429" text-anchor="end" font-size="14" fill="#eaeaea">  4</text><text x="712" y="429" text-anchor="start" font-size="13" fill="#eaeaea">shield, earth</text><rect x="340" y="413" width="220" height="22" rx="11" fill="#2f7fe0" stroke="#2f7fe0" stroke-width="1.5"/><text x="450" y="429" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">4: shield, earth</text><text x="130" y="486" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">J2 on this board</text><text x="870" y="486" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">Motor supply, separate</text><rect x="700" y="498" width="270" height="150" rx="8" fill="#1f2226" stroke="#e4e4e4" stroke-width="1.5"/><rect x="810" y="528" width="140" height="90" rx="8" fill="#d3d3d3" stroke="#3f3f3f" stroke-width="1.5"/><rect x="824" y="539" width="112" height="34" rx="3" fill="#141414" stroke="#141414" stroke-width="1.5"/><text x="880" y="563" text-anchor="middle" font-size="18" fill="#5df07a">00.0 V</text><circle cx="840" cy="595" r="11" fill="#303030" stroke="#0d0f12" stroke-width="1.5"/><circle cx="894" cy="595" r="8" fill="#c0262c" stroke="#0d0f12" stroke-width="1.5"/><circle cx="924" cy="595" r="8" fill="#262626" stroke="#0d0f12" stroke-width="1.5"/><rect x="30" y="498" width="200" height="150" rx="8" fill="#2f2f2f" stroke="#a1a1a1" stroke-width="1.5"/><path d="M230 558.0H700" fill="none" stroke="#f2d024" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="230" cy="558" r="5" fill="#f2d024" stroke="#fff" stroke-width="1.5"/><circle cx="700" cy="558" r="5" fill="#f2d024" stroke="#fff" stroke-width="1.5"/><text x="216" y="563" text-anchor="end" font-size="14" fill="#eaeaea">  1</text><text x="712" y="563" text-anchor="start" font-size="13" fill="#eaeaea">VM positive</text><rect x="340" y="547" width="220" height="22" rx="11" fill="#f2d024" stroke="#f2d024" stroke-width="1.5"/><text x="450" y="563" text-anchor="middle" font-size="13" font-weight="700" fill="#111">1: VM positive</text><path d="M230 588.0H700" fill="none" stroke="#939393" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="230" cy="588" r="5" fill="#939393" stroke="#fff" stroke-width="1.5"/><circle cx="700" cy="588" r="5" fill="#939393" stroke="#fff" stroke-width="1.5"/><text x="216" y="593" text-anchor="end" font-size="14" fill="#eaeaea">  2</text><text x="712" y="593" text-anchor="start" font-size="13" fill="#eaeaea">power ground</text><rect x="340" y="577" width="220" height="22" rx="11" fill="#939393" stroke="#939393" stroke-width="1.5"/><text x="450" y="593" text-anchor="middle" font-size="13" font-weight="700" fill="#111">2: power ground</text></svg>
+  <div class="xb-fig-scroll xb-fig-wide" tabindex="0" role="region" aria-label="Wiring">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 30 1300 1010" role="img" aria-labelledby="xb-servo-wire-t" style="min-width:56rem;max-height:none"><title id="xb-servo-wire-t">Wiring of the servo driver board on a Smoothieboard V2 Prime. Prime header G_E (J36) to the board input socket J1 by a ten-way ribbon, contact for contact: 1 3.3 V, 2 5 V, 3 enable (PE8), 4 step (PJ7), 5 direction (PJ8), 6 to 9 SPI chip select, data to the board, data from the board and clock, 10 ground. A current-limited 12 to 28 V DC motor supply to screw terminal J2: contact 1 positive, contact 2 power ground; the XT30 plug J20 (contact 1 power ground, contact 2 positive) can be used instead, never both. Motor terminal J3 to the brushless motor: contact 1 phase U, 2 phase V, 3 phase W, 4 cable shield. Brake connector J4 to a braking resistor of at least 22 ohm and 47 W: contact 1 VM, contact 2 the switched brake node. Encoder header J5 to the motor encoder: 1 5 V supply output, 2 ground, 3 A+, 4 A-, 5 B+, 6 B-, 7 Z+, 8 Z-. Hall header J6 to the motor Hall sensors: 1 5 V supply output, 2 ground, 3 Hall U, 4 Hall V, 5 Hall W. UART header J8 at 3.3 V to a drive setup tool on a 3.3 V serial adapter: contact 1 GND to the adapter ground, contact 2 UART_TXD_J (the board transmits) to the adapter RX, contact 3 UART_RXD_RAW (the board receives) to the adapter TX; the adapter supply pin stays unconnected. The STO link J7 is not wired in this figure.</title><image href="https://assets.smoothieware.org/images/extensions/equipment/smoothieboard-v2-prime-2660.webp" x="10" y="440" width="417.6" height="417.6"/><image href="/images/extensions/leadshine-like-external-servo-drivers/servo-foc-diagram.png" x="520" y="420" width="426.8" height="284.4"/><text x="218.8" y="428.0" font-size="19" font-weight="600" text-anchor="middle" fill="#eaeaea">Smoothieboard V2 Prime</text><text x="739.6" y="732.4" font-size="19" font-weight="600" text-anchor="middle" fill="#eaeaea">Servo driver board</text><path class="rib" d="M209.5 636.8L232.4 636.8L232.4 607.7L445.0 607.7L445.0 439.8L572.9 439.8" fill="none" stroke="#807f8f" stroke-width="12" stroke-linejoin="round"/><path d="M209.5 636.8L232.4 636.8L232.4 607.7L445.0 607.7L445.0 439.8L572.9 439.8" fill="none" stroke="#e6e2ea" stroke-width="7" stroke-linejoin="round"/><path d="M209.5 636.8L232.4 636.8L232.4 607.7L445.0 607.7L445.0 439.8L572.9 439.8" fill="none" stroke="#b55c59" stroke-width="1.4" stroke-linejoin="round"/><circle cx="209.5" cy="636.8" r="5" fill="#bc5552" stroke="#fff" stroke-width="2"/><circle cx="572.9" cy="439.8" r="5" fill="#bc5552" stroke="#fff" stroke-width="2"/><text x="20.0" y="382.0" font-size="16" font-weight="600" text-anchor="start" fill="#eaeaea">Ten-way ribbon: Prime J36 (G_E) to J1,</text><text x="20.0" y="402.0" font-size="16" font-weight="600" text-anchor="start" fill="#eaeaea">contact for contact, 1 to 1 … 10 to 10</text><g aria-label="Generic USB to 3.3 V serial adapter"><rect x="104" y="246" width="50" height="32" rx="3" fill="#b9bec3" stroke="#6b7177" stroke-width="2"/><rect x="112" y="254" width="34" height="16" rx="1" fill="#3a3f44"/><rect x="150" y="222" width="210" height="80" rx="4" fill="#24496b" stroke="#a9b4be" stroke-width="2"/><rect x="210" y="246" width="44" height="32" rx="2" fill="#1b1d20" stroke="#55595e"/><rect x="346" y="238.0" width="12" height="39.4" rx="1" fill="#1b1d20" stroke="#55595e"/><rect x="349.5" y="241.5" width="5" height="5" fill="#d9b25a"/><rect x="349.5" y="250.6" width="5" height="5" fill="#d9b25a"/><rect x="349.5" y="259.8" width="5" height="5" fill="#d9b25a"/><rect x="349.5" y="268.9" width="5" height="5" fill="#d9b25a"/></g><text x="235.0" y="188.0" font-size="18" font-weight="600" text-anchor="middle" fill="#eaeaea">Drive setup tool</text><text x="235.0" y="209.0" font-size="16" font-weight="500" text-anchor="middle" fill="#eaeaea">(3.3 V serial adapter)</text><text x="104.0" y="328.0" font-size="16" font-weight="500" text-anchor="start" fill="#eaeaea">Adapter RX to board TXD, TX to RXD;</text><text x="104.0" y="348.0" font-size="16" font-weight="500" text-anchor="start" fill="#eaeaea">leave its supply pin free</text><path class="w" d="M652.3 435.5L652.3 236.0L425.0 236.0L405.0 244.0L352.0 244.0" fill="none" stroke="#4fa8a0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="652.3" cy="435.5" r="3.5" fill="#4fa8a0" stroke="#fff" stroke-width="1.2"/><circle cx="352.0" cy="244.0" r="3.5" fill="#4fa8a0" stroke="#fff" stroke-width="1.2"/><text x="433.0" y="229.0" font-size="16" font-weight="600" text-anchor="start" fill="#eaeaea">J8-3 UART_RXD_RAW (in)</text><path class="w" d="M643.1 435.5L643.1 268.0L425.0 268.0L405.0 253.1L352.0 253.1" fill="none" stroke="#d08a3a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="643.1" cy="435.5" r="3.5" fill="#d08a3a" stroke="#fff" stroke-width="1.2"/><circle cx="352.0" cy="253.1" r="3.5" fill="#d08a3a" stroke="#fff" stroke-width="1.2"/><text x="433.0" y="261.0" font-size="16" font-weight="600" text-anchor="start" fill="#eaeaea">J8-2 UART_TXD_J (out)</text><path class="w" d="M634.0 435.5L634.0 300.0L425.0 300.0L405.0 262.3L352.0 262.3" fill="none" stroke="#9aa1a6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="634.0" cy="435.5" r="3.5" fill="#9aa1a6" stroke="#fff" stroke-width="1.2"/><circle cx="352.0" cy="262.3" r="3.5" fill="#9aa1a6" stroke="#fff" stroke-width="1.2"/><text x="433.0" y="293.0" font-size="16" font-weight="600" text-anchor="start" fill="#eaeaea">J8-1 GND</text><path class="w" d="M668.7 439.9L668.7 80.0L992.0 80.0" fill="none" stroke="#c4533c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="668.7" cy="439.9" r="3.5" fill="#c4533c" stroke="#fff" stroke-width="1.2"/><text x="982.0" y="73.0" font-size="16" font-weight="600" text-anchor="end" fill="#eaeaea">J5-1 5 V out</text><path class="w" d="M677.9 439.9L677.9 106.0L992.0 106.0" fill="none" stroke="#9aa1a6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="677.9" cy="439.9" r="3.5" fill="#9aa1a6" stroke="#fff" stroke-width="1.2"/><text x="982.0" y="99.0" font-size="16" font-weight="600" text-anchor="end" fill="#eaeaea">J5-2 GND</text><path class="w" d="M687.0 439.9L687.0 132.0L992.0 132.0" fill="none" stroke="#5f9a6b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="687.0" cy="439.9" r="3.5" fill="#5f9a6b" stroke="#fff" stroke-width="1.2"/><text x="982.0" y="125.0" font-size="16" font-weight="600" text-anchor="end" fill="#eaeaea">J5-3 A+</text><path class="w" d="M696.1 439.9L696.1 158.0L992.0 158.0" fill="none" stroke="#5f9a6b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/><circle cx="696.1" cy="439.9" r="3.5" fill="#5f9a6b" stroke="#fff" stroke-width="1.2"/><text x="982.0" y="151.0" font-size="16" font-weight="600" text-anchor="end" fill="#eaeaea">J5-4 A−</text><path class="w" d="M705.3 439.9L705.3 184.0L992.0 184.0" fill="none" stroke="#4f7fc4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="705.3" cy="439.9" r="3.5" fill="#4f7fc4" stroke="#fff" stroke-width="1.2"/><text x="982.0" y="177.0" font-size="16" font-weight="600" text-anchor="end" fill="#eaeaea">J5-5 B+</text><path class="w" d="M714.4 439.9L714.4 210.0L992.0 210.0" fill="none" stroke="#4f7fc4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/><circle cx="714.4" cy="439.9" r="3.5" fill="#4f7fc4" stroke="#fff" stroke-width="1.2"/><text x="982.0" y="203.0" font-size="16" font-weight="600" text-anchor="end" fill="#eaeaea">J5-6 B−</text><path class="w" d="M723.6 439.9L723.6 236.0L992.0 236.0" fill="none" stroke="#c9952e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="723.6" cy="439.9" r="3.5" fill="#c9952e" stroke="#fff" stroke-width="1.2"/><text x="982.0" y="229.0" font-size="16" font-weight="600" text-anchor="end" fill="#eaeaea">J5-7 Z+</text><path class="w" d="M732.7 439.9L732.7 262.0L992.0 262.0" fill="none" stroke="#c9952e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/><circle cx="732.7" cy="439.9" r="3.5" fill="#c9952e" stroke="#fff" stroke-width="1.2"/><text x="982.0" y="255.0" font-size="16" font-weight="600" text-anchor="end" fill="#eaeaea">J5-8 Z−</text><path class="w" d="M763.4 439.9L763.4 302.0L992.0 302.0" fill="none" stroke="#c4533c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="763.4" cy="439.9" r="3.5" fill="#c4533c" stroke="#fff" stroke-width="1.2"/><text x="982.0" y="295.0" font-size="16" font-weight="600" text-anchor="end" fill="#eaeaea">J6-1 5 V out</text><path class="w" d="M772.6 439.9L772.6 328.0L992.0 328.0" fill="none" stroke="#9aa1a6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="772.6" cy="439.9" r="3.5" fill="#9aa1a6" stroke="#fff" stroke-width="1.2"/><text x="982.0" y="321.0" font-size="16" font-weight="600" text-anchor="end" fill="#eaeaea">J6-2 GND</text><path class="w" d="M781.7 439.9L781.7 354.0L992.0 354.0" fill="none" stroke="#a7743f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="781.7" cy="439.9" r="3.5" fill="#a7743f" stroke="#fff" stroke-width="1.2"/><text x="982.0" y="347.0" font-size="16" font-weight="600" text-anchor="end" fill="#eaeaea">J6-3 Hall U</text><path class="w" d="M790.9 439.9L790.9 380.0L992.0 380.0" fill="none" stroke="#8a6cc0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="790.9" cy="439.9" r="3.5" fill="#8a6cc0" stroke="#fff" stroke-width="1.2"/><text x="982.0" y="373.0" font-size="16" font-weight="600" text-anchor="end" fill="#eaeaea">J6-4 Hall V</text><path class="w" d="M800.0 439.9L800.0 406.0L992.0 406.0" fill="none" stroke="#c9c9c9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="800.0" cy="439.9" r="3.5" fill="#c9c9c9" stroke="#fff" stroke-width="1.2"/><text x="982.0" y="399.0" font-size="16" font-weight="600" text-anchor="end" fill="#eaeaea">J6-5 Hall W</text><text x="664.7" y="58.0" font-size="17" font-weight="700" text-anchor="start" fill="#eaeaea">J5 encoder</text><text x="759.4" y="284.0" font-size="17" font-weight="700" text-anchor="start" fill="#eaeaea">J6 Hall</text><rect x="992" y="70.0" width="20" height="202.0" rx="3" fill="#ede4cd" stroke="#7d756b" stroke-width="2"/><rect x="992" y="292.0" width="20" height="124.0" rx="3" fill="#ede4cd" stroke="#7d756b" stroke-width="2"/><path class="w" d="M881.8 609.4L912.0 609.4L924.0 621.0L1000.0 621.0" fill="none" stroke="#a7743f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="881.8" cy="609.4" r="3.5" fill="#a7743f" stroke="#fff" stroke-width="1.2"/><text x="990.0" y="614.0" font-size="16" font-weight="600" text-anchor="end" fill="#eaeaea">1 U</text><path class="w" d="M881.8 591.1L912.0 591.1L924.0 595.0L1000.0 595.0" fill="none" stroke="#4f7fc4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="881.8" cy="591.1" r="3.5" fill="#4f7fc4" stroke="#fff" stroke-width="1.2"/><text x="990.0" y="588.0" font-size="16" font-weight="600" text-anchor="end" fill="#eaeaea">2 V</text><path class="w" d="M881.8 572.9L912.0 572.9L924.0 569.0L1000.0 569.0" fill="none" stroke="#c9c9c9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="881.8" cy="572.9" r="3.5" fill="#c9c9c9" stroke="#fff" stroke-width="1.2"/><text x="990.0" y="562.0" font-size="16" font-weight="600" text-anchor="end" fill="#eaeaea">3 W</text><path class="w" d="M881.8 554.6L912.0 554.6L924.0 543.0L1000.0 543.0" fill="none" stroke="#7aa33f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="881.8" cy="554.6" r="3.5" fill="#7aa33f" stroke="#fff" stroke-width="1.2"/><text x="990.0" y="536.0" font-size="16" font-weight="600" text-anchor="end" fill="#eaeaea">4 shield</text><text x="990.0" y="509.0" font-size="17" font-weight="700" text-anchor="end" fill="#eaeaea">J3 motor</text><rect x="1000" y="534.0" width="16" height="96.0" rx="5" fill="#3a3d41" stroke="#8c9196" stroke-width="2"/><g aria-label="Brushless servo motor with rear encoder, a typical unit"><rect x="1094" y="330" width="162" height="90" rx="12" fill="#3b3f44" stroke="#8c9196" stroke-width="2"/><rect x="1120" y="352" width="110" height="30" rx="3" fill="#2a2d31" stroke="#6f757b"/><rect x="1080" y="420" width="190" height="240" rx="6" fill="#7f878f" stroke="#4d555c" stroke-width="2"/><path d="M1086 450.0H1264" stroke="#6a7279" stroke-width="3"/><path d="M1086 480.0H1264" stroke="#6a7279" stroke-width="3"/><path d="M1086 510.0H1264" stroke="#6a7279" stroke-width="3"/><path d="M1086 540.0H1264" stroke="#6a7279" stroke-width="3"/><path d="M1086 570.0H1264" stroke="#6a7279" stroke-width="3"/><path d="M1086 600.0H1264" stroke="#6a7279" stroke-width="3"/><path d="M1086 630.0H1264" stroke="#6a7279" stroke-width="3"/><rect x="1068" y="660" width="214" height="24" rx="3" fill="#a8b0b8" stroke="#59616a" stroke-width="2"/><rect x="1161.0" y="684" width="28" height="46" rx="3" fill="#c9cfd5" stroke="#6b737b" stroke-width="2"/></g><text x="1175.0" y="760.0" font-size="19" font-weight="600" text-anchor="middle" fill="#eaeaea">Brushless servo motor</text><text x="1175.0" y="782.0" font-size="16" font-weight="500" text-anchor="middle" fill="#eaeaea">with encoder and Hall sensors</text><path class="cab" d="M1012.0 171.0L1205.0 171.0L1205.0 330.0" fill="none" stroke="#2b2e32" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M1012.0 171.0L1205.0 171.0L1205.0 330.0" fill="none" stroke="#5d636a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path class="cab" d="M1012.0 354.0L1145.0 354.0L1145.0 330.0" fill="none" stroke="#2b2e32" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M1012.0 354.0L1145.0 354.0L1145.0 330.0" fill="none" stroke="#5d636a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path class="cab" d="M1016.0 582.0L1080.0 582.0" fill="none" stroke="#2b2e32" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M1016.0 582.0L1080.0 582.0" fill="none" stroke="#5d636a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path class="w" d="M555.6 526.0L478.0 526.0L478.0 905.0" fill="none" stroke="#c4533c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="555.6" cy="526.0" r="3.5" fill="#c4533c" stroke="#fff" stroke-width="1.2"/><path class="w" d="M555.6 544.3L498.0 544.3L498.0 905.0" fill="none" stroke="#9aa1a6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="555.6" cy="544.3" r="3.5" fill="#9aa1a6" stroke="#fff" stroke-width="1.2"/><g aria-label="Generic DC power brick with a two-terminal output adapter, a typical unit"><rect x="460" y="893" width="58" height="26" rx="3" fill="#33443a" stroke="#99a49b"/><circle cx="478" cy="906" r="6" fill="#c46b55" stroke="#161616"/><circle cx="500" cy="906" r="6" fill="#b7bec4" stroke="#161616"/><rect x="150" y="877" width="230" height="60" rx="9" fill="#262626" stroke="#a2a2a2" stroke-width="2"/><path d="M160 887v40" stroke="#555" stroke-width="2"/><path d="M165 887v40" stroke="#555" stroke-width="2"/><path d="M170 887v40" stroke="#555" stroke-width="2"/><path d="M380 906H460" stroke="#a4a4a4" stroke-width="4"/><path d="M150 917H120q-8 0 -8 8v14" fill="none" stroke="#9a9a9a" stroke-width="4"/></g><text x="272.0" y="912.0" font-size="18" font-weight="500" text-anchor="middle" fill="#eaeaea">12–28 V DC</text><text x="478.0" y="941.0" font-size="18" font-weight="600" text-anchor="middle" fill="#eaeaea">+</text><text x="500.0" y="941.0" font-size="18" font-weight="600" text-anchor="middle" fill="#eaeaea">−</text><text x="20.0" y="975.0" font-size="16" font-weight="600" text-anchor="start" fill="#eaeaea">Motor supply 12 to 28 V DC, current-limited, to J2: 1 +, 2 PGND.</text><text x="20.0" y="997.0" font-size="16" font-weight="500" text-anchor="start" fill="#eaeaea">The XT30 plug J20 (1 PGND, 2 +) can be used instead; never both.</text><path class="w" d="M550.7 627.8L514.0 627.8L514.0 820.0L590.0 820.0" fill="none" stroke="#c9952e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="550.7" cy="627.8" r="3.5" fill="#c9952e" stroke="#fff" stroke-width="1.2"/><path class="w" d="M550.7 637.0L526.0 637.0L526.0 802.0L590.0 802.0" fill="none" stroke="#c4533c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="550.7" cy="637.0" r="3.5" fill="#c4533c" stroke="#fff" stroke-width="1.2"/><g aria-label="Aluminium-housed braking resistor, a typical unit"><rect x="590" y="786" width="16" height="50" rx="3" fill="#7a7f84" stroke="#4d5257"/><rect x="606" y="776" width="170" height="70" rx="5" fill="#c9a86a" stroke="#7d6a45" stroke-width="2"/><path d="M616 780v62" stroke="#a88b54" stroke-width="3"/><path d="M649 780v62" stroke="#a88b54" stroke-width="3"/><path d="M682 780v62" stroke="#a88b54" stroke-width="3"/><path d="M715 780v62" stroke="#a88b54" stroke-width="3"/><path d="M748 780v62" stroke="#a88b54" stroke-width="3"/><rect x="618" y="846" width="146" height="8" rx="2" fill="#b49660"/></g><text x="790.0" y="800.0" font-size="18" font-weight="600" text-anchor="start" fill="#eaeaea">Braking resistor</text><text x="790.0" y="822.0" font-size="16" font-weight="500" text-anchor="start" fill="#eaeaea">at least 22 Ω, 47 W</text><text x="790.0" y="844.0" font-size="16" font-weight="500" text-anchor="start" fill="#eaeaea">J4: 1 VM, 2 brake node</text></svg>
   </div>
-  <figcaption>Switch the motor supply off while wiring. The drive must be configured separately before any step request means anything. Equipment is drawn as a typical unit, not a specific model.</figcaption>
+  <figcaption>Switch the motor supply off while wiring. Prime header G_E (J36) drives J1 through a ten-way ribbon, contact for contact. The motor supply goes to J2, or to the XT30 plug J20 instead, never both; the motor phases and cable shield go to J3, the braking resistor to J4, the encoder to J5, the Hall sensors to J6, and a 3.3&nbsp;V serial adapter for the drive setup tool to J8. J5 contact 1 and J6 contact 1 are 5&nbsp;V supply outputs for the encoder and Hall sensors. J8 contacts are named from the board side: its TXD goes to the adapter RX and its RXD to the adapter TX. The STO link J7 is not wired here; see the pinout. Wire colours are for clarity only. The supply, motor, resistor and adapter are typical units, not specific models: follow the printing on your own parts.</figcaption>
 </figure>
 {:/nomarkdown}
 
 {::nomarkdown}
 <ol class="xb-steps">
   <li class="xb-step">
-    <h3>Choose the motor, encoder and supply</h3>
-    <p>Select a named motor and encoder and a current-limited supply, and determine the phase order and the feedback polarity on paper.</p>
+    <h3>Close the STO link</h3>
+    <p>With all power off, fit a jumper on J7, or wire a normally closed contact between its two pins. The drive stays disabled while J7 is open. J7 is not a certified safe-torque-off function. Leave JP1 as delivered to make the 5&nbsp;V logic supply from the motor supply.</p>
   </li>
   <li class="xb-step">
-    <h3>Decide how the drive is configured</h3>
-    <p>The TMC4671 needs its registers set before any step or direction request means anything. Smoothieware has no such setup, so a separate configuration source is needed; see Configuration.</p>
-    <p class="xb-expect">Do not assume the step and direction inputs configure this board.</p>
+    <h3>Wire the motor, sensors and brake resistor</h3>
+    <p>Motor phases U, V and W to J3 contacts 1 to 3 and the cable shield to contact 4. Encoder to J5 and Hall sensors to J6; contact 1 of each is a 5&nbsp;V supply output for the sensor. Fit the braking resistor to J4. Secure the motor and leave its load disconnected.</p>
   </li>
   <li class="xb-step">
-    <h3>Check the links</h3>
-    <p>JP1 chooses the logic 5&nbsp;V source and JP3 bonds the shield; both need a grounding plan.</p>
+    <h3>Connect the Prime and the setup adapter</h3>
+    <p>Run a ten-way ribbon from header GE (J36) of the Prime to J1, contact for contact. Contact 2 is a 5&nbsp;V supply; the signals are 3.3&nbsp;V logic. Connect a 3.3&nbsp;V serial adapter to J8: ground to contact 1, adapter receive to contact 2, adapter transmit to contact 3.</p>
   </li>
   <li class="xb-step">
-    <h3>Commission restrained, only after the power stage is checked</h3>
-    <p>Use a no-load, restrained test appropriate to the motor, and only after the power stage has been independently checked. Switch the motor supply off when wiring the motor.</p>
+    <h3>Add the actuator to the configuration</h3>
+    <p>Paste one of the blocks under <a href="#configuration">Configuration</a> into the Prime&rsquo;s configuration file and restart it.</p>
+  </li>
+  <li class="xb-step">
+    <h3>Power the drive</h3>
+    <p>Connect a current-limited 12 to 28&nbsp;V supply to J2 or J20, never both, and switch it on.</p>
+    <p class="xb-expect">POWER 3V3 (green) and VM LIVE (yellow) light. The red fault lights stay off. If one lights, switch off and see Troubleshooting.</p>
+  </li>
+  <li class="xb-step">
+    <h3>Set up the <a href="/images/extensions/leadshine-like-external-servo-drivers/datasheets/tmc4671.pdf">TMC4671</a></h3>
+    <p>Use your setup tool over J8 to enter the motor type, encoder, current limits and loops, set step and direction as the target position and write a non-zero STEP_WIDTH. Repeat this after every power-up.</p>
+  </li>
+  <li class="xb-step">
+    <h3>Make a small move</h3>
+    <p>Command a short, slow move of the configured axis.</p>
+    <p class="xb-expect">DRV_EN (green) lights, and the motor turns by the amount given by your STEP_WIDTH and steps per millimetre.</p>
   </li>
 </ol>
 {:/nomarkdown}
@@ -246,16 +246,64 @@ Motor bus, logic ground, shield and braking energy need a complete grounding pla
 ## Configuration {#configuration}
 
 {::nomarkdown}
-<div class="xb-tablewrap"><table>
-  <thead><tr><th>You want</th><th>Module</th><th>Example</th></tr></thead>
-  <tbody>
-    <tr><td>A servo axis through this board</td><td>None in Smoothieware</td><td>Not supported</td></tr>
-    <tr><td>Step and direction on a stepper driver</td><td>Actuator with a stepper driver type</td><td>Does not apply: the step and direction inputs do not configure this board</td></tr>
-  </tbody>
-</table></div>
+<sl-alert variant="primary" open>
+  <sl-icon slot="icon" name="info-circle"></sl-icon>
+  If your intended use for this board is not fully supported by Smoothieware, or the firmware support or instructions here are incomplete or unclear, email <a href="mailto:wolf.arthur@gmail.com">wolf.arthur@gmail.com</a>. Include the board name, firmware version and what you want to do.
+</sl-alert>
 {:/nomarkdown}
 
-This board needs motor, current-loop and encoder setup before step and direction requests can be meaningful. The SmoothieV2 source (commit 2a21c0108b1d095ecd8b2b9358e94055f053c003) has no TMC4671 setup backend: its Trinamic driver factory accepts only the 2590 and 2660 types, and the SPI users it implements are those stepper drivers and a thermocouple readout. Do not substitute a TMC2590 configuration or invent motor, current or encoder register values. A separately preconfigured external controller, or later or custom firmware, would need its own configuration interface. This applies to that commit only; it does not describe firmware installed on a controller.
+Smoothieware V2 can drive this board as an external step and direction axis. It cannot set up the <a href="/images/extensions/leadshine-like-external-servo-drivers/datasheets/tmc4671.pdf">TMC4671</a> itself: a separate tool must configure the motor type, encoder, current loop and position loop over the UART header J8 or the SPI contacts of J1, again after every power-up. The step input moves nothing until that tool writes a non-zero STEP_WIDTH register, because its power-on value is 0. STEP_WIDTH also fixes how far one step moves the motor, so work out steps per millimetre from the value you write.
+
+Connect header GE (J36) of the Prime to J1 contact for contact: enable is contact 3 (PE8), step is contact 4 (PJ7) and direction is contact 5 (PJ8). The enable input is active high and held off by a resistor until the controller drives it.
+
+| You want | Module | Example |
+| --- | --- | --- |
+| Drive the Z axis | V2 external actuator | [1](#config-z) |
+| Drive the fourth (A) axis or an extruder motor | V2 external actuator | [2](#config-a) |
+| Add a fifth axis and keep the four on-board drivers | V2 external actuator | [3](#config-b) |
+
+Use one block only: the three share the same pins. The <code>steps_per_mm</code> values are examples; use your own.
+
+### 1. Z axis (actuator) {#config-z}
+
+```ini
+[actuator]
+gamma.driver = external
+gamma.step_pin = PJ7
+gamma.dir_pin = PJ8
+gamma.en_pin = PE8
+gamma.steps_per_mm = 800
+```
+
+### 2. Fourth axis or extruder motor (actuator) {#config-a}
+
+Keep your existing extruder or A axis settings and replace its actuator entries with these.
+
+```ini
+[actuator]
+delta.driver = external
+delta.step_pin = PJ7
+delta.dir_pin = PJ8
+delta.en_pin = PE8
+delta.steps_per_mm = 400
+```
+
+### 3. Fifth axis (actuator) {#config-b}
+
+Actuators are numbered in order, so the fourth one (<code>delta</code>) must also be configured.
+
+```ini
+[actuator]
+epsilon.driver = external
+epsilon.step_pin = PJ7
+epsilon.dir_pin = PJ8
+epsilon.en_pin = PE8
+epsilon.steps_per_mm = 100
+```
+
+PE8, PJ7 and PJ8 must not be assigned to anything else; PJ8 is also a quadrature encoder input on the Prime. If the motor turns the wrong way, add <code>!</code> after the direction pin.
+
+Smoothieware V2 cannot slave an external-driver axis to another axis, cannot set up the <a href="/images/extensions/leadshine-like-external-servo-drivers/datasheets/tmc4671.pdf">TMC4671</a> and has no module for it. The Prime also has no header that copies the step signals of its on-board drivers, so this board cannot run in parallel with one of them. If you need any of this, email <a href="mailto:wolf.arthur@gmail.com">wolf.arthur@gmail.com</a>. With six actuators in use, see <a href="/6axis">six axis machines</a>. These settings are for Smoothieware V2.
 
 ## How it works {#how-it-works}
 
@@ -286,21 +334,21 @@ Differential encoder signals reach the controller through an RS-422 receiver, an
 
 {::nomarkdown}
 <div class="xb-tablewrap"><table class="xb-leds">
-  <thead><tr><th>Light</th><th><span class="xb-led xb-led-green"></span>3.3 V power (D3)</th><th><span class="xb-led xb-led-red"></span>VM live (D4)</th><th><span class="xb-led xb-led-green"></span>Drive enable (D5)</th><th><span class="xb-led xb-led-red"></span>Latched fault (D6)</th><th><span class="xb-led xb-led-red"></span>Fault, over-voltage, reverse</th></tr></thead>
+  <thead><tr><th>Light</th><th><span class="xb-led xb-led-green"></span>power 3V3 (D3)</th><th><span class="xb-led xb-led-amber"></span>VM live (D4)</th><th><span class="xb-led xb-led-green"></span>drive enable (D5)</th><th><span class="xb-led xb-led-red"></span>fault latched (D6)</th><th><span class="xb-led xb-led-red"></span>EF fault</th><th><span class="xb-led xb-led-red"></span>overvoltage</th><th><span class="xb-led xb-led-red"></span>reverse</th></tr></thead>
   <tbody>
-    <tr><td>Where</td><td>Upper centre-left, near the POWER label</td><td>Left, near VM LIVE</td><td>Centre-left, near DRV_EN (not marked)</td><td>Top, left of the first header</td><td>Lower left (FAULT, OV) and lower right (REVERSE); not marked</td></tr>
-    <tr><td>Lit means</td><td>The 3.3&nbsp;V supply is present</td><td>The motor supply is live</td><td>The drive is enabled</td><td>A fault is latched</td><td>The input protection stage reports a fault, over-voltage or a reversed supply</td></tr>
-    <tr><td>Disable it</td><td>Cut JP7</td><td>Cut JP4</td><td>Cut JP6</td><td>Cut JP5</td><td>Cut JPF101, JPF102 or JPF103</td></tr>
+    <tr><td>Where</td><td colspan="7">One row down the right edge below the motor terminal, in this order from the top, each with its name printed beside it</td></tr>
+    <tr><td>Lit means</td><td>The 3.3&nbsp;V supply is present</td><td>The motor supply is live</td><td>The drive is enabled</td><td>A fault is latched</td><td>The input protection reports a fault</td><td>The motor supply is too high</td><td>The supply is connected backwards (blinks)</td></tr>
+    <tr><td>Disable it (back of board)</td><td>Cut JP7</td><td>Cut JP4</td><td>Cut JP6</td><td>Cut JP5</td><td>Cut JPF101</td><td>Cut JPF102</td><td>Cut JPF103</td></tr>
   </tbody>
 </table></div>
 
 <div class="xb-tablewrap"><table>
-  <thead><tr><th>Symptom</th><th>Check</th></tr></thead>
+  <thead><tr><th>When you see</th><th>It means</th><th>Do this</th></tr></thead>
   <tbody>
-    <tr><td>Nothing happens on step and direction</td><td>The TMC4671 needs its registers set first; see Configuration.</td></tr>
-    <tr><td>Latched fault light on</td><td>The motor wiring and phase order, the supply, and the braking circuit; do not close the STO link or connect a resistor merely to clear it.</td></tr>
-    <tr><td>No encoder reading</td><td>The 5&nbsp;V on J5, JP2 (encoder enable), and the polarity of each differential pair.</td></tr>
-    <tr><td>Everything dark with supply connected</td><td>The polarity of J2, the logic 5&nbsp;V source link JP1 and the supply fault lights.</td></tr>
+    <tr><td>Nothing happens on step and direction</td><td>The <a href="/images/extensions/leadshine-like-external-servo-drivers/datasheets/tmc4671.pdf">TMC4671</a> has not been set up since power-up, or STEP_WIDTH is still 0</td><td>Set its registers after every power-up, including a non-zero STEP_WIDTH; see Configuration.</td></tr>
+    <tr><td>Latched fault light on</td><td>The drive has stopped on a fault</td><td>Check the motor wiring and phase order, the supply and the braking circuit. Do not close the STO link or connect a resistor merely to clear it.</td></tr>
+    <tr><td>No encoder reading</td><td>The encoder is not powered or its signals do not arrive</td><td>Check the 5&nbsp;V on J5, JP2 (encoder enable) and the polarity of each differential pair.</td></tr>
+    <tr><td>Everything dark with supply connected</td><td>No supply reaches the board logic</td><td>Check the polarity of J2 or J20, the logic 5&nbsp;V source link JP1 and the supply fault lights.</td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}
@@ -313,60 +361,62 @@ Still stuck? Read [how to ask for help](/help-guidelines) or see the general [tr
 <div class="xb-tablewrap"><table>
   <thead><tr><th>File</th><th>What it is</th></tr></thead>
   <tbody>
-    <tr><td><a href="https://assets.smoothieware.org/images/extensions/leadshine-like-external-servo-drivers/leadshine-like-external-servo-drivers-schematic.pdf">Schematic (PDF)</a></td><td>The complete circuit diagram.</td></tr>
-    <tr><td><a href="https://assets.smoothieware.org/images/extensions/leadshine-like-external-servo-drivers/leadshine-like-external-servo-drivers-bom.csv">Parts list (CSV)</a></td><td>Every component with its value and footprint</td></tr>
-    <tr><td><a href="https://assets.smoothieware.org/images/extensions/leadshine-like-external-servo-drivers/leadshine-like-external-servo-drivers-diagram.webp">Board drawing (WebP)</a></td><td>The top view used on this page, at full resolution</td></tr>
+    <tr><td><a href="/images/extensions/leadshine-like-external-servo-drivers/servo-foc-schematic.pdf">Schematic (PDF)</a></td><td>The complete circuit diagram</td></tr>
+    <tr><td><a href="/images/extensions/leadshine-like-external-servo-drivers/servo-foc-bom.csv">Parts list (CSV)</a></td><td>Every component with its value and footprint</td></tr>
+    <tr><td><a href="/images/extensions/leadshine-like-external-servo-drivers/servo-foc-diagram.png">Board drawing (PNG)</a></td><td>The top view used on this page</td></tr>
+    <tr><td><a href="/images/extensions/leadshine-like-external-servo-drivers/populated-top.png">3D view, top</a>, <a href="/images/extensions/leadshine-like-external-servo-drivers/populated-bottom.png">bottom</a></td><td>With the screw terminal fitted</td></tr>
+    <tr><td><a href="/images/extensions/leadshine-like-external-servo-drivers/alternate-connector-top.png">3D view with the XT30 plug</a></td><td>The other supply connector fitted</td></tr>
+    <tr><td><a href="/images/extensions/leadshine-like-external-servo-drivers/bare-top.png">Bare board</a></td><td>Without components</td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}
 
 ## Appendix: mounting dimensions {#mounting}
 
-For drilling a mounting plate or designing an enclosure. Positions are hole centres, in millimetres, measured from the top-left corner with the board seen from the component side.
+For drilling a mounting plate or designing an enclosure. Positions are hole centres, in millimetres, measured from the top-left corner with the board seen from the component side. The four holes do not form a rectangle, and the board has no holes for a fan.
 
 {::nomarkdown}
 <figure class="xb-fig">
   <div class="xb-fig-scroll" tabindex="0" role="region" aria-label="Mounting drawing">
   <svg viewBox="0 0 1000 480" role="img" aria-labelledby="xb-sv-mount-t">
-  <title id="xb-sv-mount-t">Mounting drawing of the Leadshine-like external servo driver board, component side: outline 102 by 124.5 millimetres with 4 mounting holes. Hole positions are listed in the table below.</title>
+  <title id="xb-sv-mount-t">Mounting drawing of the Leadshine-like external servo driver, component side: outline 102.5 by 77 millimetres with 4 mounting holes. Hole positions are listed in the table below.</title>
   <text x="480.0" y="24" text-anchor="middle" font-size="13" font-weight="700" letter-spacing="1" fill="#b3b3b3">COMPONENT SIDE · millimetres</text>
-  <rect x="340.7" y="78.0" width="278.6" height="340.0" rx="0.0" fill="#1f2226" stroke="#eaeaea" stroke-width="1.5"/>
-  <g stroke="#b3b3b3" stroke-width="1.2" fill="none"><path d="M340.7 56H619.3"/><path d="M340.7 50V62"/><path d="M619.3 50V62"/><path d="M645.3 78.0V418.0"/><path d="M639.3 78.0h12"/><path d="M639.3 418.0h12"/></g>
-  <text x="480.0" y="48" text-anchor="middle" font-size="15" font-weight="700" fill="#eaeaea">102</text>
-  <text x="657.3" y="253.0" font-size="15" font-weight="700" fill="#eaeaea">124.5</text>
-  <circle cx="340.7" cy="78.0" r="4" fill="#ffcc33"/>
-  <text x="328.7" y="83.0" text-anchor="end" font-size="14" font-weight="700" fill="#ffcc33">0, 0</text>
-  <g stroke="#ffcc33" stroke-width="1.5" fill="#ffcc33"><path d="M282.7 104.0h30" fill="none"/><path d="M316.7 104.0l-8 -4v8z"/><path d="M282.7 104.0v30" fill="none"/><path d="M282.7 138.0l-4 -8h8z"/></g>
-  <text x="320.7" y="109.0" font-size="12" font-weight="700" fill="#ffcc33">X</text>
-  <text x="278.7" y="154.0" font-size="12" font-weight="700" fill="#ffcc33">Y</text>
-  <circle cx="395.3" cy="113.5" r="4.4" fill="#191919" stroke="#ffcc33" stroke-width="2"/>
-  <path d="M387.0 113.5h16.7M395.3 105.1v16.7" stroke="#ffcc33" stroke-width=".8" fill="none"/>
-  <text x="391.0" y="137.9" text-anchor="start" font-size="13" fill="#eaeaea"><tspan font-weight="700" fill="#ffcc33">1</tspan>  20.00, 13.00</text>
-  <circle cx="559.2" cy="113.5" r="4.4" fill="#191919" stroke="#ffcc33" stroke-width="2"/>
-  <path d="M550.8 113.5h16.7M559.2 105.1v16.7" stroke="#ffcc33" stroke-width=".8" fill="none"/>
-  <text x="563.6" y="137.9" text-anchor="end" font-size="13" fill="#eaeaea"><tspan font-weight="700" fill="#ffcc33">2</tspan>  80.00, 13.00</text>
-  <circle cx="395.3" cy="222.7" r="4.4" fill="#191919" stroke="#ffcc33" stroke-width="2"/>
-  <path d="M387.0 222.7h16.7M395.3 214.4v16.7" stroke="#ffcc33" stroke-width=".8" fill="none"/>
-  <text x="391.0" y="247.1" text-anchor="start" font-size="13" fill="#eaeaea"><tspan font-weight="700" fill="#ffcc33">3</tspan>  20.00, 53.00</text>
-  <circle cx="559.2" cy="222.7" r="4.4" fill="#191919" stroke="#ffcc33" stroke-width="2"/>
-  <path d="M550.8 222.7h16.7M559.2 214.4v16.7" stroke="#ffcc33" stroke-width=".8" fill="none"/>
-  <text x="563.6" y="247.1" text-anchor="end" font-size="13" fill="#eaeaea"><tspan font-weight="700" fill="#ffcc33">4</tspan>  80.00, 53.00</text>
+  <rect x="253.7" y="78.0" width="452.6" height="340.0" rx="0.0" fill="#1f2226" stroke="#eaeaea" stroke-width="1.5"/>
+  <g stroke="#b3b3b3" stroke-width="1.2" fill="none"><path d="M253.7 56H706.3"/><path d="M253.7 50V62"/><path d="M706.3 50V62"/><path d="M732.3 78.0V418.0"/><path d="M726.3 78.0h12"/><path d="M726.3 418.0h12"/></g>
+  <text x="480.0" y="48" text-anchor="middle" font-size="15" font-weight="700" fill="#eaeaea">102.5</text>
+  <text x="744.3" y="253.0" font-size="15" font-weight="700" fill="#eaeaea">77</text>
+  <circle cx="253.7" cy="78.0" r="4" fill="#ffcc33"/>
+  <text x="241.7" y="83.0" text-anchor="end" font-size="14" font-weight="700" fill="#ffcc33">0, 0</text>
+  <g stroke="#ffcc33" stroke-width="1.5" fill="#ffcc33"><path d="M195.7 104.0h30" fill="none"/><path d="M229.7 104.0l-8 -4v8z"/><path d="M195.7 104.0v30" fill="none"/><path d="M195.7 138.0l-4 -8h8z"/></g>
+  <text x="233.7" y="109.0" font-size="12" font-weight="700" fill="#ffcc33">X</text>
+  <text x="191.7" y="154.0" font-size="12" font-weight="700" fill="#ffcc33">Y</text>
+  <circle cx="653.3" cy="91.2" r="7.1" fill="#191919" stroke="#ffcc33" stroke-width="2"/>
+  <path d="M642.2 91.2h22.1M653.3 80.2v22.1" stroke="#ffcc33" stroke-width=".8" fill="none"/>
+  <text x="660.4" y="118.3" text-anchor="end" font-size="13" fill="#eaeaea"><tspan font-weight="700" fill="#ffcc33">1</tspan>  90.50, 3.00</text>
+  <circle cx="344.2" cy="135.4" r="7.1" fill="#191919" stroke="#ffcc33" stroke-width="2"/>
+  <path d="M333.2 135.4h22.1M344.2 124.3v22.1" stroke="#ffcc33" stroke-width=".8" fill="none"/>
+  <text x="337.2" y="162.5" text-anchor="start" font-size="13" fill="#eaeaea"><tspan font-weight="700" fill="#ffcc33">2</tspan>  20.50, 13.00</text>
+  <circle cx="344.2" cy="312.0" r="7.1" fill="#191919" stroke="#ffcc33" stroke-width="2"/>
+  <path d="M333.2 312.0h22.1M344.2 301.0v22.1" stroke="#ffcc33" stroke-width=".8" fill="none"/>
+  <text x="337.2" y="295.0" text-anchor="start" font-size="13" fill="#eaeaea"><tspan font-weight="700" fill="#ffcc33">3</tspan>  20.50, 53.00</text>
+  <circle cx="653.3" cy="356.2" r="7.1" fill="#191919" stroke="#ffcc33" stroke-width="2"/>
+  <path d="M642.2 356.2h22.1M653.3 345.1v22.1" stroke="#ffcc33" stroke-width=".8" fill="none"/>
+  <text x="660.4" y="339.1" text-anchor="end" font-size="13" fill="#eaeaea"><tspan font-weight="700" fill="#ffcc33">4</tspan>  90.50, 63.00</text>
   <text x="480.0" y="448.0" text-anchor="middle" font-size="13" fill="#b3b3b3">Numbered rings are mounting holes. Positions are hole centres, X then Y, from the marked corner.</text>
   </svg>
   </div>
-  <figcaption>Board outline 102 × 124.5&nbsp;mm, square corners, board thickness 1.6&nbsp;mm. Drawn from the design files, component side up, in the same orientation as the board tour.</figcaption>
+  <figcaption>Board outline 102.5 × 77&nbsp;mm, square corners, board thickness 1.6&nbsp;mm. Drawn from the design files, component side up, in the same orientation as the board tour.</figcaption>
 </figure>
 
 <div class="xb-tablewrap"><table>
   <thead><tr><th>Hole</th><th>X (mm)</th><th>Y (mm)</th><th>Diameter</th><th>Use</th></tr></thead>
   <tbody>
-    <tr><td>1</td><td>20.00</td><td>13.00</td><td>3.2&nbsp;mm, not plated</td><td>Mounting, M3 screw</td></tr>
-    <tr><td>2</td><td>80.00</td><td>13.00</td><td>3.2&nbsp;mm, not plated</td><td>Mounting, M3 screw</td></tr>
-    <tr><td>3</td><td>20.00</td><td>53.00</td><td>3.2&nbsp;mm, not plated</td><td>Mounting, M3 screw</td></tr>
-    <tr><td>4</td><td>80.00</td><td>53.00</td><td>3.2&nbsp;mm, not plated</td><td>Mounting, M3 screw</td></tr>
+    <tr><td>1</td><td>90.50</td><td>3.00</td><td>3.2&nbsp;mm, not plated</td><td>Mounting, M3 screw</td></tr>
+    <tr><td>2</td><td>20.50</td><td>13.00</td><td>3.2&nbsp;mm, not plated</td><td>Mounting, M3 screw</td></tr>
+    <tr><td>3</td><td>20.50</td><td>53.00</td><td>3.2&nbsp;mm, not plated</td><td>Mounting, M3 screw</td></tr>
+    <tr><td>4</td><td>90.50</td><td>63.00</td><td>3.2&nbsp;mm, not plated</td><td>Mounting, M3 screw</td></tr>
   </tbody>
 </table></div>
-
 {:/nomarkdown}
 
 ## Appendix: electrical specifications {#electrical}
@@ -377,7 +427,7 @@ Every figure is a board silk value or a value from the parts list, as the last c
 <div class="xb-tablewrap"><table class="xb-elec">
   <thead><tr><th>Parameter</th><th>Applies to</th><th>Lower</th><th>Nominal</th><th>Upper</th><th>Basis and conditions</th></tr></thead>
   <tbody>
-    <tr><td>Motor supply</td><td>J2</td><td>12 V</td><td>—</td><td>28 V</td><td>Silk label</td></tr>
+    <tr><td>Motor supply</td><td>J2 or J20</td><td>12 V</td><td>—</td><td>28 V</td><td>Silk label</td></tr>
     <tr><td>Motor current</td><td>J3</td><td>—</td><td>—</td><td>9 A</td><td>Silk value (UP TO 28V DC 9A)</td></tr>
     <tr><td>Braking resistor</td><td>J4</td><td>22 &Omega;</td><td>—</td><td>—</td><td>Silk: at least 22&nbsp;&Omega; and at least 47&nbsp;W</td></tr>
     <tr><td>Surge diode</td><td>D1</td><td>—</td><td>SMBJ33A</td><td>—</td><td>Parts list</td></tr>
@@ -388,3 +438,14 @@ Every figure is a board silk value or a value from the parts list, as the last c
 {:/nomarkdown}
 
 See all boards on the [extension boards](/extension-boards) page.
+
+## Appendix: datasheets {#datasheets}
+
+The first page of each Trinamic chip datasheet, with the full file one click away.
+
+{::nomarkdown}
+<div class="xb-cards">
+<figure class="xb-card"><a href="/images/extensions/leadshine-like-external-servo-drivers/datasheets/tmc4671.pdf"><img width="145" loading="lazy" src="/images/extensions/leadshine-like-external-servo-drivers/datasheets/tmc4671-first-page.png" alt="First page of the TMC4671 datasheet"><b>TMC4671 datasheet</b></a><figcaption>Hardware field-oriented servo controller for BLDC and PMSM motors (U11). Trinamic, revision 2.00, 142 pages.</figcaption></figure>
+<figure class="xb-card"><a href="/images/extensions/leadshine-like-external-servo-drivers/datasheets/tmc6100.pdf"><img width="145" loading="lazy" src="/images/extensions/leadshine-like-external-servo-drivers/datasheets/tmc6100-first-page.png" alt="First page of the TMC6100 datasheet"><b>TMC6100 datasheet</b></a><figcaption>Three-phase gate driver for six external MOSFETs (U2). Trinamic, revision 1.01, 41 pages.</figcaption></figure>
+</div>
+{:/nomarkdown}

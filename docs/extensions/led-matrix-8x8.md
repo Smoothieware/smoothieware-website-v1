@@ -11,7 +11,7 @@ permalink: /extensions/led-matrix-8x8
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Controls and displays</p>
-    <h1 id="led-matrix-8x8">8x8 LED matrix</h1>
+    <span id="led-matrix-8x8"></span>
     <p class="xb-lead">A square of 64 red LEDs for icons, a progress bar or an error code visible across a workshop. A driver chip refreshes the display, so the controller only sends eight bytes. Showing something needs your own driver.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -32,23 +32,6 @@ permalink: /extensions/led-matrix-8x8
   <div class="xb-stat"><b>&asymp; 200 mA</b><span>estimated, all lit</span></div>
   <div class="xb-stat"><b>70 &times; 80</b><span>millimetres, four M3 holes</span></div>
 </div>
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#options">Solder links</a>
-  <a href="#chaining">Chaining</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-  <a href="#simulation">Simulation</a>
-  <a href="#datasheets">Datasheets</a>
-</nav>
 {:/nomarkdown}
 
 ## Tech specs {#specs}
@@ -168,11 +151,11 @@ Check the purchased matrix against the 1088AS pin diagram in the data sheets: se
 <ol class="xb-steps">
   <li class="xb-step">
     <h3>Fit the matrix</h3>
-    <p>Check type and pin 1 position.</p>
+    <p>Fit a 1088AS matrix with common-cathode rows. Check the pin 1 mark against the board before inserting it.</p>
   </li>
   <li class="xb-step">
     <h3>Connect with the power off</h3>
-    <p>Plug J1 into header GE.</p>
+    <p>With power off, connect J1 to header GE and check the contact 1 mark at both ends.</p>
   </li>
   <li class="xb-step">
     <h3>Initialise the driver</h3>
@@ -180,13 +163,20 @@ Check the purchased matrix against the 1088AS pin diagram in the data sheets: se
   </li>
   <li class="xb-step">
     <h3>Draw</h3>
-    <p>Write one byte to each of registers 1 to 8.</p>
+    <p>Write one byte to each of registers 1 to 8. Try one row first so you can check which end of the row lights.</p>
     <p class="xb-expect">By design each byte lights one row, most significant bit on the left.</p>
   </li>
 </ol>
 {:/nomarkdown}
 
 ## Configuration {#configuration}
+
+{::nomarkdown}
+<sl-alert variant="primary" open>
+  <sl-icon slot="icon" name="info-circle"></sl-icon>
+  If your intended use for this board is not fully supported by Smoothieware, or the firmware support or instructions here are incomplete or unclear, email <a href="mailto:wolf.arthur@gmail.com">wolf.arthur@gmail.com</a>. Include the board name, firmware version and what you want to do.
+</sl-alert>
+{:/nomarkdown}
 
 {::nomarkdown}
 <div class="xb-tablewrap"><table>
@@ -197,7 +187,7 @@ Check the purchased matrix against the 1088AS pin diagram in the data sheets: se
 </table></div>
 {:/nomarkdown}
 
-There is nothing to add to `config.ini`.
+You need a driver for the MAX7219 to show anything on the display. SmoothieV2 has no setting for this display.
 
 ## How it works {#how-it-works}
 

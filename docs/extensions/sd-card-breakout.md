@@ -12,7 +12,7 @@ permalink: /extensions/sd-card-breakout
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Storage</p>
-    <h1 id="sd-card-breakout">SD card breakout</h1>
+    <span id="sd-card-breakout"></span>
     <p class="xb-lead">A removable microSD socket on an SPI bus, with a card-detect signal, a light that shows when the card is selected, and a second socket for the next SPI device.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -35,20 +35,6 @@ permalink: /extensions/sd-card-breakout
   <div class="xb-stat"><b>33.7 × 31</b><span>millimetres</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-  <a href="#datasheets">Datasheets</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -190,7 +176,7 @@ This wires the socket to SPI1 on Smoothieboard V2 Prime header GE/J36.
 <ol class="xb-steps">
   <li class="xb-step">
     <h3>Disconnect power</h3>
-    <p>Reserve the bus and pins for this board in your whole machine.</p>
+    <p>Before wiring the board, check which other devices use SPI1. Reserve the card-detect and chip-select pins for this board.</p>
   </li>
   <li class="xb-step">
     <h3>Wire seven leads</h3>
@@ -198,17 +184,24 @@ This wires the socket to SPI1 on Smoothieboard V2 Prime header GE/J36.
   </li>
   <li class="xb-step">
     <h3>Check the links</h3>
-    <p>Keep JP6 bridged 1&ndash;2 and leave J2 empty.</p>
+    <p>Leave the JP6 bridge on pads 1&ndash;2. Leave J2 unplugged for this test.</p>
   </li>
   <li class="xb-step">
     <h3>Insert a card and power up</h3>
-    <p>Check the 3.3&nbsp;V supply budget for your card.</p>
+    <p>Check that the 3.3&nbsp;V rail has enough current left for your card before powering it.</p>
     <p class="xb-expect">The select light shows activity once software addresses the card.</p>
   </li>
 </ol>
 {:/nomarkdown}
 
 ## Configuration {#configuration}
+
+{::nomarkdown}
+<sl-alert variant="primary" open>
+  <sl-icon slot="icon" name="info-circle"></sl-icon>
+  If your intended use for this board is not fully supported by Smoothieware, or the firmware support or instructions here are incomplete or unclear, email <a href="mailto:wolf.arthur@gmail.com">wolf.arthur@gmail.com</a>. Include the board name, firmware version and what you want to do.
+</sl-alert>
+{:/nomarkdown}
 
 {::nomarkdown}
 <div class="xb-tablewrap"><table>
@@ -221,7 +214,7 @@ This wires the socket to SPI1 on Smoothieboard V2 Prime header GE/J36.
 
 ### Setup {#config-main}
 
-There is no Smoothieware setting for this board. [SmoothieV2](https://github.com/Smoothieware/SmoothieV2/tree/2a21c0108b1d095ecd8b2b9358e94055f053c003/Firmware/src) reads storage through the controller&rsquo;s own SDIO card and has no configurable second SPI volume.
+Keep the controller’s usual SD card for Smoothieware. This breakout needs separate support in firmware before Smoothie can use a card in it. [SmoothieV2](https://github.com/Smoothieware/SmoothieV2/tree/2a21c0108b1d095ecd8b2b9358e94055f053c003/Firmware/src) reads storage through the controller&rsquo;s own SDIO card and has no configurable second SPI volume.
 
 ## How it works {#how-it-works}
 

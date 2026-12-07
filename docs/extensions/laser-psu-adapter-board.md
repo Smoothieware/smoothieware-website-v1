@@ -11,7 +11,7 @@ permalink: /extensions/laser-psu-adapter-board
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Laser control</p>
-    <h1 id="laser-psu-adapter-board">Laser PSU adapter board</h1>
+    <span id="laser-psu-adapter-board"></span>
     <p class="xb-lead">Connect a CO2 laser power supply to your Smoothieboard, and let four switches decide whether it may fire: the lid, the cooling water, and two more of your choice. When any of them opens, logic chips on the board block the laser by themselves, without waiting for the firmware.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -20,7 +20,7 @@ permalink: /extensions/laser-psu-adapter-board
     </div>
   </div>
   <figure>
-    <img src="/images/extensions/laser-psu-adapter-board/laser-psu-adapter-board-assembly-diagram.png" alt="Top view of the laser PSU adapter board: two four-way screw terminals along the lower edge for the four protection loops, a six-pin PSU screw terminal at the top right, a ribbon-cable connector at the bottom and a white six-pin PSU header at the bottom right.">
+    <img src="/images/extensions/laser-psu-adapter-board/v29/laser-psu-adapter-board-assembly-diagram.png" alt="Top view of the laser PSU adapter board: two four-way screw terminals along the lower edge for the four protection loops, a six-way laser supply screw terminal along the top edge with a six-pin header below it, two ribbon-cable sockets on the left edge, a row of five lamps across the middle and four more lamps at the lower right.">
     <figcaption>Top view, drawn from the board's design files. The connector shapes are stylized.</figcaption>
   </figure>
 </div>
@@ -29,26 +29,11 @@ permalink: /extensions/laser-psu-adapter-board
   <div class="xb-stat"><b>4</b><span>protection loops for normally closed switches</span></div>
   <div class="xb-stat"><b>3</b><span>outputs to the laser supply: power, fire, enable</span></div>
   <div class="xb-stat"><b>Hardware</b><span>gating: an open loop blocks all three outputs with no firmware involved</span></div>
-  <div class="xb-stat"><b>5</b><span>status signals back to the controller, and five LEDs</span></div>
+  <div class="xb-stat"><b>5</b><span>status signals back to the controller, and nine LEDs</span></div>
   <div class="xb-stat"><b>5 V</b><span>output levels, from 3.3&nbsp;V controller signals</span></div>
   <div class="xb-stat"><b>70 × 50</b><span>millimetres, four M3 mounting holes</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#psu">Wiring the laser supply</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#options">Options</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="danger" open>
@@ -69,14 +54,14 @@ permalink: /extensions/laser-psu-adapter-board
     <tr><td>Protection loops</td><td>4 inputs for normally closed, voltage-free switch contacts (lid switch, water-flow switch, emergency stop contact, and so on). A loop is healthy while its switch connects <b>S</b> to <b>G</b>.</td></tr>
     <tr><td>Loop test current</td><td>About 1&nbsp;mA through each closed switch, from the board's 5&nbsp;V supply (calculated)</td></tr>
     <tr><td>Response</td><td>Opening a loop blocks the outputs with no added delay. After a loop closes again, the outputs return roughly 0.1&nbsp;s later (0.03 to 0.2&nbsp;s depending on part tolerances), so a bouncing switch keeps the laser off (simulated).</td></tr>
-    <tr><td>Outputs to the laser supply</td><td><b>PWM</b>: power level, 0 to 5&nbsp;V pulses. <b>TTL</b>: fire signal, 5&nbsp;V logic. <b>WP</b>: enable line, a transistor that connects the supply's enable terminal (printed P or WP) to ground while firing is permitted.</td></tr>
+    <tr><td>Outputs to the laser supply</td><td><b>PWM</b>: power level, 0 to 5&nbsp;V pulses. <b>TTL</b>: fire signal, 5&nbsp;V logic. Both come from <a href="/images/extensions/laser-psu-adapter-board/datasheets/sn74ahct08.pdf">SN74AHCT08</a> AND gates and <a href="/images/extensions/laser-psu-adapter-board/datasheets/sn74ahct86.pdf">SN74AHCT86</a> polarity gates. <b>WP</b>: enable line, a <a href="/images/extensions/laser-psu-adapter-board/datasheets/2n7002.pdf">2N7002</a> transistor that connects the supply's enable terminal (printed P or WP) to ground while firing is permitted.</td></tr>
     <tr><td>Output polarity</td><td>As delivered: PWM active high, TTL active low. Each can be reversed with a solder link.</td></tr>
-    <tr><td>Status to the controller</td><td>PERMIT (high while all loops are closed) and one fault signal per loop (high while that loop is open), 3.3&nbsp;V logic</td></tr>
-    <tr><td>Indicators</td><td>4 red LEDs, one per loop, lit while that loop is open. 1 green PERMIT LED, lit while firing is permitted.</td></tr>
+    <tr><td>Status to the controller</td><td>PERMIT (high while all loops are closed) and one fault signal per loop (high while that loop is open), 3.3&nbsp;V logic from <a href="/images/extensions/laser-psu-adapter-board/datasheets/sn74lvc14a.pdf">SN74LVC14A</a> Schmitt-trigger inverters and a <a href="/images/extensions/laser-psu-adapter-board/datasheets/74hc4002.pdf">74HC4002</a> NOR gate</td></tr>
+    <tr><td>Indicators</td><td>9 LEDs, all on the component side. 4 red, one per loop, lit while that loop is open. 1 green PERMIT, lit while firing is permitted. Red 5V and green 3V3, lit while the output stage and the logic have power. Blue PWM and blue FIRE, lit while a power or fire command from the controller is passed to the laser supply.</td></tr>
     <tr><td>Control connector</td><td>2×5-pin, 1.27&nbsp;mm pitch Gadgeteer socket, type Y with PWM on pin 3 and TTL on pin 4</td></tr>
-    <tr><td>Laser supply connector</td><td>Two equivalent six-pin connections: a 5.00&nbsp;mm screw terminal at the top right and a 2.54&nbsp;mm Molex KK&nbsp;254 header at the bottom right</td></tr>
-    <tr><td>Loop terminals</td><td>Two 4-way screw terminals, 5.00&nbsp;mm pitch</td></tr>
-    <tr><td>Power</td><td>3.3&nbsp;V and 5&nbsp;V from the controller through the ribbon cable. The output stage can instead take its 5&nbsp;V from the laser supply.</td></tr>
+    <tr><td>Laser supply connector</td><td>Two equivalent six-pin connections: a 5.00&nbsp;mm screw terminal along the top edge and a 2.54&nbsp;mm Molex KK&nbsp;254 header just below it</td></tr>
+    <tr><td>Loop terminals</td><td>Two 4-way screw terminals, 5.00&nbsp;mm pitch, each with a 2.54&nbsp;mm four-pin row behind it for a plug-in cable instead</td></tr>
+    <tr><td>Power</td><td>3.3&nbsp;V and 5&nbsp;V from the controller through the ribbon cable, passed on to the CHAIN socket. The output stage can instead take its 5&nbsp;V from the laser supply; that 5&nbsp;V never reaches the controller or the CHAIN socket.</td></tr>
     <tr><td>Loop input protection</td><td>Each loop input carries protection parts intended to survive an accidental connection of up to 48&nbsp;V DC in either polarity (simulation found no part over its rating). The inputs are for switch contacts only: never connect a voltage to them on purpose.</td></tr>
     <tr><td>Isolation</td><td>None. Controller ground, loop ground and laser supply ground are the same net.</td></tr>
     <tr><td>Size</td><td>70 × 50&nbsp;mm, four M3 mounting holes and two pairs of cable-tie holes</td></tr>
@@ -96,35 +81,33 @@ The numbers on the drawing match the list below it. The board is shown from the 
 <figure class="xb-tour">
   <div class="xb-tour-scroll" tabindex="0" role="region" aria-label="Annotated top view of the board">
     <div class="xb-tour-stage">
-      <img src="/images/extensions/laser-psu-adapter-board/laser-psu-adapter-board-assembly-diagram.png" alt="Top view of the laser PSU adapter board with twelve numbered markers that are explained in the list below.">
-      <a class="xb-mk xb-pb" href="#tour-1" style="left:51.39%;top:87.50%" aria-label="1: loop terminals">1<span class="xb-pop"><b>Loop terminals</b> — eight screws, a pair per loop, marked <b>S1</b> to <b>S4</b> and <b>G</b>. Each safety switch goes between an S and the G beside it. <i>The left block carries loops 3 and 4, and the right block carries loops 1 and 2.</i></span></a>
-      <a class="xb-mk xb-pb" href="#tour-2" style="left:55.56%;top:62.50%" aria-label="2: bypass links">2<span class="xb-pop"><b>Bypass links BYP1 to BYP4</b> — solder pads, delivered open. Bridging one makes that loop permanently healthy. <i>Bridge only the loops you do not use.</i></span></a>
-      <a class="xb-mk" href="#tour-3" style="left:20.83%;top:46.15%" aria-label="3: loop open lights">3<span class="xb-pop"><b>Loop open lights</b> — four red LEDs. One lights while its loop is open, which tells you which switch stopped the laser.</span></a>
-      <a class="xb-mk xb-pb" href="#tour-4" style="left:65.28%;top:46.15%" aria-label="4: permit light">4<span class="xb-pop"><b>PERMIT light</b> — green, lit while all four loops are closed and firing is permitted. <i>A dark LED does not prove the laser is safe.</i></span></a>
-      <a class="xb-mk" href="#tour-5" style="left:34.03%;top:29.81%" aria-label="5: loop logic">5<span class="xb-pop"><b>Loop logic</b> — three chips that clean up the four switch signals and decide PERMIT: yes only if every loop is closed.</span></a>
-      <a class="xb-mk xb-pb xb-pr" href="#tour-6" style="left:86.81%;top:49.04%" aria-label="6: output gates">6<span class="xb-pop"><b>Output gates</b> — two chips that pass the controller's PWM and fire signals only while PERMIT is yes, and convert them to 5&nbsp;V.</span></a>
-      <a class="xb-mk" href="#tour-7" style="left:75.00%;top:19.23%" aria-label="7: PWM polarity link">7<span class="xb-pop"><b>PWM POL</b> — solder link under this label that sets the polarity of the PWM output. Delivered active high.</span></a>
-      <a class="xb-mk" href="#tour-8" style="left:75.00%;top:7.69%" aria-label="8: TTL polarity link">8<span class="xb-pop"><b>TTL POL</b> — solder link beside this label that sets the polarity of the fire output. Delivered active low.</span></a>
-      <a class="xb-mk" href="#tour-9" style="left:65.28%;top:24.04%" aria-label="9: 5 volt source link">9<span class="xb-pop"><b>SRC5V</b> — solder link below this label that chooses where the output stage gets its 5&nbsp;V: the controller (delivered) or the laser supply. <i>See options.</i></span></a>
-      <a class="xb-mk" href="#tour-10" style="left:6.94%;top:33.17%" aria-label="10: Y IN connector">10<span class="xb-pop"><b>Y IN</b> — the ribbon-cable connector to your Smoothieboard. <i>See the pinout.</i></span></a>
-      <a class="xb-mk" href="#tour-11" style="left:58.82%;top:29.81%" aria-label="11: laser supply header">11<span class="xb-pop"><b>Laser supply connectors</b> — the six-pin header and the six-way screw terminal have the same pinout. Use either connector.</span></a>
-      <a class="xb-mk xb-pb xb-pr" href="#tour-11" style="left:67.36%;top:12.50%" aria-label="12: laser supply screw terminal">12<span class="xb-pop"><b>Laser supply connectors</b> — the six-pin header and the six-way screw terminal have the same pinout. Use either connector.</span></a>
+      <img src="/images/extensions/laser-psu-adapter-board/v29/laser-psu-adapter-board-assembly-diagram.png" alt="Top view of the laser PSU adapter board with eleven numbered markers that are explained in the list below.">
+      <a class="xb-mk" href="#tour-1" style="left:45.80%;top:87.50%" aria-label="1: loop terminals">1<span class="xb-pop"><b>Loop terminals</b> — eight screws along the bottom edge, a pair per loop, printed <b>S3 G S4 G</b> on the left block and <b>S1 G S2 G</b> on the right. Each safety switch goes between an S and the G beside it. <i>The left block carries loops 3 and 4.</i></span></a>
+      <a class="xb-mk" href="#tour-2" style="left:56.50%;top:65.50%" aria-label="2: plug-in loop rows">2<span class="xb-pop"><b>Plug-in loop rows</b> — a 2.54&nbsp;mm four-pin row behind each terminal block, with the same pins in the same order, for a plug-in cable instead of screws. <i>Use the screws or the row at each block, not both.</i></span></a>
+      <a class="xb-mk xb-pb" href="#tour-3" style="left:37.50%;top:41.50%" aria-label="3: loop fault lights">3<span class="xb-pop"><b>Loop fault lights</b> — four red lamps printed <b>L1</b> to <b>L4</b>, with LOOP FAULT below them. One lights while its loop is open, which tells you which switch stopped the laser.</span></a>
+      <a class="xb-mk xb-pb" href="#tour-4" style="left:65.30%;top:41.50%" aria-label="4: permit light">4<span class="xb-pop"><b>PERMIT light</b> — green, lit while all four loops are closed and firing is permitted. <i>A dark lamp does not prove the laser is safe.</i></span></a>
+      <a class="xb-mk xb-pb" href="#tour-5" style="left:34.00%;top:29.80%" aria-label="5: loop logic">5<span class="xb-pop"><b>Loop logic</b> — three chips that clean up the four switch signals and decide PERMIT: yes only if every loop is closed.</span></a>
+      <a class="xb-mk xb-pb xb-pr" href="#tour-6" style="left:87.20%;top:40.00%" aria-label="6: output gates">6<span class="xb-pop"><b>Output gates</b> — two chips that pass the controller&rsquo;s PWM and fire signals only while PERMIT is yes, set their polarity and convert them to 5&nbsp;V.</span></a>
+      <a class="xb-mk xb-pr" href="#tour-7" style="left:85.50%;top:61.00%" aria-label="7: power and command lights">7<span class="xb-pop"><b>Power and command lights</b> — <b>5V</b> (red) and <b>3V3</b> (green) light while the board has power; <b>PWM</b> and <b>FIRE</b> (blue) light while a power or fire command is passed to the laser supply.</span></a>
+      <a class="xb-mk xb-pb xb-pl" href="#tour-8" style="left:6.90%;top:33.20%" aria-label="8: Y IN socket">8<span class="xb-pop"><b>Y IN</b> — the ribbon-cable socket to your Smoothieboard. <i>See the pinout.</i></span></a>
+      <a class="xb-mk xb-pl" href="#tour-9" style="left:6.90%;top:66.80%" aria-label="9: CHAIN socket">9<span class="xb-pop"><b>CHAIN</b> — the second ribbon socket, which passes the controller&rsquo;s power, ground and any lines you select on to another board. <i>See the CHAIN socket.</i></span></a>
+      <a class="xb-mk xb-pb" href="#tour-10" style="left:58.80%;top:29.80%" aria-label="10: laser supply header">10<span class="xb-pop"><b>Laser supply connectors</b> — the six-way screw terminal along the top edge and the six-pin header below it have the same pinout, printed <b>H L P G IN 5V</b>. Use either connector.</span></a>
+      <a class="xb-mk xb-pb" href="#tour-10" style="left:72.20%;top:12.50%" aria-label="11: laser supply screw terminal">11<span class="xb-pop"><b>Laser supply connectors</b> — the six-way screw terminal along the top edge and the six-pin header below it have the same pinout, printed <b>H L P G IN 5V</b>. Use either connector.</span></a>
     </div>
   </div>
   <ol class="xb-tour-list">
-    <li id="tour-1"><span class="xb-n">1</span><div><b>Loop terminals</b> — eight screws, a pair per loop, marked <b>S1</b> to <b>S4</b> and <b>G</b>. Each safety switch goes between an S and the G beside it. <small>The left block carries loops 3 and 4, and the right block carries loops 1 and 2.</small></div></li>
-    <li id="tour-2"><span class="xb-n">2</span><div><b>Bypass links BYP1 to BYP4</b> — solder pads, delivered open. Bridging one makes that loop permanently healthy. <small>Bridge only the loops you do not use.</small></div></li>
-    <li id="tour-3"><span class="xb-n">3</span><div><b>Loop open lights</b> — four red LEDs. One lights while its loop is open, which tells you which switch stopped the laser.</div></li>
-    <li id="tour-4"><span class="xb-n">4</span><div><b>PERMIT light</b> — green, lit while all four loops are closed and firing is permitted. <small>A dark LED does not prove the laser is safe.</small></div></li>
+    <li id="tour-1"><span class="xb-n">1</span><div><b>Loop terminals</b> — eight screws along the bottom edge, a pair per loop, printed <b>S3 G S4 G</b> on the left block and <b>S1 G S2 G</b> on the right. Each safety switch goes between an S and the G beside it. <small>The left block carries loops 3 and 4.</small></div></li>
+    <li id="tour-2"><span class="xb-n">2</span><div><b>Plug-in loop rows</b> — a 2.54&nbsp;mm four-pin row behind each terminal block, with the same pins in the same order, for a plug-in cable instead of screws. <small>Use the screws or the row at each block, not both.</small></div></li>
+    <li id="tour-3"><span class="xb-n">3</span><div><b>Loop fault lights</b> — four red lamps printed <b>L1</b> to <b>L4</b>, with LOOP FAULT below them. One lights while its loop is open, which tells you which switch stopped the laser.</div></li>
+    <li id="tour-4"><span class="xb-n">4</span><div><b>PERMIT light</b> — green, lit while all four loops are closed and firing is permitted. <small>A dark lamp does not prove the laser is safe.</small></div></li>
     <li id="tour-5"><span class="xb-n">5</span><div><b>Loop logic</b> — three chips that clean up the four switch signals and decide PERMIT: yes only if every loop is closed.</div></li>
-    <li id="tour-6"><span class="xb-n">6</span><div><b>Output gates</b> — two chips that pass the controller's PWM and fire signals only while PERMIT is yes, and convert them to 5&nbsp;V.</div></li>
-    <li id="tour-7"><span class="xb-n">7</span><div><b>PWM POL</b> — solder link under this label that sets the polarity of the PWM output. Delivered active high.</div></li>
-    <li id="tour-8"><span class="xb-n">8</span><div><b>TTL POL</b> — solder link beside this label that sets the polarity of the fire output. Delivered active low.</div></li>
-    <li id="tour-9"><span class="xb-n">9</span><div><b>SRC5V</b> — solder link below this label that chooses where the output stage gets its 5&nbsp;V: the controller (delivered) or the laser supply. <small>See <a href="#options">options</a>.</small></div></li>
-    <li id="tour-10"><span class="xb-n">10</span><div><b>Y IN</b> — the ribbon-cable connector to your Smoothieboard. <small>See the <a href="#pinout">pinout</a>.</small></div></li>
-    <li id="tour-11"><span class="xb-n">11</span><div><b>Laser supply connectors</b> — the six-pin header and the six-way screw terminal have the same pinout. Use either connector.</div></li>
+    <li id="tour-6"><span class="xb-n">6</span><div><b>Output gates</b> — two chips that pass the controller&rsquo;s PWM and fire signals only while PERMIT is yes, set their polarity and convert them to 5&nbsp;V.</div></li>
+    <li id="tour-7"><span class="xb-n">7</span><div><b>Power and command lights</b> — <b>5V</b> (red) and <b>3V3</b> (green) light while the board has power; <b>PWM</b> and <b>FIRE</b> (blue) light while a power or fire command is passed to the laser supply.</div></li>
+    <li id="tour-8"><span class="xb-n">8</span><div><b>Y IN</b> — the ribbon-cable socket to your Smoothieboard. <small>See the <a href="#pinout">pinout</a>.</small></div></li>
+    <li id="tour-9"><span class="xb-n">9</span><div><b>CHAIN</b> — the second ribbon socket, which passes the controller&rsquo;s power, ground and any lines you select on to another board. <small>See <a href="#chain-socket-and-rear-selectors">the CHAIN socket</a>.</small></div></li>
+    <li id="tour-10"><span class="xb-n">10</span><div><b>Laser supply connectors</b> — the six-way screw terminal along the top edge and the six-pin header below it have the same pinout, printed <b>H L P G IN 5V</b>. Use either connector.</div></li>
   </ol>
-  <figcaption>Point at a number, or tap it, to read what the part is; the same text is in the list. On a small screen, scroll the drawing sideways. Markers 2 and 7–9 show the positions of solder links on the underside. Marker 11 points to the keyed header and marker 12 to the screw terminal. The two pairs of holes on the right take cable ties. Test pads and four of the LED links are on the underside.</figcaption>
+  <figcaption>Point at a number, or tap it, to read what the part is; the same text is in the list. On a small screen, scroll the drawing sideways. Markers 10 and 11 point to the two laser supply connectors. The two pairs of holes on the right take cable ties. The solder links (bypass, polarity, 5&nbsp;V source, chain selectors and lamp links) and the test pads are on the underside: see <a href="#options">options</a>.</figcaption>
 </figure>
 {:/nomarkdown}
 
@@ -158,11 +141,11 @@ For a Prime G_C connection, use a chain or harness that brings host pin 7 (its f
 <p>Both ribbon sockets run along the left edge. On each, the top row is pins 1 and 2 from left to right. Confirm the pin-one mark and polarity at both ends before applying power.</p>
 {:/nomarkdown}
 
-### Y CHAIN and rear selectors
+### CHAIN socket and rear selectors
 
 With the default rear links, Y IN pins 5–9 report the four local faults and permit state in the order shown above. Use the alternate bridge only for a line that should pass to the next board. With power disconnected, cut the existing bridge and verify isolation before closing the alternate bridge. Each selector takes one setting.
 
-| Y IN pin | Rear selector | Default local signal | Alternate Y CHAIN pin |
+| Y IN pin | Rear selector | Default local signal | Alternate CHAIN pin |
 | --- | --- | --- | --- |
 | 5 | SJ8 | FAULT 1 | 3 |
 | 6 | SJ9 | FAULT 2 | 4 |
@@ -170,7 +153,11 @@ With the default rear links, Y IN pins 5–9 report the four local faults and pe
 | 8 | SJ11 | FAULT 3 | 6 |
 | 9 | SJ12 | FAULT 4 | 7 |
 
-Y CHAIN pin 10 is common ground. Pins 1, 2, 8 and 9 are open in this revision. A downstream board needs a separate approved supply. Retain SJ10 in its local position when the host uses PERMIT for a firmware halt. The on-board interlock still uses all four loops.
+The socket printed **CHAIN**, below Y IN on the left edge, passes the controller's port on to a second board. Pin 1 carries the controller's 3.3&nbsp;V, pin 2 its 5&nbsp;V and pin 10 ground, wired straight from Y IN; the laser supply's 5&nbsp;V never reaches it. Pins 8 and 9 are not connected. The PWM and TTL commands on Y IN pins 3 and 4 are used by this board and do not continue. Keep SJ10 in its local position when the controller uses PERMIT for a firmware halt. The on-board interlock still uses all four loops, whatever the selectors are set to.
+
+{::nomarkdown}
+{% include _includes/extension-chain-figure.html id="xb-lpa" board="laser PSU adapter" in_label="Y IN" chain_label="CHAIN" lane1="3.3 V, 5 V and ground (pins 1, 2, 10)" s1="direct" lane2="Y IN 5 to 9, through a rear selector" s2="open" lane3="Y IN 3 and 4: PWM and TTL, used here" s3="open" caption="As delivered every selector keeps its Y IN pin on this board's status signals, so only power and ground continue. A selector set to the alternate side passes its line to CHAIN, two pins lower." %}
+{:/nomarkdown}
 
 ### Loop terminals
 
@@ -239,16 +226,16 @@ Terminal names differ between laser supplies. The last column shows the labels m
 These steps take you from an unconnected board to outputs you have checked with a multimeter, with the laser supply not connected at all. Connect the supply only after step 6 works.
 
 {::nomarkdown}
-<p>The v28 board places both protection connectors along the bottom edge and the laser supply connectors along the top. Keep the controller harness, switch wiring and supply harness identifiable at each end. The following steps refer to those connector designators.</p>
+<p>The protection loop terminals run along the bottom edge, the laser supply connectors along the top edge and the two ribbon sockets down the left edge. Label the controller cable, the switch wires and the supply cable at both ends before you start.</p>
 
 <ol class="xb-steps">
   <li class="xb-step">
     <h3>Switch everything off</h3>
-    <p>Power down the Smoothieboard. Unplug the laser supply from the mains and leave it unplugged until the last section of this page.</p>
+    <p>Turn off the Smoothieboard and unplug the laser supply from the mains. Keep the laser supply unplugged throughout the bench test.</p>
   </li>
   <li class="xb-step">
     <h3>Connect the ribbon cable</h3>
-    <p>Connect the verified chain or harness to <b>Y IN</b>. Check the rail and ground positions and confirm that the host commands reach adapter pins 3 and 4 as shown in the pinout.</p>
+    <p>Connect the verified chain or harness to <b>Y IN</b>. Check the supply and ground contact positions. Use the pinout to verify that the two controller signals go to adapter pins 3 and 4.</p>
   </li>
   <li class="xb-step">
     <h3>Close all four loops</h3>
@@ -256,9 +243,9 @@ These steps take you from an unconnected board to outputs you have checked with 
   </li>
   <li class="xb-step">
     <h3>Power the Smoothieboard and watch the LEDs</h3>
-    <p class="xb-expect"><b>You should see:</b> all four red LEDs dark and the green PERMIT LED lit.</p>
+    <p class="xb-expect"><b>You should see:</b> the red <b>5V</b> and green <b>3V3</b> lamps at the lower right lit, the four red loop lamps <b>L1</b> to <b>L4</b> dark and the green <b>PERMIT</b> lamp lit. The blue <b>PWM</b> and <b>FIRE</b> lamps stay dark.</p>
     <p>Now pull one wire link out of its S screw.</p>
-    <p class="xb-expect"><b>You should see:</b> the red LED of that loop lights and PERMIT goes dark at once. Put the link back: the red LED goes out and PERMIT returns a moment later.</p>
+    <p class="xb-expect"><b>You should see:</b> the red lamp of that loop lights and PERMIT goes dark at once. Put the link back: the red lamp goes out and PERMIT returns a moment later.</p>
     <p>Repeat for the other three loops. If a loop does not behave like this, go to <a href="#troubleshooting">troubleshooting</a>.</p>
   </li>
   <li class="xb-step">
@@ -269,7 +256,7 @@ These steps take you from an unconnected board to outputs you have checked with 
     <h3>Check the outputs with a multimeter</h3>
     <p>Set the multimeter to DC volts, black probe on a <b>GND</b> pin of the laser supply connector. With nothing commanded, <b>TTL</b> reads about 5&nbsp;V and <b>PWM</b> about 0&nbsp;V. Then send from the console:</p>
     <pre><code>fire 20</code></pre>
-    <p class="xb-expect"><b>You should measure:</b> TTL drops to about 0&nbsp;V and PWM reads about 1&nbsp;V, the average of pulses that are on 20&nbsp;% of the time. Pull out one wire link: TTL returns to 5&nbsp;V and PWM to 0&nbsp;V even though the command is still active.</p>
+    <p class="xb-expect"><b>You should measure:</b> TTL drops to about 0&nbsp;V and PWM reads about 1&nbsp;V, the average of pulses that are on 20&nbsp;% of the time. The blue FIRE lamp lights and the blue PWM lamp glows dimly. Pull out one wire link: TTL returns to 5&nbsp;V, PWM to 0&nbsp;V and both blue lamps go dark, even though the command is still active.</p>
     <p>Send <code>fire off</code> when you are done, and put the link back.</p>
   </li>
   <li class="xb-step">
@@ -282,7 +269,7 @@ These steps take you from an unconnected board to outputs you have checked with 
 
 ## Configuration {#configuration}
 
-The board's two command inputs belong to Smoothieware's [laser module](/laser); its status outputs can be read by any module that watches an input pin. Three set-ups are real for this board, fewer than on other boards because only the laser module can produce its command signals:
+Use the [Laser module](/laser) to drive the two command inputs. Use an input module to read a status output. The examples below show the laser commands and two ways to respond when a protection loop opens.
 
 {::nomarkdown}
 <div class="xb-tablewrap"><table>
@@ -368,6 +355,35 @@ The pin is checked fifty times a second. The board blocks the laser by itself an
 - **The four fault signals are optional.** Smoothieware does not need them, and the red LEDs show the same information. They are available on adapter pins 5, 6, 8 and 9 if you route them to free host inputs.
 - **With the kill-button option, the machine starts halted if a loop is open at power-up.** Close the loop and it leaves the halted state by itself.
 
+## Wiring the safety switches {#interlocks}
+
+Each protection loop is a pair of screws, **S** and the **G** beside it, and one switch contact between them. The board sends about 1&nbsp;mA out of S. While the contact is closed that current returns through G and the loop is healthy. When the contact opens, or a wire breaks or falls out, the current stops, the loop reads open at once (the filter adds no delay in this direction), and the board blocks all three laser outputs by itself. Each contact therefore has to be **closed while it is safe to fire** and open otherwise: a normally closed (NC) contact, voltage-free, not shared with any other circuit.
+
+{::nomarkdown}
+<figure class="xb-fig"><img src="/images/extensions/laser-psu-adapter-board/v29/v29-interlock-wiring.png" alt="The adapter board with four switches below it. An emergency stop button is wired to the S3 and G screws of the left terminal block, a key switch to S4 and G, a lid switch to S1 and G of the right block, and a water flow switch to S2 and G. Each switch has a red wire to its S screw and a grey wire to the G screw beside it."><figcaption>A typical machine: one switch per loop. Red wire to S, grey wire to the G beside it. The switch drawings are typical units, not specific models; check which pair of contacts on yours is the normally closed pair.</figcaption></figure>
+{:/nomarkdown}
+
+{::nomarkdown}
+<div class="xb-tablewrap"><table>
+  <thead><tr><th>Loop</th><th>Screws</th><th>Typical switch</th><th>Use the contact that is</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>S1, G (right block, left pair)</td><td>Lid switch</td><td>Closed while the lid is shut. On a three-tab microswitch: C and NC, where NC is closed while the lever is released; mount it so the shut lid releases it, or use C and NO if the lid presses it.</td></tr>
+    <tr><td>2</td><td>S2, G (right block, right pair)</td><td>Water flow switch</td><td>Closed while cooling water flows. Most inline paddle switches have one contact that closes with flow.</td></tr>
+    <tr><td>3</td><td>S3, G (left block, left pair)</td><td>Emergency stop, spare contact</td><td>A second normally closed contact block on the button. The first contact block keeps cutting the laser supply's mains on its own.</td></tr>
+    <tr><td>4</td><td>S4, G (left block, right pair)</td><td>Key switch, door switch of a cabinet, air assist pressure switch</td><td>Closed while it is safe: key on, door shut, pressure present.</td></tr>
+  </tbody>
+</table></div>
+{:/nomarkdown}
+
+1. **Unplug the laser supply and switch off the controller.**
+2. **Run a two-core cable from each switch** to its loop. Put one core in S and the other in the G beside it, and tighten both screws. The pair has no polarity. A plug-in cable can use the 2.54&nbsp;mm row behind each terminal block instead, with the same order of pins.
+3. **Several switches on one loop**: wire their contacts in series, one after the other between S and G. Any open contact opens the loop, but the lamp can then no longer say which switch it was.
+4. **Bridge the BYP link of every loop you leave empty**, or put a short wire between its S and G. Never bypass a loop that has a switch.
+5. **Keep the loop resistance low.** The board needs less than about 560&nbsp;&Omega; between S and G to see a loop as closed (simulated). A few metres of 0.25&nbsp;mm² cable add well under 1&nbsp;&Omega; (calculated); a dirty or worn contact can add far more.
+6. **Test every switch.** With the controller on and the supply still unplugged, operate each switch in turn: its red lamp L1 to L4 must light, PERMIT must go dark, and it must recover only after the switch closes again. Repeat this test regularly; the board cannot detect a switch that is stuck closed.
+
+All four G screws are the controller's ground. Never wire a loop to a contact that also carries another voltage, such as a lid switch already wired into the laser supply's own interlock circuit: use a separate contact of the same switch, or a second switch.
+
 ## Wiring the laser supply {#psu}
 
 <sl-alert variant="danger" open>
@@ -376,12 +392,12 @@ The pin is checked fifty times a second. The board blocks the laser by itself an
 </sl-alert>
 
 {::nomarkdown}
-<figure class="xb-fig"><img src="/images/extensions/laser-psu-adapter-board/psu-wiring.png" alt="Low-voltage wiring from laser adapter terminal J5 to L, P, G and IN on an example supply panel. H and 5 V are open."><figcaption>Check your supply’s terminal names and positions against its manual before wiring.</figcaption></figure>
+<figure class="xb-fig"><img src="/images/extensions/laser-psu-adapter-board/v29/v29-low-voltage-psu-wiring.png" alt="Low-voltage wiring from the laser supply screw terminal at the top of the adapter to L, P, G and IN on an example CO2 laser supply panel. H and 5 V are open."><figcaption>Check your supply’s terminal names and positions against its manual before wiring.</figcaption></figure>
 {:/nomarkdown}
 
 1. **Find the control terminals in your supply's manual.** Most CO2 supplies have a six-way block printed H, L, P, G, IN, 5V: H (fire when high, also printed TH), L (fire when low, TL), P (enable when connected to ground, WP), G (ground), IN (power level) and 5V.
 2. **Choose one PSU connector and connect four wires**, as in the [control-terminal diagram](#psu): board **GND** to G, **PWM** to IN, **TTL** to L, **WP** to P, as shown above. The four wires run in the same order on both ends when your supply matches the example panel. Leave the board's 5V pin unconnected unless you [power the output stage from the supply](#options).
-3. **Preserve the machine’s independent flow and enclosure interlocks.** The field loops accept isolated contacts. Use spare isolated contacts for monitoring where the machine design allows it.
+3. **Preserve the machine’s independent flow and enclosure interlocks.** The field inputs take isolated contacts. If the machine design provides spare isolated contacts, use those to monitor the interlocks and leave the machine’s own safeguards wired in.
 4. **Leave H unconnected**, and remove any link the machine's previous controller had on L.
 5. **Keep the cable short** and away from the high-voltage lead to the tube. Two holes along the board's right side take a cable tie for strain relief.
 6. **Test at low power first.** With the enclosure closed and eye protection on, send `fire 10 200` and check that the tube fires briefly. Then open each switch in turn and check that the same command no longer fires.
@@ -402,14 +418,21 @@ The intended output states with the links as delivered are shown below. They hav
 
 ### What the LEDs tell you {#leds}
 
-One column per light, in the order they sit on the board:
+Nine lamps, all on the component side. The printed name is the one beside each lamp.
 
 {::nomarkdown}
 <div class="xb-tablewrap"><table class="xb-leds">
-  <thead><tr><th>Light</th><th><span class="xb-led xb-led-red"></span>LOOP4 OPEN</th><th><span class="xb-led xb-led-red"></span>LOOP3 OPEN</th><th><span class="xb-led xb-led-red"></span>LOOP2 OPEN</th><th><span class="xb-led xb-led-red"></span>LOOP1 OPEN</th><th><span class="xb-led xb-led-green"></span>PERMIT</th></tr></thead>
+  <thead><tr><th>Lamp</th><th>Where</th><th>Lit means</th></tr></thead>
   <tbody>
-    <tr><td>Where</td><td>Row of four in the middle of the board</td><td>Row of four in the middle of the board</td><td>Row of four in the middle of the board</td><td>Row of four in the middle of the board</td><td>Right of the row, printed PERMIT</td></tr>
-    <tr><td>Lit means</td><td>Loop 4 is open: its switch is open, a wire is loose or broken.</td><td>Loop 3 is open: its switch is open, a wire is loose or broken.</td><td>Loop 2 is open: its switch is open, a wire is loose or broken.</td><td>Loop 1 is open: its switch is open, a wire is loose or broken.</td><td>All four loops are closed and firing is permitted.</td></tr>
+    <tr><td><span class="xb-led xb-led-red"></span>L1</td><td>Middle row, first from the left</td><td>Loop 1 is open: its switch is open, or a wire is loose or broken.</td></tr>
+    <tr><td><span class="xb-led xb-led-red"></span>L2</td><td>Middle row, second</td><td>Loop 2 is open.</td></tr>
+    <tr><td><span class="xb-led xb-led-red"></span>L3</td><td>Middle row, third</td><td>Loop 3 is open.</td></tr>
+    <tr><td><span class="xb-led xb-led-red"></span>L4</td><td>Middle row, fourth</td><td>Loop 4 is open.</td></tr>
+    <tr><td><span class="xb-led xb-led-green"></span>PERMIT</td><td>Middle row, right end</td><td>All four loops are closed and firing is permitted.</td></tr>
+    <tr><td><span class="xb-led xb-led-red"></span>5V</td><td>Lower right row, first</td><td>The output stage has its 5&nbsp;V, from the controller or, with SRC5V moved, from the laser supply.</td></tr>
+    <tr><td><span class="xb-led xb-led-green"></span>3V3</td><td>Lower right row, second</td><td>The loop logic has its 3.3&nbsp;V from the controller.</td></tr>
+    <tr><td><span class="xb-led xb-led-blue"></span>PWM</td><td>Lower right row, third</td><td>A power command is passing to the laser supply: the controller sends PWM and PERMIT is on. Brighter at higher power.</td></tr>
+    <tr><td><span class="xb-led xb-led-blue"></span>FIRE</td><td>Lower right row, fourth</td><td>A fire command is passing to the laser supply: the controller sends TTL and PERMIT is on.</td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}
@@ -481,42 +504,44 @@ Three things this board does not do, and what to do about them:
 
 **PERMIT.** One gate combines the four fault signals: PERMIT is yes only when none of them is active. It lights the green LED and is reported to the controller.
 
+**Lamps.** Each loop's fault signal drives its red lamp; PERMIT drives the green one. The 5V and 3V3 lamps sit on the two supply rails. The blue PWM and FIRE lamps hang on the outputs of the AND gates, after PERMIT has been applied, so they show what is actually passed towards the supply. They draw nothing from the PWM and TTL outputs themselves.
+
 **Output gates.** The PWM and fire commands from the controller each pass through a gate whose other input is PERMIT. Without PERMIT, both outputs go to their "off" level, whatever the controller commands. A third path drives a transistor that connects WP to ground only while PERMIT is yes. None of this passes through the firmware.
 
 **Without the controller.** When the controller is off or the ribbon cable is unplugged, PERMIT is pulled low, and both command inputs are pulled low by resistors on the board.
 
 ## Options {#options}
 
-The three options are solder links on the top side, each with three pads: the middle pad is joined to one of the outer two. All three are delivered joined to the **left** pad. To change one, cut the thin bridge on the left and put a drop of solder across the middle and right pads. Do this with the board unpowered.
+The three options are solder links on the underside, printed PWM (the PWM polarity link, beside the TTL POL link), TTL POL and SRC5V. Each has three pads: the middle pad 2 is joined to one of the outer two. All three are delivered with pads 1 and 2 joined by a thin copper bridge; pad 1 is the outer pad nearer the middle of the board. The underside legends repeat this: "POL 1-2: PWM HIGH, TTL LOW" and "SRC5V: 1-2 HOST 2-3 PSU". To change one, cut the bridge between pads 1 and 2, check with a multimeter that they are apart, and put a drop of solder across pads 2 and 3. Do this with the board unpowered. The drawings show the pads as you see them with the board turned over sideways, so that the loop terminals are still along the bottom edge: pad 1 is then on the right.
 
 {::nomarkdown}
 <div class="xb-jumpers">
   <div class="xb-jumper">
-    <b>PWM POL</b>
-    <svg viewBox="0 0 230 86" role="img" aria-label="Three pads: left and middle joined means active high; middle and right joined means active low.">
-      <rect x="20" y="14" width="120" height="36" rx="10" fill="#33290d" stroke="#ffcc33" stroke-width="2.5"/>
+    <b>PWM</b> (PWM polarity)
+    <svg viewBox="0 0 230 86" role="img" aria-label="Three pads: pads 1 and 2 joined means active high; pads 2 and 3 joined means active low.">
+      <rect x="90" y="14" width="120" height="36" rx="10" fill="#33290d" stroke="#ffcc33" stroke-width="2.5"/>
       <g fill="#e0b84a" stroke="#6b5310"><rect x="33" y="20" width="24" height="24" rx="5"/><rect x="103" y="20" width="24" height="24" rx="5"/><rect x="173" y="20" width="24" height="24" rx="5"/></g>
-      <g font-size="12" fill="#eaeaea" text-anchor="middle"><text x="45" y="74">high</text><text x="115" y="74" fill="#b3b3b3">common</text><text x="185" y="74">low</text></g>
+      <g font-size="12" fill="#eaeaea" text-anchor="middle"><text x="45" y="74">3 low</text><text x="115" y="74" fill="#b3b3b3">2 common</text><text x="185" y="74">1 high</text></g>
     </svg>
-    <span>Left, as delivered: more power means wider 5&nbsp;V pulses; blocked means 0&nbsp;V (shown). Right: reversed, blocked means 5&nbsp;V.</span>
+    <span>Pads 1 and 2, as delivered: more power means wider 5&nbsp;V pulses; blocked means 0&nbsp;V (shown). Pads 2 and 3: reversed, blocked means 5&nbsp;V.</span>
   </div>
   <div class="xb-jumper">
     <b>TTL POL</b>
-    <svg viewBox="0 0 230 86" role="img" aria-label="Three pads: left and middle joined means fire when low; middle and right joined means fire when high.">
-      <rect x="20" y="14" width="120" height="36" rx="10" fill="#33290d" stroke="#ffcc33" stroke-width="2.5"/>
+    <svg viewBox="0 0 230 86" role="img" aria-label="Three pads: pads 1 and 2 joined means fire when low; pads 2 and 3 joined means fire when high.">
+      <rect x="90" y="14" width="120" height="36" rx="10" fill="#33290d" stroke="#ffcc33" stroke-width="2.5"/>
       <g fill="#e0b84a" stroke="#6b5310"><rect x="33" y="20" width="24" height="24" rx="5"/><rect x="103" y="20" width="24" height="24" rx="5"/><rect x="173" y="20" width="24" height="24" rx="5"/></g>
-      <g font-size="12" fill="#eaeaea" text-anchor="middle"><text x="45" y="74">low</text><text x="115" y="74" fill="#b3b3b3">common</text><text x="185" y="74">high</text></g>
+      <g font-size="12" fill="#eaeaea" text-anchor="middle"><text x="45" y="74">3 high</text><text x="115" y="74" fill="#b3b3b3">2 common</text><text x="185" y="74">1 low</text></g>
     </svg>
-    <span>Left, as delivered: 0&nbsp;V fires, for an L terminal (shown). Right: 5&nbsp;V fires, for an H terminal.</span>
+    <span>Pads 1 and 2, as delivered: 0&nbsp;V fires, for an L terminal (shown). Pads 2 and 3: 5&nbsp;V fires, for an H terminal.</span>
   </div>
   <div class="xb-jumper">
     <b>SRC5V</b>
-    <svg viewBox="0 0 230 86" role="img" aria-label="Three pads: left and middle joined takes 5 volts from the controller; middle and right joined takes 5 volts from the laser supply.">
-      <rect x="20" y="14" width="120" height="36" rx="10" fill="#33290d" stroke="#ffcc33" stroke-width="2.5"/>
+    <svg viewBox="0 0 230 86" role="img" aria-label="Three pads: pads 1 and 2 joined takes 5 volts from the controller; pads 2 and 3 joined takes 5 volts from the laser supply.">
+      <rect x="90" y="14" width="120" height="36" rx="10" fill="#33290d" stroke="#ffcc33" stroke-width="2.5"/>
       <g fill="#e0b84a" stroke="#6b5310"><rect x="33" y="20" width="24" height="24" rx="5"/><rect x="103" y="20" width="24" height="24" rx="5"/><rect x="173" y="20" width="24" height="24" rx="5"/></g>
-      <g font-size="12" fill="#eaeaea" text-anchor="middle"><text x="45" y="74">HOST</text><text x="115" y="74" fill="#b3b3b3">common</text><text x="185" y="74">PSU</text></g>
+      <g font-size="12" fill="#eaeaea" text-anchor="middle"><text x="45" y="74">3 PSU</text><text x="115" y="74" fill="#b3b3b3">2 common</text><text x="185" y="74">1 HOST</text></g>
     </svg>
-    <span>Left, as delivered: the output stage runs from the controller's 5&nbsp;V (shown). Right: it runs from the laser supply's 5&nbsp;V terminal.</span>
+    <span>Pads 1 and 2, as delivered: the output stage runs from the controller's 5&nbsp;V (shown). Pads 2 and 3: it runs from the laser supply's 5&nbsp;V terminal.</span>
   </div>
 </div>
 {:/nomarkdown}
@@ -530,7 +555,7 @@ The three options are solder links on the top side, each with three pads: the mi
 
 **Bypassing unused loops.** Bridge the BYP link of each loop you do not use with solder. A wire link in the screw terminal does the same and is easier to undo. Never bypass a loop that has a switch on it "for a quick test": the board cannot tell the difference.
 
-**Indicator LEDs.** Each LED has a small solder link in series (one on the top side for PERMIT, four on the underside). Cut a link to disable that LED. The logic works the same without it.
+**Indicator LEDs.** Each of the nine lamps has a small cut link in series, all on the underside, printed with the lamp's name. Cut a link to disable that lamp. The logic works the same without it.
 
 **Test pads.** The underside has pads for 3.3 V, the output stage's 5 V, PERMIT and ground, for checking the board with a multimeter.
 
@@ -540,7 +565,9 @@ The three options are solder links on the top side, each with three pads: the mi
 <div class="xb-tablewrap"><table>
   <thead><tr><th>When you see</th><th>It means</th><th>Do this</th></tr></thead>
   <tbody>
-    <tr><td>No LED at all, with loops open</td><td>The board has no power.</td><td>Check continuity for adapter power pins 1 and 2 and ground pin 10 through the chain or harness.</td></tr>
+    <tr><td>5V and 3V3 both dark</td><td>The board has no power.</td><td>Check continuity for adapter power pins 1 and 2 and ground pin 10 through the chain or harness.</td></tr>
+    <tr><td>3V3 lit, 5V dark</td><td>The output stage has no 5&nbsp;V: pin 2 is not connected, or SRC5V is set to the laser supply and the supply's 5V terminal is not wired.</td><td>Check adapter pin 2, the SRC5V link and, if moved, the 5V wire to the supply.</td></tr>
+    <tr><td>FIRE lights with no fire command</td><td>The controller is driving TTL: the laser module is firing, or <code>ttl_pin</code> is another output.</td><td>Send <code>fire off</code> and check the <code>[laser]</code> pins. Do not connect the supply until FIRE stays dark at rest.</td></tr>
     <tr><td>A red LED stays lit</td><td>That loop is open.</td><td>Check its switch is closed, both wires are tight in S and G, and the wire is not broken. If the loop is unused, bridge its BYP link.</td></tr>
     <tr><td>A closed loop still shows a red LED, with a long cable or a worn switch</td><td>The total resistance of the wire and the switch contacts is too high for the board to see the loop as closed (limit about 560&nbsp;&Omega; in simulation).</td><td>Measure the loop with a multimeter, shorten or thicken the wire, and clean or replace the switch.</td></tr>
     <tr><td>A red LED never lights, even with the wire removed</td><td>That loop is bypassed, or its LED link is cut.</td><td>Inspect the BYP link of that loop for solder. PERMIT going dark when you remove the wire shows the loop itself works.</td></tr>
@@ -548,7 +575,7 @@ The three options are solder links on the top side, each with three pads: the mi
     <tr><td>PERMIT is lit but the laser does not fire</td><td>The command is not reaching the supply, or the polarity does not match it.</td><td>Repeat step 6 of <a href="#get-started">Get started</a> with a multimeter. If the outputs are right, compare them with what your supply's manual expects and check the <a href="#options">polarity links</a>.</td></tr>
     <tr><td>TTL and PWM do not change on <code>fire 20</code></td><td>The laser module is not configured, or uses other pins.</td><td>Check <code>enable = true</code>, <code>pwm_pin = PWM2_2</code> and <code>ttl_pin = PD12</code> under <code>[laser]</code>, then restart the board.</td></tr>
     <tr><td>The laser fires weakly or erratically</td><td>The PWM frequency does not suit the supply.</td><td>Set <code>frequency</code> under <code>[pwm2]</code> to the value in the supply's manual.</td></tr>
-    <tr><td>The laser fires at full power when it should be off</td><td>A polarity link does not match the supply.</td><td>Unplug the supply at once. Check which of TL and TH you wired, and the TTL POL and PWM POL links.</td></tr>
+    <tr><td>The laser fires at full power when it should be off</td><td>A polarity link does not match the supply.</td><td>Unplug the supply at once. Check which of TL and TH you wired, and the TTL POL and PWM polarity links.</td></tr>
     <tr><td>The machine halts by itself during a job</td><td>With the kill-button option: a loop opened, even briefly.</td><td>Look at the red LEDs while it happens. A flow switch near its threshold or a lid switch that rattles are the usual causes.</td></tr>
     <tr><td>The machine keeps moving after the laser was blocked</td><td>The board stops the laser, not the motion.</td><td>Add the optional <a href="#configuration">kill-button configuration</a>.</td></tr>
   </tbody>
@@ -563,10 +590,13 @@ Still stuck? Read [how to ask for help](/help-guidelines) or see the general [tr
 <div class="xb-tablewrap"><table>
   <thead><tr><th>File</th><th>What it is</th></tr></thead>
   <tbody>
-    <tr><td><a href="/images/extensions/laser-psu-adapter-board/schematic.pdf">Schematic (PDF)</a></td><td>The complete circuit diagram.</td></tr>
-    <tr><td><a href="/images/extensions/laser-psu-adapter-board/bom.csv">Parts list (CSV)</a></td><td>Every component with its value and footprint</td></tr>
-    <tr><td><a href="/images/extensions/laser-psu-adapter-board/laser-psu-adapter-board-assembly-diagram.png">Board drawing (PNG)</a></td><td>The top view used on this page, at full resolution</td></tr>
-    <tr><td><a href="/images/extensions/laser-psu-adapter-board/populated-isometric.png">Populated board render (PNG)</a></td><td>Component-side isometric view of the revised layout.</td></tr>
+    <tr><td><a href="/images/extensions/laser-psu-adapter-board/v29/schematic.pdf">Schematic (PDF)</a></td><td>The complete circuit diagram, version 29.</td></tr>
+    <tr><td><a href="/images/extensions/laser-psu-adapter-board/v29/bom.csv">Parts list (CSV)</a></td><td>Every component with its value and footprint, fitted or not.</td></tr>
+    <tr><td><a href="/images/extensions/laser-psu-adapter-board/v29/laser-psu-adapter-v29-gerbers.zip">Gerber and drill files (ZIP)</a></td><td>Four-layer fabrication files, as checked by the design-rule check.</td></tr>
+    <tr><td><a href="/images/extensions/laser-psu-adapter-board/v29/laser-psu-adapter-v29-kicad.zip">KiCad project (ZIP)</a></td><td>Schematic, board, rules and the board's own libraries, for KiCad 9.</td></tr>
+    <tr><td><a href="/images/extensions/laser-psu-adapter-board/v29/laser-psu-adapter-board-assembly-diagram.png">Board drawing (PNG)</a></td><td>The top view used on this page, at full resolution.</td></tr>
+    <tr><td><a href="/images/extensions/laser-psu-adapter-board/v29/populated-isometric.png">Populated board render (PNG)</a></td><td>Component-side isometric view.</td></tr>
+    <tr><td><a href="/images/extensions/laser-psu-adapter-board/v29/populated-bottom.png">Underside render (PNG)</a></td><td>The solder links, test pads and legends on the underside.</td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}
@@ -644,7 +674,7 @@ The last column gives the source of each figure. A dash means the figure does no
     <tr><td>WP output</td><td>WP</td><td>—</td><td>—</td><td>Open</td><td>Transistor to ground while firing is permitted. Simulated low level 0.1 to 0.5&nbsp;V while sinking 20&nbsp;mA; the supply's own input current and the transistor's voltage limit are not specified</td></tr>
     <tr><td>Status outputs</td><td>PERMIT, FAULT 1 to 4</td><td>0 V</td><td>—</td><td>3.3 V</td><td>3.3&nbsp;V logic</td></tr>
     <tr><td>PWM frequency</td><td>PWM</td><td>Open</td><td>Open</td><td>Open</td><td>Set by the laser supply; the board's own limit is not measured</td></tr>
-    <tr><td>Supply current</td><td>Y IN pins 1 and 2</td><td>—</td><td>≈ 4 mA from 5 V, ≈ 3.5 mA from 3.3 V</td><td>—</td><td>Simulated, four loops connected and every LED lit. The load the laser supply puts on PWM, TTL and WP adds to the 5&nbsp;V figure. Not measured</td></tr>
+    <tr><td>Supply current</td><td>Y IN pins 1 and 2</td><td>—</td><td>≈ 5.4 mA (5 V)<br>≈ 4.8 mA (3.3 V)</td><td>≈ 9.6 mA (5 V)</td><td>Calculated. The upper 5 V figure adds ≈ 2.1 mA for each blue lamp while lit (PWM and FIRE both on). The nominal figures are the simulated loop and logic currents (four loops connected, every loop and PERMIT lamp lit) plus the calculated currents of the power and command lamps, assuming 2.0&nbsp;V across a red or green lamp and 2.9&nbsp;V across a blue one. The load the laser supply puts on PWM, TTL and WP adds to the 5&nbsp;V figure. Not measured</td></tr>
     <tr><td>Isolation</td><td>Controller, loops, laser supply</td><td>—</td><td>None</td><td>—</td><td>All three grounds are one net</td></tr>
     <tr><td>Ambient temperature</td><td>Board</td><td>Open</td><td>Open</td><td>Open</td><td>Not specified</td></tr>
   </tbody>
@@ -704,5 +734,32 @@ These are circuit simulations, not measurements. The circuit was simulated with 
 {:/nomarkdown}
 
 Not simulated: the PCB layout, interference, surge energy, temperature, and the controller side. The assumptions and the full list of 39 checks are in the board's simulation folder.
+
+## Appendix: datasheets {#datasheets}
+
+The first page of the datasheet of each chip and of the output transistor. Click a page to open the PDF.
+
+{::nomarkdown}
+<figure class="xb-fig">
+  <a href="/images/extensions/laser-psu-adapter-board/datasheets/sn74lvc14a.pdf"><img src="/images/extensions/laser-psu-adapter-board/datasheets/sn74lvc14a-page1.png" alt="First page of the SNx4LVC14A datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
+  <figcaption><a href="/images/extensions/laser-psu-adapter-board/datasheets/sn74lvc14a.pdf">SNx4LVC14A Hex Schmitt-Trigger Inverters</a> — Texas Instruments, 41 pages. The loop input and filter inverters U1 and U2.</figcaption>
+</figure>
+<figure class="xb-fig">
+  <a href="/images/extensions/laser-psu-adapter-board/datasheets/74hc4002.pdf"><img src="/images/extensions/laser-psu-adapter-board/datasheets/74hc4002-page1.png" alt="First page of the 74HC4002 datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
+  <figcaption><a href="/images/extensions/laser-psu-adapter-board/datasheets/74hc4002.pdf">74HC4002; 74HCT4002 Dual 4-input NOR gate</a> — Nexperia, 15 pages. The PERMIT gate U3.</figcaption>
+</figure>
+<figure class="xb-fig">
+  <a href="/images/extensions/laser-psu-adapter-board/datasheets/sn74ahct08.pdf"><img src="/images/extensions/laser-psu-adapter-board/datasheets/sn74ahct08-page1.png" alt="First page of the SNx4AHCT08 datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
+  <figcaption><a href="/images/extensions/laser-psu-adapter-board/datasheets/sn74ahct08.pdf">SNx4AHCT08 Quadruple 2-Input Positive-AND Gates</a> — Texas Instruments, 41 pages. The output gates U4, which pass PWM and TTL only while PERMIT is on.</figcaption>
+</figure>
+<figure class="xb-fig">
+  <a href="/images/extensions/laser-psu-adapter-board/datasheets/sn74ahct86.pdf"><img src="/images/extensions/laser-psu-adapter-board/datasheets/sn74ahct86-page1.png" alt="First page of the SNx4AHCT86 datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
+  <figcaption><a href="/images/extensions/laser-psu-adapter-board/datasheets/sn74ahct86.pdf">SNx4AHCT86 Quadruple 2-Input Exclusive-OR Gates</a> — Texas Instruments, 39 pages. The polarity gates and 5&nbsp;V drivers U5.</figcaption>
+</figure>
+<figure class="xb-fig">
+  <a href="/images/extensions/laser-psu-adapter-board/datasheets/2n7002.pdf"><img src="/images/extensions/laser-psu-adapter-board/datasheets/2n7002-page1.png" alt="First page of the 2N7002 datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
+  <figcaption><a href="/images/extensions/laser-psu-adapter-board/datasheets/2n7002.pdf">2N7002 N-channel MOSFET</a> — Diodes Incorporated, 5 pages. The WP enable transistor Q1.</figcaption>
+</figure>
+{:/nomarkdown}
 
 See all boards on the [extension boards](/extension-boards) page.

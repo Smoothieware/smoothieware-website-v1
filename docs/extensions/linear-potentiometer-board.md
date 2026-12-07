@@ -11,7 +11,7 @@ permalink: /extensions/linear-potentiometer-board
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Controls and displays</p>
-    <h1 id="linear-potentiometer-board">Linear slide potentiometer</h1>
+    <span id="linear-potentiometer-board"></span>
     <p class="xb-lead">A 30&nbsp;mm slider that gives the controller a voltage between 0 and 3.3&nbsp;V. Solder links choose which of three analogue contacts it uses, so up to three of these boards can share one socket. No firmware module reads a general analogue input yet, so using the value takes your own driver.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -32,23 +32,6 @@ permalink: /extensions/linear-potentiometer-board
   <div class="xb-stat"><b>2 sockets</b><span>type A input and chain</span></div>
   <div class="xb-stat"><b>90 &times; 40</b><span>millimetres, four M3 holes</span></div>
 </div>
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#options">Solder links</a>
-  <a href="#chaining">Chaining</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-  <a href="#simulation">Simulation</a>
-  <a href="#datasheets">Datasheets</a>
-</nav>
 {:/nomarkdown}
 
 ## Tech specs {#specs}
@@ -160,7 +143,7 @@ Check contact numbering with the power removed before wiring by hand.
 <ol class="xb-steps">
   <li class="xb-step">
     <h3>Mount the board</h3>
-    <p>Use the four M3 holes. A panel needs a slot at least as long as the travel.</p>
+    <p>Mount the board using the four M3 holes. If you fit it behind a panel, leave room for the slider to reach both ends of its travel.</p>
   </li>
   <li class="xb-step">
     <h3>Connect with the power off</h3>
@@ -168,13 +151,20 @@ Check contact numbering with the power removed before wiring by hand.
   </li>
   <li class="xb-step">
     <h3>Check the output</h3>
-    <p>Power up and measure between the ground and wiper test points while moving the slider.</p>
-    <p class="xb-expect">By design the voltage moves smoothly between about 0 and 3.3&nbsp;V. Note which end of travel gives 0&nbsp;V.</p>
+    <p>Power up, put the meter across the ground and wiper test points, then move the slider from one end to the other.</p>
+    <p class="xb-expect">The voltage should change smoothly between about 0 and 3.3&nbsp;V. Note which end gives the low reading.</p>
   </li>
 </ol>
 {:/nomarkdown}
 
 ## Configuration {#configuration}
+
+{::nomarkdown}
+<sl-alert variant="primary" open>
+  <sl-icon slot="icon" name="info-circle"></sl-icon>
+  If your intended use for this board is not fully supported by Smoothieware, or the firmware support or instructions here are incomplete or unclear, email <a href="mailto:wolf.arthur@gmail.com">wolf.arthur@gmail.com</a>. Include the board name, firmware version and what you want to do.
+</sl-alert>
+{:/nomarkdown}
 
 {::nomarkdown}
 <div class="xb-tablewrap"><table>
@@ -186,7 +176,7 @@ Check contact numbering with the power removed before wiring by hand.
 </table></div>
 {:/nomarkdown}
 
-There is nothing to add to `config.ini`. The analogue contacts of header GH are `ADC1_5`, `ADC1_6` and `ADC1_4` in SmoothieV2.
+You need a driver to read the slider position before you can use it for speed override. The analogue contacts of header GH are `ADC1_5`, `ADC1_6` and `ADC1_4` in SmoothieV2.
 
 ## How it works {#how-it-works}
 

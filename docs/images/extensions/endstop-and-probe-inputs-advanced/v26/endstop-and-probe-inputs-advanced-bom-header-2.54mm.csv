@@ -1,0 +1,31 @@
+References,Quantity,Value,Footprint,Manufacturer,MPN,Source
+C11 C12 C13 C14 C15 C16 C21 C24 C71 C73 C72 C80 C81,13,100nF 16V X7R,Capacitor_SMD:C_0603_1608Metric,,C0603C104K4RACTU,
+C82,1,10uF 16V X5R,Capacitor_SMD:C_0805_2012Metric,,GRM21BR61C106KE15L,
+D1 D2 D3 D4 D5 D6,6,BAT54WS,Diode_SMD:D_SOD-323,Diodes Incorporated,BAT54WS-7-F,https://www.diodes.com/assets/Datasheets/ds30036.pdf
+D11 D12 D13 D14 D15 D16,6,PESD5V0S1BA,Diode_SMD:D_SOD-323,Nexperia,"PESD5V0S1BA,115",https://assets.nexperia.com/documents/data-sheet/PESD5V0S1BA_PESD5V0S1BB.pdf
+D21,1,GREEN LED,LED_SMD:LED_0603_1608Metric,Kingbright,APT1608SGC,
+D22 D23,2,RED LED,LED_SMD:LED_0603_1608Metric,Wurth Elektronik,150060RS75000,
+D24 D25 D26 D27 D28 D29 D30,7,BLUE LED,LED_SMD:LED_0603_1608Metric,Wurth Elektronik,150060BS75000,
+D7,1,BAV21W,Diode_SMD:D_SOD-123,Diodes Incorporated,BAV21W-7-F,https://www.diodes.com/assets/Datasheets/ds30097.pdf
+D8,1,SMBJ48A,Diode_SMD:D_SMB,Littelfuse,SMBJ48A,https://www.littelfuse.com/assetdocs/littelfuse-tvs-diode-smbj-datasheet?assetguid=e7ff8d17-4a7b-4f15-9fc4-0a73a6d8ff9d
+J1,1,Y IN,SmoothieBoardgen:Samtec_SHF105_TH_LC,Samtec,SHF-105-01-L-D-TH-LC,https://suddendocs.samtec.com/catalog_english/shf.pdf
+J2,1,Y CHAIN,SmoothieBoardgen:Samtec_SHF105_TH_LC,Samtec,SHF-105-01-L-D-TH-LC,https://suddendocs.samtec.com/catalog_english/shf.pdf
+J3H,1,IN1,Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical,Samtec,TSW-103-07-G-S,https://www.samtec.com/products/tsw
+J4H,1,IN2,Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical,Samtec,TSW-103-07-G-S,https://www.samtec.com/products/tsw
+J5H,1,IN3,Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical,Samtec,TSW-103-07-G-S,https://www.samtec.com/products/tsw
+J6H,1,IN4,Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical,Samtec,TSW-103-07-G-S,https://www.samtec.com/products/tsw
+J7H,1,IN5,Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical,Samtec,TSW-103-07-G-S,https://www.samtec.com/products/tsw
+J8H,1,IN6,Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical,Samtec,TSW-103-07-G-S,https://www.samtec.com/products/tsw
+J9H,1,PROBE,Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical,Samtec,TSW-103-07-G-S,https://www.samtec.com/products/tsw
+R11 R12 R13 R14 R15 R16 R77 R78,8,10k,Resistor_SMD:R_0603_1608Metric,,,
+R21 R22 R23 R24 R25 R26 R41 R42 R44 R45 R46 R47 R48 R49 R50,15,1k,Resistor_SMD:R_0603_1608Metric,,,
+R31 R32 R33 R34 R35 R36,6,330R,Resistor_SMD:R_0603_1608Metric,,,
+R71 R72,2,47k,Resistor_SMD:R_0603_1608Metric,,,
+R73,1,4.7k,Resistor_SMD:R_0603_1608Metric,,,
+R74,1,100k,Resistor_SMD:R_0603_1608Metric,,,
+R75 R43,2,3.3k,Resistor_SMD:R_0603_1608Metric,,,
+R76,1,1M,Resistor_SMD:R_0603_1608Metric,,,
+R80,1,82.5k 1%,Resistor_SMD:R_0603_1608Metric,,RC0603FR-0782K5L,
+U1 U4,2,74LVC3G17DC,Package_SO:VSSOP-8_2.3x2mm_P0.5mm,Nexperia,"74LVC3G17DC,125",https://assets.nexperia.com/documents/data-sheet/74LVC3G17.pdf
+U7,1,TLV9021DBVR,Package_TO_SOT_SMD:SOT-23-5,Texas Instruments,TLV9021DBVR,https://www.ti.com/lit/ds/symlink/tlv9021.pdf
+U8,1,TPS2553DBVR,Package_TO_SOT_SMD:SOT-23-6,Texas Instruments,TPS2553DBVR,https://www.ti.com/lit/ds/symlink/tps2553.pdf

@@ -1,0 +1,40 @@
+References,Quantity,Value,Footprint,Manufacturer,MPN,Source
+C1,1,22nF 100V X7R,Capacitor_SMD:C_0805_2012Metric,Murata,GRM21BR72A223KA01L,
+C10 C14,2,10nF 50V X7R 0402,Capacitor_SMD:C_0402_1005Metric,Murata,GRM155R71H103KA88D,
+C11 C18 C19,3,1uF 25V X7R,Capacitor_SMD:C_0603_1608Metric,Murata,GRM188R71E105KA12D,
+C12 C15 C17,3,10uF 25V X5R,Capacitor_SMD:C_0805_2012Metric,Murata,GRM21BR61E106KA73L,
+C2 C13 C16 C20,4,100nF 50V X7R,Capacitor_SMD:C_0603_1608Metric,Murata,GRM188R71H104KA93D,
+C21,1,1nF 50V C0G,Capacitor_SMD:C_0603_1608Metric,Murata,GRM1885C1H102JA01D,
+C3,1,22nF 50V X7R,Capacitor_SMD:C_0603_1608Metric,Murata,GRM188R71H223KA01D,
+C4,1,10nF 100V X7R,Capacitor_SMD:C_0603_1608Metric,Murata,GRM188R72A103KA01D,
+C5,1,10nF 50V X7R,Capacitor_SMD:C_0603_1608Metric,Murata,GRM188R71H103KA01D,
+D1,1,SMBJ36CA,Diode_SMD:D_SMB,Diodes Incorporated,SMBJ36CA-13-F,https://www.diodes.com/assets/Datasheets/SMBJ5.0A-SMBJ170CA.pdf
+D2,1,BAT54C,Package_TO_SOT_SMD:SOT-23,Diodes Incorporated,BAT54C-7-F,https://www.diodes.com/assets/Datasheets/ds11005.pdf
+D3,1,RED LED,LED_SMD:LED_0603_1608Metric,Wurth Elektronik,150060RS75000,https://www.we-online.com/components/products/datasheet/150060RS75000.pdf
+D4,1,BLUE LED,LED_SMD:LED_0603_1608Metric,Wurth Elektronik,150060BS75000,https://www.we-online.com/components/products/datasheet/150060RS75000.pdf
+D5,1,YELLOW LED,LED_SMD:LED_0603_1608Metric,Wurth Elektronik,150060YS75000,https://www.we-online.com/components/products/datasheet/150060RS75000.pdf
+D6,1,BAT54S,Package_TO_SOT_SMD:SOT-23,Diodes Incorporated,BAT54S-7-F,https://www.diodes.com/assets/Datasheets/ds11005.pdf
+D7,1,PESD5V0S1BA,Diode_SMD:D_SOD-323,Nexperia,"PESD5V0S1BA,115",https://assets.nexperia.com/documents/data-sheet/PESD5V0S1BA_PESD5V0S1BB.pdf
+FB1 FB2,2,BLM15EX331SN1D,Inductor_SMD:L_0402_1005Metric,Murata,BLM15EX331SN1D,
+J1,1,Y IN,SmoothieBoardgen:Samtec_SHF105_TH_LC,Samtec,SHF-105-01-L-D-TH-LC,https://suddendocs.samtec.com/catalog_english/shf.pdf
+J2,1,Y CHAIN,SmoothieBoardgen:Samtec_SHF105_TH_LC,Samtec,SHF-105-01-L-D-TH-LC,https://suddendocs.samtec.com/catalog_english/shf.pdf
+J3H,1,IN 9-36V 0V,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,Samtec,TSW-102-07-G-S,https://www.samtec.com/products/tsw
+J4H,1,SENSOR S G 5V,Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical,Samtec,TSW-103-07-G-S,https://www.samtec.com/products/tsw
+J5,1,HOST S G 5V,Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical,Samtec,TSW-103-07-G-S,https://www.samtec.com/products/tsw
+J6,1,SENSOR (ISOLATED),SmoothieBoardgen:Samtec_SHF105_TH_LC,Samtec,SHF-105-01-L-D-TH-LC,https://suddendocs.samtec.com/catalog_english/shf.pdf
+Q2,1,MMBT3904,Package_TO_SOT_SMD:SOT-23,Diodes Incorporated,MMBT3904-7-F,https://www.diodes.com/assets/Datasheets/ds30036.pdf
+R1,1,100R 1% 0.25W MELF,Resistor_SMD:R_MiniMELF_MMA-0204,Vishay,MMA02040C1000FB300,
+R11,1,47k 1% 0.125W,Resistor_SMD:R_0805_2012Metric,Yageo,RC0805FR-0747KL,
+R12,1,22k 1% 0.25W,Resistor_SMD:R_1206_3216Metric,Yageo,RC1206FR-0722KL,
+R13 R14,2,1k 1%,Resistor_SMD:R_0603_1608Metric,Yageo,RC0603FR-071KL,
+R15,1,2.2k 1%,Resistor_SMD:R_0603_1608Metric,Yageo,RC0603FR-072K2L,
+R2,1,27.4k 1%,Resistor_SMD:R_0603_1608Metric,Yageo,RC0603FR-0727K4L,
+R20,1,10k 1%,Resistor_SMD:R_0603_1608Metric,Yageo,RC0603FR-0710KL,
+R3,1,27.4k 1% 0.25W,Resistor_SMD:R_1206_3216Metric,Yageo,RC1206FR-0727K4L,
+R4,1,100R 1% 0.25W,Resistor_SMD:R_1206_3216Metric,Yageo,RC1206FR-07100RL,
+R6,1,562R 1%,Resistor_SMD:R_0603_1608Metric,Yageo,RC0603FR-07562RL,
+R7 R8,2,100k 1%,Resistor_SMD:R_0603_1608Metric,Yageo,RC0603FR-07100KL,
+U1,1,ISO1211DR,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,Texas Instruments,ISO1211DR,https://www.ti.com/lit/ds/symlink/iso1211.pdf
+U3,1,ISOW7741FDFMR,Package_SO:SOIC-20W_7.5x12.8mm_P1.27mm,Texas Instruments,ISOW7741FDFMR,https://www.ti.com/lit/ds/symlink/isow7741.pdf
+U4,1,74AHCT1G125,Package_TO_SOT_SMD:SOT-23-5,Texas Instruments,SN74AHCT1G125DBVR,https://www.ti.com/lit/ds/symlink/sn74ahct1g125.pdf
+U5,1,AP2112K-3.3TRG1,Package_TO_SOT_SMD:SOT-23-5,Diodes Incorporated,AP2112K-3.3TRG1,https://www.diodes.com/assets/Datasheets/AP2112.pdf

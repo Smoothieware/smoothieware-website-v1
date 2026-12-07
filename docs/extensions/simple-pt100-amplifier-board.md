@@ -11,7 +11,7 @@ permalink: /extensions/simple-pt100-amplifier-board
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Temperature</p>
-    <h1 id="simple-pt100-amplifier-board">Simple PT100 amplifier board</h1>
+    <span id="simple-pt100-amplifier-board"></span>
     <p class="xb-lead">An analogue front end for a four-wire PT100 temperature sensor. It sources a constant excitation current, senses the voltage across the element and presents an amplified voltage to a controller analogue input. It does not return a digital temperature, and Smoothieware has no matching conversion for it.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -34,19 +34,6 @@ permalink: /extensions/simple-pt100-amplifier-board
   <div class="xb-stat"><b>40 × 35.6</b><span>millimetres, two M3 holes</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -206,20 +193,27 @@ Never join two driven outputs: open the existing bridge on a contact before sele
   </li>
   <li class="xb-step">
     <h3>Check the links</h3>
-    <p>Keep JP3 at pads 1&ndash;2 so AIN_OUT reaches contact 3, and leave JP10 and JP11 open for four-wire use.</p>
+    <p>Keep JP3 on pads 1&ndash;2 to route AIN_OUT to contact 3. Leave JP10 and JP11 open for four-wire use.</p>
   </li>
   <li class="xb-step">
     <h3>Connect the sensor</h3>
-    <p>Connect J3 terminals 1 to 4 (F+, S+, S&minus;, F&minus;) with four separate leads to the element.</p>
+    <p>Run four separate leads from J3 to the element. In order, terminals 1 to 4 are F+, S+, S&minus; and F&minus;.</p>
   </li>
   <li class="xb-step">
     <h3>Check the output with a fixed resistor first</h3>
-    <p>Before a real sensor, power the board and read TP2 with a known resistor across the leads. Compare the reading against your own calibration. Reserve PC3 as an analogue input; never configure it as a driven output.</p>
+    <p>Try a resistor of known value in place of the sensor. Power the board, read TP2 and compare the voltage with your calibration. Keep PC3 configured as an analogue input.</p>
   </li>
 </ol>
 {:/nomarkdown}
 
 ## Configuration {#configuration}
+
+{::nomarkdown}
+<sl-alert variant="primary" open>
+  <sl-icon slot="icon" name="info-circle"></sl-icon>
+  If your intended use for this board is not fully supported by Smoothieware, or the firmware support or instructions here are incomplete or unclear, email <a href="mailto:wolf.arthur@gmail.com">wolf.arthur@gmail.com</a>. Include the board name, firmware version and what you want to do.
+</sl-alert>
+{:/nomarkdown}
 
 {::nomarkdown}
 <div class="xb-tablewrap"><table>
@@ -230,7 +224,7 @@ Never join two driven outputs: open the existing bridge on a contact before sele
 </table></div>
 {:/nomarkdown}
 
-SmoothieV2 has no selectable sensor for this analogue amplifier. Its [temperature factory](https://github.com/Smoothieware/SmoothieV2/blob/2a21c0108b1d095ecd8b2b9358e94055f053c003/Firmware/src/modules/tools/temperaturecontrol/TemperatureControl.cpp#L177-L195) selects <code>thermistor</code> or <code>max31855</code>; any other sensor name creates a dummy sensor and enables no PT100 conversion. The <code>max31855</code> option is a different digital thermocouple chip. The [thermistor conversion](https://github.com/Smoothieware/SmoothieV2/blob/2a21c0108b1d095ecd8b2b9358e94055f053c003/Firmware/src/modules/tools/temperaturecontrol/Thermistor.cpp#L286-L314) models a thermistor resistance, so its coefficients are not this amplifier&rsquo;s voltage-to-PT100 transfer, and no beta values or heater settings should be invented for it. Without a matching conversion there is no configuration to give.
+SmoothieV2 needs a driver for this analogue amplifier. See [Temperature control](/temperaturecontrol) for the sensors you can configure. Its [temperature factory](https://github.com/Smoothieware/SmoothieV2/blob/2a21c0108b1d095ecd8b2b9358e94055f053c003/Firmware/src/modules/tools/temperaturecontrol/TemperatureControl.cpp#L177-L195) selects <code>thermistor</code> or <code>max31855</code>; any other sensor name creates a dummy sensor and enables no PT100 conversion. The <code>max31855</code> option is a different digital thermocouple chip. The [thermistor conversion](https://github.com/Smoothieware/SmoothieV2/blob/2a21c0108b1d095ecd8b2b9358e94055f053c003/Firmware/src/modules/tools/temperaturecontrol/Thermistor.cpp#L286-L314) models a thermistor resistance, so its coefficients are not this amplifier&rsquo;s voltage-to-PT100 transfer, and no beta values or heater settings should be invented for it. Without a matching conversion there is no configuration to give.
 
 ## How it works {#how-it-works}
 

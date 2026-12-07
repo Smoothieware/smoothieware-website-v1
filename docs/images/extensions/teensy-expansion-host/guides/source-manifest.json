@@ -4531,97 +4531,97 @@
     "board-reference.svg": {
       "archived_svg": "smoothie-diagrams/data/website-extension-svg/teensy-to-gadgeteer-host/guides/board-reference.svg",
       "archived_svg_sha256": "e51f0034151839bec263e84d639ea34eb2b10b83f84247cf095494e790cc5825",
-      "url": "/images/extensions/teensy-to-gadgeteer-host/guides/board-reference.webp",
+      "url": "/images/extensions/teensy-expansion-host/guides/board-reference.webp",
       "sha256": "b74e62af557e108bd0a46c8f883966f0ae14bda88372e990bf2ddb864bb49771"
     },
     "j1-contacts-1-5.svg": {
       "archived_svg": "smoothie-diagrams/data/website-extension-svg/teensy-to-gadgeteer-host/guides/j1-contacts-1-5.svg",
       "archived_svg_sha256": "12736b233b2a93c06b7d879e2a5209a2dcc171711f58e82f1dcb62b78b750fc7",
-      "url": "/images/extensions/teensy-to-gadgeteer-host/guides/j1-contacts-1-5.webp",
+      "url": "/images/extensions/teensy-expansion-host/guides/j1-contacts-1-5.webp",
       "sha256": "9c5347148341379007b5177d49261df8f6a7cfaae9567cfd7e74146c0cce6084"
     },
     "j1-contacts-6-10.svg": {
       "archived_svg": "smoothie-diagrams/data/website-extension-svg/teensy-to-gadgeteer-host/guides/j1-contacts-6-10.svg",
       "archived_svg_sha256": "2c7dbe988333d6860cfb3d2c678cbd26b96ed73c50a0bd6dcd2a80a8fbb1df71",
-      "url": "/images/extensions/teensy-to-gadgeteer-host/guides/j1-contacts-6-10.webp",
+      "url": "/images/extensions/teensy-expansion-host/guides/j1-contacts-6-10.webp",
       "sha256": "b79406d44b862390b224729bca934bb25440c6c81a79a4d814db9a8b73b3a329"
     },
     "j2-contacts-1-5.svg": {
       "archived_svg": "smoothie-diagrams/data/website-extension-svg/teensy-to-gadgeteer-host/guides/j2-contacts-1-5.svg",
       "archived_svg_sha256": "52535d55b9fab2940ff727eb688eb4208246ebf7031a7007012e76fb50a5c6c6",
-      "url": "/images/extensions/teensy-to-gadgeteer-host/guides/j2-contacts-1-5.webp",
+      "url": "/images/extensions/teensy-expansion-host/guides/j2-contacts-1-5.webp",
       "sha256": "397d657ff9c9980d05f886c92aa20d49cc1458ba8fef5e5c6ae9166744c0612a"
     },
     "j2-contacts-6-10.svg": {
       "archived_svg": "smoothie-diagrams/data/website-extension-svg/teensy-to-gadgeteer-host/guides/j2-contacts-6-10.svg",
       "archived_svg_sha256": "4956f7be74058d6d641187c15e0822a92b2872fdd530a2df035775b9e3c05d75",
-      "url": "/images/extensions/teensy-to-gadgeteer-host/guides/j2-contacts-6-10.webp",
+      "url": "/images/extensions/teensy-expansion-host/guides/j2-contacts-6-10.webp",
       "sha256": "dcbaa853be5fb3fca6312baf2fd1adcbe73e4a7b0463edbf641faab081ff5349"
     },
     "j3-contacts-1-5.svg": {
       "archived_svg": "smoothie-diagrams/data/website-extension-svg/teensy-to-gadgeteer-host/guides/j3-contacts-1-5.svg",
       "archived_svg_sha256": "cdbb32ab5ce13e477152e513665ab2c7f9581750f51a9c50723b87e09c91ac97",
-      "url": "/images/extensions/teensy-to-gadgeteer-host/guides/j3-contacts-1-5.webp",
+      "url": "/images/extensions/teensy-expansion-host/guides/j3-contacts-1-5.webp",
       "sha256": "21907cb8a8e4e7d915ab319f7f70f06ad44070f3de772af703f78bd627e5f4e9"
     },
     "j3-contacts-6-10.svg": {
       "archived_svg": "smoothie-diagrams/data/website-extension-svg/teensy-to-gadgeteer-host/guides/j3-contacts-6-10.svg",
       "archived_svg_sha256": "05b6d7acf9ca757867cf11b5a858036a95f0b382ce9d684f862f7b5a8f3d6ac9",
-      "url": "/images/extensions/teensy-to-gadgeteer-host/guides/j3-contacts-6-10.webp",
+      "url": "/images/extensions/teensy-expansion-host/guides/j3-contacts-6-10.webp",
       "sha256": "3ccfb3c680e3a81e7b2ac79a45cf246b52bdcef0ad5d310f5b3467866f47c6ba"
     },
     "j4-contacts-1-5.svg": {
       "archived_svg": "smoothie-diagrams/data/website-extension-svg/teensy-to-gadgeteer-host/guides/j4-contacts-1-5.svg",
       "archived_svg_sha256": "127ea498a98c4bee2f535725131d44f98a73994bb927b75b81be032adaa82617",
-      "url": "/images/extensions/teensy-to-gadgeteer-host/guides/j4-contacts-1-5.webp",
+      "url": "/images/extensions/teensy-expansion-host/guides/j4-contacts-1-5.webp",
       "sha256": "fb05868f37d61427abf55c1e29615a165ecbfc5659a5d441f9a3fd21a857f459"
     },
     "j4-contacts-6-10.svg": {
       "archived_svg": "smoothie-diagrams/data/website-extension-svg/teensy-to-gadgeteer-host/guides/j4-contacts-6-10.svg",
       "archived_svg_sha256": "29ebdeafac8acf17c4fffcd98b0e394e091f0c487c5b6cb1871a6dd57a6debaa",
-      "url": "/images/extensions/teensy-to-gadgeteer-host/guides/j4-contacts-6-10.webp",
+      "url": "/images/extensions/teensy-expansion-host/guides/j4-contacts-6-10.webp",
       "sha256": "c9759f120e91e0b1a1a44684e8b02a93e4669eeae710d92cdf0472dd5d822f16"
     },
     "j5-contacts-1-5.svg": {
       "archived_svg": "smoothie-diagrams/data/website-extension-svg/teensy-to-gadgeteer-host/guides/j5-contacts-1-5.svg",
       "archived_svg_sha256": "e02b0e42b4eea0796e7ac542f5db1ffd27663177165bd7e088b02b073588d496",
-      "url": "/images/extensions/teensy-to-gadgeteer-host/guides/j5-contacts-1-5.webp",
+      "url": "/images/extensions/teensy-expansion-host/guides/j5-contacts-1-5.webp",
       "sha256": "8966eae3f094d4551bf9d2828326deef9ee3c0d471dc9f30b4eddadb24920fd0"
     },
     "j5-contacts-6-10.svg": {
       "archived_svg": "smoothie-diagrams/data/website-extension-svg/teensy-to-gadgeteer-host/guides/j5-contacts-6-10.svg",
       "archived_svg_sha256": "e37d149d0395f67314847f9654639e5fa9f761eeef478ce4e7548850fca32842",
-      "url": "/images/extensions/teensy-to-gadgeteer-host/guides/j5-contacts-6-10.webp",
+      "url": "/images/extensions/teensy-expansion-host/guides/j5-contacts-6-10.webp",
       "sha256": "c3910dc0516754119e3e08c10cc142858283799e9668ec7f47bf93d15af3cee3"
     },
     "j6-contacts-1-5.svg": {
       "archived_svg": "smoothie-diagrams/data/website-extension-svg/teensy-to-gadgeteer-host/guides/j6-contacts-1-5.svg",
       "archived_svg_sha256": "bfca78c1cd0a355d354d00514f42f98b78035891ed049f358c712cf278d81092",
-      "url": "/images/extensions/teensy-to-gadgeteer-host/guides/j6-contacts-1-5.webp",
+      "url": "/images/extensions/teensy-expansion-host/guides/j6-contacts-1-5.webp",
       "sha256": "4e488d050f13fb7477c80bb298bfab0f0d7c2aaab955b2707d96b4c8a54e1507"
     },
     "j6-contacts-6-10.svg": {
       "archived_svg": "smoothie-diagrams/data/website-extension-svg/teensy-to-gadgeteer-host/guides/j6-contacts-6-10.svg",
       "archived_svg_sha256": "9a61c8febf273d1c5b16b37481ebc7206e5de5f4dd254c7a0991a640b05ba6b8",
-      "url": "/images/extensions/teensy-to-gadgeteer-host/guides/j6-contacts-6-10.webp",
+      "url": "/images/extensions/teensy-expansion-host/guides/j6-contacts-6-10.webp",
       "sha256": "5345f337fa00906e6008fadeb6b6a4527b2242b3e2ddfe3cdf5514f44aef40b9"
     },
     "power-service-key.svg": {
       "archived_svg": "smoothie-diagrams/data/website-extension-svg/teensy-to-gadgeteer-host/guides/power-service-key.svg",
       "archived_svg_sha256": "138fe3589f032d40b30bc31dde19bba5f1d6b300ddaf1071726e7f0ed70c225f",
-      "url": "/images/extensions/teensy-to-gadgeteer-host/guides/power-service-key.webp",
+      "url": "/images/extensions/teensy-expansion-host/guides/power-service-key.webp",
       "sha256": "df351ae116869261952806d41ae887a6c3f3a7b212e8bf53e3ce2956cb44e85f"
     },
     "teensy-to-gadgeteer-host.svg": {
       "archived_svg": "smoothie-diagrams/data/website-extension-svg/teensy-to-gadgeteer-host/guides/teensy-to-gadgeteer-host.svg",
       "archived_svg_sha256": "6070fd2b4bf7936446cd939df235e8dea2b8b88d9cfc8ba2858f52535d7721ff",
-      "url": "/images/extensions/teensy-to-gadgeteer-host/guides/teensy-to-gadgeteer-host.webp",
+      "url": "/images/extensions/teensy-expansion-host/guides/teensy-expansion-host.webp",
       "sha256": "ecc83e1cb451ab9451d8bd16d2a97dc0c16b5c6d87f13c678c92f8f4513d1b59"
     },
     "full-wiring.svg": {
       "archived_svg": "smoothie-diagrams/data/website-extension-svg/teensy-to-gadgeteer-host/guides/full-wiring.svg",
       "archived_svg_sha256": "9f1d21987d891f9e6bdc7489d4352b33bf4cf495618b5cf3839f87f340b484b3",
-      "url": "/images/extensions/teensy-to-gadgeteer-host/guides/full-wiring.webp",
+      "url": "/images/extensions/teensy-expansion-host/guides/full-wiring.webp",
       "sha256": "656d2c44aff43b2bf802a7309249dea60d6e56b5cab2b542bdf2826e6a12324c"
     }
   }

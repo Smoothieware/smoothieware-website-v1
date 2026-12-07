@@ -11,7 +11,7 @@ permalink: /extensions/usb-serial-breakout
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Signal interfaces</p>
-    <h1 id="usb-serial-breakout">USB serial breakout</h1>
+    <span id="usb-serial-breakout"></span>
     <p class="xb-lead">Connect a computer to a controller serial port with an ordinary USB-B cable. An FT231XS bridge and a level translator sit between USB and the ten-contact UART socket.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -34,20 +34,6 @@ permalink: /extensions/usb-serial-breakout
   <div class="xb-stat"><b>48 × 38</b><span>millimetres</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-  <a href="#datasheets">Datasheets</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -181,7 +167,7 @@ This opens a command console on Smoothieboard V2 Prime header GB/J33.
 <ol class="xb-steps">
   <li class="xb-step">
     <h3>Disconnect everything</h3>
-    <p>Including the USB cable: USB powers the bridge even when the controller is off.</p>
+    <p>Unplug the USB cable as well. The bridge takes power from USB even when the controller is off.</p>
   </li>
   <li class="xb-step">
     <h3>Wire four leads</h3>
@@ -193,7 +179,7 @@ This opens a command console on Smoothieboard V2 Prime header GB/J33.
   </li>
   <li class="xb-step">
     <h3>Connect and test</h3>
-    <p>Power the controller, plug in USB, open the serial port at 115200 baud 8N1 with no flow control and type <code>version</code> then Enter.</p>
+    <p>Power the controller and plug in USB. Open the serial port at 115200 baud with 8 data bits, no parity, one stop bit and no flow control. Enter <code>version</code> and check for the firmware version in the reply.</p>
     <p class="xb-expect">The controller replies with its build information.</p>
   </li>
 </ol>
@@ -205,7 +191,7 @@ This opens a command console on Smoothieboard V2 Prime header GB/J33.
 <div class="xb-tablewrap"><table>
   <thead><tr><th>You want</th><th>Module</th><th>Example</th></tr></thead>
   <tbody>
-    <tr><td>A serial console over USB</td><td>UART console</td><td><a href="#config-main">Setup</a></td></tr>
+    <tr><td>A serial console over USB</td><td><a href="/uart">UART console</a></td><td><a href="#config-main">Setup</a></td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}

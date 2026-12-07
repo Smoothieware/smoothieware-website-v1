@@ -12,7 +12,7 @@ permalink: /extensions/long-distance-extender
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Signal interfaces</p>
-    <h1 id="long-distance-extender">Long-distance extender</h1>
+    <span id="long-distance-extender"></span>
     <p class="xb-lead">Send three logic signals to a distant place over one cable. Each travels on its own differential pair, with 5&nbsp;V to power the receiver.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -35,20 +35,6 @@ permalink: /extensions/long-distance-extender
   <div class="xb-stat"><b>51 × 42</b><span>millimetres, each board</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-  <a href="#datasheets">Datasheets</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -227,20 +213,20 @@ This example sends one Smoothieboard V2 Prime output down channel 1.
 <ol class="xb-steps">
   <li class="xb-step">
     <h3>Keep the links as delivered</h3>
-    <p>JP1 to JP3 bridged, JP4 open.</p>
+    <p>For this test, leave JP1 to JP3 bridged and JP4 open.</p>
   </li>
   <li class="xb-step">
     <h3>Wire the emitter with the power off</h3>
-    <p>Prime GF/J37 contacts 1, 2, 3 (PB1) and 10 to emitter J1 contacts 1, 2, 3 and 10.</p>
+    <p>Use GF (J37) on the Prime. Match contacts 1, 2, 3 (PB1) and 10 to the same contact numbers on emitter J1.</p>
   </li>
   <li class="xb-step">
     <h3>Connect the cable</h3>
-    <p>Between the two J4 jacks.</p>
+    <p>Run the link cable between the two J4 jacks. Keep it out of Ethernet equipment.</p>
   </li>
   <li class="xb-step">
     <h3>Power and switch</h3>
     <p>Add the configuration below, then send <code>M42.21</code> and <code>M43.21</code>.</p>
-    <p class="xb-expect">Channel 1 lights follow on both boards.</p>
+    <p class="xb-expect">Watch the channel 1 light on each board. Both should follow the on and off commands.</p>
   </li>
 </ol>
 {:/nomarkdown}
@@ -258,7 +244,7 @@ This example sends one Smoothieboard V2 Prime output down channel 1.
 
 ### Setup {#config-main}
 
-The boards need no driver; any digital output works.
+Set the controller pin that drives the emitter as a digital output.
 
 ```ini
 [switch]

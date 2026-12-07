@@ -11,7 +11,7 @@ permalink: /extensions/historical-legacy-level-shifter-high-current
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Signals</p>
-    <h1 id="historical-legacy-level-shifter-high-current">Legacy high-current level shifter</h1>
+    <span id="historical-legacy-level-shifter-high-current"></span>
     <p class="xb-lead">Seven non-inverting buffered outputs that switch between ground and a higher supply voltage, driven from host pins.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#pinout">Pinout</a>
@@ -34,19 +34,6 @@ permalink: /extensions/historical-legacy-level-shifter-high-current
   <div class="xb-stat"><b>2</b><span>host headers</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting dimensions</a>
-  <a href="#electrical">Electrical specifications</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -179,7 +166,7 @@ Header contacts follow their GPIO names; the jumpers route them to channels out 
 
 ## Get started {#get-started}
 
-The minimum wiring first, then the order to do it in. Facts about each contact are in the [pinout](#pinout).
+Use the [pinout](#pinout) to wire one input and its matching output. Leave the load disconnected for the first check.
 
 {::nomarkdown}
 <figure class="xb-fig">
@@ -198,7 +185,7 @@ The minimum wiring first, then the order to do it in. Facts about each contact a
   </li>
   <li class="xb-step">
     <h3>Set up and check</h3>
-    <p>Keep the supply within the gate limit under What you need and check outputs with a meter before connecting loads.</p>
+    <p>Check the fitted parts before choosing a supply. Stay within their gate voltage limits and leave the load disconnected while you measure the output.</p>
   </li>
   <li class="xb-step">
     <h3>Configure and power up</h3>
@@ -211,7 +198,7 @@ The minimum wiring first, then the order to do it in. Facts about each contact a
 
 <span id="smoothieware-use"></span>
 
-A test of one channel from PB1. See [switch](/switch). Syntax checked against firmware commit `2a21c0108b1d095ecd8b2b9358e94055f053c003`.
+Use the [Switch module](/switch) to toggle the input from PB1. Send `M42.21` and `M43.21` and check that the unloaded output moves towards VDD and then ground. Syntax checked against firmware commit `2a21c0108b1d095ecd8b2b9358e94055f053c003`.
 
 ```ini
 [switch]
@@ -228,7 +215,7 @@ translated_request.ignore_on_halt = false
 
 ## How it works {#how-it-works}
 
-Each channel inverts twice, so the output follows the input: high drives the output towards VDD and low towards ground. The original notes quote 2 A per channel and 3 A total; do not treat these as continuous ratings. See the [FDN339AN datasheet](https://www.onsemi.com/pdf/datasheet/fdn339an-d.pdf).
+Each channel inverts the signal twice. A high input brings the output towards VDD and a low input brings it towards ground. The original notes quote 2 A per channel and 3 A total. Continuous current still needs to be established for the board and supply you have. See the [FDN339AN datasheet](https://www.onsemi.com/pdf/datasheet/fdn339an-d.pdf).
 
 {::nomarkdown}
 <figure class="xb-fig">

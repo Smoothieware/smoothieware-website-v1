@@ -1,9 +1,10 @@
-Reference,Value,Footprint,Population
-J10,5.08mm ALTERNATIVE TO J3,"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",fit
-J3,XT30PW-M,AMASS_XT30PW-M_1x02_P2.50mm_Horizontal,omit
-J4,1715747,"TerminalBlock_Phoenix_MKDS-1,5-4-5.08_1x04_P5.08mm_Horizontal",omit
-J5,1715747,"TerminalBlock_Phoenix_MKDS-1,5-4-5.08_1x04_P5.08mm_Horizontal",omit
-J6,1715747,"TerminalBlock_Phoenix_MKDS-1,5-4-5.08_1x04_P5.08mm_Horizontal",omit
-J7,ALTERNATIVE TO J4,PinHeader_1x04_P2.54mm_Vertical,fit
-J8,ALTERNATIVE TO J5,PinHeader_1x04_P2.54mm_Vertical,fit
-J9,ALTERNATIVE TO J6,PinHeader_1x04_P2.54mm_Vertical,fit
+Reference,Population
+J10,fit
+J7,fit
+J8,fit
+J9,fit
+J3,omit
+J12,omit
+J4,omit
+J5,omit
+J6,omit

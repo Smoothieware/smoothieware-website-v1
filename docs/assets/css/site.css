@@ -159,6 +159,8 @@ h1.page-title { margin: .4rem 0 2rem; text-align: center; text-transform: upperc
 /* Figures are centred; their size limits are below. The viewer shows them full screen. */
 .zoomable { cursor: zoom-in; }
 .xb-fig-scroll { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: #171717; }
+.xb-fig-scroll.xb-fig-wide { overflow-x: auto; }
+.xb-fig-wide > svg { min-width: 42rem; }
 .xb-fig svg, .xb-jumper svg { display: block; width: 100%; height: auto; font-family: Montserrat, Arial, sans-serif; }
 .extension-board-render-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1rem; }
 
@@ -251,6 +253,7 @@ h1.page-title { margin: .4rem 0 2rem; text-align: center; text-transform: upperc
 .xb-led-green { background: #4be07f; box-shadow: 0 0 6px rgb(75 224 127 / .5); }
 .xb-led-red { background: #ff5252; box-shadow: 0 0 6px rgb(255 82 82 / .5); }
 .xb-led-amber { background: #ffb02e; box-shadow: 0 0 6px rgb(255 176 46 / .5); }
+.xb-led-yellow { background: #ffe14d; box-shadow: 0 0 6px rgb(255 225 77 / 70%); }
 .xb-led-blue { background: #58a6ff; box-shadow: 0 0 6px rgb(88 166 255 / .5); }
 .xb-led-white { background: #f4f4f4; box-shadow: 0 0 6px rgb(244 244 244 / .4); }
 .xb-led-unknown { background: #888; }
@@ -416,3 +419,4 @@ body:has(dialog.lightbox[open]) { overflow: hidden; }
 }
 /* Long one-word titles must fit a phone without breaking inside the word. */
 @media (max-width: 480px) { h1.page-title { font-size: clamp(1.2rem, 6.4vw, 2rem); letter-spacing: 0; } }
+

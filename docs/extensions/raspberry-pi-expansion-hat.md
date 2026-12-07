@@ -14,7 +14,7 @@ redirect_from:
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Host adapters</p>
-    <h1 id="raspberry-pi-expansion-hat">Raspberry Pi 40-pin expansion HAT</h1>
+    <span id="raspberry-pi-expansion-hat"></span>
     <p class="xb-lead">Make a Raspberry Pi the host for small modules: five ten-contact sockets (Y, S, U, I and P) and a Qwiic port, with a protected resistor on every GPIO line.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -37,20 +37,6 @@ redirect_from:
   <div class="xb-stat"><b>65 × 56</b><span>millimetres</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-  <a href="#datasheets">Datasheets</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -168,7 +154,7 @@ This example drives the [Buzzer breakout](/extensions/buzzer-breakout) from the 
 <ol class="xb-steps">
   <li class="xb-step">
     <h3>Fit the HAT</h3>
-    <p>Power off; seat all 40 contacts without offset.</p>
+    <p>Turn the Pi off. Line up both rows of the header and check that all 40 contacts are seated.</p>
   </li>
   <li class="xb-step">
     <h3>Connect the buzzer</h3>
@@ -176,7 +162,7 @@ This example drives the [Buzzer breakout](/extensions/buzzer-breakout) from the 
   </li>
   <li class="xb-step">
     <h3>Check</h3>
-    <p>Continuity, rails and polarity.</p>
+    <p>With the power off, check continuity through the cable. Verify the supply voltages and polarity at the module before running the test.</p>
   </li>
   <li class="xb-step">
     <h3>Run the script</h3>
@@ -199,7 +185,7 @@ This example drives the [Buzzer breakout](/extensions/buzzer-breakout) from the 
 
 ### Setup {#config-main}
 
-Smoothieware is not involved: the Pi is the host. With [GPIO Zero](https://gpiozero.readthedocs.io/en/stable/api_output.html), which uses BCM numbers:
+Run the example on the Pi, which drives the pins on this board. It uses [GPIO Zero](https://gpiozero.readthedocs.io/en/stable/api_output.html), with BCM pin numbers.
 
 ```python
 from time import sleep

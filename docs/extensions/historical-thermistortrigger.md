@@ -11,7 +11,7 @@ permalink: /extensions/historical-thermistortrigger
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Safety add-on</p>
-    <h1 id="historical-thermistortrigger">ThermistorTrigger — dual thermistor setpoint trigger</h1>
+    <span id="historical-thermistortrigger"></span>
     <p class="xb-lead">Buffers two thermistor signals and compares them against hardware-set thresholds, intended to drive an independent shutoff.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#pinout">Pinout</a>
@@ -34,19 +34,6 @@ permalink: /extensions/historical-thermistortrigger
   <div class="xb-stat"><b>4</b><span>mounting holes</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting dimensions</a>
-  <a href="#electrical">Electrical specifications</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -191,7 +178,7 @@ permalink: /extensions/historical-thermistortrigger
 
 ## Get started {#get-started}
 
-The minimum wiring first, then the order to do it in. Facts about each contact are in the [pinout](#pinout).
+Check the [pinout](#pinout) for the sensor input and its matching trigger output. Leave the machine heater disconnected for the bench check.
 
 {::nomarkdown}
 <figure class="xb-fig">
@@ -210,7 +197,7 @@ The minimum wiring first, then the order to do it in. Facts about each contact a
   </li>
   <li class="xb-step">
     <h3>Set up and check</h3>
-    <p>Match the thermistors to your thresholds.</p>
+    <p>Check the thermistor’s resistance at the temperature where you want the output to change. Check that the comparator threshold suits that thermistor.</p>
   </li>
   <li class="xb-step">
     <h3>Set up and check</h3>
@@ -227,9 +214,9 @@ The minimum wiring first, then the order to do it in. Facts about each contact a
 
 <span id="smoothieware-use"></span>
 
-Reading a level-converted trigger output. Never connect the 5 V output directly.
+Fit the level converter first. With the controller disconnected, check that the converted output is safe for its input. Then connect it to PB1.
 
-A mechanical contact read as an input that does not limit motion. See [endstops](/endstops). Syntax checked against firmware commit `2a21c0108b1d095ecd8b2b9358e94055f053c003`.
+This configuration reads the comparator output with homing and travel limits disabled. With machine loads disconnected, send `M119` on each side of the threshold to check that the input changes. See [endstops](/endstops) for details on reading the input. Syntax checked against firmware commit `2a21c0108b1d095ecd8b2b9358e94055f053c003`.
 
 ```ini
 [endstops]

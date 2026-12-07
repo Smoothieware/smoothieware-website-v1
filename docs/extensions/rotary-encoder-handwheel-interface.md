@@ -11,7 +11,7 @@ permalink: /extensions/rotary-encoder-handwheel-interface
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Controls and displays</p>
-    <h1 id="rotary-encoder-handwheel-interface">Handwheel encoder interface</h1>
+    <span id="rotary-encoder-handwheel-interface"></span>
     <p class="xb-lead">A receiver board for jogging handwheels and other 5&nbsp;V encoders. It accepts differential, push-pull or open-collector outputs on screw terminals, powers the encoder, and gives the controller clean 3.3&nbsp;V A, B and Z signals.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -32,23 +32,6 @@ permalink: /extensions/rotary-encoder-handwheel-interface
   <div class="xb-stat"><b>Contacts 3, 4, 5</b><span>outputs to the controller</span></div>
   <div class="xb-stat"><b>70 &times; 55</b><span>millimetres, four M3 holes</span></div>
 </div>
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#options">Solder links</a>
-  <a href="#chaining">Chaining</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-  <a href="#simulation">Simulation</a>
-  <a href="#datasheets">Datasheets</a>
-</nav>
 <sl-alert variant="danger" open>
   <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
   A handwheel is not an emergency stop. Never connect a 12&nbsp;V or 24&nbsp;V powered encoder to this board.
@@ -201,15 +184,15 @@ Never close the TERM and SINGLE links of the same channel.
 <ol class="xb-steps">
   <li class="xb-step">
     <h3>Identify the handwheel</h3>
-    <p>Read its label: supply voltage and output type. Use it only if it runs from 5&nbsp;V.</p>
+    <p>Check the label or datasheet for the output type and supply voltage. Use a handwheel rated for 5&nbsp;V.</p>
   </li>
   <li class="xb-step">
     <h3>Set the links</h3>
-    <p>Follow the table in the pinout section, with the power off.</p>
+    <p>Turn the power off and set the links for your handwheel’s output type using the pinout table.</p>
   </li>
   <li class="xb-step">
     <h3>Wire the terminal</h3>
-    <p>Then connect J1 to header GF.</p>
+    <p>After wiring the handwheel terminal, connect J1 to header GF with the power off.</p>
   </li>
   <li class="xb-step">
     <h3>Check the signals</h3>
@@ -229,7 +212,7 @@ Never close the TERM and SINGLE links of the same channel.
 <div class="xb-tablewrap"><table>
   <thead><tr><th>You want</th><th>Module</th><th>Example</th></tr></thead>
   <tbody>
-    <tr><td>Jog one axis from the wheel</td><td>MPG</td><td>The entry below</td></tr>
+    <tr><td>Jog one axis from the wheel</td><td><a href="/mpg">MPG</a></td><td>The entry below</td></tr>
     <tr><td>Select axis or step size</td><td>None</td><td>Not provided by this module</td></tr>
   </tbody>
 </table></div>

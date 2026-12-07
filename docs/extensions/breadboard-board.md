@@ -12,7 +12,7 @@ permalink: /extensions/breadboard-board
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Prototyping</p>
-    <h1 id="breadboard-board">Breadboard board</h1>
+    <span id="breadboard-board"></span>
     <p class="xb-lead">Plug the board into a solderless breadboard and get seven controller pins, each through 330&nbsp;&Omega; with ESD protection, plus current-limited 5&nbsp;V and 3.3&nbsp;V rails with power and overcurrent lights.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -35,20 +35,6 @@ permalink: /extensions/breadboard-board
   <div class="xb-stat"><b>30 × 34</b><span>millimetres</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-  <a href="#datasheets">Datasheets</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -74,7 +60,7 @@ permalink: /extensions/breadboard-board
 </table></div>
 {:/nomarkdown}
 
-Every figure with its basis is in the [electrical specifications](#electrical) appendix; hole positions are in the [mounting dimensions](#mounting) appendix.
+Check the [electrical specifications](#electrical) before powering your circuit from the breadboard. See the [hole positions](#mounting) if you are making a mount.
 
 ## Board tour {#tour}
 
@@ -184,7 +170,7 @@ Contacts keep their numbers from the controller to the board. The controller pin
 
 ## Get started {#get-started}
 
-This reads one button on GPIO1 (PB1) of Smoothieboard V2 Prime.
+Start with one button. Connect it to GPIO1 (PB1) on the Smoothieboard V2 Prime so you can check that the board reads it when you press it.
 
 {::nomarkdown}
 <figure class="xb-fig">
@@ -246,11 +232,11 @@ raw_button.pin = PB1!^
 raw_button.press = KILL
 ```
 
-<code>^</code> enables the internal pull-up and <code>!</code> inverts the input. A button already held at start-up can trigger at once. This is a software halt, not an emergency stop ([button box source](https://github.com/Smoothieware/SmoothieV2/blob/2a21c0108b1d095ecd8b2b9358e94055f053c003/Firmware/src/modules/utils/buttonbox/buttonbox.cpp)).
+<code>^</code> enables the internal pull-up and <code>!</code> inverts the input. A button already held at start-up can trigger at once. This stops the firmware. For a separate circuit that cuts power to the machine, see [Emergency Stop](/emergencystop). See also the [button box source](https://github.com/Smoothieware/SmoothieV2/blob/2a21c0108b1d095ecd8b2b9358e94055f053c003/Firmware/src/modules/utils/buttonbox/buttonbox.cpp).
 
 ### 2. Input that you can read (switch module) {#config-input}
 
-Reads a contact without doing anything else. This entry replaces example 1: one pin can be claimed by one entry only.
+Use this example if you only want to read the button. Remove the first example before adding this one. Both use PB1, and only one entry can have it.
 
 ```ini
 [switch]
@@ -294,7 +280,7 @@ raw_check.limit_enable = false
 
 Set <code>homing_direction</code> and <code>limit_enable</code> only after the switch reads correctly ([endstops source](https://github.com/Smoothieware/SmoothieV2/blob/2a21c0108b1d095ecd8b2b9358e94055f053c003/Firmware/src/modules/tools/endstops/Endstops.cpp)).
 
-The passive board needs no driver of its own. These four uses cover what it is normally wired for; any other module that takes a 3.3&nbsp;V pin works in the same way.
+The passive board needs no driver of its own. For other uses, check the module’s signal voltage and how much current it draws through the 330&nbsp;Ω resistor. See <a href="/pin-configuration">pin configuration</a> for how to assign the controller pin.
 
 ## How it works {#how-it-works}
 

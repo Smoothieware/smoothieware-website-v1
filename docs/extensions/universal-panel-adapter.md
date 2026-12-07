@@ -12,7 +12,7 @@ permalink: /extensions/universal-panel-adapter
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Displays and panels</p>
-    <h1 id="universal-panel-adapter">Universal panel adapter</h1>
+    <span id="universal-panel-adapter"></span>
     <p class="xb-lead">Drive an older character LCD panel from one SPI port: the adapter&rsquo;s own microcontroller runs the display, encoder and buzzer and reports back to the controller.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -35,20 +35,6 @@ permalink: /extensions/universal-panel-adapter
   <div class="xb-stat"><b>100 × 64.6</b><span>millimetres</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-  <a href="#datasheets">Datasheets</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -198,11 +184,11 @@ This brings up the adapter with Smoothieware V1.
   </li>
   <li class="xb-step">
     <h3>Set the supply</h3>
-    <p>Leave JP1 on 1 to 2 and wire 5&nbsp;V to J7, or move it to 2 to 3 to use the logic rail.</p>
+    <p>For a separate 5&nbsp;V supply on J7, leave JP1 on pins 1 and 2. To use the logic rail instead, move JP1 to pins 2 and 3.</p>
   </li>
   <li class="xb-step">
     <h3>Connect the panel</h3>
-    <p>One panel only; check contact 1 on both ribbons.</p>
+    <p>Connect one panel. Check contact 1 at both ends of each ribbon.</p>
   </li>
   <li class="xb-step">
     <h3>Connect the controller</h3>
@@ -219,10 +205,17 @@ This brings up the adapter with Smoothieware V1.
 ## Configuration {#configuration}
 
 {::nomarkdown}
+<sl-alert variant="primary" open>
+  <sl-icon slot="icon" name="info-circle"></sl-icon>
+  If your intended use for this board is not fully supported by Smoothieware, or the firmware support or instructions here are incomplete or unclear, email <a href="mailto:wolf.arthur@gmail.com">wolf.arthur@gmail.com</a>. Include the board name, firmware version and what you want to do.
+</sl-alert>
+{:/nomarkdown}
+
+{::nomarkdown}
 <div class="xb-tablewrap"><table>
   <thead><tr><th>You want</th><th>Module</th><th>Example</th></tr></thead>
   <tbody>
-    <tr><td>The panel on Smoothieware V1</td><td>Panel</td><td><a href="#config-v1">1</a></td></tr>
+    <tr><td>The panel on Smoothieware V1</td><td><a href="/panel">Panel</a></td><td><a href="#config-v1">1</a></td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}

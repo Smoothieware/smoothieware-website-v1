@@ -11,22 +11,22 @@ permalink: /extensions/advanced-h-bridge-encoder-board
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Motors</p>
-    <h1 id="advanced-h-bridge-encoder-board">Advanced H-bridge encoder board</h1>
-    <p class="xb-lead">A brushed-DC motor driver on a VNH5019A-E H-bridge, with quadrature encoder inputs, a current and supply monitor and a hardware overcurrent latch. It suits one motor axis that needs direction control and feedback. It does not by itself make a DC motor a supported closed-loop axis, because SmoothieV2 has no controller for it.</p>
+    <span id="advanced-h-bridge-encoder-board"></span>
+    <p class="xb-lead">Use this board to drive one brushed DC motor. It reads an encoder and brings out current and supply readings. SmoothieV2 has no closed-loop driver for this board.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
       <a class="xb-btn" href="#pinout">Pinout</a>
-      <a class="xb-btn" href="#how-it-works">How it works</a>
+      <a class="xb-btn" href="#configuration">Configuration</a>
     </div>
   </div>
   <figure>
-    <img src="/images/extensions/advanced-h-bridge-encoder-board/advanced-h-bridge-encoder-board-assembly-diagram.png" alt="Advanced H-bridge with the two host sockets across the top, a single indicator row, left power input, right motor output and bottom encoder socket.">
+    <img src="/images/extensions/advanced-h-bridge-encoder-board/default-assembly-diagram.png" alt="Advanced H-bridge with the two host sockets across the top, a single indicator row, left power input, right motor output and bottom encoder socket.">
     <figcaption>Component-side drawing of the default assembly, with horizontal XT30 input and screw-terminal motor output.</figcaption>
   </figure>
 </div>
 
 <div class="xb-stats">
-  <div class="xb-stat"><b>VNH5019A-E</b><span>brushed-DC H-bridge</span></div>
+  <div class="xb-stat"><b><a href="/images/extensions/advanced-h-bridge-encoder-board/datasheets/vnh5019a.pdf">VNH5019A-E</a></b><span>brushed-DC H-bridge</span></div>
   <div class="xb-stat"><b>12 V</b><span>nominal motor supply</span></div>
   <div class="xb-stat"><b>≤ 20 kHz</b><span>PWM</span></div>
   <div class="xb-stat"><b>Encoder</b><span>single-ended A and B inputs</span></div>
@@ -34,25 +34,16 @@ permalink: /extensions/advanced-h-bridge-encoder-board
   <div class="xb-stat"><b>70 × 50</b><span>millimetres, four M3 holes</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-  <a href="#datasheets">Datasheets</a>
-</nav>
 {:/nomarkdown}
+
+<sl-alert variant="primary" open>
+  <sl-icon slot="icon" name="info-circle"></sl-icon>
+  SmoothieV2 currently lacks a closed-loop driver for this board. If you need encoder feedback to control the motor, <a href="mailto:wolf.arthur@gmail.com">email the maintainer</a> for help adding firmware support.
+</sl-alert>
 
 <sl-alert variant="warning" open>
   <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
-This design is not physically qualified. Motor power must come from a separate supply on the XT30 connector, through a fuse, and never through a Gadgeteer 5&nbsp;V pin. The response to braking and motor regeneration, supply transients and heating remains unverified. Keep the motor disconnected until the commands, both diagnostic lines and the overcurrent latch have been checked, including the hardware cutoff timing, the reset behaviour and the power sequencing.
+This design is not physically qualified. Connect a separate fused motor supply to the fitted motor-power input. The Gadgeteer cable supplies the host interface. The response to braking and motor regeneration, supply transients and heating remains unverified. Keep the motor disconnected until the commands, both diagnostic lines and the overcurrent latch have been checked, including the hardware cutoff timing, the reset behaviour and the power sequencing.
 </sl-alert>
 
 The [basic H-bridge board](/extensions/basic-h-bridge-board) is a smaller design in progress for applications that only need speed and direction control.
@@ -63,15 +54,15 @@ The [basic H-bridge board](/extensions/basic-h-bridge-board) is a smaller design
 <div class="xb-tablewrap"><table class="xb-spec">
   <tbody>
     <tr><td>Purpose</td><td>Drive one brushed-DC motor with direction and PWM commands and read an encoder</td></tr>
-    <tr><td>Bridge</td><td>VNH5019A-E (U1), with direction inputs INA and INB, a PWM input and two enable and diagnostic lines</td></tr>
-    <tr><td>Power</td><td>Motor power on an XT30 connector J3. The design targets 10.8–13.2&nbsp;V and 5&nbsp;A continuous with an external 8&nbsp;A fuse. Thermal performance and current limits still need bench qualification.</td></tr>
-    <tr><td>Input protection</td><td>An LTC4368 controller with two back-to-back MOSFETs and a 6.2&nbsp;m&Omega; sense resistor in the supply path, with over-voltage, reverse and fault lights; a reverse-connection MOSFET, a bulk capacitor and an SMBJ15A surge diode on the motor supply</td></tr>
-    <tr><td>Current monitor</td><td>The bridge&rsquo;s sense output is conditioned by a TLV9062 amplifier and presented on J2 contact 3</td></tr>
-    <tr><td>Overcurrent cutoff</td><td>A TLV7041 comparator against a trimmer reference sets a flip-flop latch that gates the PWM; this is a hardware path, separate from any firmware loop. Check its timing and reset behaviour.</td></tr>
+    <tr><td>Bridge</td><td><a href="/images/extensions/advanced-h-bridge-encoder-board/datasheets/vnh5019a.pdf">VNH5019A-E</a> (U1), with direction inputs INA and INB, a PWM input and two enable and diagnostic lines</td></tr>
+    <tr><td>Power</td><td>Motor power on the fitted input, J3 or J6. The design targets 10.8–13.2&nbsp;V and 5&nbsp;A continuous with an external 8&nbsp;A fuse. Thermal performance and current limits still need bench qualification.</td></tr>
+    <tr><td>Input protection</td><td>An <a href="/images/extensions/advanced-h-bridge-encoder-board/datasheets/ltc4368.pdf">LTC4368</a> controller with two back-to-back MOSFETs and a 6.2&nbsp;m&Omega; sense resistor in the supply path, with over-voltage, reverse and fault lights; a reverse-connection MOSFET, a bulk capacitor and an SMBJ15A surge diode on the motor supply</td></tr>
+    <tr><td>Current monitor</td><td>The bridge&rsquo;s sense output is conditioned by a <a href="/images/extensions/advanced-h-bridge-encoder-board/datasheets/tlv9062.pdf">TLV9062</a> amplifier and presented on J2 contact 3</td></tr>
+    <tr><td>Overcurrent cutoff</td><td>A <a href="/images/extensions/advanced-h-bridge-encoder-board/datasheets/tlv7041.pdf">TLV7041</a> comparator against a trimmer reference sets a flip-flop latch that gates the PWM; this is a hardware path, separate from any firmware loop. Check its timing and reset behaviour.</td></tr>
     <tr><td>Supply monitor</td><td>A divided and buffered copy of the motor supply on J2 contact 5</td></tr>
     <tr><td>Encoder</td><td>JST XH four-pin J5 with a 5&nbsp;V supply from a TPS26600 e-fuse and single-ended A and B inputs, conditioned to 3.3&nbsp;V logic on J1</td></tr>
     <tr><td>Sockets</td><td>Two keyed 10-contact Gadgeteer sockets (1.27&nbsp;mm): J1 and J2. There is no chain socket.</td></tr>
-    <tr><td>Lights</td><td>Red 5&nbsp;V, yellow VMOT, blue or violet command indicators, and five red fault lights. Each has its own disable link.</td></tr>
+    <tr><td>Lights</td><td>Red 5&nbsp;V, yellow VMOT, three blue command indicators, and five red fault lights. Each has its own disable link.</td></tr>
     <tr><td>Size</td><td>70 &times; 50&nbsp;mm with four M3 mounting holes and two cable-tie pairs</td></tr>
     <tr><td>Works with</td><td><a href="/smoothieboard-v2-prime">Smoothieboard V2 Prime</a></td></tr>
     <tr><td>Licence</td><td>Open hardware, CERN-OHL-S-2.0</td></tr>
@@ -79,37 +70,38 @@ The [basic H-bridge board](/extensions/basic-h-bridge-board) is a smaller design
 </table></div>
 {:/nomarkdown}
 
-Every figure with its basis is in the [electrical specifications](#electrical) appendix; hole positions are in the [mounting dimensions](#mounting) appendix.
+See the [electrical specifications](#electrical) for where the numbers come from. If you are making a mount, see the [hole positions](#mounting).
 
 ## Board tour {#tour}
 
-The numbers on the drawing match the list below it. The board is shown from the component side. The mounting holes, cable-tie holes, solder links and four of the five lights are not marked on the drawing.
+The numbered markers identify connectors, controls and groups of lights. This component-side view shows all four motor and power connector locations. The default assembly fits J3 for power and J4 for the motor.
 
 {::nomarkdown}
 <figure class="xb-tour">
   <div class="xb-tour-scroll" tabindex="0" role="region" aria-label="Annotated top view of the board">
     <div class="xb-tour-stage">
-      <img src="/images/extensions/advanced-h-bridge-encoder-board/advanced-h-bridge-encoder-board-assembly-diagram.png" alt="Top view of the advanced H-bridge encoder board with fourteen numbered markers that are explained in the list below.">
-      <a class="xb-mk" href="#tour-1" style="left:31.94%;top:12.31%" aria-label="Command socket (J1)">1<span class="xb-pop"><b>Command socket (J1)</b> — Host commands, encoder returns and driver diagnostics.</span></a>
-      <a class="xb-mk" href="#tour-2" style="left:66.67%;top:12.31%" aria-label="Monitor socket (J2)">2<span class="xb-pop"><b>Monitor socket (J2)</b> — Motor current, supply voltage, overcurrent status and latch reset.</span></a>
-      <a class="xb-mk xb-pl" href="#tour-3" style="left:12.36%;top:43.27%" aria-label="Power input (J3)">3<span class="xb-pop"><b>Power input (J3)</b> — Default horizontal XT30PW-M input. Pin 1 is positive.</span></a>
+      <img src="/images/extensions/advanced-h-bridge-encoder-board/connector-locations.png" alt="Component-side drawing with fourteen tour markers. Both mutually exclusive connector options are shown for location reference.">
+      <a class="xb-mk" href="#tour-1" style="left:41.67%;top:9.62%" aria-label="Command socket (J1)">1<span class="xb-pop"><b>Command socket (J1)</b> — Host commands, encoder returns and driver diagnostics.</span></a>
+      <a class="xb-mk" href="#tour-2" style="left:76.39%;top:9.62%" aria-label="Monitor socket (J2)">2<span class="xb-pop"><b>Monitor socket (J2)</b> — Motor current, supply voltage, overcurrent status and latch reset.</span></a>
+      <a class="xb-mk xb-pl" href="#tour-3" style="left:8.50%;top:43.27%" aria-label="Power input (J3)">3<span class="xb-pop"><b>Power input (J3)</b> — Keyed XT30 power input. Contact 1 is ground and contact 2 is positive.</span></a>
       <a class="xb-mk xb-pr" href="#tour-4" style="left:94.44%;top:66.27%" aria-label="Motor output (J4)">4<span class="xb-pop"><b>Motor output (J4)</b> — Default screw-terminal motor output. Pin 1 is MOTOR A.</span></a>
       <a class="xb-mk" href="#tour-5" style="left:42.71%;top:90.38%" aria-label="Encoder (J5)">5<span class="xb-pop"><b>Encoder (J5)</b> — 5 V, ground, raw encoder A and raw encoder B.</span></a>
       <a class="xb-mk xb-pl" href="#tour-6" style="left:8.47%;top:68.35%" aria-label="Screw-terminal power option (J6)">6<span class="xb-pop"><b>Screw-terminal power option (J6)</b> — Populate in place of J3.</span></a>
-      <a class="xb-mk xb-pr" href="#tour-7" style="left:83.33%;top:41.35%" aria-label="XT30 motor option (J7)">7<span class="xb-pop"><b>XT30 motor option (J7)</b> — Populate in place of J4.</span></a>
+      <a class="xb-mk xb-pr" href="#tour-7" style="left:92.00%;top:41.35%" aria-label="XT30 motor option (J7)">7<span class="xb-pop"><b>XT30 motor option (J7)</b> — Populate in place of J4.</span></a>
       <a class="xb-mk" href="#tour-8" style="left:64.64%;top:88.27%" aria-label="Braking resistor (J8)">8<span class="xb-pop"><b>Braking resistor (J8)</b> — Connector for the external resistor that absorbs returned motor energy.</span></a>
       <a class="xb-mk xb-pl" href="#tour-9" style="left:20.00%;top:25.00%" aria-label="Rail lights">9<span class="xb-pop"><b>Rail lights</b> — Red host 5 V and yellow protected motor supply.</span></a>
       <a class="xb-mk" href="#tour-10" style="left:38.75%;top:25.00%" aria-label="Command lights">10<span class="xb-pop"><b>Command lights</b> — Buffered direction A, direction B and PWM activity.</span></a>
       <a class="xb-mk" href="#tour-11" style="left:68.75%;top:25.00%" aria-label="Fault lights">11<span class="xb-pop"><b>Fault lights</b> — Bridge, input, over-voltage, reverse and encoder-supply faults.</span></a>
       <a class="xb-mk" href="#tour-12" style="left:69.44%;top:32.69%" aria-label="Overcurrent trimmer (RV1)">12<span class="xb-pop"><b>Overcurrent trimmer (RV1)</b> — Set and measure the trip threshold before driving a motor.</span></a>
-      <a class="xb-mk" href="#tour-13" style="left:60.83%;top:57.69%" aria-label="Motor bridge (U1)">13<span class="xb-pop"><b>Motor bridge (U1)</b> — VNH5019A-E motor driver and current measurement.</span></a>
+      <a class="xb-mk" href="#tour-13" style="left:60.83%;top:57.69%" aria-label="Motor bridge (U1)">13<span class="xb-pop"><b>Motor bridge (U1)</b> — Motor driver and current measurement.</span></a>
       <a class="xb-mk xb-pr" href="#tour-14" style="left:79.86%;top:80.77%" aria-label="Cable ties">14<span class="xb-pop"><b>Cable ties</b> — One tie pair to each side for motor and power cable strain relief.</span></a>
     </div>
   </div>
+  <figcaption>The tour shows both connector footprints at each end. Fit one power input and one motor output.</figcaption>
   <ol class="xb-tour-list">
     <li id="tour-1"><span class="xb-n">1</span><div><b>Command socket (J1)</b> — Host commands, encoder returns and driver diagnostics.</div></li>
     <li id="tour-2"><span class="xb-n">2</span><div><b>Monitor socket (J2)</b> — Motor current, supply voltage, overcurrent status and latch reset.</div></li>
-    <li id="tour-3"><span class="xb-n">3</span><div><b>Power input (J3)</b> — Default horizontal XT30PW-M input. Pin 1 is positive.</div></li>
+    <li id="tour-3"><span class="xb-n">3</span><div><b>Power input (J3)</b> — Keyed XT30 power input. Contact 1 is ground and contact 2 is positive.</div></li>
     <li id="tour-4"><span class="xb-n">4</span><div><b>Motor output (J4)</b> — Default screw-terminal motor output. Pin 1 is MOTOR A.</div></li>
     <li id="tour-5"><span class="xb-n">5</span><div><b>Encoder (J5)</b> — 5 V, ground, raw encoder A and raw encoder B.</div></li>
     <li id="tour-6"><span class="xb-n">6</span><div><b>Screw-terminal power option (J6)</b> — Populate in place of J3.</div></li>
@@ -119,7 +111,7 @@ The numbers on the drawing match the list below it. The board is shown from the 
     <li id="tour-10"><span class="xb-n">10</span><div><b>Command lights</b> — Buffered direction A, direction B and PWM activity.</div></li>
     <li id="tour-11"><span class="xb-n">11</span><div><b>Fault lights</b> — Bridge, input, over-voltage, reverse and encoder-supply faults.</div></li>
     <li id="tour-12"><span class="xb-n">12</span><div><b>Overcurrent trimmer (RV1)</b> — Set and measure the trip threshold before driving a motor.</div></li>
-    <li id="tour-13"><span class="xb-n">13</span><div><b>Motor bridge (U1)</b> — VNH5019A-E motor driver and current measurement.</div></li>
+    <li id="tour-13"><span class="xb-n">13</span><div><b>Motor bridge (U1)</b> — <a href="/images/extensions/advanced-h-bridge-encoder-board/datasheets/vnh5019a.pdf">VNH5019A-E</a> motor driver and current measurement.</div></li>
     <li id="tour-14"><span class="xb-n">14</span><div><b>Cable ties</b> — One tie pair to each side for motor and power cable strain relief.</div></li>
   </ol>
   <figcaption>Point at a number, or tap it, to read what the part is; the same text is in the list. On a small screen, scroll the drawing sideways.</figcaption>
@@ -130,7 +122,26 @@ The numbers on the drawing match the list below it. The board is shown from the 
 
 ### J1: command socket and J2: monitor socket
 
-Component side up, contact 1 is at the top of the left column of each socket. Both sockets place odd contacts on the left and even contacts on the right. Both sockets are keyed, so check the keying against your cable.
+With the two sockets at the top of the board, contact 1 is the leftmost contact in the row nearest the lights. The odd-numbered contacts share that row. The even-numbered contacts sit closer to the board edge. Align the cable key with the notch facing the lights.
+
+{::nomarkdown}
+<figure class="xb-fig">
+  <div class="xb-fig-scroll">
+    <svg viewBox="0 0 380 160" role="img" aria-labelledby="hbridge-host-pinout">
+      <title id="hbridge-host-pinout">Component-side contact orientation of both host sockets</title>
+      <rect x="1" y="1" width="378" height="158" rx="8" fill="#22252a"/>
+      <text x="190" y="27" text-anchor="middle" fill="#f3f5f7" font-size="15">North edge of board</text>
+      <path d="M56 50H324V115H211V105H169V115H56Z" fill="#34393f" stroke="#828b95" stroke-width="2"/>
+      <g fill="#f3d37b" font-size="16" font-family="monospace" text-anchor="middle">
+        <text x="92" y="76">2</text><text x="141" y="76">4</text><text x="190" y="76">6</text><text x="239" y="76">8</text><text x="288" y="76">10</text>
+        <text x="92" y="100" font-weight="700">1</text><text x="141" y="100">3</text><text x="190" y="100">5</text><text x="239" y="100">7</text><text x="288" y="100">9</text>
+      </g>
+      <text x="190" y="140" text-anchor="middle" fill="#f3f5f7" font-size="15">Key notch · indicator side</text>
+    </svg>
+  </div>
+  <figcaption>Contact numbering on both host sockets, viewed from the component side.</figcaption>
+</figure>
+{:/nomarkdown}
 
 {::nomarkdown}
 <div class="xb-tablewrap"><table>
@@ -150,13 +161,15 @@ Component side up, contact 1 is at the top of the left column of each socket. Bo
 </table></div>
 {:/nomarkdown}
 
-### Power, motor and encoder connectors
+### Power, motor, encoder and brake connectors
 
 {::nomarkdown}
 <div class="xb-tablewrap"><table>
   <thead><tr><th>Connector</th><th>Contact</th><th>Function</th></tr></thead>
   <tbody>
-    <tr><td rowspan="2">J3 or J6 power</td><td>1</td><td><span class="xb-pill xb-p-sig">VIN</span> motor supply positive</td></tr>
+    <tr><td rowspan="2">XT30 power input (J3)</td><td>1</td><td><span class="xb-pill xb-p-gnd">GND</span></td></tr>
+    <tr><td>2</td><td><span class="xb-pill xb-p-sig">VIN</span> motor supply positive</td></tr>
+    <tr><td rowspan="2">Screw-terminal power input (J6)</td><td>1</td><td><span class="xb-pill xb-p-sig">VIN</span> motor supply positive</td></tr>
     <tr><td>2</td><td><span class="xb-pill xb-p-gnd">GND</span></td></tr>
     <tr><td rowspan="2">J4 or J7 motor</td><td>1</td><td><span class="xb-pill xb-p-sig">MOTOR A</span></td></tr>
     <tr><td>2</td><td><span class="xb-pill xb-p-sig">MOTOR B</span></td></tr>
@@ -164,11 +177,15 @@ Component side up, contact 1 is at the top of the left column of each socket. Bo
     <tr><td>2</td><td><span class="xb-pill xb-p-gnd">GND</span></td></tr>
     <tr><td>3</td><td><span class="xb-pill xb-p-sig">ENC A</span> raw channel A</td></tr>
     <tr><td>4</td><td><span class="xb-pill xb-p-sig">ENC B</span> raw channel B</td></tr>
+    <tr><td rowspan="2">J8 braking resistor</td><td>1</td><td><span class="xb-pill xb-p-sig">VMOTOR</span> protected motor rail</td></tr>
+    <tr><td>2</td><td>Switched return for the braking resistor</td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}
 
-Populate J3 (XT30PW-M) or J6 (5.08 mm screw terminal) for power. Populate J4 (5.08 mm screw terminal) or J7 (XT30PW-F) for the motor. Both alternatives keep their group’s contact order. Check polarity against the silkscreen and mating plug before applying power. Match the encoder&rsquo;s supply and output levels to J5 before connecting it.
+Populate J3 (XT30PW-M) or J6 (5.08 mm screw terminal) for power. Populate J4 (5.08 mm screw terminal) or J7 (XT30PW-F) for the motor. On the XT30 power input, the upper contact is ground and the lower contact is positive. On the screw-terminal input, the upper terminal is positive and the lower terminal is ground. Check cable polarity with a meter against the board’s plus and minus marks before applying power. Match the encoder&rsquo;s supply and output levels to J5 before connecting it.
+
+J5 contact 1 supplies protected 5 V to the encoder. Choose a single-ended encoder with 3.3 V-compatible A and B outputs, or use level translation. The two signal lines have their own input protection before the buffer, which sends 3.3 V logic back on J1 contacts 3 and 4. Check the encoder supply current against the host budget before connecting it.
 
 ### Solder links
 
@@ -183,11 +200,13 @@ Populate J3 (XT30PW-M) or J6 (5.08 mm screw terminal) for power. Populate J4 (5.
     <tr><td>SJF2</td><td>Cut to disable the over-voltage light</td><td>Bridged</td></tr>
     <tr><td>SJF3</td><td>Cut to disable the reverse-connection light</td><td>Bridged</td></tr>
     <tr><td>SJE1</td><td>Cut to disable the encoder-supply fault light</td><td>Bridged</td></tr>
-    <tr><td>SJ1</td><td>Joins the encoder 5&nbsp;V to a pull-up on encoder channel A</td><td>Open</td></tr>
-    <tr><td>SJ2</td><td>Joins the encoder 5&nbsp;V to a pull-up on encoder channel B</td><td>Open</td></tr>
+    <tr><td>SJ1</td><td>Connects encoder 5&nbsp;V to the optional channel A pull-up position R21</td><td>Open</td></tr>
+    <tr><td>SJ2</td><td>Connects encoder 5&nbsp;V to the optional channel B pull-up position R22</td><td>Open</td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}
+
+R21 and R22 are unpopulated in the default parts list. Closing SJ1 or SJ2 alone does not add a pull-up. Leave both links open for a 3.3 V push-pull encoder. For open-drain outputs, use a pull-up to a compatible logic rail.
 
 ## What you need {#what-you-need}
 
@@ -202,15 +221,88 @@ Populate J3 (XT30PW-M) or J6 (5.08 mm screw terminal) for power. Populate J4 (5.
 
 ## Get started {#get-started}
 
-![Smoothieboard V2 Prime with the command and monitor harnesses. A separate 12 V supply feeds the driver and a brushed motor has a separate four-wire encoder connection.](/images/extensions/advanced-h-bridge-encoder-board/prime-motor-encoder-wiring.png)
+{::nomarkdown}
+<figure class="xb-fig">
+  <div class="xb-fig-scroll" tabindex="0" role="region" aria-label="Scroll the motor and encoder wiring diagram">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1130 704" role="img" aria-labelledby="hbridge-hookup-title" style="min-width:42rem">
+  <title id="hbridge-hookup-title">Brushed motor, quadrature encoder and separate motor supply on a Smoothieboard V2 Prime</title>
+  <desc>Advanced H-bridge v41 default assembly. Embedded board PNG SHA-256 74c3baf78db484f7f577415c281ab6b7aa0ece15e3eb79115b0e5230f6de8d7f.</desc>
+  <rect x="0" y="0" width="100%" height="100%" rx="3" fill="#202020"/>
+  <image x="37" y="136" width="280" height="279.99999999999994" href="https://assets.smoothieware.org/images/extensions/equipment/smoothieboard-v2-prime-2660.webp"/>
+  <image x="430" y="126" width="376" height="271.55555555555554" href="/images/extensions/advanced-h-bridge-encoder-board/default-assembly-diagram.png"/>
+  <text x="177" y="116" font-size="19" font-weight="600" text-anchor="middle" fill="#ededed">Smoothieboard V2 Prime</text>
+  <text x="620" y="70" font-size="19" font-weight="600" text-anchor="middle" fill="#ededed">Advanced H-bridge</text>
+  <path d="M170.77,288.84L345,288.84L345,95L550.11,95L550.11,152.11" stroke="#807f99" stroke-linejoin="round" stroke-width="12" fill="none"/>
+  <path d="M170.77,288.84L345,288.84L345,95L550.11,95L550.11,152.11" stroke="#ede4f0" stroke-linejoin="round" stroke-width="7" fill="none"/>
+  <path d="M170.77,288.84L345,288.84L345,95L550.11,95L550.11,152.11" stroke="#b55c59" stroke-linejoin="round" stroke-width="1.4" fill="none"/>
+  <circle cx="170.77" cy="288.84" r="5" stroke="#ffffff" stroke-width="2" fill="#bc5552"/>
+  <circle cx="550.11" cy="159.42" r="5" stroke="#ffffff" stroke-width="2" fill="#bc5552"/>
+  <text x="428" y="78" font-size="15" font-weight="600" text-anchor="middle" fill="#ededed">J37 → J1</text>
+  <text x="156" y="616" font-size="18" font-weight="600" text-anchor="middle" fill="#ededed">12 V motor supply</text>
+  <g aria-label="Generic 12 volt DC power brick with a two-terminal output adapter">
+    <path d="M51 483H35q-7 0 -7 8v11" fill="none" stroke="#9a9a9a" stroke-width="4"/>
+    <rect x="51" y="446" width="160" height="57" rx="8" fill="#262626" stroke="#a2a2a2" stroke-width="2"/>
+    <path d="M58 456v37" stroke="#555" stroke-width="2"/>
+    <path d="M62 456v37" stroke="#555" stroke-width="2"/>
+    <path d="M66 456v37" stroke="#555" stroke-width="2"/>
+    <text x="135" y="480" fill="#e5e5e5" font-family="sans-serif" text-anchor="middle" font-size="17">12 V DC</text>
+    <path d="M211 476h12v29H185v19" fill="none" stroke="#a4a4a4" stroke-width="4"/>
+    <rect x="150" y="522" width="91" height="29" rx="3" fill="#33443a" stroke="#99a49b"/>
+    <circle cx="167" cy="537" r="7" fill="#b7bec4" stroke="#161616"/>
+    <text x="167" y="517" fill="#ededed" font-family="sans-serif" text-anchor="middle" font-size="17">−</text>
+    <circle cx="224" cy="537" r="7" fill="#c46b55" stroke="#161616"/>
+    <text x="224" y="517" fill="#ededed" font-family="sans-serif" text-anchor="middle" font-size="17">+</text>
+  </g>
+  <path d="M434.0 256.56L378.0 256.56L378.0 560.0L224.0 560.0L224.0 537.0" fill="none" stroke="#b64d37" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="434.00" cy="230.44" r="4" fill="#b64d37" stroke="#fff"/>
+  <path d="M434.0 230.44L353.0 230.44L353.0 575.0L167.0 575.0L167.0 537.0" fill="none" stroke="#aeb5bb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="434.00" cy="256.56" r="4" fill="#303744" stroke="#fff"/>
+  <text x="367" y="629" font-size="15" font-weight="600" text-anchor="middle" fill="#ededed">J3 contact 2 positive · 1 ground</text>
+  <rect x="242" y="554" width="38" height="12" rx="3" fill="#fff4e6" stroke="#b64d37" stroke-width="2"/>
+  <text x="261" y="544" font-size="14" font-weight="600" text-anchor="middle" fill="#ededed">Fuse</text>
+  <g transform="translate(905 235)" stroke-width="3">
+    <path d="M18 18h123l15 22v70l-15 18H18Z" fill="#89939f" stroke="#55606a"/>
+    <ellipse cx="20" cy="73" rx="18" ry="55" fill="#abb4be" stroke="#5b6772"/>
+    <ellipse cx="145" cy="73" rx="15" ry="50" fill="#59636b" stroke="#46515b"/>
+    <path d="M145 63h34v20h-34" fill="#b5bec8" stroke="#646e78"/>
+    <rect x="2" y="43" width="28" height="61" rx="7" fill="#23303b" stroke="#111d26"/>
+  </g>
+  <text x="991" y="215" font-size="18" font-weight="600" text-anchor="middle" fill="#ededed">Brushed DC motor</text>
+  <path d="M799.0 319.22L857.0 319.22L857.0 283.0L907.0 283.0" fill="none" stroke="#b64d37" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="799.00" cy="319.22" r="4" fill="#b64d37" stroke="#fff"/>
+  <path d="M799.0 292.69L857.0 292.69L857.0 263.0L907.0 263.0" fill="none" stroke="#aeb5bb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="799.00" cy="292.69" r="4" fill="#303744" stroke="#fff"/>
+  <text x="882" y="375" font-size="15" font-weight="600" text-anchor="middle" fill="#ededed">J4 · 1 A · 2 B</text>
+  <g transform="translate(904 454)">
+    <rect x="0" y="0" width="139" height="115" rx="10" fill="#2b3640" stroke="#162733" stroke-width="3"/>
+    <circle cx="76" cy="55" r="34" fill="#76838f" stroke="#a5adb4" stroke-width="3"/>
+    <circle cx="76" cy="55" r="16" fill="#273541" stroke="#b1bdc9" stroke-width="4"/>
+    <rect x="-9" y="18" width="12" height="77" rx="3" fill="#ede4cd" stroke="#7d756b" stroke-width="2"/>
+  </g>
+  <text x="974" y="594" font-size="18" font-weight="600" text-anchor="middle" fill="#ededed">Motor-shaft encoder</text>
+  <path d="M571.0 375.62L571.0 433.0L780.0 433.0L780.0 480.0L896.0 480.0" fill="none" stroke="#b64d37" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="571.00" cy="375.62" r="4" fill="#b64d37" stroke="#fff"/>
+  <path d="M584.06 375.62L584.06 451.0L800.0 451.0L800.0 494.0L896.0 494.0" fill="none" stroke="#aeb5bb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="584.06" cy="375.62" r="4" fill="#303744" stroke="#fff"/>
+  <path d="M597.11 375.62L597.11 469.0L820.0 469.0L820.0 508.0L896.0 508.0" fill="none" stroke="#5b8465" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="597.11" cy="375.62" r="4" fill="#5b8465" stroke="#fff"/>
+  <path d="M610.17 375.62L610.17 487.0L840.0 487.0L840.0 522.0L896.0 522.0" fill="none" stroke="#3d659e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="610.17" cy="375.62" r="4" fill="#3d659e" stroke="#fff"/>
+  <text x="650" y="589" font-size="15" font-weight="600" text-anchor="middle" fill="#ededed">J5 · 1 encoder 5 V · 2 ground · 3 A · 4 B</text>
+  <text x="564" y="670" font-size="16" font-weight="600" text-anchor="middle" fill="#ededed">Verify encoder voltage and direction before applying motor power. Map the separate J2 monitor harness by signal.</text>
+</svg>
+  </div>
+  <figcaption>Prime J37 sends commands to J1. The fused motor supply goes to J3, the motor to J4, and its encoder to J5.</figcaption>
+</figure>
+{:/nomarkdown}
 
-Connect Prime G_F (J37) to J1 with a straight keyed cable. Route J2 through an individually mapped harness. Choose ADC-capable Prime contacts for J2 contacts 3 and 5, a digital input for contact 4 and a digital output for contact 6. Verify rails and firmware pin assignments before connecting either harness. The motor uses its own fused supply.
+Connect Prime G_F (J37) to J1 with a straight keyed cable. Route J2 through an individually mapped harness. Choose ADC-capable Prime contacts for J2 contacts 3 and 5, a digital input for contact 4 and a digital output for contact 6. Check both analogue signals against the ADC input range before connecting them. Leave contacts 7–9 unused and connect contact 10 to the host ground. Verify rails and firmware pin assignments before connecting either harness. The motor uses its own fused supply.
 
 {::nomarkdown}
 <ol class="xb-steps">
   <li class="xb-step">
     <h3>Tell the connectors apart</h3>
-    <p>With all power removed, distinguish J3, the motor supply input, from J4, the motor output. Never connect a supply to J4.</p>
+    <p>With all power removed, identify the fitted motor supply input (J3 or J6) and motor output (J4 or J7). Never connect a supply to a motor output.</p>
   </li>
   <li class="xb-step">
     <h3>Match the encoder</h3>
@@ -228,6 +320,7 @@ Connect Prime G_F (J37) to J1 with a straight keyed cable. Route J2 through an i
   <li class="xb-step">
     <h3>Keep the motor disconnected first</h3>
     <p>Check the direction lines, the PWM line being inactive, both diagnostic lines and the independent cutoff and reset behaviour before the motor is connected.</p>
+    <p>Return INA, INB and PWM to low before testing reset. The idle detector gates the reset pulse, so the bench configuration&rsquo;s INA-high startup state must be cleared before testing rearm. Keep the motor disconnected while checking the latch and its status output.</p>
   </li>
 </ol>
 {:/nomarkdown}
@@ -235,18 +328,25 @@ Connect Prime G_F (J37) to J1 with a straight keyed cable. Route J2 through an i
 ## Configuration {#configuration}
 
 {::nomarkdown}
+<sl-alert variant="primary" open>
+  <sl-icon slot="icon" name="info-circle"></sl-icon>
+  If your intended use for this board is not fully supported by Smoothieware, or the firmware support or instructions here are incomplete or unclear, email <a href="mailto:wolf.arthur@gmail.com">wolf.arthur@gmail.com</a>. Include the board name, firmware version and what you want to do.
+</sl-alert>
+{:/nomarkdown}
+
+{::nomarkdown}
 <div class="xb-tablewrap"><table>
   <thead><tr><th>You want</th><th>Module</th><th>Example</th></tr></thead>
   <tbody>
     <tr><td>A closed-loop motor axis with current limiting and fault handling</td><td>None in SmoothieV2</td><td>Not supported</td></tr>
-    <tr><td>Check command signal wiring</td><td>Switch</td><td>Bench example below with motor power disconnected</td></tr>
+    <tr><td>Check command signal wiring</td><td><a href="/switch">Switch</a></td><td>Bench example below with motor power disconnected</td></tr>
     <tr><td>Turn a fixed-direction fan on above a temperature</td><td>TemperatureSwitch and Switch</td><td>Temperature-controlled command example below</td></tr>
     <tr><td>Reverse the fan automatically</td><td>External motor controller or state machine</td><td>Turn PWM off, wait for the shaft to stop, change direction, then restart while monitoring the driver</td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}
 
-This board needs software that coordinates the two direction lines and the PWM, samples the current monitor during a settled PWM window, regulates the drive, reads the quadrature encoder and handles the diagnostic lines and the latch policy. SmoothieV2 provides no such controller: its rotary-encoder module is a handwheel input, its temperature control is a heater regulator, and its step and direction actuator is a different interface. Do not repurpose a heater regulator, invent current-loop gains, treat a generic PWM command as a complete motor setup, or bypass the hardware latch.
+You can check the command pins with SmoothieV2. To control a motor using the encoder, you need a controller that reads the encoder and the fault lines and sets direction and PWM together. It also needs to read the current after the PWM signal has settled and handle a latched fault. Keep the hardware latch in place. The rotary-encoder module reads a handwheel, and the temperature control module runs a heater. Neither can do this job.
 
 ### Check the three command lines on a Prime
 
@@ -257,6 +357,8 @@ For a Smoothieboard V2 Prime, connect its G_F header to J1 with a straight keyed
 bridge_ina.enable         = true
 bridge_ina.output_pin     = PA4
 bridge_ina.output_type    = digital
+bridge_ina.input_on_command  = M702
+bridge_ina.input_off_command = M703
 bridge_ina.startup_state  = true
 bridge_ina.halt_set_to    = false
 
@@ -275,7 +377,7 @@ bridge_drive.startup_state     = false
 bridge_drive.halt_set_to       = false
 ```
 
-Merge the entries into your existing section and use unused command numbers. Check power sequencing, diagnostics, the current latch and the halt state before applying motor power. The commands can exercise signal wiring, and the hardware cutoff stays in the drive path.
+Merge the entries into your existing section and use unused command numbers. With motor power disconnected and TemperatureSwitch disabled, use <mcode>M701</mcode> to clear PWM and <mcode>M703</mcode> to clear INA. Verify that INB is also low before testing reset. Check power sequencing, diagnostics, the current latch and the halt state before applying motor power. The commands can exercise signal wiring, and the hardware cutoff stays in the drive path.
 
 ### Temperature-controlled fan
 
@@ -292,36 +394,29 @@ bridge_fan.heatup_poll   = 2
 bridge_fan.cooldown_poll = 2
 ```
 
-For pull-in and push-out modes, use one temperature request feeding a controller that owns both direction pins and the PWM pin. Program a stop, wait for measured shaft speed to reach zero, select the other direction, then restart. Preserve the overcurrent latch and account for the energy returned during each stop. A pair of independent temperature switches has no mechanism to enforce this sequence.
+The two polling values are in seconds. The fan request turns on at or above 45&nbsp;°C and turns off below it. Keep the motor supply disconnected while checking the PWM command LED by warming and cooling the configured sensor. The level trigger has one threshold. A reading that oscillates around it can cycle the command.
+
+Use the manual <mcode>M700</mcode> and <mcode>M701</mcode> commands for the bench check with TemperatureSwitch disabled. When TemperatureSwitch is active, it sends a new request only when its temperature state changes. A manual override can persist until the next threshold crossing.
+
+### Reversible ventilation with a separate controller
+
+Use a brushed fan rated for both directions and a controller that owns INA, INB and PWM, reads the encoder and monitors the board’s fault output. A temperature band can request intake below its lower threshold and exhaust above its upper threshold. Between thresholds, retain the previous request to avoid repeated reversals. Select the thresholds for the installation and confirm which motor direction produces each airflow.
+
+On a direction change, remove PWM and wait for measured shaft speed to reach zero. Then select the other direction and ramp the drive while monitoring current. Check the returned energy during each stop and keep the hardware overcurrent latch in the drive path. On a fault or invalid temperature reading, leave PWM disabled. Test both transitions with the motor supply disconnected before commissioning the fan. SmoothieV2’s TemperatureSwitch can exercise a single fixed-direction command as shown above. The separate controller implements the stop and reversal sequence.
 
 ## How it works {#how-it-works}
 
-{::nomarkdown}
-<figure class="xb-fig">
-  <div class="xb-fig-scroll" tabindex="0" role="region" aria-label="Signal path">
-  <svg viewBox="0 0 1000 170" role="img" aria-labelledby="xb-how-t">
-    <title id="xb-how-t">Motor power passes the input protection to the H-bridge, which drives the motor; its current sense feeds a comparator and latch that can gate the PWM, and the encoder returns to the host.</title>
-    <g font-size="13" font-weight="700" text-anchor="middle" fill="#eaeaea">
-      <rect x="20" y="55" width="140" height="60" rx="8" fill="#1f2226" stroke="#e0a877"/><text x="90" y="80">J3 power</text><text x="90" y="100" font-weight="400" fill="#b3b3b3">XT30</text>
-      <rect x="200" y="55" width="160" height="60" rx="8" fill="#292929" stroke="#5fb3ff"/><text x="280" y="80">Input protection</text><text x="280" y="100" font-weight="400" fill="#b3b3b3">LTC4368, Q1, D1</text>
-      <rect x="400" y="55" width="160" height="60" rx="8" fill="#292929" stroke="#6fe08a"/><text x="480" y="80">H-bridge</text><text x="480" y="100" font-weight="400" fill="#b3b3b3">VNH5019A-E</text>
-      <rect x="600" y="55" width="140" height="60" rx="8" fill="#1f2226" stroke="#e0a877"/><text x="670" y="80">J4 motor</text><text x="670" y="100" font-weight="400" fill="#b3b3b3">and J5 encoder</text>
-      <rect x="780" y="55" width="200" height="60" rx="8" fill="#292929" stroke="#e0a877"/><text x="880" y="80">Cutoff path</text><text x="880" y="100" font-weight="400" fill="#b3b3b3">U2, U3, U4 gate the PWM</text>
-    </g>
-    <g stroke-width="3" fill="none" stroke="#b3b3b3"><path d="M160 85H200"/><path d="M360 85H400"/><path d="M560 85H600"/><path d="M740 85H780"/></g>
-  </svg>
-  </div>
-  <figcaption>The cutoff path watches the bridge current and gates the PWM in hardware, separately from the host.</figcaption>
-</figure>
-{:/nomarkdown}
+The fused supply enters at J3 or J6. The <a href="/images/extensions/advanced-h-bridge-encoder-board/datasheets/ltc4368.pdf">LTC4368</a> input stage drives two back-to-back MOSFETs, QF4 and QF5, and senses supply current through RF5. The <a href="/images/extensions/advanced-h-bridge-encoder-board/datasheets/vnh5019a.pdf">VNH5019A-E</a> drives the motor on J4 or J7.
 
-J1 carries the direction and PWM commands, the encoder returns and the two diagnostic lines; J2 carries the current and supply monitoring and the overcurrent status and reset. A comparator, a latch and logic gates form a hardware cutoff around the bridge. Check the cutoff timing, the reset behaviour and the power sequence on your setup. Motor power enters at J3 and the motor connects at J4; it must never be powered through a Gadgeteer 5&nbsp;V pin.
+The <a href="/images/extensions/advanced-h-bridge-encoder-board/datasheets/tlv9062.pdf">TLV9062</a> conditions the bridge current-sense output. The <a href="/images/extensions/advanced-h-bridge-encoder-board/datasheets/tlv7041.pdf">TLV7041</a> compares that signal with the trimmer reference. When the comparator trips, the latch holds the fault and the logic gates block the PWM. Check the trip timing, reset and power sequence before connecting the motor.
 
-## Mechanical layout and braking {#compact-revision}
+J1 carries the direction and PWM commands, both bridge diagnostics and conditioned encoder channels. J2 exposes the current and supply monitor signals, overcurrent status and reset. The [schematic download](#downloads) shows how the protection and control paths connect.
+
+## Mechanical layout and braking {#mechanical-layout-and-braking}
 
 The outline measures 70 × 50 mm, with four corner holes on a 60 × 40 mm grid. The two keyed Gadgeteer sockets sit end to end along the top. Both motor power and motor output have a horizontal XT30 and a 5.08 mm screw-terminal option. Fit one connector per group. Tie holes provide cable restraint near the field connections. Check enclosure clearance for the solder tails behind the alternative connector pads. Front lights show the 5 V rail, motor rail, command inputs and fault state.
 
-A separate hardware circuit switches the external braking resistor connected to J8. Contact 1 carries the protected motor rail and contact 2 is the switched return. It is intended to work even if the controller loses power. In an ideal first-turn-on simulation with an 800 µF capacitor, a 13.2 V starting rail and 5 A of returned current, an assumed 50 µs response gives a 15.398 V peak. The assumed 100 µs response exceeds the 15.5 V screening ceiling at 15.710 V. The current path layout, actual switching delays, resistor pulse energy and loss-of-supply behavior still require qualification.
+A <a href="/images/extensions/advanced-h-bridge-encoder-board/datasheets/tlv1701.pdf">TLV1701</a> comparator senses the rail voltage and a <a href="/images/extensions/advanced-h-bridge-encoder-board/datasheets/ucc27511a.pdf">UCC27511A</a> gate driver controls the MOSFET that switches the external braking resistor connected to J8. Contact 1 carries the protected motor rail and contact 2 is the switched return. It is intended to work even if the controller loses power. In an ideal first-turn-on simulation with an 800 µF capacitor, a 13.2 V starting rail and 5 A of returned current, an assumed 50 µs response gives a 15.398 V peak. The assumed 100 µs response exceeds the 15.5 V screening ceiling at 15.710 V. The current path layout, actual switching delays, resistor pulse energy and loss-of-supply behavior still require qualification.
 
 ## Troubleshooting {#troubleshooting}
 
@@ -338,10 +433,10 @@ A separate hardware circuit switches the external braking resistor connected to 
 <div class="xb-tablewrap"><table>
   <thead><tr><th>Symptom</th><th>Check</th></tr></thead>
   <tbody>
-    <tr><td>Motor does not turn</td><td>Supply on J3, the PWM and direction lines, the diagnostic lines, and whether the overcurrent latch has tripped.</td></tr>
-    <tr><td>Bridge fault light on</td><td>The latch holds its state until reset on J2 contact 6; check the motor, the wiring and the trimmer setting.</td></tr>
+    <tr><td>Motor does not turn</td><td>Supply at the fitted input (J3 or J6), the PWM and direction lines, the diagnostic lines, and whether the overcurrent latch has tripped.</td></tr>
+    <tr><td>Bridge fault light on</td><td>Check the motor, wiring and trimmer setting. Clear the cause, bring INA, INB and PWM low, then pulse reset on J2 contact 6. Check that the fault indication clears before requesting motion.</td></tr>
     <tr><td>Encoder reads nothing</td><td>J5 supply and wiring, the pull-up links SJ1 and SJ2 for an open-collector encoder, and the encoder&rsquo;s output level.</td></tr>
-    <tr><td>Everything dark with supply connected</td><td>The 8&nbsp;A fuse, the polarity of J3, and the supply fault lights.</td></tr>
+    <tr><td>Everything dark with supply connected</td><td>The 8&nbsp;A fuse, the polarity of the fitted power input, and the supply fault lights.</td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}
@@ -350,13 +445,25 @@ Still stuck? Read [how to ask for help](/help-guidelines) or see the general [tr
 
 ## Downloads {#downloads}
 
+Open the schematic on the sheet you need.
+
+1. [Main circuit](/images/extensions/advanced-h-bridge-encoder-board/schematic.pdf#page=1)
+2. [Power and motor connector options](/images/extensions/advanced-h-bridge-encoder-board/schematic.pdf#page=2)
+3. [Rail indicators](/images/extensions/advanced-h-bridge-encoder-board/schematic.pdf#page=3)
+4. [Command indicators](/images/extensions/advanced-h-bridge-encoder-board/schematic.pdf#page=4)
+5. [Braking shunt](/images/extensions/advanced-h-bridge-encoder-board/schematic.pdf#page=5)
+6. [Encoder supply](/images/extensions/advanced-h-bridge-encoder-board/schematic.pdf#page=6)
+7. [Motor supply protection](/images/extensions/advanced-h-bridge-encoder-board/schematic.pdf#page=7)
+8. [Motor voltage and current monitoring](/images/extensions/advanced-h-bridge-encoder-board/schematic.pdf#page=8)
+
 {::nomarkdown}
 <div class="xb-tablewrap"><table>
   <thead><tr><th>File</th><th>What it is</th></tr></thead>
   <tbody>
-    <tr><td><a href="/images/extensions/advanced-h-bridge-encoder-board/schematic.pdf">Schematic (PDF)</a></td><td>The complete circuit diagram.</td></tr>
+    <tr><td><a href="/images/extensions/advanced-h-bridge-encoder-board/schematic.pdf">Schematic (PDF)</a></td><td>Eight sheets covering the driver, wiring, indicators and protection circuits.</td></tr>
+    <tr><td><a href="/images/extensions/advanced-h-bridge-encoder-board/prime-motor-encoder-hookup.png">Motor and encoder wiring (PNG)</a></td><td>Printable copy of the Prime, motor supply, driver, motor and encoder wiring.</td></tr>
     <tr><td><a href="/images/extensions/advanced-h-bridge-encoder-board/bom.csv">Parts list (CSV)</a></td><td>Every component with its value and footprint</td></tr>
-    <tr><td><a href="/images/extensions/advanced-h-bridge-encoder-board/advanced-h-bridge-encoder-board-assembly-diagram.png">Board drawing (PNG)</a></td><td>The top view used on this page, at full resolution</td></tr>
+    <tr><td><a href="/images/extensions/advanced-h-bridge-encoder-board/default-assembly-diagram.png">Board drawing (PNG)</a></td><td>The top view used on this page, at full resolution</td></tr>
     <tr><td><a href="/images/extensions/advanced-h-bridge-encoder-board/populated-isometric.png">Assembled view (PNG)</a></td><td>Default input and motor connector population</td></tr>
     <tr><td><a href="/images/extensions/advanced-h-bridge-encoder-board/alternate-connector-isometric.png">Alternate connectors (PNG)</a> · <a href="/images/extensions/advanced-h-bridge-encoder-board/alternate-connector-top.png">Top view</a></td><td>Board with the alternate connector positions populated</td></tr>
     <tr><td><a href="/images/extensions/advanced-h-bridge-encoder-board/alternate-connector-population.csv">Alternate connector list (CSV)</a></td><td>Connector positions to fit or leave empty</td></tr>
@@ -426,13 +533,15 @@ Design values and parts-list values, as the last column says.
 <div class="xb-tablewrap"><table class="xb-elec">
   <thead><tr><th>Parameter</th><th>Applies to</th><th>Lower</th><th>Nominal</th><th>Upper</th><th>Basis and conditions</th></tr></thead>
   <tbody>
-    <tr><td>Motor supply</td><td>J3</td><td>10.8 V</td><td>12 V</td><td>13.2 V</td><td>Design value</td></tr>
-    <tr><td>Motor current, continuous</td><td>J4</td><td>—</td><td>—</td><td>5 A</td><td>Design target. Thermal and current qualification pending.</td></tr>
+    <tr><td>Motor supply</td><td>J3 or J6</td><td>10.8 V</td><td>12 V</td><td>13.2 V</td><td>Design value</td></tr>
+    <tr><td>Motor current, continuous</td><td>J4 or J7</td><td>—</td><td>—</td><td>5 A</td><td>Design target. Thermal and current qualification pending.</td></tr>
     <tr><td>PWM frequency</td><td>J1 contact 9</td><td>—</td><td>—</td><td>20 kHz</td><td>Design value and board silk</td></tr>
-    <tr><td>Fuse</td><td>J3 supply</td><td>—</td><td>8 A</td><td>—</td><td>Board silk; no fuse is fitted on the board</td></tr>
+    <tr><td>Fuse</td><td>Motor supply lead</td><td>—</td><td>8 A</td><td>—</td><td>Board silk; no fuse is fitted on the board</td></tr>
     <tr><td>Current sense resistor</td><td>RF5</td><td>—</td><td>6.2 m&Omega;, 1&nbsp;%, 2 W</td><td>—</td><td>Parts list</td></tr>
     <tr><td>Bulk capacitor, surge diode</td><td>C1, D1</td><td>—</td><td>1000 &micro;F, SMBJ15A</td><td>—</td><td>Parts list</td></tr>
     <tr><td>Logic supply</td><td>J1, J2 contact 1</td><td>—</td><td>3.3 V</td><td>—</td><td>Host supply</td></tr>
+    <tr><td>Motor rail monitor</td><td>J2 contact 5</td><td>2.30 V</td><td>2.55 V</td><td>2.81 V</td><td>Calculated for the 10.8–13.2 V motor rail with the 100 kΩ / 27 kΩ divider. The buffer may saturate near its 3.3 V supply during a surge.</td></tr>
+    <tr><td>Motor current monitor at 5 A</td><td>J2 contact 3</td><td>1.30 V</td><td>1.88 V</td><td>2.81 V</td><td>Calculated from the component sense-ratio spread. Calibrate on hardware and sample during settled drive intervals.</td></tr>
     <tr><td>Encoder levels</td><td>J5</td><td>—</td><td>—</td><td>—</td><td>Match to the encoder before connecting</td></tr>
   </tbody>
 </table></div>
@@ -440,10 +549,32 @@ Design values and parts-list values, as the last column says.
 
 ### Prime headers
 
-Check the rail positions on the Prime&rsquo;s physical headers: verify numbered continuity with the power removed, and name the Prime board for any pin allocation.
+With the power off, check your cable against the numbered contacts on the Prime pinout. Check which contacts carry power before you plug it in. If you share a pin map, include the Prime board revision.
 
 See all boards on the [extension boards](/extension-boards) page.
 
 ## Appendix: datasheets {#datasheets}
 
-- [VNH5019A-E motor driver datasheet](https://www.st.com/resource/en/datasheet/vnh5019a-e.pdf) (STMicroelectronics). Use its bridge truth table and fault behavior when integrating a motor controller.
+Select a first-page preview to open its datasheet.
+
+{::nomarkdown}
+<div class="xb-cards">
+<figure class="xb-card"><a href="/images/extensions/advanced-h-bridge-encoder-board/datasheets/vnh5019a.pdf"><img width="145" loading="lazy" src="/images/extensions/advanced-h-bridge-encoder-board/datasheets/vnh5019a-first-page.png" alt="First page of the VNH5019A-E datasheet"><b>VNH5019A-E datasheet</b></a><figcaption>Automotive fully integrated H-bridge motor driver. STMicroelectronics, 38 pages.</figcaption></figure>
+<figure class="xb-card"><a href="/images/extensions/advanced-h-bridge-encoder-board/datasheets/ltc4368.pdf"><img width="145" loading="lazy" src="/images/extensions/advanced-h-bridge-encoder-board/datasheets/ltc4368-first-page.png" alt="First page of the LTC4368 datasheet"><b>LTC4368 datasheet</b></a><figcaption>UV/OV and reverse protection controller with bidirectional circuit breaker. Analog Devices, 22 pages.</figcaption></figure>
+<figure class="xb-card"><a href="/images/extensions/advanced-h-bridge-encoder-board/datasheets/tlv9062.pdf"><img width="145" loading="lazy" src="/images/extensions/advanced-h-bridge-encoder-board/datasheets/tlv9062-first-page.png" alt="First page of the TLV9062 datasheet"><b>TLV9062 datasheet</b></a><figcaption>TLV906x/TLV906xS operational amplifiers. Texas Instruments, 99 pages.</figcaption></figure>
+<figure class="xb-card"><a href="/images/extensions/advanced-h-bridge-encoder-board/datasheets/tlv7041.pdf"><img width="145" loading="lazy" src="/images/extensions/advanced-h-bridge-encoder-board/datasheets/tlv7041-first-page.png" alt="First page of the TLV7041 datasheet"><b>TLV7041 datasheet</b></a><figcaption>TLV703x and TLV704x nanopower comparators. Texas Instruments, 72 pages.</figcaption></figure>
+<figure class="xb-card"><a href="/images/extensions/advanced-h-bridge-encoder-board/datasheets/tlv1701.pdf"><img width="145" loading="lazy" src="/images/extensions/advanced-h-bridge-encoder-board/datasheets/tlv1701-first-page.png" alt="First page of the TLV1701 datasheet"><b>TLV1701 datasheet</b></a><figcaption>TLV170x micropower comparators. Texas Instruments, 39 pages.</figcaption></figure>
+<figure class="xb-card"><a href="/images/extensions/advanced-h-bridge-encoder-board/datasheets/ucc27511a.pdf"><img width="145" loading="lazy" src="/images/extensions/advanced-h-bridge-encoder-board/datasheets/ucc27511a-first-page.png" alt="First page of the UCC27511A datasheet"><b>UCC27511A datasheet</b></a><figcaption>Single-channel high-speed low-side gate driver. Texas Instruments, 36 pages.</figcaption></figure>
+</div>
+{:/nomarkdown}
+
+## Appendix: simulation {#simulation}
+
+An idealized brake simulation started the protected motor rail at 13.2&nbsp;V with 800&nbsp;µF of capacitance, then injected 5&nbsp;A to represent regeneration. The model switched in a 2.835&nbsp;Ω braking resistor after the bus crossed 15.085&nbsp;V. The delay was an input to the model.
+
+| Assumed turn-on delay | Simulated rail peak | Against the 15.5 V screening ceiling |
+| --- | --- | --- |
+| 50 µs | 15.40 V | 0.10 V below |
+| 100 µs | 15.71 V | 0.21 V above |
+
+The comparison shows how a slower turn-on can push the rail above the screening ceiling. It covers the first braking pulse with an ideal switch. Real comparator and gate-drive delays, wiring inductance, capacitor ESR, repeated braking and resistor heating need hardware measurements.

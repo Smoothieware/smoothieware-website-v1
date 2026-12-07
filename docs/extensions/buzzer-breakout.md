@@ -14,8 +14,8 @@ redirect_from:
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Indicators</p>
-    <h1 id="buzzer-breakout">Buzzer breakout</h1>
-    <p class="xb-lead">A small sounder for end-of-job and status signals: one logic output switches it on, and it makes its own tone.</p>
+    <span id="buzzer-breakout"></span>
+    <p class="xb-lead">Use this board if you want Smoothie to beep when a job ends or signal a change in status. It takes one logic output and runs its own tone from 5&nbsp;V.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
       <a class="xb-btn" href="#pinout">Pinout</a>
@@ -37,25 +37,11 @@ redirect_from:
   <div class="xb-stat"><b>38 × 36</b><span>millimetres</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-  <a href="#datasheets">Datasheets</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
   <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
-  Not a safety alarm. Bridge only one pair on JP1, so two 5&nbsp;V supplies are never joined. J3 is wired ground, 5&nbsp;V, signal.
+  Use the buzzer as an indicator. Keep any required safety alarm independent. Bridge only one pair on JP1 so the two 5&nbsp;V supplies stay separate. The J3 contacts are ground, 5&nbsp;V and signal, in that order.
 </sl-alert>
 
 ## Tech specs {#specs}
@@ -75,7 +61,7 @@ redirect_from:
 </table></div>
 {:/nomarkdown}
 
-Every figure with its basis is in the [electrical specifications](#electrical) appendix; hole positions are in the [mounting dimensions](#mounting) appendix.
+Check the [electrical specifications](#electrical) when choosing a supply. See the [hole positions](#mounting) if you are making a mount.
 
 ## Board tour {#tour}
 
@@ -166,7 +152,7 @@ This example uses PB1 on Smoothieboard V2 Prime GF/J37 (the 2590 version; check 
 <ol class="xb-steps">
   <li class="xb-step">
     <h3>Check JP1</h3>
-    <p>Pads 1&ndash;2 bridged.</p>
+    <p>For power from J1, check that JP1 bridges pads 1 and 2 only.</p>
   </li>
   <li class="xb-step">
     <h3>Connect</h3>
@@ -209,7 +195,7 @@ bench_buzzer.subcode = 9
 bench_buzzer.halt_set_to = false
 ```
 
-PB1, the name and <code>M106.9</code>/<code>M107.9</code> must be unused. Merge into an existing <code>[switch]</code> section.
+Add these lines to your existing <code>[switch]</code> section if you have one. Check that PB1, <code>bench_buzzer</code> and the two commands are free. If you already use <code>M106.9</code> and <code>M107.9</code>, choose an unused subcode and use it in the test too.
 
 ## How it works {#how-it-works}
 

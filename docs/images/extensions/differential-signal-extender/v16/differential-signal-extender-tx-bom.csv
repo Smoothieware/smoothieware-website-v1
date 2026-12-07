@@ -1,0 +1,18 @@
+References,Quantity,Value,Footprint,Manufacturer,MPN,Source
+C1,1,100nF 50V X7R,Capacitor_SMD:C_0603_1608Metric,Murata,GRM188R71H104KA93D,
+C2,1,1uF 16V X7R,Capacitor_SMD:C_0603_1608Metric,Murata,GRM188R71C105KA12D,
+C3,1,1nF 1kV X7R,Capacitor_SMD:C_1206_3216Metric,Murata,GRM31BR73A102KW01L,
+D1,1,1N5819HW-7-F,Diode_SMD:D_SOD-123,Diodes Incorporated,1N5819HW-7-F,https://www.diodes.com/assets/Datasheets/1N5819HW.pdf
+D2,1,SMF5.0A,Diode_SMD:D_SMF,Littelfuse,SMF5.0A,https://www.littelfuse.com/assetdocs/tvs-diodes-smf-datasheet?assetguid=a4be2b40-c5bb-4c4a-a01f-3b0fb8a4ae0f
+D3,1,RED LED,LED_SMD:LED_0603_1608Metric,,,
+D4,1,BLUE LED,LED_SMD:LED_0603_1608Metric,,,
+F1,1,MF-MSMF050-2 0.5A,SmoothieBoardgen:Fuse_1812_4532Metric,Bourns,MF-MSMF050-2,https://www.bourns.com/docs/Product-Datasheets/mfmsmf.pdf
+J1,1,Y IN,SmoothieBoardgen:Samtec_SHF105_TH_LC,Samtec,SHF-105-01-L-D-TH-LC,https://suddendocs.samtec.com/catalog_english/shf.pdf
+J2,1,Y CHAIN,SmoothieBoardgen:Samtec_SHF105_TH_LC,Samtec,SHF-105-01-L-D-TH-LC,https://suddendocs.samtec.com/catalog_english/shf.pdf
+J3,1,CABLE OUT,Connector_RJ:RJ45_Amphenol_RJHSE5380,Amphenol,RJHSE-5380,https://cdn.amphenol-cs.com/media/wysiwyg/files/drawing/rjhse538x.pdf
+Q1,1,BSS138BK,Package_TO_SOT_SMD:SOT-23,Nexperia,"BSS138BK,215",https://assets.nexperia.com/documents/data-sheet/BSS138BK.pdf
+R1,1,100R 1%,Resistor_SMD:R_0603_1608Metric,Yageo,RC0603FR-07100RL,
+R2,1,10k 1%,Resistor_SMD:R_0603_1608Metric,Yageo,RC0603FR-0710KL,
+R3 R4,2,2.2k 1%,Resistor_SMD:R_0603_1608Metric,Yageo,RC0603FR-072K2L,
+R5,1,1M 1%,Resistor_SMD:R_0603_1608Metric,Yageo,RC0603FR-071ML,
+U1,1,THVD1451DR,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,Texas Instruments,THVD1451DR,https://www.ti.com/lit/ds/symlink/thvd1451.pdf

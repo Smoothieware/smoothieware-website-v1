@@ -11,7 +11,7 @@ permalink: /extensions/infrared-remote-emitter
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Outputs and power</p>
-    <h1 id="infrared-remote-emitter">Infrared remote emitter</h1>
+    <span id="infrared-remote-emitter"></span>
     <p class="xb-lead">Two infrared LEDs for sending remote-control signals to a camera, fan or lamp. One controller pin switches both. The firmware can produce a 38&nbsp;kHz carrier on that pin; sending coded remote commands needs your own driver.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -32,23 +32,6 @@ permalink: /extensions/infrared-remote-emitter
   <div class="xb-stat"><b>5 V</b><span>about 155 mA with both on</span></div>
   <div class="xb-stat"><b>50 &times; 50</b><span>millimetres, four M3 holes</span></div>
 </div>
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#options">Solder links</a>
-  <a href="#chaining">Chaining</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-  <a href="#simulation">Simulation</a>
-  <a href="#datasheets">Datasheets</a>
-</nav>
 <sl-alert variant="warning" open>
   <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
   The radiation is invisible. Do not stare into the LEDs at close range; the optical safety class of the board has not been assessed.
@@ -173,7 +156,7 @@ Check contact numbering with the power removed before wiring by hand.
   </li>
   <li class="xb-step">
     <h3>Connect with the power off</h3>
-    <p>Plug J1 into header GD.</p>
+    <p>With power off, connect J1 to GD (J35) on the Prime. Match contact 1 at each end.</p>
   </li>
   <li class="xb-step">
     <h3>Add the configuration</h3>
@@ -182,8 +165,8 @@ Check contact numbering with the power removed before wiring by hand.
   </li>
   <li class="xb-step">
     <h3>Test the output</h3>
-    <p>Send M812 and look through a phone camera, then send M813.</p>
-    <p class="xb-expect">The red LED should light while the carrier is on, and go out afterwards. This sends a bare carrier, not a command the appliance understands.</p>
+    <p>Send M812 to start the carrier. Point a phone camera at the infrared LEDs, then send M813 to turn them off. Some cameras filter infrared.</p>
+    <p class="xb-expect">The red LED should light when you start the carrier and go out when you stop it. To control the appliance you still need something to send its remote-control code.</p>
   </li>
 </ol>
 {:/nomarkdown}
@@ -191,10 +174,17 @@ Check contact numbering with the power removed before wiring by hand.
 ## Configuration {#configuration}
 
 {::nomarkdown}
+<sl-alert variant="primary" open>
+  <sl-icon slot="icon" name="info-circle"></sl-icon>
+  If your intended use for this board is not fully supported by Smoothieware, or the firmware support or instructions here are incomplete or unclear, email <a href="mailto:wolf.arthur@gmail.com">wolf.arthur@gmail.com</a>. Include the board name, firmware version and what you want to do.
+</sl-alert>
+{:/nomarkdown}
+
+{::nomarkdown}
 <div class="xb-tablewrap"><table>
   <thead><tr><th>You want</th><th>Module</th><th>Example</th></tr></thead>
   <tbody>
-    <tr><td>Produce a 38 kHz carrier for testing</td><td>Switch with hardware PWM</td><td>The entry below</td></tr>
+    <tr><td>Produce a 38 kHz carrier for testing</td><td><a href="/switch">Switch</a> with hardware PWM</td><td>The entry below</td></tr>
     <tr><td>Send remote-control codes</td><td>None</td><td>No SmoothieV2 module encodes infrared commands</td></tr>
   </tbody>
 </table></div>

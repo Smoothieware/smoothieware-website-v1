@@ -14,8 +14,8 @@ redirect_from:
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Cabling adapters</p>
-    <h1 id="d-sub-output-adapter">D-sub output adapter</h1>
-    <p class="xb-lead">The far end of a DE-9 cable extension: it receives seven signals and 5&nbsp;V, makes its own 3.3&nbsp;V and presents a ten-contact socket to a module.</p>
+    <span id="d-sub-output-adapter"></span>
+    <p class="xb-lead">Put this board at the module end of a DE-9 cable from the <a href="/extensions/d-sub-input-adapter">IN adapter</a>. It passes the seven signals to the module socket and makes 3.3&nbsp;V from the 5&nbsp;V supply on the cable.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
       <a class="xb-btn" href="#pinout">Pinout</a>
@@ -37,20 +37,6 @@ redirect_from:
   <div class="xb-stat"><b>33 × 26</b><span>millimetres</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-  <a href="#datasheets">Datasheets</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -165,7 +151,7 @@ The numbers on the drawing match the list below it.
 
 ## Get started {#get-started}
 
-This example reads a button through the OUT adapter alone, on Smoothieboard V2 Prime GF/J37.
+Start with the OUT adapter and one button on the Smoothieboard V2 Prime. Leave the far-end regulator unpowered for this test.
 
 {::nomarkdown}
 <figure class="xb-fig">
@@ -192,7 +178,7 @@ This example reads a button through the OUT adapter alone, on Smoothieboard V2 P
   </li>
   <li class="xb-step">
     <h3>Test</h3>
-    <p>With machine loads disabled, power up and press.</p>
+    <p>Leave the motors and heaters disabled. Power up the controller and press the button.</p>
     <p class="xb-expect">The controller halts.</p>
   </li>
 </ol>
@@ -218,11 +204,11 @@ extension_button.pin = PB1!^
 extension_button.press = KILL
 ```
 
-<code>^</code> turns on the pull-up, <code>!</code> makes the grounded button active. <code>KILL</code> is a software halt, not a safety emergency stop. See <a href="/button-box">button box</a>.
+<code>^</code> turns on the pull-up, <code>!</code> makes the grounded button active. <code>KILL</code> halts Smoothie in software. See <a href="/button-box">Button Box</a> for other commands you can assign. Use a separate <a href="/emergencystop">emergency stop circuit</a> to cut power to the machine.
 
 ## How it works {#how-it-works}
 
-Signals pass straight through, each with an ESD diode to ground. The regulator turns the cable&rsquo;s 5&nbsp;V into the module&rsquo;s 3.3&nbsp;V. In the button example it stays unpowered. The direction of each signal is set by the attached devices.
+Signals pass straight through, each with an ESD diode to ground. In the two-adapter setup, the regulator makes 3.3&nbsp;V for the module from the 5&nbsp;V sent by the [D-sub input adapter](/extensions/d-sub-input-adapter). Keep the two Qwiic power wires separate. The direction of each signal is set by the attached devices.
 
 {::nomarkdown}
 <figure class="xb-fig">

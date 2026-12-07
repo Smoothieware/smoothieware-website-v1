@@ -12,7 +12,7 @@ permalink: /extensions/raspberry-pi-zero-breakout
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Host adapters</p>
-    <h1 id="raspberry-pi-zero-breakout">Raspberry Pi Zero breakout</h1>
+    <span id="raspberry-pi-zero-breakout"></span>
     <p class="xb-lead">Mount a Raspberry Pi Zero beside the controller as a serial command host: buffered transmit and receive, its own 5&nbsp;V regulator and a power multiplexer, with lights for power and traffic.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -35,20 +35,6 @@ permalink: /extensions/raspberry-pi-zero-breakout
   <div class="xb-stat"><b>76 × 90</b><span>millimetres</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-  <a href="#datasheets">Datasheets</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -202,15 +188,15 @@ This wires a serial command link to Smoothieboard V2 Prime GB/J33.
 <ol class="xb-steps">
   <li class="xb-step">
     <h3>Check the Pi</h3>
-    <p>Model and 40-pin orientation, before fitting.</p>
+    <p>Check your Pi model and the orientation of its 40-pin connector before fitting it.</p>
   </li>
   <li class="xb-step">
     <h3>Wire with the power off</h3>
-    <p>J33 contacts 1, 4, 5 and 10 to J1 contacts with the same numbers.</p>
+    <p>With power off, match J33 contacts 1, 4, 5 and 10 to the same contact numbers on J1.</p>
   </li>
   <li class="xb-step">
     <h3>Set up the Pi</h3>
-    <p>Enable its serial port, remove any login console on it, 115200 baud 8N1.</p>
+    <p>Enable the serial port on the Pi and disable the login console on that port. Use 115200 baud, 8 data bits, no parity and one stop bit.</p>
   </li>
   <li class="xb-step">
     <h3>Configure the controller</h3>
@@ -230,7 +216,7 @@ This wires a serial command link to Smoothieboard V2 Prime GB/J33.
 <div class="xb-tablewrap"><table>
   <thead><tr><th>You want</th><th>Module</th><th>Example</th></tr></thead>
   <tbody>
-    <tr><td>A Raspberry Pi as command host</td><td>UART console</td><td><a href="#config-main">Setup</a></td></tr>
+    <tr><td>A Raspberry Pi as command host</td><td><a href="/uart">UART console</a></td><td><a href="#config-main">Setup</a></td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}

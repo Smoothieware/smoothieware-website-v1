@@ -11,8 +11,8 @@ permalink: /extensions/camera-trigger-board
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Sensors</p>
-    <h1 id="camera-trigger-board">Camera trigger board</h1>
-    <p class="xb-lead">Two isolated solid-state contacts, focus and shutter, for a camera with a compatible remote-release input, such as an E3-type 2.5&nbsp;mm jack. It suits commanded timelapse capture. It does not carry image data and does not control a camera over USB.</p>
+    <span id="camera-trigger-board"></span>
+    <p class="xb-lead">Use this board to take timelapse photos if your camera has a remote shutter socket that accepts contact closures, such as an E3-type 2.5&nbsp;mm jack. One isolated solid-state contact focuses and the other takes the picture. Transfer the photos from the camera itself.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
       <a class="xb-btn" href="#pinout">Pinout</a>
@@ -34,19 +34,6 @@ permalink: /extensions/camera-trigger-board
   <div class="xb-stat"><b>36 × 24.6</b><span>millimetres, two M3 holes</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -196,7 +183,7 @@ Use one camera-side connector only. The camera common is isolated from the host 
 <ol class="xb-steps">
   <li class="xb-step">
     <h3>Check the camera</h3>
-    <p>Confirm from its manual that its remote input is a contact closure between a common and each of focus and shutter, with a voltage and current inside what the contacts can switch. Check the contact ratings in the AQY212GS data sheet.</p>
+    <p>Look up the remote socket in the camera manual. It should fire the shutter when you short shutter to common and focus when you short focus to common. Check the camera voltage and current against the contact ratings in the AQY212GS data sheet.</p>
   </li>
   <li class="xb-step">
     <h3>Wire the controller</h3>
@@ -209,12 +196,19 @@ Use one camera-side connector only. The camera common is isolated from the host 
   </li>
   <li class="xb-step">
     <h3>Then the camera</h3>
-    <p>Only after the checks, connect the camera by the cable your camera requires. Focus-before-shutter timing and exposure times belong to the camera and your own settings.</p>
+    <p>Once both contacts pass the meter test, plug in the cable for your camera. Set how long to hold focus before opening the shutter, and how long to hold the shutter signal, for your camera and exposure.</p>
   </li>
 </ol>
 {:/nomarkdown}
 
 ## Configuration {#configuration}
+
+{::nomarkdown}
+<sl-alert variant="primary" open>
+  <sl-icon slot="icon" name="info-circle"></sl-icon>
+  If your intended use for this board is not fully supported by Smoothieware, or the firmware support or instructions here are incomplete or unclear, email <a href="mailto:wolf.arthur@gmail.com">wolf.arthur@gmail.com</a>. Include the board name, firmware version and what you want to do.
+</sl-alert>
+{:/nomarkdown}
 
 {::nomarkdown}
 <div class="xb-tablewrap"><table>
@@ -227,7 +221,7 @@ Use one camera-side connector only. The camera common is isolated from the host 
 </table></div>
 {:/nomarkdown}
 
-Two ordinary digital outputs are enough: the board needs no camera protocol. This is a bench configuration for the meter test only. It follows the [switch module](https://github.com/Smoothieware/SmoothieV2/blob/2a21c0108b1d095ecd8b2b9358e94055f053c003/Firmware/src/modules/tools/switch/Switch.cpp). Merge the entries into your existing <code>[switch]</code> section and reserve PB1 and PJ4.
+Use two digital outputs, one for focus and one for the shutter. This example is for the meter test with the camera unplugged. Set up the two outputs in the [Switch module](/switch), using this [firmware source](https://github.com/Smoothieware/SmoothieV2/blob/2a21c0108b1d095ecd8b2b9358e94055f053c003/Firmware/src/modules/tools/switch/Switch.cpp). Merge the entries into your existing <code>[switch]</code> section and reserve PB1 and PJ4.
 
 ```ini
 [switch]
@@ -257,7 +251,7 @@ camera_focus_bench.ignore_on_halt = false
 4. Send <code>M42.17</code>: both close.
 5. Send <code>M43.17</code>, then <code>M45.17</code>: both open before removing power.
 
-The startup and halt states apply after a successful configuration. They do not describe reset, boot or power-sequencing behaviour.
+These settings take effect once Smoothie has loaded the configuration. Check what happens at reset and while the supplies come up separately.
 
 ## How it works {#how-it-works}
 

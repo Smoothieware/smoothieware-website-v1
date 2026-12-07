@@ -7,11 +7,16 @@ permalink: /extensions/stepper-driver-breakout-allegro
 
 {% include _includes/extension-board-page.html %}
 
+<sl-alert variant="danger" open>
+  <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
+  <b>Do not order revision 19.</b> It connects the motor supply to the XT30 connector J2 the wrong way round. Revision 21, shown here, swaps the two contacts. It has not been built, so check the polarity of your connector and plug with a meter before applying power.
+</sl-alert>
+
 {::nomarkdown}
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Motors</p>
-    <h1 id="stepper-driver-breakout-allegro">Allegro stepper driver breakout board</h1>
+    <span id="stepper-driver-breakout-allegro"></span>
     <p class="xb-lead">One bipolar stepper driver channel on an Allegro A5984, for a single auxiliary motor controlled by STEP and DIR plus enable, reset and two microstep lines from the host. Motor power comes in on its own connector, with an input protection stage, and a trimmer sets the current reference. It is not pin-compatible with the Trinamic SPI driver board.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -20,7 +25,7 @@ permalink: /extensions/stepper-driver-breakout-allegro
     </div>
   </div>
   <figure>
-    <img src="https://assets.smoothieware.org/images/extensions/stepper-driver-breakout-allegro/stepper-driver-breakout-allegro-diagram.webp" alt="Top view of the Allegro stepper driver breakout board: a ten-contact socket at the top right, the driver chip at the centre right, a yellow XT30 power connector at the lower left and a green four-way motor terminal at the lower right.">
+    <img src="/images/extensions/stepper-driver-breakout-allegro/stepper-driver-breakout-allegro-diagram.webp" alt="Top view of the Allegro stepper driver breakout board: a ten-contact socket at the top right, the driver chip at the centre right, a yellow XT30 power connector at the lower left and a green four-way motor terminal at the lower right.">
     <figcaption>Top view, drawn from the board&rsquo;s design files. This is a drawing, not a photograph.</figcaption>
   </figure>
 </div>
@@ -34,20 +39,6 @@ permalink: /extensions/stepper-driver-breakout-allegro
   <div class="xb-stat"><b>52 × 56</b><span>millimetres, four M3 holes</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#current">Set the current</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -84,7 +75,7 @@ The numbers on the drawing match the list below it. The board is shown from the 
 <figure class="xb-tour">
   <div class="xb-tour-scroll" tabindex="0" role="region" aria-label="Annotated top view of the board">
     <div class="xb-tour-stage">
-      <img src="https://assets.smoothieware.org/images/extensions/stepper-driver-breakout-allegro/stepper-driver-breakout-allegro-diagram.webp" alt="Top view of the Allegro stepper driver breakout board with fourteen numbered markers that are explained in the list below.">
+      <img src="/images/extensions/stepper-driver-breakout-allegro/stepper-driver-breakout-allegro-diagram.webp" alt="Top view of the Allegro stepper driver breakout board with fourteen numbered markers that are explained in the list below.">
       <a class="xb-mk xb-pb" href="#tour-1" style="left:64%;top:7.4%" aria-label="1: input socket">1<span class="xb-pop"><b>Input socket (J1)</b> — a ten-contact socket (Gadgeteer Y in) carrying the fault return, STEP, DIR, enable, reset and two microstep controls. <i>See the pinout.</i></span></a>
       <a class="xb-mk" href="#tour-2" style="left:25%;top:70%" aria-label="2: motor power input">2<span class="xb-pop"><b>Motor power input (J2)</b> — an XT30 connector for the motor supply, labelled 12 to 24 V. Never power it from a Gadgeteer 5&nbsp;V pin.</span></a>
       <a class="xb-mk" href="#tour-3" style="left:63%;top:68%" aria-label="3: motor terminal">3<span class="xb-pop"><b>Motor terminal (J3)</b> — a four-way screw terminal: coil A on contacts 1 and 2, coil B on contacts 3 and 4.</span></a>
@@ -151,8 +142,8 @@ Contact 1 is at the lower left of the socket, next to the small arrow below it; 
 <div class="xb-tablewrap"><table>
   <thead><tr><th>Connector</th><th>Contact</th><th>Function</th></tr></thead>
   <tbody>
-    <tr><td rowspan="2">J2 power (XT30)</td><td>1</td><td><span class="xb-pill xb-p-sig">VIN</span> motor supply positive</td></tr>
-    <tr><td>2</td><td><span class="xb-pill xb-p-gnd">GND</span></td></tr>
+    <tr><td rowspan="2">J2 power (XT30)</td><td>1 (marked &minus;)</td><td><span class="xb-pill xb-p-gnd">GND</span></td></tr>
+    <tr><td>2 (marked +)</td><td><span class="xb-pill xb-p-sig">VIN</span> motor supply positive</td></tr>
     <tr><td rowspan="4">J3 motor</td><td>1</td><td><span class="xb-pill xb-p-sig">OUT1A</span> coil A</td></tr>
     <tr><td>2</td><td><span class="xb-pill xb-p-sig">OUT1B</span> coil A</td></tr>
     <tr><td>3</td><td><span class="xb-pill xb-p-sig">OUT2A</span> coil B</td></tr>
@@ -161,7 +152,7 @@ Contact 1 is at the lower left of the socket, next to the small arrow below it; 
 </table></div>
 {:/nomarkdown}
 
-Identify the two coil pairs of the motor with the power removed before wiring it. The XT30 polarity is taken from the schematic; check it against the plug.
+Identify the two coil pairs of the motor with the power removed before wiring it. The XT30 polarity follows the connector drawing and has not been checked on a physical part; check it against your plug and the &minus; and + marks beside J2.
 
 ### Solder links
 
@@ -199,7 +190,7 @@ Never bridge a three-way selector to its 3.3&nbsp;V pad while its ground pad is 
 {::nomarkdown}
 <figure class="xb-fig">
   <div class="xb-fig-scroll" tabindex="0" role="region" aria-label="Wiring">
-  <svg viewBox="0 0 1000 472" role="img" aria-labelledby="xb-stepper-driver-breakout-allegro-wire"><title id="xb-stepper-driver-breakout-allegro-wire">Wiring: J3 contact 1 to coil A; J3 contact 2 to coil A; J3 contact 3 to coil B; J3 contact 4 to coil B.</title><image href="https://assets.smoothieware.org/images/extensions/stepper-driver-breakout-allegro/stepper-driver-breakout-allegro-diagram.webp" x="393" y="14" width="214" height="230"/><circle cx="528" cy="170" r="17" fill="none" stroke="#ffcc33" stroke-width="3"/><rect x="509" y="189" width="38" height="19" rx="9" fill="#ffcc33" stroke="#ffcc33" stroke-width="1.5"/><text x="528" y="203" text-anchor="middle" font-size="13" font-weight="700" fill="#111">J3</text><text x="130" y="292" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">J3 on this board</text><text x="870" y="292" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">Stepper motor</text><rect x="700" y="304" width="270" height="150" rx="8" fill="#1f2226" stroke="#e4e4e4" stroke-width="1.5"/><rect x="828" y="327" width="104" height="104" rx="10" fill="#3f3f3f" stroke="#a1a1a1" stroke-width="1.5"/><circle cx="880" cy="379" r="34" fill="#c9c9c9" stroke="#0d0f12" stroke-width="1.5"/><circle cx="880" cy="379" r="9" fill="#717171" stroke="#0d0f12" stroke-width="1.5"/><circle cx="840" cy="339" r="5" fill="#171717" stroke="#0d0f12" stroke-width="1.5"/><circle cx="840" cy="419" r="5" fill="#171717" stroke="#0d0f12" stroke-width="1.5"/><circle cx="920" cy="339" r="5" fill="#171717" stroke="#0d0f12" stroke-width="1.5"/><circle cx="920" cy="419" r="5" fill="#171717" stroke="#0d0f12" stroke-width="1.5"/><rect x="30" y="304" width="200" height="150" rx="8" fill="#2f2f2f" stroke="#a1a1a1" stroke-width="1.5"/><path d="M230 334.0H700" fill="none" stroke="#2f7fe0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="230" cy="334" r="5" fill="#2f7fe0" stroke="#fff" stroke-width="1.5"/><circle cx="700" cy="334" r="5" fill="#2f7fe0" stroke="#fff" stroke-width="1.5"/><text x="216" y="339" text-anchor="end" font-size="14" fill="#eaeaea">  1</text><text x="712" y="339" text-anchor="start" font-size="13" fill="#eaeaea">coil A</text><rect x="340" y="323" width="220" height="22" rx="11" fill="#2f7fe0" stroke="#2f7fe0" stroke-width="1.5"/><text x="450" y="339" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">1: coil A</text><path d="M230 364.0H700" fill="none" stroke="#2f7fe0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="230" cy="364" r="5" fill="#2f7fe0" stroke="#fff" stroke-width="1.5"/><circle cx="700" cy="364" r="5" fill="#2f7fe0" stroke="#fff" stroke-width="1.5"/><text x="216" y="369" text-anchor="end" font-size="14" fill="#eaeaea">  2</text><text x="712" y="369" text-anchor="start" font-size="13" fill="#eaeaea">coil A</text><rect x="340" y="353" width="220" height="22" rx="11" fill="#2f7fe0" stroke="#2f7fe0" stroke-width="1.5"/><text x="450" y="369" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">2: coil A</text><path d="M230 394.0H700" fill="none" stroke="#2f7fe0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="230" cy="394" r="5" fill="#2f7fe0" stroke="#fff" stroke-width="1.5"/><circle cx="700" cy="394" r="5" fill="#2f7fe0" stroke="#fff" stroke-width="1.5"/><text x="216" y="399" text-anchor="end" font-size="14" fill="#eaeaea">  3</text><text x="712" y="399" text-anchor="start" font-size="13" fill="#eaeaea">coil B</text><rect x="340" y="383" width="220" height="22" rx="11" fill="#2f7fe0" stroke="#2f7fe0" stroke-width="1.5"/><text x="450" y="399" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">3: coil B</text><path d="M230 424.0H700" fill="none" stroke="#2f7fe0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="230" cy="424" r="5" fill="#2f7fe0" stroke="#fff" stroke-width="1.5"/><circle cx="700" cy="424" r="5" fill="#2f7fe0" stroke="#fff" stroke-width="1.5"/><text x="216" y="429" text-anchor="end" font-size="14" fill="#eaeaea">  4</text><text x="712" y="429" text-anchor="start" font-size="13" fill="#eaeaea">coil B</text><rect x="340" y="413" width="220" height="22" rx="11" fill="#2f7fe0" stroke="#2f7fe0" stroke-width="1.5"/><text x="450" y="429" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">4: coil B</text></svg>
+  <svg viewBox="0 0 1000 472" role="img" aria-labelledby="xb-stepper-driver-breakout-allegro-wire"><title id="xb-stepper-driver-breakout-allegro-wire">Wiring: J3 contact 1 to coil A; J3 contact 2 to coil A; J3 contact 3 to coil B; J3 contact 4 to coil B.</title><image href="/images/extensions/stepper-driver-breakout-allegro/stepper-driver-breakout-allegro-diagram.webp" x="393" y="14" width="214" height="230"/><circle cx="528" cy="170" r="17" fill="none" stroke="#ffcc33" stroke-width="3"/><rect x="509" y="189" width="38" height="19" rx="9" fill="#ffcc33" stroke="#ffcc33" stroke-width="1.5"/><text x="528" y="203" text-anchor="middle" font-size="13" font-weight="700" fill="#111">J3</text><text x="130" y="292" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">J3 on this board</text><text x="870" y="292" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">Stepper motor</text><rect x="700" y="304" width="270" height="150" rx="8" fill="#1f2226" stroke="#e4e4e4" stroke-width="1.5"/><rect x="828" y="327" width="104" height="104" rx="10" fill="#3f3f3f" stroke="#a1a1a1" stroke-width="1.5"/><circle cx="880" cy="379" r="34" fill="#c9c9c9" stroke="#0d0f12" stroke-width="1.5"/><circle cx="880" cy="379" r="9" fill="#717171" stroke="#0d0f12" stroke-width="1.5"/><circle cx="840" cy="339" r="5" fill="#171717" stroke="#0d0f12" stroke-width="1.5"/><circle cx="840" cy="419" r="5" fill="#171717" stroke="#0d0f12" stroke-width="1.5"/><circle cx="920" cy="339" r="5" fill="#171717" stroke="#0d0f12" stroke-width="1.5"/><circle cx="920" cy="419" r="5" fill="#171717" stroke="#0d0f12" stroke-width="1.5"/><rect x="30" y="304" width="200" height="150" rx="8" fill="#2f2f2f" stroke="#a1a1a1" stroke-width="1.5"/><path d="M230 334.0H700" fill="none" stroke="#2f7fe0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="230" cy="334" r="5" fill="#2f7fe0" stroke="#fff" stroke-width="1.5"/><circle cx="700" cy="334" r="5" fill="#2f7fe0" stroke="#fff" stroke-width="1.5"/><text x="216" y="339" text-anchor="end" font-size="14" fill="#eaeaea">  1</text><text x="712" y="339" text-anchor="start" font-size="13" fill="#eaeaea">coil A</text><rect x="340" y="323" width="220" height="22" rx="11" fill="#2f7fe0" stroke="#2f7fe0" stroke-width="1.5"/><text x="450" y="339" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">1: coil A</text><path d="M230 364.0H700" fill="none" stroke="#2f7fe0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="230" cy="364" r="5" fill="#2f7fe0" stroke="#fff" stroke-width="1.5"/><circle cx="700" cy="364" r="5" fill="#2f7fe0" stroke="#fff" stroke-width="1.5"/><text x="216" y="369" text-anchor="end" font-size="14" fill="#eaeaea">  2</text><text x="712" y="369" text-anchor="start" font-size="13" fill="#eaeaea">coil A</text><rect x="340" y="353" width="220" height="22" rx="11" fill="#2f7fe0" stroke="#2f7fe0" stroke-width="1.5"/><text x="450" y="369" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">2: coil A</text><path d="M230 394.0H700" fill="none" stroke="#2f7fe0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="230" cy="394" r="5" fill="#2f7fe0" stroke="#fff" stroke-width="1.5"/><circle cx="700" cy="394" r="5" fill="#2f7fe0" stroke="#fff" stroke-width="1.5"/><text x="216" y="399" text-anchor="end" font-size="14" fill="#eaeaea">  3</text><text x="712" y="399" text-anchor="start" font-size="13" fill="#eaeaea">coil B</text><rect x="340" y="383" width="220" height="22" rx="11" fill="#2f7fe0" stroke="#2f7fe0" stroke-width="1.5"/><text x="450" y="399" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">3: coil B</text><path d="M230 424.0H700" fill="none" stroke="#2f7fe0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="230" cy="424" r="5" fill="#2f7fe0" stroke="#fff" stroke-width="1.5"/><circle cx="700" cy="424" r="5" fill="#2f7fe0" stroke="#fff" stroke-width="1.5"/><text x="216" y="429" text-anchor="end" font-size="14" fill="#eaeaea">  4</text><text x="712" y="429" text-anchor="start" font-size="13" fill="#eaeaea">coil B</text><rect x="340" y="413" width="220" height="22" rx="11" fill="#2f7fe0" stroke="#2f7fe0" stroke-width="1.5"/><text x="450" y="429" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">4: coil B</text></svg>
   </div>
   <figcaption>Connect coils with all power removed. Set the current reference before applying motor supply on J2. Equipment is drawn as a typical unit, not a specific model.</figcaption>
 </figure>
@@ -209,7 +200,7 @@ Never bridge a three-way selector to its 3.3&nbsp;V pad while its ground pad is 
 <ol class="xb-steps">
   <li class="xb-step">
     <h3>Wire the motor</h3>
-    <p>With all power removed, connect each coil pair to J3: one pair to contacts 1 and 2, the other to 3 and 4.</p>
+    <p>Turn all power off. Connect one coil pair to J3 contacts 1 and 2, and the other to contacts 3 and 4.</p>
   </li>
   <li class="xb-step">
     <h3>Check the links</h3>
@@ -222,7 +213,7 @@ Never bridge a three-way selector to its 3.3&nbsp;V pad while its ground pad is 
   </li>
   <li class="xb-step">
     <h3>Set the current reference</h3>
-    <p>With the motor outputs disabled, set and measure the reference at the test point as described under Set the current. Choose the motor current and thermal limits first.</p>
+    <p>Work out the motor current and thermal limits first. Keep the motor outputs disabled while you set the reference and measure it at the test point. Follow Set the current below.</p>
   </li>
   <li class="xb-step">
     <h3>Power the motor last</h3>
@@ -243,7 +234,7 @@ This is a current-setting relation, not a continuous board-current rating, and i
 <div class="xb-tablewrap"><table>
   <thead><tr><th>You want</th><th>Module</th><th>Example</th></tr></thead>
   <tbody>
-    <tr><td>One stepper axis on an external driver</td><td>Actuator with the external driver type</td><td>The first block below</td></tr>
+    <tr><td>One stepper axis on an external driver</td><td>Actuator with the <a href="/stepper-motors">external driver type</a></td><td>The first block below</td></tr>
     <tr><td>Reset and microstep lines driven by firmware</td><td>Switch, one digital output each</td><td>The second block below</td></tr>
     <tr><td>Fault return handled by firmware</td><td>None</td><td>Not provided: no fault interlock is configured by this example</td></tr>
   </tbody>
@@ -349,9 +340,9 @@ Still stuck? Read [how to ask for help](/help-guidelines) or see the general [tr
 <div class="xb-tablewrap"><table>
   <thead><tr><th>File</th><th>What it is</th></tr></thead>
   <tbody>
-    <tr><td><a href="https://assets.smoothieware.org/images/extensions/stepper-driver-breakout-allegro/stepper-driver-breakout-allegro-schematic.webp">Schematic (WebP)</a></td><td>The circuit diagram.</td></tr>
-    <tr><td><a href="https://assets.smoothieware.org/images/extensions/stepper-driver-breakout-allegro/stepper-driver-breakout-allegro-bom.csv">Parts list (CSV)</a></td><td>Every component with its value and footprint</td></tr>
-    <tr><td><a href="https://assets.smoothieware.org/images/extensions/stepper-driver-breakout-allegro/stepper-driver-breakout-allegro-diagram.webp">Board drawing (WebP)</a></td><td>The top view used on this page, at full resolution</td></tr>
+    <tr><td><a href="/images/extensions/stepper-driver-breakout-allegro/stepper-driver-breakout-allegro-schematic.pdf">Schematic (PDF)</a></td><td>The circuit diagram.</td></tr>
+    <tr><td><a href="/images/extensions/stepper-driver-breakout-allegro/stepper-driver-breakout-allegro-bom.csv">Parts list (CSV)</a></td><td>Every component with its value and footprint</td></tr>
+    <tr><td><a href="/images/extensions/stepper-driver-breakout-allegro/stepper-driver-breakout-allegro-diagram.webp">Board drawing (WebP)</a></td><td>The top view used on this page, at full resolution</td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}

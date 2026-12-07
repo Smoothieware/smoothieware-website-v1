@@ -11,7 +11,7 @@ permalink: /extensions/pressure-sensor
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Sensors</p>
-    <h1 id="pressure-sensor">Pressure sensor</h1>
+    <span id="pressure-sensor"></span>
     <p class="xb-lead">A vacuum sensor on a board: the MPXV6115VC6U turns the pressure at its port into an analogue voltage, scaled down for a 3.3&nbsp;V analogue input. It is meant for experiments such as watching a pickup nozzle&rsquo;s vacuum. It does not switch a pump or valve, and no pressure or pickup firmware is supplied.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -34,19 +34,6 @@ permalink: /extensions/pressure-sensor
   <div class="xb-stat"><b>36 × 31.6</b><span>millimetres, two M3 holes and two tube-tie slots</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-</nav>
 {:/nomarkdown}
 
 ## Tech specs {#specs}
@@ -169,7 +156,7 @@ Confirm the delivered state on the assembled board before changing a link.
 <ol class="xb-steps">
   <li class="xb-step">
     <h3>Check the supply</h3>
-    <p>Check the 5&nbsp;V budget of the controller&rsquo;s limited rail before connecting the board; the sensor can draw up to 10&nbsp;mA.</p>
+    <p>Before wiring the board, check that the controller has at least 10&nbsp;mA available on its 5&nbsp;V rail for the sensor.</p>
   </li>
   <li class="xb-step">
     <h3>Wire three leads</h3>
@@ -178,16 +165,23 @@ Confirm the delivered state on the assembled board before changing a link.
   </li>
   <li class="xb-step">
     <h3>Measure the rail and the output</h3>
-    <p>With the sensor rail between 4.75 and 5.25&nbsp;V, measure the signal at test point TP4 open to air and note the reading. Do not drive a pump or valve from this signal header.</p>
+    <p>Check that the sensor rail is between 4.75 and 5.25&nbsp;V. Leave the sensor open to air and record the reading at TP4. The signal header is for measurement. Keep pumps and valves off it.</p>
   </li>
   <li class="xb-step">
     <h3>Calibrate for your use</h3>
-    <p>Compare a known open nozzle with a known sealed pickup and record the supply, the pressure reference and the settled readings. Choose thresholds and timing yourself; the board gives no threshold value.</p>
+    <p>Take one reading with the nozzle open and another with a known sealed pickup. Let each reading settle and write down the supply voltage, pressure reference and measured output. Use those readings to choose a threshold and a settling time for your setup.</p>
   </li>
 </ol>
 {:/nomarkdown}
 
 ## Configuration {#configuration}
+
+{::nomarkdown}
+<sl-alert variant="primary" open>
+  <sl-icon slot="icon" name="info-circle"></sl-icon>
+  If your intended use for this board is not fully supported by Smoothieware, or the firmware support or instructions here are incomplete or unclear, email <a href="mailto:wolf.arthur@gmail.com">wolf.arthur@gmail.com</a>. Include the board name, firmware version and what you want to do.
+</sl-alert>
+{:/nomarkdown}
 
 {::nomarkdown}
 <div class="xb-tablewrap"><table>
@@ -199,7 +193,7 @@ Confirm the delivered state on the assembled board before changing a link.
 </table></div>
 {:/nomarkdown}
 
-There is no configuration to give. SmoothieV2 (source commit [2a21c0108b1d095ecd8b2b9358e94055f053c003](https://github.com/Smoothieware/SmoothieV2/tree/2a21c0108b1d095ecd8b2b9358e94055f053c003/Firmware/src)) has no pressure acquisition or threshold module, and generic analogue input alone gives neither pressure units nor a pickup decision. The same source&rsquo;s [analogue input lookup](https://github.com/Smoothieware/SmoothieV2/blob/2a21c0108b1d095ecd8b2b9358e94055f053c003/Firmware/Hal/src/Adc.cpp#L104-L123) uses logical names: PC3 is the logical `ADC1_5`, hardware channel 13. PB1 is not in its seven-input lookup.
+To read pressure or check whether a part was picked up, you first need a driver for the sensor. SmoothieV2 (source commit [2a21c0108b1d095ecd8b2b9358e94055f053c003](https://github.com/Smoothieware/SmoothieV2/tree/2a21c0108b1d095ecd8b2b9358e94055f053c003/Firmware/src)) has no pressure acquisition or threshold module, and generic analogue input alone gives neither pressure units nor a pickup decision. The same source&rsquo;s [analogue input lookup](https://github.com/Smoothieware/SmoothieV2/blob/2a21c0108b1d095ecd8b2b9358e94055f053c003/Firmware/Hal/src/Adc.cpp#L104-L123) uses logical names: PC3 is the logical `ADC1_5`, hardware channel 13. PB1 is not in its seven-input lookup.
 
 ## How it works {#how-it-works}
 

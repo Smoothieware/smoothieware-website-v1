@@ -11,7 +11,7 @@ permalink: /extensions/sd-audio-player
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Controls and displays</p>
-    <h1 id="sd-audio-player">SD audio player</h1>
+    <span id="sd-audio-player"></span>
     <p class="xb-lead">Plays recorded sounds or spoken messages from a microSD card through a small speaker. A bought DFPlayer Mini module does the playing; choose files over a serial port with your own driver, or step through them with two push contacts.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -32,23 +32,6 @@ permalink: /extensions/sd-audio-player
   <div class="xb-stat"><b>2 contacts</b><span>stand-alone triggers</span></div>
   <div class="xb-stat"><b>70 &times; 70</b><span>millimetres, four M3 holes</span></div>
 </div>
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#options">Solder links</a>
-  <a href="#chaining">Chaining</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-  <a href="#simulation">Simulation</a>
-  <a href="#datasheets">Datasheets</a>
-</nav>
 <sl-alert variant="warning" open>
   <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
   Never connect either speaker terminal to ground: the output is bridged. Do not use this board for safety alarms.
@@ -187,15 +170,15 @@ Signal names are from the controller&rsquo;s side: transmit goes into the module
 <ol class="xb-steps">
   <li class="xb-step">
     <h3>Prepare the card</h3>
-    <p>Format it FAT32 and copy the audio files following the module maker&rsquo;s naming rules; insert it into the module.</p>
+    <p>Format the card as FAT32. Copy the files using the names your module expects, then insert the card.</p>
   </li>
   <li class="xb-step">
     <h3>Fit module and speaker</h3>
-    <p>With power off, card slot toward the speaker side; speaker on J3.</p>
+    <p>Turn the power off. Fit the module with its card slot towards the speaker side, then connect the speaker to J3.</p>
   </li>
   <li class="xb-step">
     <h3>Connect and power</h3>
-    <p>Plug J1 into header GB.</p>
+    <p>With power off, connect J1 to header GB. Check the contact 1 marks at both ends.</p>
     <p class="xb-expect">The module has its own light that shows activity.</p>
   </li>
   <li class="xb-step">
@@ -209,6 +192,13 @@ Signal names are from the controller&rsquo;s side: transmit goes into the module
 ## Configuration {#configuration}
 
 {::nomarkdown}
+<sl-alert variant="primary" open>
+  <sl-icon slot="icon" name="info-circle"></sl-icon>
+  If your intended use for this board is not fully supported by Smoothieware, or the firmware support or instructions here are incomplete or unclear, email <a href="mailto:wolf.arthur@gmail.com">wolf.arthur@gmail.com</a>. Include the board name, firmware version and what you want to do.
+</sl-alert>
+{:/nomarkdown}
+
+{::nomarkdown}
 <div class="xb-tablewrap"><table>
   <thead><tr><th>You want</th><th>Module</th><th>Example</th></tr></thead>
   <tbody>
@@ -218,7 +208,7 @@ Signal names are from the controller&rsquo;s side: transmit goes into the module
 </table></div>
 {:/nomarkdown}
 
-There is nothing to add to `config.ini`. Serial commands and trigger behaviour are described on the [DFRobot wiki](https://wiki.dfrobot.com/DFPlayer_Mini_SKU_DFR0299).
+The player can start from a contact on J5. To start it over serial, you need software that speaks the DFPlayer protocol. Serial commands and trigger behaviour are described on the [DFRobot wiki](https://wiki.dfrobot.com/DFPlayer_Mini_SKU_DFR0299).
 
 ## How it works {#how-it-works}
 

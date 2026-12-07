@@ -11,7 +11,7 @@ permalink: /extensions/spectral-analysis-board
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Sensors</p>
-    <h1 id="spectral-analysis-board">Spectral analysis</h1>
+    <span id="spectral-analysis-board"></span>
     <p class="xb-lead">Three AS72651, AS72652 and AS72653 spectral sensors give 18 channels of reflected light, read over I2C, for controlled reflectance experiments. The board supplies sensor data only: the light source, the calibration and the classification of materials belong to the host and to your optical fixture.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -34,19 +34,6 @@ permalink: /extensions/spectral-analysis-board
   <div class="xb-stat"><b>70 × 50</b><span>millimetres, four M3 holes and two cable-tie holes</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -183,11 +170,11 @@ J2 is a Tag-Connect TC2050 style 10-contact service footprint for the flash and 
   </li>
   <li class="xb-step">
     <h3>Check the bus</h3>
-    <p>Power on and look for a device at address 0x49 with a bus scan at 100&nbsp;kHz, if your firmware has one.</p>
+    <p>Power up. If your firmware can scan the bus, run it at 100&nbsp;kHz and look for address 0x49.</p>
   </li>
   <li class="xb-step">
     <h3>Provide a driver</h3>
-    <p>Measure dark, reference and sample data and watch for saturation before any normalisation or classification. No reading can be taken without a driver.</p>
+    <p>Use a sensor driver to take a dark reading, a reference reading and a sample reading. Check for saturation before you normalise or classify the results.</p>
   </li>
 </ol>
 {:/nomarkdown}
@@ -195,11 +182,18 @@ J2 is a Tag-Connect TC2050 style 10-contact service footprint for the flash and 
 ## Configuration {#configuration}
 
 {::nomarkdown}
+<sl-alert variant="primary" open>
+  <sl-icon slot="icon" name="info-circle"></sl-icon>
+  If your intended use for this board is not fully supported by Smoothieware, or the firmware support or instructions here are incomplete or unclear, email <a href="mailto:wolf.arthur@gmail.com">wolf.arthur@gmail.com</a>. Include the board name, firmware version and what you want to do.
+</sl-alert>
+{:/nomarkdown}
+
+{::nomarkdown}
 <div class="xb-tablewrap"><table>
   <thead><tr><th>You want</th><th>Module</th><th>Example</th></tr></thead>
   <tbody>
     <tr><td>Read the 18 channels</td><td>None</td><td>No driver is provided</td></tr>
-    <tr><td>Classify a material</td><td>None</td><td>Not provided; a host and dataset task</td></tr>
+    <tr><td>Classify a material</td><td>None</td><td>Use a host program and measurements from known samples</td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}

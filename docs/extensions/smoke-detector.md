@@ -11,7 +11,7 @@ permalink: /extensions/smoke-detector
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Sensors</p>
-    <h1 id="smoke-detector">SCD41 environmental sensor</h1>
+    <span id="smoke-detector"></span>
     <p class="xb-lead">A Sensirion SCD41 on a board: it reports carbon dioxide, temperature and relative humidity over I2C, with its own 3.3&nbsp;V regulator and a chain socket. This board does not detect smoke or carbon monoxide and is not a fire alarm.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -34,19 +34,6 @@ permalink: /extensions/smoke-detector
   <div class="xb-stat"><b>39 × 38</b><span>millimetres, two M3 holes</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -196,7 +183,7 @@ A second board on the chain sees the same SDA and SCL, and the pull-ups here add
 <ol class="xb-steps">
   <li class="xb-step">
     <h3>Check the rails</h3>
-    <p>Check the 5&nbsp;V budget of the controller&rsquo;s limited rail and the sensor&rsquo;s supply peaks before connecting the board. The 3.3&nbsp;V on J1 contact 1 is not needed.</p>
+    <p>Check the sensor&rsquo;s peak current against what the controller&rsquo;s 5&nbsp;V rail can spare. Leave the 3.3&nbsp;V supply on J1 contact 1 disconnected.</p>
   </li>
   <li class="xb-step">
     <h3>Wire four leads</h3>
@@ -205,16 +192,23 @@ A second board on the chain sees the same SDA and SCL, and the pull-ups here add
   </li>
   <li class="xb-step">
     <h3>Check the links and the rail</h3>
-    <p>Confirm JP_5V and JP_PU are bridged, then power on and measure the sensor rail at TP7. The green light should light.</p>
+    <p>Check that JP_5V and JP_PU are bridged. Power up and measure the sensor supply at TP7. The green power light should come on.</p>
   </li>
   <li class="xb-step">
     <h3>Wait for a driver</h3>
-    <p>The sensor needs warm-up, calibration and a defined policy for stale or failed readings. Without a driver, no reading can be taken.</p>
+    <p>Use a driver that handles sensor warm-up and calibration. Decide how your software will report a failed read or a reading that is too old to use.</p>
   </li>
 </ol>
 {:/nomarkdown}
 
 ## Configuration {#configuration}
+
+{::nomarkdown}
+<sl-alert variant="primary" open>
+  <sl-icon slot="icon" name="info-circle"></sl-icon>
+  If your intended use for this board is not fully supported by Smoothieware, or the firmware support or instructions here are incomplete or unclear, email <a href="mailto:wolf.arthur@gmail.com">wolf.arthur@gmail.com</a>. Include the board name, firmware version and what you want to do.
+</sl-alert>
+{:/nomarkdown}
 
 {::nomarkdown}
 <div class="xb-tablewrap"><table>
@@ -226,7 +220,7 @@ A second board on the chain sees the same SDA and SCL, and the pull-ups here add
 </table></div>
 {:/nomarkdown}
 
-There is no configuration to give. Smoothieware contains no SCD41 driver, and generic I2C hardware alone gives neither CO2 values nor a threshold policy.
+You need software that reads the SCD41 over I2C and decides when to turn on the light. Smoothieware has no driver for the SCD41.
 
 ## How it works {#how-it-works}
 

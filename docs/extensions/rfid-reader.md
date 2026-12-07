@@ -11,7 +11,7 @@ permalink: /extensions/rfid-reader
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Sensors and inputs</p>
-    <h1 id="rfid-reader">RFID reader</h1>
+    <span id="rfid-reader"></span>
     <p class="xb-lead">A carrier that connects a common RC522 RFID module to an SPI socket, so a controller can identify a tag on a user, tool or material. The radio and antenna are on the bought module. Reading tags needs your own driver.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -32,23 +32,6 @@ permalink: /extensions/rfid-reader
   <div class="xb-stat"><b>Shared bus</b><span>data out released when idle</span></div>
   <div class="xb-stat"><b>60 &times; 55</b><span>millimetres, four M3 holes</span></div>
 </div>
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#options">Solder links</a>
-  <a href="#chaining">Chaining</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-  <a href="#simulation">Simulation</a>
-  <a href="#datasheets">Datasheets</a>
-</nav>
 <sl-alert variant="danger" open>
   <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
   3.3&nbsp;V only: never power the module from 5&nbsp;V.
@@ -197,7 +180,7 @@ Check the module&rsquo;s pin order before plugging it in: copies differ.
 <ol class="xb-steps">
   <li class="xb-step">
     <h3>Fit the module</h3>
-    <p>With power off, align its pin names with the order above.</p>
+    <p>Turn the power off. Check the labels on the module against the pinout above before plugging it in.</p>
   </li>
   <li class="xb-step">
     <h3>Mount</h3>
@@ -205,18 +188,25 @@ Check the module&rsquo;s pin order before plugging it in: copies differ.
   </li>
   <li class="xb-step">
     <h3>Connect and power</h3>
-    <p>Plug J1 into header GE.</p>
+    <p>With power off, connect J1 to header GE and match contact 1 at both ends.</p>
     <p class="xb-expect">The module&rsquo;s own power light should be on if it has one.</p>
   </li>
   <li class="xb-step">
     <h3>Read the chip</h3>
-    <p>Your driver reads the version register, then looks for a tag.</p>
+    <p>Have your driver read the version register first. Once the chip responds, bring a compatible tag up to the antenna and check that the driver sees it.</p>
     <p class="xb-expect">A sensible version value confirms the SPI path.</p>
   </li>
 </ol>
 {:/nomarkdown}
 
 ## Configuration {#configuration}
+
+{::nomarkdown}
+<sl-alert variant="primary" open>
+  <sl-icon slot="icon" name="info-circle"></sl-icon>
+  If your intended use for this board is not fully supported by Smoothieware, or the firmware support or instructions here are incomplete or unclear, email <a href="mailto:wolf.arthur@gmail.com">wolf.arthur@gmail.com</a>. Include the board name, firmware version and what you want to do.
+</sl-alert>
+{:/nomarkdown}
 
 {::nomarkdown}
 <div class="xb-tablewrap"><table>
@@ -227,7 +217,7 @@ Check the module&rsquo;s pin order before plugging it in: copies differ.
 </table></div>
 {:/nomarkdown}
 
-There is nothing to add to `config.ini`.
+To read a tag, you need firmware with an RC522 driver.
 
 ## How it works {#how-it-works}
 

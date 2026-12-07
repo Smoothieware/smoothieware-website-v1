@@ -11,7 +11,7 @@ permalink: /extensions/seven-channel-dc-mechanical-relay
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Relay output</p>
-    <h1 id="seven-channel-dc-mechanical-relay">Seven-channel DC mechanical relay</h1>
+    <span id="seven-channel-dc-mechanical-relay"></span>
     <p class="xb-lead">Switch seven low-voltage DC devices from G-code: lights, pumps, fans, heater elements. One ribbon cable to your Smoothieboard, one 12&nbsp;V supply, and each device gets its own isolated relay.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -20,7 +20,7 @@ permalink: /extensions/seven-channel-dc-mechanical-relay
     </div>
   </div>
   <figure>
-    <img src="https://assets.smoothieware.org/images/extensions/seven-channel-dc-mechanical-relay/seven-channel-dc-mechanical-relay-diagram.webp" alt="Top view of the seven-channel relay board: seven green three-way screw terminals along the top edge, seven relays below them, two ribbon-cable connectors at the bottom left, a two-way screw terminal on the left edge and a yellow XT30 connector on the right edge.">
+    <img src="/images/extensions/seven-channel-dc-mechanical-relay/seven-channel-dc-mechanical-relay-diagram.webp" alt="Top view of the seven-channel relay board: seven green three-way screw terminals along the top edge, seven relays below them, two ribbon-cable connectors at the bottom left, a two-way screw terminal on the left edge and a yellow XT30 connector on the right edge.">
     <figcaption>Top view, drawn from the board's design files. This is a drawing, not a photograph.</figcaption>
   </figure>
 </div>
@@ -34,22 +34,6 @@ permalink: /extensions/seven-channel-dc-mechanical-relay
   <div class="xb-stat"><b>220 × 100</b><span>millimetres, four M3 mounting holes</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#loads">Wiring loads</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#options">Power options</a>
-  <a href="#chaining">Chaining</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -91,7 +75,7 @@ The numbers on the drawing match the list below it. The board is shown from the 
 <figure class="xb-tour">
   <div class="xb-tour-scroll" tabindex="0" role="region" aria-label="Annotated top view of the board">
     <div class="xb-tour-stage">
-      <img src="https://assets.smoothieware.org/images/extensions/seven-channel-dc-mechanical-relay/seven-channel-dc-mechanical-relay-diagram.webp" alt="Top view of the relay board with fourteen numbered markers that are explained in the list below.">
+      <img src="/images/extensions/seven-channel-dc-mechanical-relay/seven-channel-dc-mechanical-relay-diagram.webp" alt="Top view of the relay board with fourteen numbered markers that are explained in the list below.">
       <span class="xb-ch" style="left:8.8%;top:35%">RELAY 1</span>
       <span class="xb-ch" style="left:22.2%;top:35%">RELAY 2</span>
       <span class="xb-ch" style="left:35.7%;top:35%">RELAY 3</span>
@@ -112,7 +96,7 @@ The numbers on the drawing match the list below it. The board is shown from the 
       <a class="xb-mk" href="#tour-11" style="left:72.6%;top:84.3%" aria-label="11: 12 volt input selector">11<span class="xb-pop"><b>12&nbsp;V input selector</b> — three pins: screw terminal (left) or XT30 (right). <i>Delivered with no jumper fitted, so the coils have no power until you choose.</i></span></a>
       <a class="xb-mk xb-pr" href="#tour-12" style="left:80.7%;top:84.3%" aria-label="12: coil source selector">12<span class="xb-pop"><b>Coil source selector</b> — three pins: external 12&nbsp;V (left) or host-powered (right). Delivered on external.</span></a>
       <a class="xb-mk xb-pr" href="#tour-13" style="left:98.2%;top:79.4%" aria-label="13: XT30 12 volt input">13<span class="xb-pop"><b>XT30 12&nbsp;V input</b> — polarised connector, + and − are printed beside it.</span></a>
-      <a class="xb-mk xb-pb xb-pl" href="#tour-14" style="left:3.8%;top:48.0%" aria-label="14: TERM 12V input">14<span class="xb-pop"><b>TERM 12V input</b> — two-way screw terminal on the left edge. Upper screw 0&nbsp;V, lower screw +12&nbsp;V.</span></a>
+      <a class="xb-mk xb-pb xb-pl" href="#tour-14" style="left:3.8%;top:48.0%" aria-label="14: TERM 12V input">14<span class="xb-pop"><b>TERM 12V input</b> — two-way screw terminal, wires enter from the left edge. Upper screw 0&nbsp;V, lower screw +12&nbsp;V. <i>The 2.54&nbsp;mm pin pair to its right, marked − and +, is a not-fitted alternative in the same order.</i></span></a>
     </div>
   </div>
   <ol class="xb-tour-list">
@@ -129,7 +113,7 @@ The numbers on the drawing match the list below it. The board is shown from the 
     <li id="tour-11"><span class="xb-n">11</span><div><b>12&nbsp;V input selector</b> — three pins: screw terminal (left) or XT30 (right). <small>Delivered with no jumper fitted, so the coils have no power until you choose.</small></div></li>
     <li id="tour-12"><span class="xb-n">12</span><div><b>Coil source selector</b> — three pins: external 12&nbsp;V (left) or host-powered (right). Delivered on external.</div></li>
     <li id="tour-13"><span class="xb-n">13</span><div><b>XT30 12&nbsp;V input</b> — polarised connector, + and − are printed beside it.</div></li>
-    <li id="tour-14"><span class="xb-n">14</span><div><b>TERM 12V input</b> — two-way screw terminal on the left edge. Upper screw 0&nbsp;V, lower screw +12&nbsp;V.</div></li>
+    <li id="tour-14"><span class="xb-n">14</span><div><b>TERM 12V input</b> — two-way screw terminal, wires enter from the left edge. Upper screw 0&nbsp;V, lower screw +12&nbsp;V. <small>The 2.54&nbsp;mm pin pair to its right, marked − and +, is a not-fitted alternative in the same order.</small></div></li>
   </ol>
   <figcaption>Point at a number, or tap it, to read what the part is; the same text is in the list. On a small screen, scroll the drawing sideways.</figcaption>
 </figure>
@@ -262,6 +246,8 @@ Every relay has the same three screws. They are not connected to anything else o
   <tbody>
     <tr><td rowspan="2">TERM 12V<br><span class="xb-note">screw terminal</span></td><td>Upper screw</td><td><span class="xb-pill xb-p-gnd">0 V</span></td></tr>
     <tr><td style="font-weight:400;color:inherit">Lower screw</td><td><span class="xb-pill xb-p-12v">+12 V</span></td></tr>
+    <tr><td rowspan="2">TERM 12V pin pair<br><span class="xb-note">2.54&nbsp;mm, not fitted, to the right of the screw terminal</span></td><td>Upper pin (−)</td><td><span class="xb-pill xb-p-gnd">0 V</span></td></tr>
+    <tr><td style="font-weight:400;color:inherit">Lower pin (+)</td><td><span class="xb-pill xb-p-12v">+12 V</span></td></tr>
     <tr><td rowspan="2">XT30<br><span class="xb-note">polarised plug</span></td><td>Contact marked +</td><td><span class="xb-pill xb-p-12v">+12 V</span></td></tr>
     <tr><td style="font-weight:400;color:inherit">Contact marked −</td><td><span class="xb-pill xb-p-gnd">0 V</span></td></tr>
   </tbody>
@@ -336,7 +322,7 @@ These steps take you from an unconnected board to a relay that clicks on command
 <ol class="xb-steps">
   <li class="xb-step">
     <h3>Switch everything off</h3>
-    <p>Power down the Smoothieboard and unplug the 12&nbsp;V supply. Nothing should be connected to the load terminals yet.</p>
+    <p>Turn off the Smoothieboard and unplug the 12&nbsp;V supply. Leave the load terminals empty throughout the bench test.</p>
   </li>
   <li class="xb-step">
     <h3>Set the two selectors</h3>
@@ -349,7 +335,7 @@ These steps take you from an unconnected board to a relay that clicks on command
   </li>
   <li class="xb-step">
     <h3>Connect the ribbon cable</h3>
-    <p>Plug one end into the header labelled <b>G_F</b> on the Smoothieboard V2 Prime and the other into <b>HOST Y</b>. Pin 1 must go to pin 1: follow the red edge of the cable.</p>
+    <p>Plug one end into the header labelled <b>G_F</b> on the Smoothieboard V2 Prime and the other into <b>HOST Y</b>. Follow the red edge of the cable and check that it goes to pin 1 at each end.</p>
   </li>
   <li class="xb-step">
     <h3>Connect the 12&nbsp;V supply</h3>
@@ -365,7 +351,7 @@ These steps take you from an unconnected board to a relay that clicks on command
     <p>Power the Smoothieboard, plug in the 12&nbsp;V supply, and send from your host software or console:</p>
     <pre><code>M64.1</code></pre>
     <p class="xb-expect"><b>You should see and hear:</b> relay 1 clicks and its green LED lights. Send <code>M65.1</code>: it clicks again and the LED goes out. Repeat with <code>.2</code> to <code>.7</code> for the other relays.</p>
-    <p>If you have a multimeter, set it to continuity and check relay 1 with nothing else connected: <b>C</b> to <b>NO</b> beeps while the relay is on, <b>C</b> to <b>NC</b> while it is off.</p>
+    <p>With the load terminals still empty, set your meter to continuity. On relay 1, check <b>C</b> to <b>NO</b> with the relay on and <b>C</b> to <b>NC</b> with it off. The meter should beep in each of those two checks.</p>
     <p>If nothing happens, go to <a href="#troubleshooting">troubleshooting</a> before going any further.</p>
   </li>
   <li class="xb-step">
@@ -378,7 +364,7 @@ These steps take you from an unconnected board to a relay that clicks on command
 
 ## Configuration {#configuration}
 
-Smoothieware has no setting called "relay board". Each relay follows one output pin of the controller, and several parts of the firmware, called modules, can drive an output pin. Pick, for each relay, the module that matches what its device has to do:
+Each relay follows one output pin. Choose a firmware module for each pin based on what you are switching.
 
 {::nomarkdown}
 <div class="xb-tablewrap"><table>
@@ -755,9 +741,9 @@ Still stuck? Read [how to ask for help](/help-guidelines) or see the general [tr
 <div class="xb-tablewrap"><table>
   <thead><tr><th>File</th><th>What it is</th></tr></thead>
   <tbody>
-    <tr><td><a href="https://assets.smoothieware.org/images/extensions/seven-channel-dc-mechanical-relay/seven-channel-dc-mechanical-relay-schematic.pdf">Schematic (PDF)</a></td><td>The complete circuit diagram</td></tr>
-    <tr><td><a href="https://assets.smoothieware.org/images/extensions/seven-channel-dc-mechanical-relay/seven-channel-dc-mechanical-relay-bom.csv">Parts list (CSV)</a></td><td>Every component with its value, footprint and manufacturer part number</td></tr>
-    <tr><td><a href="https://assets.smoothieware.org/images/extensions/seven-channel-dc-mechanical-relay/seven-channel-dc-mechanical-relay-diagram.webp">Board drawing (WebP)</a></td><td>The top view used on this page, at full resolution</td></tr>
+    <tr><td><a href="/images/extensions/seven-channel-dc-mechanical-relay/seven-channel-dc-mechanical-relay-schematic.pdf">Schematic (PDF)</a></td><td>The complete circuit diagram</td></tr>
+    <tr><td><a href="/images/extensions/seven-channel-dc-mechanical-relay/seven-channel-dc-mechanical-relay-bom.csv">Parts list (CSV)</a></td><td>Every component with its value, footprint and manufacturer part number</td></tr>
+    <tr><td><a href="/images/extensions/seven-channel-dc-mechanical-relay/seven-channel-dc-mechanical-relay-diagram.webp">Board drawing (WebP)</a></td><td>The top view used on this page, at full resolution</td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}

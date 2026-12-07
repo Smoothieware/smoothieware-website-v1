@@ -11,7 +11,7 @@ permalink: /extensions/historical-flambehub
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Safety add-on</p>
-    <h1 id="historical-flambehub">Flambehub — trigger and power-disconnect hub</h1>
+    <span id="historical-flambehub"></span>
     <p class="xb-lead">Collects eight hardware trigger inputs and an MCU input and drives a relay power disconnect without needing the controller to decide.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#pinout">Pinout</a>
@@ -34,19 +34,6 @@ permalink: /extensions/historical-flambehub
   <div class="xb-stat"><b>28 V DC</b><span>author&rsquo;s figure</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting dimensions</a>
-  <a href="#electrical">Electrical specifications</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -253,7 +240,7 @@ The minimum wiring first, then the order to do it in. Facts about each contact a
 
 <span id="smoothieware-use"></span>
 
-Hardware only: no Smoothieware setting is needed for the trigger and disconnect function.
+The hub can operate the relay from its hardware inputs without a Smoothieware setting.
 
 ## How it works {#how-it-works}
 

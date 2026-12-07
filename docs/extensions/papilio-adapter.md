@@ -12,7 +12,7 @@ permalink: /extensions/papilio-adapter
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Host adapters</p>
-    <h1 id="papilio-adapter">Papilio adapter</h1>
+    <span id="papilio-adapter"></span>
     <p class="xb-lead">Connect a 3.3&nbsp;V Papilio wing position to seven controller pins. Each signal has a 470&nbsp;&Omega; series resistor; power links stay open unless you choose otherwise.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -35,19 +35,6 @@ permalink: /extensions/papilio-adapter
   <div class="xb-stat"><b>26.1 × 26.8</b><span>millimetres</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -160,11 +147,11 @@ This example reads a push button through the Wing B0 path on Smoothieboard V2 Pr
   </li>
   <li class="xb-step">
     <h3>Wire the pull-up</h3>
-    <p>J37.1 through 2.2&nbsp;k&Omega; to J2.1 (Wing B0).</p>
+    <p>Use a 2.2&nbsp;k&Omega; resistor between J37 contact 1 and J2 contact 1 (Wing B0) to pull the input high.</p>
   </li>
   <li class="xb-step">
     <h3>Wire the button</h3>
-    <p>From J2.1 to J3.1 (ground) through a normally-open button.</p>
+    <p>Wire a normally-open button between J2 contact 1 and J3 contact 1 (ground).</p>
   </li>
   <li class="xb-step">
     <h3>Configure</h3>
@@ -172,7 +159,7 @@ This example reads a push button through the Wing B0 path on Smoothieboard V2 Pr
   </li>
   <li class="xb-step">
     <h3>Read it</h3>
-    <p>Send <code>switch papilio_status</code>.</p>
+    <p>Send <code>switch papilio_status</code> with the button released, then send it again while holding the button down.</p>
     <p class="xb-expect">1 when released, 0 while held.</p>
   </li>
 </ol>
@@ -190,6 +177,8 @@ This example reads a push button through the Wing B0 path on Smoothieboard V2 Pr
 {:/nomarkdown}
 
 ### Setup {#config-main}
+
+Use this example to read the button through the controller input wired to the adapter.
 
 ```ini
 [switch]

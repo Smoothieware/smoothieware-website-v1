@@ -12,7 +12,7 @@ permalink: /extensions/parallel-port-breakout
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Test fixtures</p>
-    <h1 id="parallel-port-breakout">Parallel-port bench test jig</h1>
+    <span id="parallel-port-breakout"></span>
     <p class="xb-lead">A bench fixture for testing parallel-port signal paths: twelve outputs and five returns cross digital isolators between ten-contact sockets and a DB25 connector.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -35,20 +35,6 @@ permalink: /extensions/parallel-port-breakout
   <div class="xb-stat"><b>120 × 140</b><span>millimetres</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-  <a href="#datasheets">Datasheets</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -159,7 +145,7 @@ Begin with an inspection with everything unpowered.
 <ol class="xb-steps">
   <li class="xb-step">
     <h3>Remove everything</h3>
-    <p>No supplies, no cables, both enable links removed; discharge capacitors.</p>
+    <p>Disconnect both supplies and all cables, remove both enable links and discharge the capacitors before measuring.</p>
   </li>
   <li class="xb-step">
     <h3>Check the grounds</h3>
@@ -168,12 +154,12 @@ Begin with an inspection with everything unpowered.
   </li>
   <li class="xb-step">
     <h3>Check the barrier</h3>
-    <p>Measure between host and field ground.</p>
+    <p>With the board still unpowered, check continuity between host ground and field ground.</p>
     <p class="xb-expect">No continuity.</p>
   </li>
   <li class="xb-step">
     <h3>Power on the bench</h3>
-    <p>Remove the enable links before any power change; apply each limited supply separately.</p>
+    <p>Keep the enable links out while you change the power connections. Use current-limited supplies and apply them one at a time.</p>
   </li>
 </ol>
 {:/nomarkdown}
@@ -191,7 +177,7 @@ Begin with an inspection with everything unpowered.
 
 ### Setup {#config-main}
 
-There is no machine configuration: the fixture is not connected to a controller.
+Use the fixture to check the wiring on the bench before connecting it to a controller. The bench test needs no Smoothieware configuration.
 
 ## How it works {#how-it-works}
 

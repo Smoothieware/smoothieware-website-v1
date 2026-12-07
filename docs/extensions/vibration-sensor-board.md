@@ -11,7 +11,7 @@ permalink: /extensions/vibration-sensor-board
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Sensors and inputs</p>
-    <h1 id="vibration-sensor-board">Vibration sensor</h1>
+    <span id="vibration-sensor-board"></span>
     <p class="xb-lead">A very simple knock and shake detector. A spring switch closes for an instant when the board is shaken; the circuit stretches that into a pulse of about 34&nbsp;ms, long enough for the controller to notice and run a command.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -32,23 +32,6 @@ permalink: /extensions/vibration-sensor-board
   <div class="xb-stat"><b>2 sockets</b><span>type X input and chain</span></div>
   <div class="xb-stat"><b>50 &times; 55</b><span>millimetres, four M3 holes</span></div>
 </div>
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#options">Solder links</a>
-  <a href="#chaining">Chaining</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-  <a href="#simulation">Simulation</a>
-  <a href="#datasheets">Datasheets</a>
-</nav>
 {:/nomarkdown}
 
 ## Tech specs {#specs}
@@ -161,7 +144,7 @@ Check contact numbering with the power removed before wiring by hand.
 <ol class="xb-steps">
   <li class="xb-step">
     <h3>Mount the board</h3>
-    <p>Screw it firmly to the part to be monitored.</p>
+    <p>Screw the board firmly to the part you want to monitor so it moves with the part.</p>
   </li>
   <li class="xb-step">
     <h3>Connect with the power off</h3>
@@ -174,7 +157,7 @@ Check contact numbering with the power removed before wiring by hand.
   </li>
   <li class="xb-step">
     <h3>Add the configuration</h3>
-    <p>Use the entry below, restart and tap again with a terminal open.</p>
+    <p>Add the entry below and restart Smoothie. Open a terminal, tap the part again and check for the configured response.</p>
     <p class="xb-expect">The configured command should run when the output goes high.</p>
   </li>
 </ol>
@@ -186,7 +169,7 @@ Check contact numbering with the power removed before wiring by hand.
 <div class="xb-tablewrap"><table>
   <thead><tr><th>You want</th><th>Module</th><th>Example</th></tr></thead>
   <tbody>
-    <tr><td>Run a command on a knock</td><td>Button box</td><td>The entry below</td></tr>
+    <tr><td>Run a command on a knock</td><td><a href="/button-box">Button Box</a></td><td>The entry below</td></tr>
     <tr><td>Measure vibration strength</td><td>None</td><td>The board only gives on/off</td></tr>
   </tbody>
 </table></div>

@@ -11,7 +11,7 @@ permalink: /extensions/historical-bounce-stop
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Inputs</p>
-    <h1 id="historical-bounce-stop">BounceStop hardware debounce</h1>
+    <span id="historical-bounce-stop"></span>
     <p class="xb-lead">Cleans up eight noisy switch inputs in hardware with a MAX6818, with an optional change flag so it can work as an eight-input interrupt expander.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#pinout">Pinout</a>
@@ -34,20 +34,9 @@ permalink: /extensions/historical-bounce-stop
   <div class="xb-stat"><b>5 V</b><span>input connector supply</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting dimensions</a>
-  <a href="#electrical">Electrical specifications</a>
-</nav>
 {:/nomarkdown}
+
+This is the original design. A [redesigned Bounce Stop debouncer](/extensions/bounce-stop-debouncer) with a corrected socket pinout, eight input lights and a chain socket succeeds it; it has not yet been built or tested.
 
 <sl-alert variant="warning" open>
   <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
@@ -203,7 +192,7 @@ The schematic draws J9 as a 2 × 6 connector while the board footprint is a sing
 
 ## Get started {#get-started}
 
-The minimum wiring first, then the order to do it in. Facts about each contact are in the [pinout](#pinout).
+Start with one switch and one output. Use the [pinout](#pinout) to match the contacts on the BounceStop to the supply, ground and input on your controller.
 
 {::nomarkdown}
 <figure class="xb-fig">
@@ -222,11 +211,11 @@ The minimum wiring first, then the order to do it in. Facts about each contact a
   </li>
   <li class="xb-step">
     <h3>Set up and check</h3>
-    <p>The header pinout is wrong for a direct ribbon: use an adapter or single leads.</p>
+    <p>Use an adapter wired for this board, or connect each wire separately. The header wiring differs from the Smoothieboard pinout.</p>
   </li>
   <li class="xb-step">
     <h3>Check with a meter</h3>
-    <p>Check continuity and the rail voltages with a meter before connecting anything else.</p>
+    <p>With power off, check every lead for continuity. Check the supply voltages with a meter before attaching the board.</p>
   </li>
   <li class="xb-step">
     <h3>Configure and power up</h3>
@@ -237,9 +226,16 @@ The minimum wiring first, then the order to do it in. Facts about each contact a
 
 ## Configuration {#configuration}
 
+{::nomarkdown}
+<sl-alert variant="primary" open>
+  <sl-icon slot="icon" name="info-circle"></sl-icon>
+  If your intended use for this board is not fully supported by Smoothieware, or the firmware support or instructions here are incomplete or unclear, email <a href="mailto:wolf.arthur@gmail.com">wolf.arthur@gmail.com</a>. Include the board name, firmware version and what you want to do.
+</sl-alert>
+{:/nomarkdown}
+
 <span id="smoothieware-use"></span>
 
-For a bench test, one debounced output wired to a verified input can be read as an endstop that does not limit motion. The firmware has no driver for the change and enable sequence of the MAX6818.
+To try the board on the bench, wire one filtered output to a known input and use the [Endstops module](/endstops) to read it. This example leaves homing and travel limits disabled. The firmware has no driver for the change and enable sequence of the MAX6818.
 
 ```ini
 [endstops]
@@ -250,7 +246,7 @@ bounce_input1_diagnostic.homing_direction = none
 bounce_input1_diagnostic.limit_enable = false
 ```
 
-See [endstops](/endstops). Syntax checked against firmware commit `2a21c0108b1d095ecd8b2b9358e94055f053c003`.
+With motion disabled, send `M119` once with the switch open and again with it closed. Check that the input changes with the switch. Syntax checked against firmware commit `2a21c0108b1d095ecd8b2b9358e94055f053c003`.
 
 ## How it works {#how-it-works}
 

@@ -11,7 +11,7 @@ permalink: /extensions/historical-extruder-toolhead-harness-without-motor
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Wiring</p>
-    <h1 id="historical-extruder-toolhead-harness-without-motor">Extruder toolhead harness without motor</h1>
+    <span id="historical-extruder-toolhead-harness-without-motor"></span>
     <p class="xb-lead">Joins heater and fan supply on one toolhead board with separate switched returns, plus thermistor, probe and servo connectors.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#pinout">Pinout</a>
@@ -34,19 +34,6 @@ permalink: /extensions/historical-extruder-toolhead-harness-without-motor
   <div class="xb-stat"><b>2</b><span>underside jumpers</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting dimensions</a>
-  <a href="#electrical">Electrical specifications</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -210,7 +197,7 @@ permalink: /extensions/historical-extruder-toolhead-harness-without-motor
 
 ## Get started {#get-started}
 
-The minimum wiring first, then the order to do it in. Facts about each contact are in the [pinout](#pinout).
+Trace each wire from the controller to the toolhead using the [pinout](#pinout). Wire the extruder motor separately if your toolhead uses one.
 
 {::nomarkdown}
 <figure class="xb-fig">
@@ -229,15 +216,15 @@ The minimum wiring first, then the order to do it in. Facts about each contact a
   </li>
   <li class="xb-step">
     <h3>Set up and check</h3>
-    <p>Use wiring rated for the heater.</p>
+    <p>Check that the wires and both halves of each heater connector can carry the heater current.</p>
   </li>
   <li class="xb-step">
     <h3>Set up and check</h3>
-    <p>Check every harness contact for continuity with a meter.</p>
+    <p>With power off and the loads unplugged, check that each wire reaches the right toolhead contact.</p>
   </li>
   <li class="xb-step">
     <h3>Check with a meter</h3>
-    <p>Check continuity and the rail voltages with a meter before connecting anything else.</p>
+    <p>With the heater and fans still unplugged, measure the supply voltages at their connectors.</p>
   </li>
 </ol>
 {:/nomarkdown}
@@ -246,7 +233,7 @@ The minimum wiring first, then the order to do it in. Facts about each contact a
 
 <span id="smoothieware-use"></span>
 
-This passive board needs no setting of its own. Configure the pin each signal comes from as you would without the board.
+Write down which controller pin goes to each signal on the harness. Use those pin names when you set up the [heater and thermistor](/temperaturecontrol), [probe](/zprobe), and other toolhead signals.
 
 ## How it works {#how-it-works}
 

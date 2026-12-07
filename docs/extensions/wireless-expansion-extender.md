@@ -14,7 +14,7 @@ redirect_from:
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Wireless</p>
-    <h1 id="wireless-expansion-extender">Wireless expansion extender</h1>
+    <span id="wireless-expansion-extender"></span>
     <p class="xb-lead">Use a pair of these boards to carry seven slow digital signals by radio. Solder links set the direction of each channel, and each board can run from the host or from its own 5&nbsp;V supply.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -37,20 +37,6 @@ redirect_from:
   <div class="xb-stat"><b>32 × 36</b><span>millimetres</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-  <a href="#datasheets">Datasheets</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -197,11 +183,11 @@ Configure both boards before connecting either to a machine.
 <ol class="xb-steps">
   <li class="xb-step">
     <h3>Choose the power source</h3>
-    <p>Host: leave JP1 and JP10 open. External 5&nbsp;V: bridge JP1 and keep the host from powering 3.3&nbsp;V.</p>
+    <p>For host power, leave JP1 and JP10 open. For an external 5&nbsp;V supply, bridge JP1 and disconnect the host 3.3&nbsp;V supply.</p>
   </li>
   <li class="xb-step">
     <h3>Set directions</h3>
-    <p>Set DIR1 to DIR7 on one board and the complement on the other.</p>
+    <p>Set DIR1 to DIR7 so each channel is an input at one end and an output at the other.</p>
   </li>
   <li class="xb-step">
     <h3>Set the safe level</h3>
@@ -209,7 +195,7 @@ Configure both boards before connecting either to a machine.
   </li>
   <li class="xb-step">
     <h3>Load firmware and pair</h3>
-    <p>Through J3, then test loss of the link, reset and power loss before connecting loads.</p>
+    <p>Program through J3. Leave loads disconnected while you test loss of the link, reset and loss of power. Check the output state in each case.</p>
     <p class="xb-expect">Both link lights behave as your firmware defines.</p>
   </li>
 </ol>
@@ -218,10 +204,17 @@ Configure both boards before connecting either to a machine.
 ## Configuration {#configuration}
 
 {::nomarkdown}
+<sl-alert variant="primary" open>
+  <sl-icon slot="icon" name="info-circle"></sl-icon>
+  If your intended use for this board is not fully supported by Smoothieware, or the firmware support or instructions here are incomplete or unclear, email <a href="mailto:wolf.arthur@gmail.com">wolf.arthur@gmail.com</a>. Include the board name, firmware version and what you want to do.
+</sl-alert>
+{:/nomarkdown}
+
+{::nomarkdown}
 <div class="xb-tablewrap"><table>
   <thead><tr><th>You want</th><th>Module</th><th>Example</th></tr></thead>
   <tbody>
-    <tr><td>Carry signals by radio</td><td>Your own firmware; Smoothieware sees ordinary pins</td><td><a href="#config-main">Setup</a></td></tr>
+    <tr><td>Carry signals by radio</td><td>Your radio firmware. Configure Smoothieware for the pins you wired.</td><td><a href="#config-main">Setup</a></td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}

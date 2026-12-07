@@ -13,7 +13,7 @@ redirect_from:
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Indicators</p>
-    <h1 id="historical-seven-led-breakout">Seven-LED GPIO board</h1>
+    <span id="historical-seven-led-breakout"></span>
     <p class="xb-lead">Seven indicator LEDs, one per header signal, for watching outputs on the bench.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#pinout">Pinout</a>
@@ -36,19 +36,6 @@ redirect_from:
   <div class="xb-stat"><b>2</b><span>mounting holes</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting dimensions</a>
-  <a href="#electrical">Electrical specifications</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -148,7 +135,7 @@ redirect_from:
 
 ## Get started {#get-started}
 
-A one-channel test on Smoothieboard V2 Prime.
+Start with D1 on a Smoothieboard V2 Prime. For this test you only need one signal wire and ground.
 
 {::nomarkdown}
 <figure class="xb-fig">
@@ -182,7 +169,7 @@ A one-channel test on Smoothieboard V2 Prime.
 
 <span id="smoothieware-use"></span>
 
-See [switch](/switch). Syntax checked against firmware commit `2a21c0108b1d095ecd8b2b9358e94055f053c003`.
+Set up the [Switch module](/switch) to turn PB1 on and off. D1 gives you a quick way to see the pin change. Syntax checked against firmware commit `2a21c0108b1d095ecd8b2b9358e94055f053c003`.
 
 ```ini
 [switch]
@@ -198,7 +185,7 @@ historical_led.halt_set_to = false
 
 ## How it works {#how-it-works}
 
-Header contact 3 drives D1 through a 1 kΩ resistor to ground, and so on up to contact 9 and D7. The 3.3 V and 5 V contacts do not power the LEDs.
+Contact 3 lights D1 when it goes high. The same wiring repeats up to contact 9 and D7, with a 1 kΩ resistor per LED. The signal pin supplies the LED current. Leave the 3.3 V and 5 V contacts unused for this test.
 
 {::nomarkdown}
 <figure class="xb-fig">

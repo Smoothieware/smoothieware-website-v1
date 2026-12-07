@@ -11,7 +11,7 @@ permalink: /extensions/historical-chip-dip-computer-carrier
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Computer</p>
-    <h1 id="historical-chip-dip-computer-carrier">C.H.I.P. DIP computer carrier</h1>
+    <span id="historical-chip-dip-computer-carrier"></span>
     <p class="xb-lead">Carries a C.H.I.P. Linux computer with a 5 V regulator, serial activity LEDs and two push buttons.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#pinout">Pinout</a>
@@ -34,19 +34,6 @@ permalink: /extensions/historical-chip-dip-computer-carrier
   <div class="xb-stat"><b>115200</b><span>example baud rate</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting dimensions</a>
-  <a href="#electrical">Electrical specifications</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -150,7 +137,7 @@ permalink: /extensions/historical-chip-dip-computer-carrier
 
 ## Get started {#get-started}
 
-The minimum wiring first, then the order to do it in. Facts about each contact are in the [pinout](#pinout).
+Check the [pinout](#pinout) for the supply on P1 and the serial lines on P4 before you connect either cable.
 
 {::nomarkdown}
 <figure class="xb-fig">
@@ -169,11 +156,11 @@ The minimum wiring first, then the order to do it in. Facts about each contact a
   </li>
   <li class="xb-step">
     <h3>Set up and check</h3>
-    <p>Keep the supply within the regulator rating.</p>
+    <p>Check the input voltage against the regulator rating before you connect P1.</p>
   </li>
   <li class="xb-step">
     <h3>Set up and check</h3>
-    <p>Check logic levels and the crossed serial wires before joining the controller to P4.</p>
+    <p>Check that the two boards use compatible logic levels. With power off, connect transmit on each board to receive on the other and connect their grounds.</p>
   </li>
   <li class="xb-step">
     <h3>Configure and power up</h3>
@@ -186,7 +173,7 @@ The minimum wiring first, then the order to do it in. Facts about each contact a
 
 <span id="smoothieware-use"></span>
 
-A UART console on the controller side. Check logic levels and the crossed wiring first.
+Enable the [serial console](/uart) on Smoothie. Use the same baud rate, data bits, stop bits and parity at the computer end.
 
 ```ini
 [uart console]

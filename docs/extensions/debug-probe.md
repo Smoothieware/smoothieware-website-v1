@@ -11,8 +11,8 @@ permalink: /extensions/debug-probe
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Sensors</p>
-    <h1 id="debug-probe">Debug Probe (Black Magic Probe clone)</h1>
-    <p class="xb-lead">A USB-C debug probe on an STM32F103 that connects a development computer to the debug interface of a controller, for programming and debugging firmware. It runs its own firmware and is not part of normal machine operation. It also has a separate 3.3&nbsp;V serial port.</p>
+    <span id="debug-probe"></span>
+    <p class="xb-lead">A USB-C debug probe on an STM32F103 that connects a development computer to the debug interface of a controller, for programming and debugging firmware. The probe runs its own firmware. Use the separate 3.3&nbsp;V serial port if you also want a <a href="/uart">serial console</a>.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
       <a class="xb-btn" href="#pinout">Pinout</a>
@@ -34,19 +34,6 @@ permalink: /extensions/debug-probe
   <div class="xb-stat"><b>56 × 30</b><span>millimetres, four M3 holes</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -75,7 +62,7 @@ The probe needs firmware built for this exact board; a generic Black Magic image
 </table></div>
 {:/nomarkdown}
 
-Every figure with its basis is in the [electrical specifications](#electrical) appendix; hole positions are in the [mounting dimensions](#mounting) appendix.
+Check the [electrical specifications](#electrical) before connecting a target. See the [hole positions](#mounting) if you are making a mount.
 
 ## Board tour {#tour}
 
@@ -212,7 +199,7 @@ J3 contact 1 (ground) is the one marked 1 on the silk, at the left. J4 contact 1
 <ol class="xb-steps">
   <li class="xb-step">
     <h3>Get matching firmware</h3>
-    <p>The translator direction lines use PC15 and PA1 and the reset path uses an inverted sense. Use firmware built for this board; a generic Black Magic image name does not establish these mappings.</p>
+    <p>Before wiring the target, check the probe firmware against the board pinout. It must use PC15 and PA1 for the translator direction lines and account for the inverted reset signal.</p>
   </li>
   <li class="xb-step">
     <h3>Wire the target</h3>
@@ -225,7 +212,7 @@ J3 contact 1 (ground) is the one marked 1 on the silk, at the left. J4 contact 1
   </li>
   <li class="xb-step">
     <h3>Recovery of the probe</h3>
-    <p>Use J4 only to recover or program the probe itself. The DFU button is joined to a processor input, not to the boot pin: recovery needs matching probe firmware, and pressing the button does not by itself enter the ROM bootloader.</p>
+    <p>Use J4 to program or recover the probe itself. The DFU button goes to a processor input. The probe firmware has to handle the button press for it to do anything. For recovery without that firmware, use J4.</p>
   </li>
 </ol>
 {:/nomarkdown}
@@ -241,7 +228,7 @@ J3 contact 1 (ground) is the one marked 1 on the silk, at the left. J4 contact 1
 </table></div>
 {:/nomarkdown}
 
-There is nothing to add to the controller&rsquo;s configuration: the probe talks to the controller&rsquo;s debug interface, not to Smoothieware. The debugger, the probe firmware image and the commands belong to the computer side, not to the controller&rsquo;s configuration.
+Set up the debugger on your computer. It talks to the target through the hardware debug connector, so there is no setting to add to Smoothieware’s configuration.
 
 ## How it works {#how-it-works}
 

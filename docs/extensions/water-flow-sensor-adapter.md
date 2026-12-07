@@ -11,7 +11,7 @@ permalink: /extensions/water-flow-sensor-adapter
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Sensors</p>
-    <h1 id="water-flow-sensor-adapter">Water flow sensor adapter</h1>
+    <span id="water-flow-sensor-adapter"></span>
     <p class="xb-lead">Conditions the signal of one three-wire pulse-output flow sensor, such as a YF-S201 type, into a pulse output and a no-flow fault output for two controller inputs, and supplies the sensor from a protected 5&nbsp;V branch. It is not a universal flow meter and not a cooling interlock.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -34,19 +34,6 @@ permalink: /extensions/water-flow-sensor-adapter
   <div class="xb-stat"><b>26 × 28</b><span>millimetres, two M3 holes</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-</nav>
 {:/nomarkdown}
 
 ## Tech specs {#specs}
@@ -193,7 +180,7 @@ There are two alternative pad rows, 2.54&nbsp;mm and 2.00&nbsp;mm, whose physica
 <ol class="xb-steps">
   <li class="xb-step">
     <h3>Check the sensor</h3>
-    <p>Confirm from its data sheet that the sensor runs from 5&nbsp;V, the output type and polarity, and its pulses per litre. This board does not accept a 12 or 24&nbsp;V sensor.</p>
+    <p>Use a sensor that runs from 5&nbsp;V. Check its datasheet for output type, polarity and pulses per litre. Keep 12 and 24&nbsp;V sensors off this board.</p>
   </li>
   <li class="xb-step">
     <h3>Wire the controller</h3>
@@ -206,7 +193,7 @@ There are two alternative pad rows, 2.54&nbsp;mm and 2.00&nbsp;mm, whose physica
   </li>
   <li class="xb-step">
     <h3>Observe</h3>
-    <p>Add the observation-only configuration below and send <code>M119</code> while water flows and while it does not. A single reading can miss every pulse, so an unchanged value does not prove there is no flow.</p>
+    <p>Add the observation-only configuration below and send <code>M119</code> while water flows and while it does not. Each reading samples the pin once. It can miss the pulses even while water is flowing.</p>
   </li>
 </ol>
 {:/nomarkdown}
@@ -214,10 +201,17 @@ There are two alternative pad rows, 2.54&nbsp;mm and 2.00&nbsp;mm, whose physica
 ## Configuration {#configuration}
 
 {::nomarkdown}
+<sl-alert variant="primary" open>
+  <sl-icon slot="icon" name="info-circle"></sl-icon>
+  If your intended use for this board is not fully supported by Smoothieware, or the firmware support or instructions here are incomplete or unclear, email <a href="mailto:wolf.arthur@gmail.com">wolf.arthur@gmail.com</a>. Include the board name, firmware version and what you want to do.
+</sl-alert>
+{:/nomarkdown}
+
+{::nomarkdown}
 <div class="xb-tablewrap"><table>
   <thead><tr><th>You want</th><th>Module</th><th>Example</th></tr></thead>
   <tbody>
-    <tr><td>See the pulse and fault levels</td><td>Endstops, observation only</td><td>The example below</td></tr>
+    <tr><td>See the pulse and fault levels</td><td><a href="/endstops">Endstops</a>, observation only</td><td>The example below</td></tr>
     <tr><td>Count pulses or compute a flow rate</td><td>None</td><td>SmoothieV2 has no such code</td></tr>
     <tr><td>Stop a machine on no flow</td><td>None</td><td>Not supplied; this board is not an interlock</td></tr>
   </tbody>

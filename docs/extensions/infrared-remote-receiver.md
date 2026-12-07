@@ -11,7 +11,7 @@ permalink: /extensions/infrared-remote-receiver
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Sensors and inputs</p>
-    <h1 id="infrared-remote-receiver">Infrared remote receiver</h1>
+    <span id="infrared-remote-receiver"></span>
     <p class="xb-lead">A receiver for ordinary 38&nbsp;kHz infrared remote controls. It removes the carrier and gives a clean digital signal that is low while a burst is arriving. Turning that signal into key presses needs a decoder, which the firmware does not have.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -32,23 +32,6 @@ permalink: /extensions/infrared-remote-receiver
   <div class="xb-stat"><b>2 sockets</b><span>type X input and chain</span></div>
   <div class="xb-stat"><b>50 &times; 45</b><span>millimetres, four M3 holes</span></div>
 </div>
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#options">Solder links</a>
-  <a href="#chaining">Chaining</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-  <a href="#simulation">Simulation</a>
-  <a href="#datasheets">Datasheets</a>
-</nav>
 {:/nomarkdown}
 
 ## Tech specs {#specs}
@@ -160,21 +143,28 @@ Check contact numbering with the power removed before wiring by hand.
 <ol class="xb-steps">
   <li class="xb-step">
     <h3>Mount the board</h3>
-    <p>Give the receiver dome a clear view of where the remote will be used, away from strong lamps.</p>
+    <p>Aim the receiver dome towards the place where you will use the remote. Keep strong lamps out of its field of view.</p>
   </li>
   <li class="xb-step">
     <h3>Connect with the power off</h3>
-    <p>Plug J1 into header GF.</p>
+    <p>With power off, connect J1 to GF (J37) on the Prime. Match contact 1 at each end.</p>
   </li>
   <li class="xb-step">
     <h3>Press a remote button</h3>
     <p>Power up and aim the remote at the dome.</p>
-    <p class="xb-expect">By design the green LED flickers while the button is held.</p>
+    <p class="xb-expect">Look for the green LED to flicker when the remote sends a signal.</p>
   </li>
 </ol>
 {:/nomarkdown}
 
 ## Configuration {#configuration}
+
+{::nomarkdown}
+<sl-alert variant="primary" open>
+  <sl-icon slot="icon" name="info-circle"></sl-icon>
+  If your intended use for this board is not fully supported by Smoothieware, or the firmware support or instructions here are incomplete or unclear, email <a href="mailto:wolf.arthur@gmail.com">wolf.arthur@gmail.com</a>. Include the board name, firmware version and what you want to do.
+</sl-alert>
+{:/nomarkdown}
 
 {::nomarkdown}
 <div class="xb-tablewrap"><table>
@@ -186,7 +176,7 @@ Check contact numbering with the power removed before wiring by hand.
 </table></div>
 {:/nomarkdown}
 
-There is nothing to add to `config.ini`. Polled input modules are too slow to decode remote codes, whose pulses last well under a millisecond.
+To read the remote buttons, you need a decoder that can time pulses shorter than a millisecond. The firmware’s polled inputs are too slow for this, so there is no `config.ini` example.
 
 ## How it works {#how-it-works}
 

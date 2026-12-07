@@ -10,7 +10,7 @@ permalink: /extensions/laser-diode-driver-breakout
 {::nomarkdown}
 <div class="xb-hero"><div>
 <p class="xb-eyebrow">Extension board · Laser control</p>
-<h1 id="laser-diode-driver-breakout">Laser diode driver</h1>
+<span id="laser-diode-driver-breakout"></span>
 <p class="xb-lead">Drive a bare laser diode from your Smoothieboard. The board holds the diode current constant at 0.25, 0.5, 0.75 or 1&nbsp;A, follows the controller's PWM signal, and switches the laser off in hardware when the safety loop opens, the head overheats or the supply leaves its range.</p>
 <div class="xb-actions"><a class="xb-btn xb-btn-primary" href="#get-started">Get started</a><a class="xb-btn" href="#pinout">Pinout</a><a class="xb-btn" href="#configuration">Configuration</a></div>
 </div><figure><img src="https://assets.smoothieware.org/images/extensions/laser-diode-driver-breakout/laser-diode-driver-breakout-diagram.png" alt="Top view of the laser diode driver: power connectors at the top, three laser head connectors at the bottom, a Gadgeteer socket on each side."><figcaption>Top view, drawn from the board's design files. The connector shapes are stylized.</figcaption></figure></div>
@@ -22,7 +22,6 @@ permalink: /extensions/laser-diode-driver-breakout
 <div class="xb-stat"><b>8</b><span>status lamps</span></div>
 <div class="xb-stat"><b>70 × 60</b><span>millimetres, M3 holes on a 60 × 50 mm rectangle</span></div>
 </div>
-<nav class="xb-nav" aria-label="On this page"><a href="#specs">Tech specs</a><a href="#tour">Board tour</a><a href="#pinout">Pinout</a><a href="#what-you-need">What you need</a><a href="#get-started">Get started</a><a href="#configuration">Configuration</a><a href="#wiring">Wiring</a><a href="#how-it-works">How it works</a><a href="#options">Options</a><a href="#troubleshooting">Troubleshooting</a><a href="#downloads">Downloads</a><a href="#mounting">Mounting</a><a href="#electrical">Electrical</a><a href="#simulation">Simulation</a></nav>
 {:/nomarkdown}
 
 <sl-alert variant="danger" open>
@@ -79,10 +78,10 @@ The three connectors carry the same pin numbers. On the screw terminal and the 2
 
 - A [Smoothieboard V2 Prime](/smoothieboard-v2-prime) running Smoothieware V2, and a 10-way Gadgeteer ribbon cable.
 - A 12&nbsp;V DC supply with at least 1.5&nbsp;A to spare. At 1&nbsp;A into a 5&nbsp;V diode the board draws about 0.55&nbsp;A (calculated); the extra margin covers start-up.
-- A laser diode **rated for at least the current you select**, mounted in a metal heatsink. Read its datasheet: maximum current, forward voltage, which pin is anode, and whether the case is connected to a pin.
+- A bare laser diode **rated for at least the selected current**, in a metal heatsink. Before wiring it, look up the maximum current, forward voltage, pinout and any connection to the case.
 - A 10&nbsp;kΩ thermistor fixed to the heatsink.
 - A safety contact: a door switch, key switch or both in series.
-- An enclosure, and goggles matched to the wavelength.
+- A laser enclosure and protective goggles rated for the diode’s wavelength. Keep the enclosure closed whenever the diode can emit.
 - A multimeter.
 
 ### Choosing the current
@@ -100,6 +99,8 @@ The datasheet of the common 450&nbsp;nm, 2&nbsp;W diode OSRAM PLPT5 447KA gives 
 {:/nomarkdown}
 
 ## Configuration {#configuration}
+
+See the [Laser module](/laser) for the controller settings used in the examples below.
 
 {::nomarkdown}
 <div class="xb-tablewrap"><table><thead><tr><th>You want</th><th>Module</th><th>Example</th></tr></thead><tbody><tr><td>Power from G-code</td><td><a href="/laser">Laser</a></td><td><a href="#config-laser">1</a></td></tr><tr><td>Arm and disarm from G-code</td><td><a href="/switch">Switch</a>, output</td><td><a href="#config-arm">2</a></td></tr><tr><td>Arm from a push-button or key switch</td><td>Switch, input</td><td><a href="#config-key">3</a></td></tr><tr><td>Pause the job if the board disarms</td><td>Switch, input</td><td><a href="#config-pause">4</a></td></tr></tbody></table></div>
@@ -194,7 +195,7 @@ Bridge the **NO NTC** pads with solder. The board then reads a fixed room temper
 
 ### Laser modules sold with electronics
 
-A module that has its own 12&nbsp;V input and PWM or TTL input already contains a driver. Do not connect it to LD+ and LD−. Wire it to a PWM output as its manual describes, or through the [laser PSU adapter board](/extensions/laser-psu-adapter-board) if you want hardware safety loops. CO2 tubes and fibre sources never connect to this board.
+Use LD+ and LD− for a bare diode only. A module with a 12&nbsp;V supply input and a PWM or TTL input already has its own driver. Follow the module manual. If you need a hardware interlock loop, check whether the [laser PSU adapter board](/extensions/laser-psu-adapter-board) matches the module’s input. CO2 tubes and fibre sources need their own drivers.
 
 ## How it works {#how-it-works}
 
@@ -226,7 +227,7 @@ Pins 1, 2, 5, 6, 8, 9 and 10 run straight to the chain socket, so a following bo
 ## Downloads {#downloads}
 
 {::nomarkdown}
-<div class="xb-tablewrap"><table><thead><tr><th>File</th><th>What it is</th></tr></thead><tbody><tr><td><a href="https://assets.smoothieware.org/images/extensions/laser-diode-driver-breakout/laser-diode-driver-breakout-schematic.pdf">Schematic (PDF)</a></td><td>Complete circuit</td></tr><tr><td><a href="https://assets.smoothieware.org/images/extensions/laser-diode-driver-breakout/laser-diode-driver-breakout-bom.csv">Parts list (CSV)</a></td><td>Components and footprints</td></tr><tr><td><a href="https://assets.smoothieware.org/images/extensions/laser-diode-driver-breakout/laser-diode-driver-breakout-diagram.png">Board drawing (PNG)</a></td><td>Top view used on this page</td></tr><tr><td><a href="https://assets.smoothieware.org/images/extensions/laser-diode-driver-breakout/laser-diode-driver-breakout-populated-isometric.png">3D view</a></td><td>Rendering of the fitted board; some connector shapes are simplified</td></tr><tr><td><a href="https://assets.smoothieware.org/images/extensions/laser-diode-driver-breakout/laser-diode-driver-breakout-populated-bottom.png">Underside view</a></td><td>Solder links and test pads</td></tr></tbody></table></div>
+<div class="xb-tablewrap"><table><thead><tr><th>File</th><th>What it is</th></tr></thead><tbody><tr><td><a href="https://assets.smoothieware.org/images/extensions/laser-diode-driver-breakout/laser-diode-driver-breakout-schematic.pdf">Schematic (PDF)</a></td><td>Complete circuit</td></tr><tr><td><a href="https://assets.smoothieware.org/images/extensions/laser-diode-driver-breakout/laser-diode-driver-breakout-bom.csv">Parts list (CSV)</a></td><td>Components and footprints</td></tr><tr><td><a href="https://assets.smoothieware.org/images/extensions/laser-diode-driver-breakout/laser-diode-driver-breakout-diagram.png">Board drawing (PNG)</a></td><td>Top view used on this page</td></tr><tr><td><a href="https://assets.smoothieware.org/images/extensions/laser-diode-driver-breakout/laser-diode-driver-breakout-populated-isometric-f33727aa.png">3D view</a></td><td>Rendering of the fitted board; some connector shapes are simplified</td></tr><tr><td><a href="https://assets.smoothieware.org/images/extensions/laser-diode-driver-breakout/laser-diode-driver-breakout-populated-bottom-5e8eddaf.png">Underside view</a></td><td>Solder links and test pads</td></tr></tbody></table></div>
 {:/nomarkdown}
 
 ## Appendix: mounting dimensions {#mounting}

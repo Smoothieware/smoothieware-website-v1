@@ -11,7 +11,7 @@ permalink: /extensions/single-channel-solid-state-relay-output
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Solid-state mains output</p>
-    <h1 id="single-channel-solid-state-relay-output">Single-channel solid state relay output</h1>
+    <span id="single-channel-solid-state-relay-output"></span>
     <p class="xb-lead">Switch one mains load silently, with no clicking relay: a heater, a lamp, a heated bed. A triac does the switching and an optocoupler keeps your controller isolated from the mains.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -34,20 +34,6 @@ permalink: /extensions/single-channel-solid-state-relay-output
   <div class="xb-stat"><b>100 × 77</b><span>millimetres, four M3 mounting holes</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#loads">Wiring the load</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="danger" open>
@@ -225,7 +211,7 @@ These steps check the control side first, with no mains connected. Mains wiring 
 <ol class="xb-steps">
   <li class="xb-step">
     <h3>Switch everything off</h3>
-    <p>Unplug the mains and power down the Smoothieboard. Nothing is connected to the mains-in terminal, the load terminal or the earth bond yet.</p>
+    <p>Unplug the mains and turn the Smoothieboard off. Start with the mains-in terminal, load terminal and earth bond empty.</p>
   </li>
   <li class="xb-step">
     <h3>Mount the board</h3>
@@ -241,20 +227,22 @@ These steps check the control side first, with no mains connected. Mains wiring 
   </li>
   <li class="xb-step">
     <h3>Test without mains</h3>
-    <p>With the mains still unplugged, power the Smoothieboard and send:</p>
+    <p>Leave the mains unplugged. Power the Smoothieboard alone and send these commands:</p>
     <pre><code>M64.1</code></pre>
     <p class="xb-expect"><b>You should see:</b> the green light next to the control connector lights. Send <code>M65.1</code>: it goes out. The triac itself cannot be tested without mains.</p>
     <p>If the light does not follow the command, go to <a href="#troubleshooting">troubleshooting</a> before going any further.</p>
   </li>
   <li class="xb-step">
     <h3>Wire the mains and the load</h3>
-    <p>Follow <a href="#loads">Wiring the load</a>, with the mains unplugged and the enclosure open.</p>
+    <p>Once the control light follows the commands, follow <a href="#loads">Wiring the load</a>. Keep the mains unplugged while the enclosure is open.</p>
     <p class="xb-warn"><b>Mains work.</b> Never touch the terminals, the fuse or the triac while the mains is connected, even when the green light is dark.</p>
   </li>
 </ol>
 {:/nomarkdown}
 
 ## Configuration {#configuration}
+
+Choose the example based on whether you want to send an on/off command or use Temperature control.
 
 Smoothieware has no setting called &ldquo;solid state relay board&rdquo;. The board follows one output pin of the controller, and the Switch module or the Temperature control module can drive it. The lines go into the configuration file on the controller&rsquo;s SD card.
 

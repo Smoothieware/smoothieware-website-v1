@@ -12,8 +12,8 @@ permalink: /extensions/bidirectional-level-shifting-board
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Signal interfaces</p>
-    <h1 id="bidirectional-level-shifting-board">Bidirectional level shifting board</h1>
-    <p class="xb-lead">Seven logic signals translated between the 3.3&nbsp;V controller side and a peripheral supply of your choice. Each channel has its own <a href="https://assets.smoothieware.org/datasheets/e6fbd84001613995/sn74lvc1t45.pdf">SN74LVC1T45</a> and its own direction link, so some channels can drive out while others read back.</p>
+    <span id="bidirectional-level-shifting-board"></span>
+    <p class="xb-lead">Use this board to connect 3.3 V push-pull signals to a peripheral that runs at a different voltage. Set the direction of each signal with its solder link.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
       <a class="xb-btn" href="#pinout">Pinout</a>
@@ -35,26 +35,14 @@ permalink: /extensions/bidirectional-level-shifting-board
   <div class="xb-stat"><b>52 × 39.2</b><span>millimetres, four M3 holes</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-  <a href="#datasheets">Datasheets</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
   <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
-  Use this board for push-pull digital signals only. It is not an I2C or open-drain translator, it does not detect direction by itself, it does not isolate (both sides share ground), and nothing may be hot-plugged. Power off before changing a solder link.
+  Use this board for push-pull digital signals only. Set the direction of each signal with its solder link. Both sides share ground. For I2C or another open-drain bus, use a translator made for that bus. Turn off both supplies before plugging in a cable or changing a link.
 </sl-alert>
+
+Check the [pin configuration guide](/pin-configuration) if you need to change the controller pin mode.
 
 ## Tech specs {#specs}
 
@@ -78,7 +66,7 @@ permalink: /extensions/bidirectional-level-shifting-board
 </table></div>
 {:/nomarkdown}
 
-Every figure with its basis is in the [electrical specifications](#electrical) appendix; hole positions are in the [mounting dimensions](#mounting) appendix.
+Check the [electrical specifications](#electrical) for the supply and signal limits. See the [hole positions](#mounting) if you are making a mount.
 
 ## Board tour {#tour}
 
@@ -188,7 +176,7 @@ On a three-pad link, remove the existing bridge before bridging the other side; 
 
 ## Get started {#get-started}
 
-This first test translates one 3.3&nbsp;V output of the Prime to the 5&nbsp;V side and reads it with a meter. No load is connected.
+Start with one Prime output and a meter. Use the meter to check that the board takes a 3.3&nbsp;V logic signal from the Prime and gives you a 5&nbsp;V logic signal on the other side. Leave the load disconnected.
 
 {::nomarkdown}
 <figure class="xb-fig">
@@ -234,7 +222,7 @@ This first test translates one 3.3&nbsp;V output of the Prime to the 5&nbsp;V si
 
 ### Setup {#config-main}
 
-A level shifter needs no driver: configure the controller pin for what it does. For the test above, reserve PB1 and check that nothing else uses M42.17 or M43.17.
+For this test, set up PB1 as a digital output with the [Switch module](/switch). Check that PB1 and the commands M42.17 and M43.17 are free before adding the example.
 
 ```ini
 [switch]

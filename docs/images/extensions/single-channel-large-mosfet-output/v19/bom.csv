@@ -1,0 +1,65 @@
+References,Quantity,Value,Footprint,Manufacturer,MPN,Source
+C1,1,220uF 50V,Capacitor_SMD:CP_Elec_8x10,Lelon,VEJ221M1HTR-0810,
+C101 C102 C103,3,100nF 16V X7R,Capacitor_SMD:C_0603_1608Metric,Samsung Electro-Mechanics,CL10B104KO8NNNC,
+C104,1,1uF 16V X7R,Capacitor_SMD:C_0603_1608Metric,Samsung Electro-Mechanics,CL10B105KO8NNNC,
+C105,1,4.7uF 50V X7R,Capacitor_SMD:C_1206_3216Metric,Murata,GRM31CR71H475KA12L,
+C106,1,1uF 50V X7R,Capacitor_SMD:C_1206_3216Metric,Samsung Electro-Mechanics,CL31B105KBHNNNE,
+C107,1,1uF 10V X7R,Capacitor_SMD:C_0603_1608Metric,Samsung Electro-Mechanics,CL10B105KP8NNNC,
+C108 C7,2,4.7uF 16V X7R,Capacitor_SMD:C_0805_2012Metric,Samsung Electro-Mechanics,CL21B475KOFNNNE,
+C109,1,4.7pF C0G,Capacitor_SMD:C_0603_1608Metric,Murata,GRM1885C1H4R7CA01D,
+C3 C2,2,100nF 50V X7R,Capacitor_SMD:C_0603_1608Metric,Samsung Electro-Mechanics,CL10B104KB8NNNC,
+C4,1,4.7uF 25V X7R,Capacitor_SMD:C_0805_2012Metric,Murata,GRM21BR71E475KA73L,
+C5,1,220nF 16V X7R,Capacitor_SMD:C_0603_1608Metric,Samsung Electro-Mechanics,CL10B224KO8NNNC,
+C6,1,47nF 100V X7R,Capacitor_SMD:C_0805_2012Metric,Murata,GRM21BR72A473KA01L,
+C8,1,10nF 16V X7R,Capacitor_SMD:C_0603_1608Metric,Samsung Electro-Mechanics,CL10B103KO8NNNC,
+C9,1,10uF 16V X7R,Capacitor_SMD:C_0805_2012Metric,Samsung Electro-Mechanics,CL21B106KOQNNNE,
+D1,1,SMDJ28A,Diode_SMD:D_SMC,Littelfuse,SMDJ28A,https://www.littelfuse.com/assetdocs/littelfuse-tvs-diode-smdj-datasheet
+D101,1,1N4148WS,Diode_SMD:D_SOD-323,Diodes Incorporated,1N4148WS-7-F,https://www.diodes.com/assets/Datasheets/ds30098.pdf
+D102,1,PMEG6010CEJ,Diode_SMD:D_SOD-323F,Nexperia,"PMEG6010CEJ,115",https://assets.nexperia.com/documents/data-sheet/PMEG6010CEJ.pdf
+D11,1,BZT52C5V1,Diode_SMD:D_SOD-123,Diodes Incorporated,BZT52C5V1-7-F,https://www.diodes.com/assets/Datasheets/ds18004.pdf
+D12,1,RED FAULT REVERSE,LED_SMD:LED_0603_1608Metric,Lite-On,LTST-C190KRKT,https://optoelectronics.liteon.com/upload/download/DS22-2000-109/LTST-C190KRKT.pdf
+D14,1,GREEN BIAS,LED_SMD:LED_0603_1608Metric,Lite-On,LTST-C190KGKT,https://optoelectronics.liteon.com/upload/download/DS22-2000-109/LTST-C190KRKT.pdf
+D2,1,MBRB20H60CT,Package_TO_SOT_SMD:TO-263-2,Vishay,MBRB20H60CT-E3/81,https://www.vishay.com/doc?88787
+D3,1,BLUE COMMAND,LED_SMD:LED_0603_1608Metric,Lite-On,LTST-C190TBKT,https://optoelectronics.liteon.com/upload/download/DS22-2000-109/LTST-C190KRKT.pdf
+D4,1,YELLOW POWER,LED_SMD:LED_0603_1608Metric,Lite-On,LTST-C190KSKT,https://optoelectronics.liteon.com/upload/download/DS22-2000-109/LTST-C190KRKT.pdf
+D5,1,BZT52C15,Diode_SMD:D_SOD-123F,Diodes Incorporated,BZT52C15-7-F,https://www.diodes.com/assets/Datasheets/ds18004.pdf
+D6,1,PESD5V0S1BA,Diode_SMD:D_SOD-323,Nexperia,"PESD5V0S1BA,115",https://assets.nexperia.com/documents/data-sheet/PESDXS1BA_SER.pdf
+D7 D10,2,1N4148W,Diode_SMD:D_SOD-123,Diodes Incorporated,1N4148W-7-F,https://www.diodes.com/assets/Datasheets/ds30086.pdf
+D8,1,RED FAULT TRIP,LED_SMD:LED_0603_1608Metric,Lite-On,LTST-C190KRKT,https://optoelectronics.liteon.com/upload/download/DS22-2000-109/LTST-C190KRKT.pdf
+D9,1,RED FAULT OVERVOLTAGE,LED_SMD:LED_0603_1608Metric,Lite-On,LTST-C190KRKT,https://optoelectronics.liteon.com/upload/download/DS22-2000-109/LTST-C190KRKT.pdf
+J1,1,Y IN,SmoothieBoardgen:Samtec_SHF105_TH_LC,Samtec,SHF-105-01-L-D-TH-LC,https://suddendocs.samtec.com/catalog_english/shf.pdf
+J2,1,Y CHAIN,SmoothieBoardgen:Samtec_SHF105_TH_LC,Samtec,SHF-105-01-L-D-TH-LC,https://suddendocs.samtec.com/catalog_english/shf.pdf
+J3,1,CTRL IN,Connector_Molex:Molex_KK-254_AE-6410-03A_1x03_P2.54mm_Vertical,Molex,22-27-2031,https://www.molex.com/en-us/products/part-detail/22272031
+J4,1,SUPPLY XT30,Connector_AMASS:AMASS_XT30PW-M_1x02_P2.50mm_Horizontal,Amass,XT30PW-M,https://www.tme.eu/Document/6eb2005a51a52592b3f19e8a450c54c8/XT30PW-M.pdf
+J5,1,LOAD XT30,Connector_AMASS:AMASS_XT30PW-F_1x02_P2.50mm_Horizontal,Amass,XT30PW-F,https://www.tme.eu/Document/6eb2005a51a52592b3f19e8a450c54c8/XT30PW-M.pdf
+L101 L102,2,4.7uH LPS4018,Inductor_SMD:L_Coilcraft_LPS4018,Coilcraft,LPS4018-472MRC,https://www.coilcraft.com/getmedia/2c6e5e2e-0f53-4ad7-9e56-0e0ef9f87bd5/lps4018.pdf
+Q1 Q2 Q3,3,CSD18536KTT,Package_TO_SOT_SMD:TO-263-2,Texas Instruments,CSD18536KTT,https://www.ti.com/lit/ds/symlink/csd18536ktt.pdf
+R1,1,10R 1%,Resistor_SMD:R_0805_2012Metric,Yageo,RC0805FR-0710RL,
+R10,1,68.1k 1%,Resistor_SMD:R_0603_1608Metric,Yageo,RC0603FR-0768K1L,
+R101,1,499R 1%,Resistor_SMD:R_0603_1608Metric,Yageo,RC0603FR-07499RL,
+R102,1,47k,Resistor_SMD:R_0603_1608Metric,Yageo,RC0603FR-0747KL,
+R103 R106,2,100k,Resistor_SMD:R_0603_1608Metric,Yageo,RC0603FR-07100KL,
+R104,1,9.31k 1%,Resistor_SMD:R_0603_1608Metric,Yageo,RC0603FR-079K31L,
+R105,1,10k,Resistor_SMD:R_0603_1608Metric,Yageo,RC0603FR-0710KL,
+R107,1,1M 0.1%,Resistor_SMD:R_0603_1608Metric,Yageo,RT0603BRD071ML,
+R108,1,453k 0.1%,Resistor_SMD:R_0603_1608Metric,Yageo,RT0603BRD07453KL,
+R109,1,1M 1%,Resistor_SMD:R_0603_1608Metric,Yageo,RC0603FR-071ML,
+R110,1,806k 1%,Resistor_SMD:R_0603_1608Metric,Yageo,RC0603FR-07806KL,
+R12,1,22k 1%,Resistor_SMD:R_0603_1608Metric,Yageo,RC0603FR-0722KL,
+R13,1,47k 1%,Resistor_SMD:R_0603_1608Metric,Yageo,RC0603FR-0747KL,
+R14,1,88.7k 1%,Resistor_SMD:R_0603_1608Metric,Yageo,RC0603FR-0788K7L,
+R17,1,1k 1% 1W,Resistor_SMD:R_2512_6332Metric,Yageo,RC2512FK-071KL,
+R2 R9 R11 R15 R18 R16 R20,7,10k 1%,Resistor_SMD:R_0603_1608Metric,Yageo,RC0603FR-0710KL,
+R21 R19,2,100k 1%,Resistor_SMD:R_0603_1608Metric,Yageo,RC0603FR-07100KL,
+R22,1,1.5k 1%,Resistor_SMD:R_0603_1608Metric,Yageo,RC0603FR-071K5L,
+R5,1,1k 1%,Resistor_SMD:R_0603_1608Metric,Yageo,RC0603FR-071KL,
+R6,1,6.8k 1%,Resistor_SMD:R_0603_1608Metric,Yageo,RC0603FR-076K8L,
+R7,1,3mOhm 1% 1W,Resistor_SMD:R_2512_6332Metric,Vishay Dale,WSL25123L000FEA,https://www.vishay.com/docs/30108/wsl.pdf
+R8,1,549k 1%,Resistor_SMD:R_0603_1608Metric,Yageo,RC0603FR-07549KL,
+U1,1,UCC27517ADBVR,Package_TO_SOT_SMD:SOT-23-5,Texas Instruments,UCC27517ADBVR,https://www.ti.com/lit/ds/symlink/ucc27517a.pdf
+U101,1,ACPL-M61L-500E,Package_SO:SO-5-6_4.55x3.7mm_P1.27mm,Broadcom,ACPL-M61L-500E,https://docs.broadcom.com/doc/AV02-2150EN
+U102,1,TPS3808G01DBVR,Package_TO_SOT_SMD:SOT-23-6,Texas Instruments,TPS3808G01DBVR,https://www.ti.com/lit/ds/symlink/tps3808.pdf
+U103,1,LT8330ES6#TRPBF,Package_TO_SOT_SMD:TSOT-23-6,Analog Devices,LT8330ES6#TRPBF,https://www.analog.com/media/en/technical-documentation/data-sheets/8330fb.pdf
+U2,1,LTC4368IMS-2#PBF,Package_SO:MSOP-10_3x3mm_P0.5mm,Analog Devices,LTC4368IMS-2#PBF,https://www.analog.com/media/en/technical-documentation/data-sheets/LTC4368.pdf
+U3,1,TL431BIDBZR,Package_TO_SOT_SMD:SOT-23,Texas Instruments,TL431BIDBZR,https://www.ti.com/lit/ds/symlink/tl431.pdf
+U4,1,LMC555CM/NOPB,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,Texas Instruments,LMC555CM/NOPB,https://www.ti.com/lit/ds/symlink/lmc555.pdf

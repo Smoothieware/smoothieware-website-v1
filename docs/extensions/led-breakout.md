@@ -12,7 +12,7 @@ permalink: /extensions/led-breakout
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Indicators</p>
-    <h1 id="led-breakout">LED breakout</h1>
+    <span id="led-breakout"></span>
     <p class="xb-lead">See what seven controller pins are doing: each light turns on while its pin is low. Plug one ribbon cable into a port, and pass the port on through the chain socket.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -35,20 +35,6 @@ permalink: /extensions/led-breakout
   <div class="xb-stat"><b>35 × 25</b><span>millimetres</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#chaining">Chaining</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -176,20 +162,20 @@ This test switches the P3 light from G-code on Smoothieboard V2 Prime.
 <ol class="xb-steps">
   <li class="xb-step">
     <h3>Power off and reserve the pins</h3>
-    <p>Disconnect power. All seven pins are wired to lights, so make sure no other circuit on them minds a light and resistor to 3.3&nbsp;V.</p>
+    <p>Turn the power off. Each of the seven signal contacts has an LED and resistor to 3.3&nbsp;V. Check that any other circuit sharing a contact can work with that load.</p>
   </li>
   <li class="xb-step">
     <h3>Connect the cable</h3>
-    <p>Controller G_F (J37) contact n to J1 contact n, for all ten. Leave J2 empty.</p>
+    <p>Use a straight ten-contact cable from G_F (J37) on the controller to J1 on the breakout. Check contact 1 at each end and leave J2 empty for this test.</p>
   </li>
   <li class="xb-step">
     <h3>Configure</h3>
-    <p>Add the settings below and power up.</p>
+    <p>Add the switch entry below, then power up and check the supply indicator.</p>
     <p class="xb-expect">D1 lights.</p>
   </li>
   <li class="xb-step">
     <h3>Switch the light</h3>
-    <p>Send <code>M106.9</code>, then <code>M107.9</code>.</p>
+    <p>Send <code>M106.9</code> to turn D3 on, then <code>M107.9</code> to turn it off.</p>
     <p class="xb-expect">D3 turns on, then off.</p>
   </li>
 </ol>
@@ -201,7 +187,7 @@ This test switches the P3 light from G-code on Smoothieboard V2 Prime.
 <div class="xb-tablewrap"><table>
   <thead><tr><th>You want</th><th>Module</th><th>Example</th></tr></thead>
   <tbody>
-    <tr><td>To switch a light from G-code</td><td>Switch, output</td><td><a href="#config-light">1</a></td></tr>
+    <tr><td>To switch a light from G-code</td><td><a href="/switch">Switch</a>, output</td><td><a href="#config-light">1</a></td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}

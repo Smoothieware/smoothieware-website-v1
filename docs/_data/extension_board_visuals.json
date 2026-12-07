@@ -1,4 +1,23 @@
 {
+  "rs232-breakout": [
+    {
+      "role": "rs232 breakout",
+      "version": "v01",
+      "cad_source_path": "extension-boards/src/rs232-breakout/attempt/versions/v01/rs232-breakout.kicad_pcb",
+      "cad_sha256": "14dfb24d1f9fe173527991b1264ab45685b420a031858d1bab0c0e983513e907",
+      "diagram": {
+        "url": "https://assets.smoothieware.org/images/extensions/rs232-breakout/v01/rs232-breakout-diagram.png",
+        "sha256": "4254af85815815682899d1973bb50c26da834398d930e3fd99aac54855417de3",
+        "source_path": "smoothie-diagrams/data/extension-board-renders/rs232-breakout/v01/rs232-breakout.svg",
+        "source_hash_matches": true,
+        "embedded_cad_sha256": "14dfb24d1f9fe173527991b1264ab45685b420a031858d1bab0c0e983513e907",
+        "caption": "v01 top-view drawing, screw terminal fitted.",
+        "archived_svg": "smoothie-diagrams/data/website-extension-svg/rs232-breakout/v01/rs232-breakout-diagram.svg",
+        "archived_svg_sha256": "0440b3ae4b3ce0012571d80ec388e953c0d70faa36628e6adbd635809f58f811"
+      },
+      "renders": []
+    }
+  ],
   "ac-ssr-board": [
     {
       "role": "ac ssr board",
@@ -63,54 +82,54 @@
   "advanced-h-bridge-encoder-board": [
     {
       "role": "advanced h bridge",
-      "version": "v39",
-      "cad_source_path": "extension-boards/src/advanced-h-bridge-encoder-board/attempt/versions/v39/advanced-h-bridge.kicad_pcb",
-      "cad_sha256": "65ee1877211e9ba197d6d820068d6f3fad0051b475960e065fbbc2138ad06df6",
+      "version": "v46",
+      "cad_source_path": "extension-boards/src/advanced-h-bridge-encoder-board/attempt/versions/v46/advanced-h-bridge.kicad_pcb",
+      "cad_sha256": "9fde0cdc42eb200acafd3dc9a90050fa5b9338a69e3ac9037ff775109dbfabe3",
       "diagram": {
-        "url": "/images/extensions/advanced-h-bridge-encoder-board/advanced-h-bridge-encoder-board-assembly-diagram.png",
-        "sha256": "2431d162bc4e5fef47038038289805045c1a5231826d2360b80b892ea4c652b1",
-        "source_path": "smoothie-diagrams/data/extension-board-renders/advanced-h-bridge-encoder-board/v39/advanced-h-bridge.svg",
+        "url": "/images/extensions/advanced-h-bridge-encoder-board/default-assembly-diagram.png",
+        "sha256": "8178f5ca3799deee7d8766b1613e837899e5056decfc784bde79fc0cdd105c18",
+        "source_path": "smoothie-diagrams/data/extension-board-renders/advanced-h-bridge-encoder-board/v46/advanced-h-bridge.svg",
         "source_hash_matches": true,
-        "embedded_cad_sha256": "65ee1877211e9ba197d6d820068d6f3fad0051b475960e065fbbc2138ad06df6",
-        "caption": "v39 top-view drawing.",
-        "archived_svg": "smoothie-diagrams/data/website-extension-svg/advanced-h-bridge-encoder-board/v39/advanced-v39-diagram.svg.gz",
-        "archived_svg_sha256": "2e1245b15ffe1dd5ea7abe13d186b898ff0f034fe2f6f2d855897248b84de1ea"
+        "embedded_cad_sha256": "9fde0cdc42eb200acafd3dc9a90050fa5b9338a69e3ac9037ff775109dbfabe3",
+        "caption": "Default assembly, top-view drawing.",
+        "archived_svg": "smoothie-diagrams/data/website-extension-svg/advanced-h-bridge-encoder-board/default-assembly.svg",
+        "archived_svg_sha256": "33eab9c3485cf646c45a37f47f82c6739d34cfa024006de23f2b9d0b91f4b556"
       },
       "renders": [
         {
           "url": "/images/extensions/advanced-h-bridge-encoder-board/populated-isometric.png",
-          "sha256": "dc5e37236e391f26dcf517cbe4ada05c47b64769518083ccb7069910bbe905f6",
-          "source_path": "extension-boards/src/advanced-h-bridge-encoder-board/attempt/versions/v39/renders/populated-isometric.png",
+          "sha256": "b7396792573fce0020db265d8c9339d490e25d0c183d59f0e0c82fefbcdfafa9",
+          "source_path": "extension-boards/src/advanced-h-bridge-encoder-board/attempt/versions/v46/renders/populated-isometric.png",
           "label": "Populated board, isometric view"
         },
         {
           "url": "/images/extensions/advanced-h-bridge-encoder-board/populated-top.png",
-          "sha256": "8143ef8457d405f40de81c45199bc2ea982da86b03043ca871764d91c7116651",
-          "source_path": "extension-boards/src/advanced-h-bridge-encoder-board/attempt/versions/v39/renders/populated-top.png",
+          "sha256": "4e1a77afd91654ded9989594d393cde5dd024d83de02e1af1839bf4ace938e5d",
+          "source_path": "extension-boards/src/advanced-h-bridge-encoder-board/attempt/versions/v46/renders/populated-top.png",
           "label": "Populated board, top view"
         },
         {
           "url": "/images/extensions/advanced-h-bridge-encoder-board/populated-bottom.png",
-          "sha256": "1360765624613208c1cfcbd4eec3db6412fc21511a5e0629e789f1d3e7a4ca0b",
-          "source_path": "extension-boards/src/advanced-h-bridge-encoder-board/attempt/versions/v39/renders/populated-bottom.png",
+          "sha256": "04a4887dc1ed597ef9ae51c5cf29f905e3d42c024087e95dae5d20d70a0d2981",
+          "source_path": "extension-boards/src/advanced-h-bridge-encoder-board/attempt/versions/v46/renders/populated-bottom.png",
           "label": "Populated board, bottom view"
         },
         {
           "url": "/images/extensions/advanced-h-bridge-encoder-board/bare-isometric.png",
-          "sha256": "1eb890beb3a37a31ba80b2dffbf1039f83eeb08f849a12937f943f2b09a2de5c",
-          "source_path": "extension-boards/src/advanced-h-bridge-encoder-board/attempt/versions/v39/renders/bare-isometric.png",
+          "sha256": "dde0aaff2d8dccdc9c20d03153c3186e6f5d7a5ab136e28448daf5fb7c832c4b",
+          "source_path": "extension-boards/src/advanced-h-bridge-encoder-board/attempt/versions/v46/renders/bare-isometric.png",
           "label": "Bare board, isometric view"
         },
         {
           "url": "/images/extensions/advanced-h-bridge-encoder-board/bare-top.png",
-          "sha256": "20ca0ac3dd59df89f331327d60a7b5281d2393943d1400b2c7c8678e38352cc5",
-          "source_path": "extension-boards/src/advanced-h-bridge-encoder-board/attempt/versions/v39/renders/bare-top.png",
+          "sha256": "35549c240981094336dd5ffaf8afa5c7b24d035c405440b648ef1dcdca1fc897",
+          "source_path": "extension-boards/src/advanced-h-bridge-encoder-board/attempt/versions/v46/renders/bare-top.png",
           "label": "Bare board, top view"
         },
         {
           "url": "/images/extensions/advanced-h-bridge-encoder-board/bare-bottom.png",
-          "sha256": "193d466d62fce71ef1b3962225bd0c18d9bbfddc9afdb3d46e35293edc5c31df",
-          "source_path": "extension-boards/src/advanced-h-bridge-encoder-board/attempt/versions/v39/renders/bare-bottom.png",
+          "sha256": "96cf1cf5fd6961c4cc72b883755fc7624a607b9c417bc55847856b6b920168cc",
+          "source_path": "extension-boards/src/advanced-h-bridge-encoder-board/attempt/versions/v46/renders/bare-bottom.png",
           "label": "Bare board, bottom view"
         }
       ]
@@ -367,40 +386,59 @@
   "spindle-control-breakouts": [
     {
       "role": "bsm analog",
-      "version": "v19",
-      "cad_source_path": "extension-boards/src/spindle-control-breakouts/attempt/versions/v19/bsm-analog.kicad_pcb",
-      "cad_sha256": "01b040015d706fac4c0320b3fe3569fcf9fb813fe0c36afb1b99ae0b49a1551f",
+      "version": "v21",
+      "cad_source_path": "extension-boards/src/spindle-control-breakouts/attempt/versions/v21/bsm-analog.kicad_pcb",
+      "cad_sha256": "8bbc3a07a560959cce4ead30f3627043e3b16f50bfdef3186202410fed863b24",
       "diagram": {
-        "url": "https://assets.smoothieware.org/images/extensions/spindle-control-breakouts/bsm-analog-diagram.webp",
-        "sha256": "9187fbd1f30db21940cd118562de5a8007f0b92030711b874df2500720daae08",
-        "source_path": "smoothie-diagrams/data/extension-board-renders/spindle-control-breakouts/v19/bsm-analog.svg",
+        "url": "/images/extensions/analog-spindle-control-breakout/analog-spindle-control-breakout-diagram.webp",
+        "sha256": "801e843c7de21049b1b68423929ef95325c1c25c8c892489cf881f4eec7603c9",
+        "source_path": "smoothie-diagrams/data/extension-board-renders/spindle-control-breakouts/v21/bsm-analog.svg",
         "source_hash_matches": true,
-        "embedded_cad_sha256": "01b040015d706fac4c0320b3fe3569fcf9fb813fe0c36afb1b99ae0b49a1551f",
-        "caption": "v19; source hash matches this CAD revision.",
-        "archived_svg": "smoothie-diagrams/data/website-extension-svg/spindle-control-breakouts/bsm-analog-diagram.svg",
-        "archived_svg_sha256": "2ffe5d6ac9a8baf99bfcb7e1bf0a294a488aa5ae3564515bd5c56e16169f6871"
+        "embedded_cad_sha256": "8bbc3a07a560959cce4ead30f3627043e3b16f50bfdef3186202410fed863b24",
+        "caption": "Component-side drawing with the 5.08 mm screw terminal fitted.",
+        "archived_svg": "smoothie-diagrams/data/website-extension-svg/analog-spindle-control-breakout/default-assembly.svg",
+        "archived_svg_sha256": "080ff4630efe7edd21c0fd3e815430861992cd418dcfe420d82a3b69ce07854a"
       },
       "renders": [
         {
-          "url": "https://assets.smoothieware.org/images/extensions/spindle-control-breakouts/bsm-analog-populated-isometric.png",
-          "sha256": "58139ae3f3df55c31892f2564263d359b4fc3df212a2f646cfba5b4aba8cff0b",
-          "source_path": "extension-boards/src/spindle-control-breakouts/attempt/versions/v19/populations/bsm-analog/normal/populated-isometric.png",
-          "label": "Populated board, perspective view",
-          "caption": "Normal connector population; source and image hashes verified. Computer render, not a photograph."
+          "url": "/images/extensions/analog-spindle-control-breakout/bare-bottom.png",
+          "source_path": "extension-boards/src/spindle-control-breakouts/attempt/versions/v21/renders/bare-bottom.png",
+          "sha256": "14cee6e3d0bbad13365a8e91a21dfa56c035d21316bff4465b9d1f7f3100e3e7"
         },
         {
-          "url": "https://assets.smoothieware.org/images/extensions/spindle-control-breakouts/bsm-analog-populated-top.png",
-          "sha256": "e62343442c1f4de0d1bf43f96b8af220d8b79f7a49e265681216f9a241af65a8",
-          "source_path": "extension-boards/src/spindle-control-breakouts/attempt/versions/v19/populations/bsm-analog/normal/populated-top.png",
-          "label": "Populated board, top view",
-          "caption": "Normal connector population; source and image hashes verified. Computer render, not a photograph."
+          "url": "/images/extensions/analog-spindle-control-breakout/bare-isometric.png",
+          "source_path": "extension-boards/src/spindle-control-breakouts/attempt/versions/v21/renders/bare-isometric.png",
+          "sha256": "a3ba1d9b94f4a0e3e3cb1f281a0ce9b7e680b5d6d62df96568361fdd6c648864"
         },
         {
-          "url": "https://assets.smoothieware.org/images/extensions/spindle-control-breakouts/bsm-analog-populated-bottom.png",
-          "sha256": "419d7941804080c09c9bf36327e7025b0288be62a8ce02dcdacb19819cc10ef2",
-          "source_path": "extension-boards/src/spindle-control-breakouts/attempt/versions/v19/populations/bsm-analog/normal/populated-bottom.png",
-          "label": "Populated board, bottom view",
-          "caption": "Normal connector population; source and image hashes verified. Computer render, not a photograph."
+          "url": "/images/extensions/analog-spindle-control-breakout/bare-top.png",
+          "source_path": "extension-boards/src/spindle-control-breakouts/attempt/versions/v21/renders/bare-top.png",
+          "sha256": "1ae6aef684f73fba9aa15832d2e96687521fed424b2916b5f8a932521972115c"
+        },
+        {
+          "url": "/images/extensions/analog-spindle-control-breakout/populated-top.png",
+          "source_path": "extension-boards/src/spindle-control-breakouts/attempt/versions/v21/renders/populated-top.png",
+          "sha256": "377b4bdb542c8d134669ee23706903703bd7dcc0a98b51862f837e083042babe"
+        },
+        {
+          "url": "/images/extensions/analog-spindle-control-breakout/populated-bottom.png",
+          "source_path": "extension-boards/src/spindle-control-breakouts/attempt/versions/v21/renders/populated-bottom.png",
+          "sha256": "37beb6cad6090ceb29ddac0a7bc5d7b7eeae7028585cd60d64e94b8493ec1226"
+        },
+        {
+          "url": "/images/extensions/analog-spindle-control-breakout/populated-isometric.png",
+          "source_path": "extension-boards/src/spindle-control-breakouts/attempt/versions/v21/renders/populated-isometric.png",
+          "sha256": "74f4bee4d8f2c95578d0d35376782f234bacd09824ad310a3dfc8ab38256807d"
+        },
+        {
+          "url": "/images/extensions/analog-spindle-control-breakout/pin-header-top.png",
+          "source_path": "extension-boards/src/spindle-control-breakouts/attempt/versions/v21/renders/variants/pin-header/alternate-connector-top.png",
+          "sha256": "6ed9ffd3b3792f6bf287b7a77df3749efb088b6a0ae614486e3b2aa9341ddc77"
+        },
+        {
+          "url": "/images/extensions/analog-spindle-control-breakout/pin-header-isometric.png",
+          "source_path": "extension-boards/src/spindle-control-breakouts/attempt/versions/v21/renders/variants/pin-header/alternate-connector-isometric.png",
+          "sha256": "28b3cab2a7d7555eee62ed971bb3f0504d187ada0b0da1674144937e175e3914"
         }
       ]
     },
@@ -440,6 +478,66 @@
           "source_path": "extension-boards/src/spindle-control-breakouts/attempt/versions/v19/populations/bsm-rs485/normal/populated-bottom.png",
           "label": "Populated board, bottom view",
           "caption": "Normal connector population; source and image hashes verified. Computer render, not a photograph."
+        }
+      ]
+    }
+  ],
+  "analog-spindle-control-breakout": [
+    {
+      "role": "bsm analog",
+      "version": "v21",
+      "cad_source_path": "extension-boards/src/spindle-control-breakouts/attempt/versions/v21/bsm-analog.kicad_pcb",
+      "cad_sha256": "8bbc3a07a560959cce4ead30f3627043e3b16f50bfdef3186202410fed863b24",
+      "diagram": {
+        "url": "/images/extensions/analog-spindle-control-breakout/analog-spindle-control-breakout-diagram.webp",
+        "sha256": "801e843c7de21049b1b68423929ef95325c1c25c8c892489cf881f4eec7603c9",
+        "source_path": "smoothie-diagrams/data/extension-board-renders/spindle-control-breakouts/v21/bsm-analog.svg",
+        "source_hash_matches": true,
+        "embedded_cad_sha256": "8bbc3a07a560959cce4ead30f3627043e3b16f50bfdef3186202410fed863b24",
+        "caption": "Component-side drawing with the 5.08 mm screw terminal fitted.",
+        "archived_svg": "smoothie-diagrams/data/website-extension-svg/analog-spindle-control-breakout/default-assembly.svg",
+        "archived_svg_sha256": "080ff4630efe7edd21c0fd3e815430861992cd418dcfe420d82a3b69ce07854a"
+      },
+      "renders": [
+        {
+          "url": "/images/extensions/analog-spindle-control-breakout/bare-bottom.png",
+          "source_path": "extension-boards/src/spindle-control-breakouts/attempt/versions/v21/renders/bare-bottom.png",
+          "sha256": "14cee6e3d0bbad13365a8e91a21dfa56c035d21316bff4465b9d1f7f3100e3e7"
+        },
+        {
+          "url": "/images/extensions/analog-spindle-control-breakout/bare-isometric.png",
+          "source_path": "extension-boards/src/spindle-control-breakouts/attempt/versions/v21/renders/bare-isometric.png",
+          "sha256": "a3ba1d9b94f4a0e3e3cb1f281a0ce9b7e680b5d6d62df96568361fdd6c648864"
+        },
+        {
+          "url": "/images/extensions/analog-spindle-control-breakout/bare-top.png",
+          "source_path": "extension-boards/src/spindle-control-breakouts/attempt/versions/v21/renders/bare-top.png",
+          "sha256": "1ae6aef684f73fba9aa15832d2e96687521fed424b2916b5f8a932521972115c"
+        },
+        {
+          "url": "/images/extensions/analog-spindle-control-breakout/populated-top.png",
+          "source_path": "extension-boards/src/spindle-control-breakouts/attempt/versions/v21/renders/populated-top.png",
+          "sha256": "377b4bdb542c8d134669ee23706903703bd7dcc0a98b51862f837e083042babe"
+        },
+        {
+          "url": "/images/extensions/analog-spindle-control-breakout/populated-bottom.png",
+          "source_path": "extension-boards/src/spindle-control-breakouts/attempt/versions/v21/renders/populated-bottom.png",
+          "sha256": "37beb6cad6090ceb29ddac0a7bc5d7b7eeae7028585cd60d64e94b8493ec1226"
+        },
+        {
+          "url": "/images/extensions/analog-spindle-control-breakout/populated-isometric.png",
+          "source_path": "extension-boards/src/spindle-control-breakouts/attempt/versions/v21/renders/populated-isometric.png",
+          "sha256": "74f4bee4d8f2c95578d0d35376782f234bacd09824ad310a3dfc8ab38256807d"
+        },
+        {
+          "url": "/images/extensions/analog-spindle-control-breakout/pin-header-top.png",
+          "source_path": "extension-boards/src/spindle-control-breakouts/attempt/versions/v21/renders/variants/pin-header/alternate-connector-top.png",
+          "sha256": "6ed9ffd3b3792f6bf287b7a77df3749efb088b6a0ae614486e3b2aa9341ddc77"
+        },
+        {
+          "url": "/images/extensions/analog-spindle-control-breakout/pin-header-isometric.png",
+          "source_path": "extension-boards/src/spindle-control-breakouts/attempt/versions/v21/renders/variants/pin-header/alternate-connector-isometric.png",
+          "sha256": "28b3cab2a7d7555eee62ed971bb3f0504d187ada0b0da1674144937e175e3914"
         }
       ]
     }
@@ -870,123 +968,74 @@
   ],
   "differential-signal-extender": [
     {
-      "role": "dse rx",
-      "version": "v15",
-      "cad_source_path": "extension-boards/src/differential-signal-extender/attempt/versions/v15/rx/dse-rx.kicad_pcb",
-      "cad_sha256": "f8c2c56aa5ce534f6d278ea35bd48d53d25f677a172e570280c097a2e36d10c0",
+      "role": "dse tx",
+      "version": "v16",
+      "cad_source_path": "extension-boards/src/differential-signal-extender/attempt/versions/v16/tx/dse-tx.kicad_pcb",
+      "cad_sha256": "844eac971df827efe7d0bef3bc8ca4051129a359d5f698a786515e9032e97fef",
       "diagram": {
-        "url": "https://assets.smoothieware.org/images/extensions/differential-signal-extender/dse-rx-diagram.webp",
-        "sha256": "1c75a1711d0be43489ad6f350b8b2c1afe4b1fcc704b0995180f9fe18d3d4ec3",
-        "source_path": "smoothie-diagrams/data/extension-board-renders/differential-signal-extender/v15/dse-rx.svg",
+        "url": "/images/extensions/differential-signal-extender/v16/differential-signal-extender-tx-diagram.png",
+        "sha256": "5411a4272cff3567b19779e144f8518a7e187c05433ab137dcfce9385cbac126",
+        "source_path": "smoothie-diagrams/data/extension-board-renders/differential-signal-extender/v16/dse-tx.svg",
         "source_hash_matches": true,
-        "embedded_cad_sha256": "f8c2c56aa5ce534f6d278ea35bd48d53d25f677a172e570280c097a2e36d10c0",
-        "caption": "v15; source hash matches this CAD revision.",
-        "archived_svg": "smoothie-diagrams/data/website-extension-svg/differential-signal-extender/dse-rx-diagram.svg",
-        "archived_svg_sha256": "dedae68626bd42c8251d595c61466794d00fb7c6c27d8b54e335a073498c4745"
+        "embedded_cad_sha256": "844eac971df827efe7d0bef3bc8ca4051129a359d5f698a786515e9032e97fef",
+        "caption": "v16; source hash matches this CAD revision. Served from the site until the asset-host upload is approved.",
+        "archived_svg": "smoothie-diagrams/data/website-extension-svg/differential-signal-extender/v16/differential-signal-extender-tx-diagram.svg.gz",
+        "archived_svg_sha256": "f0cd71da0d33ec63a6b107bcf19c3e9a7e502e3a4e45da886723ac39a48a19a2"
       },
-      "renders": [
-        {
-          "url": "https://assets.smoothieware.org/images/extensions/differential-signal-extender/dse-rx-populated-isometric.png",
-          "sha256": "758d34aa17451eb5203f33baf7b29b1130bfbb9a790ee389ce03ded44a6fee3b",
-          "source_path": "extension-boards/src/differential-signal-extender/attempt/versions/v15/rx/populations/dse-rx/normal/populated-isometric.png",
-          "label": "Populated board, perspective view",
-          "caption": "Normal connector population; source and image hashes verified. Computer render, not a photograph."
-        },
-        {
-          "url": "https://assets.smoothieware.org/images/extensions/differential-signal-extender/dse-rx-populated-top.png",
-          "sha256": "71ea3653a5df042bdae7171919dec991502f47317b30597e12019e1a74d9842b",
-          "source_path": "extension-boards/src/differential-signal-extender/attempt/versions/v15/rx/populations/dse-rx/normal/populated-top.png",
-          "label": "Populated board, top view",
-          "caption": "Normal connector population; source and image hashes verified. Computer render, not a photograph."
-        },
-        {
-          "url": "https://assets.smoothieware.org/images/extensions/differential-signal-extender/dse-rx-populated-bottom.png",
-          "sha256": "8b2b591f6a8651a056ad8f8873e9243a02d3b326370d279b9d303dd73f3c4a7a",
-          "source_path": "extension-boards/src/differential-signal-extender/attempt/versions/v15/rx/populations/dse-rx/normal/populated-bottom.png",
-          "label": "Populated board, bottom view",
-          "caption": "Normal connector population; source and image hashes verified. Computer render, not a photograph."
-        }
-      ]
+      "renders": []
+    },
+    {
+      "role": "dse rx",
+      "version": "v16",
+      "cad_source_path": "extension-boards/src/differential-signal-extender/attempt/versions/v16/rx/dse-rx.kicad_pcb",
+      "cad_sha256": "eb074be365bfe157680f8533ba0c3d310786911914c56bf78998ba3687a575c0",
+      "diagram": {
+        "url": "/images/extensions/differential-signal-extender/v16/differential-signal-extender-rx-diagram.png",
+        "sha256": "25ef9da28cf84178c89fb7de7d79c18c4fce90d95aef0c2ba68555f76ee2807c",
+        "source_path": "smoothie-diagrams/data/extension-board-renders/differential-signal-extender/v16/dse-rx.svg",
+        "source_hash_matches": true,
+        "embedded_cad_sha256": "eb074be365bfe157680f8533ba0c3d310786911914c56bf78998ba3687a575c0",
+        "caption": "v16; source hash matches this CAD revision. Served from the site until the asset-host upload is approved.",
+        "archived_svg": "smoothie-diagrams/data/website-extension-svg/differential-signal-extender/v16/differential-signal-extender-rx-diagram.svg.gz",
+        "archived_svg_sha256": "84211bdf6fb35169fd4cbb556ebbf610cfde519e9e8c12b14aeb004d5bfa3bdc"
+      },
+      "renders": []
     }
   ],
   "differential-spi-signal-extender": [
     {
       "role": "dse host",
-      "version": "v18",
-      "cad_source_path": "extension-boards/src/differential-spi-signal-extender/attempt/versions/v18/host/dse-host.kicad_pcb",
-      "cad_sha256": "03602a68ec5ac09e5cd1c57d9f9c6915f7ac10fdffba9cff307e5008fd9a70a7",
+      "version": "v19",
+      "cad_source_path": "extension-boards/src/differential-spi-signal-extender/attempt/versions/v19/host/dse-host.kicad_pcb",
+      "cad_sha256": "d0db8702fc8bc6a6ab526df5ff8b503adb5e54ed414bcf3d517c4fd8307a6451",
       "diagram": {
-        "url": "https://assets.smoothieware.org/images/extensions/differential-spi-signal-extender/dse-host-diagram.webp",
-        "sha256": "4ac8a50c5f77b097b860d2e53a45693873344c54898ea15a7848680f7b17eb67",
-        "source_path": "smoothie-diagrams/data/extension-board-renders/differential-spi-signal-extender/v18/dse-host.svg",
+        "url": "/images/extensions/differential-spi-signal-extender/v19/differential-spi-signal-extender-host-diagram.png",
+        "sha256": "ab643f10076a4a08ea242ad27a3c70bcb07e581b36d9a6cec4a05fa631748349",
+        "source_path": "smoothie-diagrams/data/extension-board-renders/differential-spi-signal-extender/v19/dse-host.svg",
         "source_hash_matches": true,
-        "embedded_cad_sha256": "03602a68ec5ac09e5cd1c57d9f9c6915f7ac10fdffba9cff307e5008fd9a70a7",
-        "caption": "v18; source hash matches this CAD revision.",
-        "archived_svg": "smoothie-diagrams/data/website-extension-svg/differential-spi-signal-extender/dse-host-diagram.svg",
-        "archived_svg_sha256": "2f8fcb1b57aaa9ac6b00b950057e2febbdfa62446814104ccc963446700644cb"
+        "embedded_cad_sha256": "d0db8702fc8bc6a6ab526df5ff8b503adb5e54ed414bcf3d517c4fd8307a6451",
+        "caption": "v19; source hash matches this CAD revision. Served from the site until the asset-host upload is approved.",
+        "archived_svg": "smoothie-diagrams/data/website-extension-svg/differential-spi-signal-extender/v19/differential-spi-signal-extender-host-diagram.svg.gz",
+        "archived_svg_sha256": "15d81b1f55dca41313e9e7339382c4ea08815c66bbb84abf33bda36931848240"
       },
-      "renders": [
-        {
-          "url": "https://assets.smoothieware.org/images/extensions/differential-spi-signal-extender/dse-host-populated-isometric.png",
-          "sha256": "e1d19d452660cf65e50ad99659db81269588e45d5e9bd9c9bbfbae3706f7d817",
-          "source_path": "extension-boards/src/differential-spi-signal-extender/attempt/versions/v18/host/populations/dse-host/normal/populated-isometric.png",
-          "label": "Populated board, perspective view",
-          "caption": "Normal connector population; source and image hashes verified. Computer render, not a photograph."
-        },
-        {
-          "url": "https://assets.smoothieware.org/images/extensions/differential-spi-signal-extender/dse-host-populated-top.png",
-          "sha256": "d2e0cf97ad3ef6a8a2792f413a246ffc732d63fc73c84c58e75f10978c14e46d",
-          "source_path": "extension-boards/src/differential-spi-signal-extender/attempt/versions/v18/host/populations/dse-host/normal/populated-top.png",
-          "label": "Populated board, top view",
-          "caption": "Normal connector population; source and image hashes verified. Computer render, not a photograph."
-        },
-        {
-          "url": "https://assets.smoothieware.org/images/extensions/differential-spi-signal-extender/dse-host-populated-bottom.png",
-          "sha256": "1fb47c5bb3a7f0ac5a5ac78415460169b52d662343199ff58de16eb8915c2609",
-          "source_path": "extension-boards/src/differential-spi-signal-extender/attempt/versions/v18/host/populations/dse-host/normal/populated-bottom.png",
-          "label": "Populated board, bottom view",
-          "caption": "Normal connector population; source and image hashes verified. Computer render, not a photograph."
-        }
-      ]
+      "renders": []
     },
     {
       "role": "dse remote",
-      "version": "v18",
-      "cad_source_path": "extension-boards/src/differential-spi-signal-extender/attempt/versions/v18/remote/dse-remote.kicad_pcb",
-      "cad_sha256": "6faa1f043d10dd93eb0f837294b25e25913452cd8418d7fb217d161ab97db721",
+      "version": "v19",
+      "cad_source_path": "extension-boards/src/differential-spi-signal-extender/attempt/versions/v19/remote/dse-remote.kicad_pcb",
+      "cad_sha256": "177ef72bdfcace549f938973102d60bafcad3df2ce403c7ba25eb2392794ef10",
       "diagram": {
-        "url": "https://assets.smoothieware.org/images/extensions/differential-spi-signal-extender/dse-remote-diagram.webp",
-        "sha256": "5c1fb6dbba9a09b446fe50cc93573a12b034db865d842b87f37e79f26622d895",
-        "source_path": "smoothie-diagrams/data/extension-board-renders/differential-spi-signal-extender/v18/dse-remote.svg",
+        "url": "/images/extensions/differential-spi-signal-extender/v19/differential-spi-signal-extender-remote-diagram.png",
+        "sha256": "e3af433bb3a0fd22f58f369baca9368b96d673b549cc55772d1e4cd2e8dc9cd6",
+        "source_path": "smoothie-diagrams/data/extension-board-renders/differential-spi-signal-extender/v19/dse-remote.svg",
         "source_hash_matches": true,
-        "embedded_cad_sha256": "6faa1f043d10dd93eb0f837294b25e25913452cd8418d7fb217d161ab97db721",
-        "caption": "v18; source hash matches this CAD revision.",
-        "archived_svg": "smoothie-diagrams/data/website-extension-svg/differential-spi-signal-extender/dse-remote-diagram.svg",
-        "archived_svg_sha256": "df31a6356d4d6c86aa08af25d0f312a61fb554ad895533cad6f9677bc2bab41f"
+        "embedded_cad_sha256": "177ef72bdfcace549f938973102d60bafcad3df2ce403c7ba25eb2392794ef10",
+        "caption": "v19; source hash matches this CAD revision. Served from the site until the asset-host upload is approved.",
+        "archived_svg": "smoothie-diagrams/data/website-extension-svg/differential-spi-signal-extender/v19/differential-spi-signal-extender-remote-diagram.svg.gz",
+        "archived_svg_sha256": "0b2e7bc6ae8e68dce8c1eecd52c9a2995fade6b8aa3530ddb30adbab709ba2da"
       },
-      "renders": [
-        {
-          "url": "https://assets.smoothieware.org/images/extensions/differential-spi-signal-extender/dse-remote-populated-isometric.png",
-          "sha256": "95dc1a5f969f9889e0fbee3a65f3cd97202af7f48e27aab498eb14236746ee97",
-          "source_path": "extension-boards/src/differential-spi-signal-extender/attempt/versions/v18/remote/populations/dse-remote/normal/populated-isometric.png",
-          "label": "Populated board, perspective view",
-          "caption": "Normal connector population; source and image hashes verified. Computer render, not a photograph."
-        },
-        {
-          "url": "https://assets.smoothieware.org/images/extensions/differential-spi-signal-extender/dse-remote-populated-top.png",
-          "sha256": "eee7950efdc06286f6529772d79b6a8d62401b85f9f3573b8fa144c88979e061",
-          "source_path": "extension-boards/src/differential-spi-signal-extender/attempt/versions/v18/remote/populations/dse-remote/normal/populated-top.png",
-          "label": "Populated board, top view",
-          "caption": "Normal connector population; source and image hashes verified. Computer render, not a photograph."
-        },
-        {
-          "url": "https://assets.smoothieware.org/images/extensions/differential-spi-signal-extender/dse-remote-populated-bottom.png",
-          "sha256": "46db89df4de56a600696eb36ed2b4650f3e1721c42e10cc021c5aa999ec5ef47",
-          "source_path": "extension-boards/src/differential-spi-signal-extender/attempt/versions/v18/remote/populations/dse-remote/normal/populated-bottom.png",
-          "label": "Populated board, bottom view",
-          "caption": "Normal connector population; source and image hashes verified. Computer render, not a photograph."
-        }
-      ]
+      "renders": []
     }
   ],
   "differential-step-dir-en-extender": [
@@ -1867,18 +1916,16 @@
   "leadshine-like-external-servo-drivers": [
     {
       "role": "servo foc",
-      "version": "v28",
-      "cad_source_path": "extension-boards/src/leadshine-like-external-servo-drivers/attempt/versions/v28/servo-foc.kicad_pcb",
-      "cad_sha256": "05e846d1ae6ef102663992b8d671792abbbc6cdfd01fb4663018d17f59296bd0",
+      "version": "v39",
+      "cad_source_path": "extension-boards/src/leadshine-like-external-servo-drivers/attempt/versions/v39/servo-foc.kicad_pcb",
+      "cad_sha256": "29593c82a694466c4e36c23f120e906880cbe620cb75d4fd2d8f8f3f6cc55db2",
       "diagram": {
-        "url": "https://assets.smoothieware.org/images/extensions/leadshine-like-external-servo-drivers/servo-foc-diagram.webp",
-        "sha256": "cc8a3894350cd8563a3e23e5b2d008c635fcd69c566c6c72e28770d91b9b0ac4",
-        "source_path": "smoothie-diagrams/data/extension-board-renders/leadshine-like-external-servo-drivers/v28/servo-foc.svg",
-        "source_hash_matches": false,
-        "embedded_cad_sha256": "028910193051653fee1d3236f4797e81612873fb7aed55cce72e484add43325f",
-        "caption": "Abstract retained in the v28 export folder; its embedded CAD hash matches retained v27 (also v26). This guide selects v27 with its paired schematic. It does not illustrate the separate v28 CAD candidate.",
+        "url": "/images/extensions/leadshine-like-external-servo-drivers/servo-foc-diagram.png",
+        "sha256": "35e4d1198c25c8cd36ca50c0d654ed51a94b93b239f230e1c9515f6cecec5aac",
+        "source_path": "smoothie-diagrams/data/extension-board-renders/leadshine-like-external-servo-drivers/v39/servo-foc.svg",
+        "source_hash_matches": true,
         "archived_svg": "smoothie-diagrams/data/website-extension-svg/leadshine-like-external-servo-drivers/servo-foc-diagram.svg",
-        "archived_svg_sha256": "e8c7c05bf910b97633c83e7b191292fa49dbb2ff6dbf823c3b1b16294e698d37"
+        "archived_svg_sha256": "9baf43a0f53a3dcc969f0443069f714db909c4df8688f8782403f7e008a7af6f"
       },
       "renders": []
     }
@@ -2876,18 +2923,18 @@
   "single-channel-small-mosfet-advanced-output": [
     {
       "role": "small mosfet advanced",
-      "version": "v29",
-      "cad_source_path": "extension-boards/src/single-channel-small-mosfet-advanced-output/attempt/versions/v29/small-mosfet.kicad_pcb",
-      "cad_sha256": "364bd095cbe246ffac50bd6ccf9f7fcafcc992e19574270c87467a95562349bf",
+      "version": "v31",
+      "cad_source_path": "extension-boards/src/single-channel-small-mosfet-advanced-output/attempt/versions/v31/single-channel-small-mosfet-output.kicad_pcb",
+      "cad_sha256": "2b7d4cfceea577732927c07d799b7153c954994ccf2e5d490987c34e6ff5703c",
       "diagram": {
-        "url": "https://assets.smoothieware.org/images/extensions/single-channel-small-mosfet-advanced-output/small-mosfet-advanced-diagram.webp",
-        "sha256": "3609bb7201ba2954e6b87ea7f0b87ac51714e8013ba61bf0d555f83a7dafcbb1",
-        "source_path": "smoothie-diagrams/data/extension-board-renders/single-channel-small-mosfet-advanced-output/v29/small-mosfet.svg",
+        "url": "/images/extensions/single-channel-small-mosfet-advanced-output/v31/single-channel-small-mosfet-advanced-output-diagram.png",
+        "sha256": "b86c0974dfacf85912aba2cd78c421ba50d813712eecd25bdc73f36fe2c7163d",
+        "source_path": "smoothie-diagrams/data/extension-board-renders/single-channel-small-mosfet-advanced-output/v31/single-channel-small-mosfet-output.svg",
         "source_hash_matches": true,
-        "embedded_cad_sha256": "364bd095cbe246ffac50bd6ccf9f7fcafcc992e19574270c87467a95562349bf",
-        "caption": "Top view drawn from revision v29.",
-        "archived_svg": "smoothie-diagrams/data/website-extension-svg/single-channel-small-mosfet-advanced-output/small-mosfet-advanced-diagram.svg",
-        "archived_svg_sha256": "b60bafb226c7086e8c442ff0c457d70e9164f9c754fee2ae7501d63d9648ae20"
+        "embedded_cad_sha256": "2b7d4cfceea577732927c07d799b7153c954994ccf2e5d490987c34e6ff5703c",
+        "caption": "Top view drawn from the design files, as delivered: XT30s fitted, screw-terminal and pin-row pads empty.",
+        "archived_svg": "smoothie-diagrams/data/website-extension-svg/single-channel-small-mosfet-advanced-output/v31/single-channel-small-mosfet-advanced-output-diagram.svg.gz",
+        "archived_svg_sha256": "c82e293ed8433ad01b13749ae036e40a5835b4b165b0983c3fb92f0c0bde1887"
       },
       "renders": []
     }
@@ -3183,55 +3230,71 @@
   "three-channel-a5984-stepper-driver": [
     {
       "role": "stepper driver three-channel a5984",
-      "version": "v04",
-      "cad_source_path": "extension-boards/src/three-channel-A5984-stepper-driver-board/attempt/versions/v04/a5984-3ch.kicad_pcb",
-      "cad_sha256": "5ae39814325d9fa10ccb936e24e62d5ba400c68e7ddc8de6f083ec380cabf83c",
+      "version": "v11",
+      "cad_source_path": "extension-boards/src/three-channel-A5984-stepper-driver-board/attempt/versions/v11/a5984-3ch.kicad_pcb",
+      "cad_sha256": "3c9f961f43c931ee701dbba5c93e1faea5da3269106ce87014d67df03aa10cc4",
       "diagram": {
         "url": "/images/extensions/three-channel-a5984-stepper-driver/three-channel-a5984-stepper-driver-assembly-diagram.png",
-        "sha256": "d404fb98f1d4a3e7bda3ab510070b4c47b0708bae8f4f6d79d4467c6b727d75d",
-        "source_path": "smoothie-diagrams/data/extension-board-renders/three-channel-a5984-stepper-driver/v04/a5984-3ch.svg",
+        "sha256": "eb6acc659fd727b11edcce13d9b2e8e858110562287fd64e6d8eaa0f90b19cfa",
+        "source_path": "smoothie-diagrams/data/website-extension-svg/three-channel-a5984-stepper-driver/v11/screw-terminal.svg",
         "source_hash_matches": true,
-        "embedded_cad_sha256": "5ae39814325d9fa10ccb936e24e62d5ba400c68e7ddc8de6f083ec380cabf83c",
-        "caption": "v04 top-view drawing.",
-        "archived_svg": "smoothie-diagrams/data/website-extension-svg/three-channel-a5984-stepper-driver/v04/a5984-v04-diagram.svg.gz",
-        "archived_svg_sha256": "1dfd4d4511265ab8227216320546d0ed827b73b4c89c139c5504fa4141be3382"
+        "embedded_cad_sha256": "3c9f961f43c931ee701dbba5c93e1faea5da3269106ce87014d67df03aa10cc4",
+        "caption": "Top view with the screw terminal fitted."
       },
       "renders": [
         {
           "url": "/images/extensions/three-channel-a5984-stepper-driver/populated-isometric.png",
-          "sha256": "d9bf4ef5794d668644ec3ea4010d8c4dba1ea7534f922626c09bd00c0dea2db2",
-          "source_path": "extension-boards/src/three-channel-A5984-stepper-driver-board/attempt/versions/v04/renders/populated-isometric.png",
+          "sha256": "5fb0d5539b000d2a40723f82baf992c63584b0f16249bc40f66822795e86916b",
+          "source_path": "extension-boards/src/three-channel-A5984-stepper-driver-board/attempt/versions/v11/renders/terminal-isometric.png",
           "label": "Populated board, isometric view"
         },
         {
           "url": "/images/extensions/three-channel-a5984-stepper-driver/populated-top.png",
-          "sha256": "a31cead6ebf9260da496657817378767a05b439ae36bc7fedc82978f1e9bbd8f",
-          "source_path": "extension-boards/src/three-channel-A5984-stepper-driver-board/attempt/versions/v04/renders/populated-top.png",
+          "sha256": "3aaaa2203e31aa631278b2a8905738abc2752676522915dd93639c5e2863ce4d",
+          "source_path": "extension-boards/src/three-channel-A5984-stepper-driver-board/attempt/versions/v11/renders/terminal-top.png",
           "label": "Populated board, top view"
         },
         {
           "url": "/images/extensions/three-channel-a5984-stepper-driver/populated-bottom.png",
-          "sha256": "2c590f1f8799a6bb72b7f4404a22c2aaa5464511a11227532d69508993e3717a",
-          "source_path": "extension-boards/src/three-channel-A5984-stepper-driver-board/attempt/versions/v04/renders/populated-bottom.png",
+          "sha256": "56806d63ffcaad10da4b1a7d5b7c69f6b4e00d85eb7c606f3922e2728c8b13aa",
+          "source_path": "extension-boards/src/three-channel-A5984-stepper-driver-board/attempt/versions/v11/renders/terminal-bottom.png",
           "label": "Populated board, bottom view"
         },
         {
           "url": "/images/extensions/three-channel-a5984-stepper-driver/bare-isometric.png",
-          "sha256": "730f4f56fa595c467df22acc3978e93126f773e528475dacc42b0e13114a0888",
-          "source_path": "extension-boards/src/three-channel-A5984-stepper-driver-board/attempt/versions/v04/renders/bare-isometric.png",
+          "sha256": "3fa6c2f40c410bdeb5aafe86e32d7d6ef6be22223dbacb1ec848bbc868bafe67",
+          "source_path": "extension-boards/src/three-channel-A5984-stepper-driver-board/attempt/versions/v11/renders/bare-isometric.png",
           "label": "Bare board, isometric view"
         },
         {
           "url": "/images/extensions/three-channel-a5984-stepper-driver/bare-top.png",
-          "sha256": "64af86595da0a0961c208b81a67feb1e42c6eda5d975bfdc6bd216dfbffbbf09",
-          "source_path": "extension-boards/src/three-channel-A5984-stepper-driver-board/attempt/versions/v04/renders/bare-top.png",
+          "sha256": "eb489062dfcc6812c3318697dd2898da5e843cc0ad422c2a3dbab5f442a584f6",
+          "source_path": "extension-boards/src/three-channel-A5984-stepper-driver-board/attempt/versions/v11/renders/bare-top.png",
           "label": "Bare board, top view"
         },
         {
           "url": "/images/extensions/three-channel-a5984-stepper-driver/bare-bottom.png",
-          "sha256": "a5061f6ecde5a857fcfeec3d6751aabc887875172c1960490972895eaeeca10d",
-          "source_path": "extension-boards/src/three-channel-A5984-stepper-driver-board/attempt/versions/v04/renders/bare-bottom.png",
+          "sha256": "c74a9cfeae4f6d463a86aa2590f17f6e007ec9c1aff3bcb6462617ce887812de",
+          "source_path": "extension-boards/src/three-channel-A5984-stepper-driver-board/attempt/versions/v11/renders/bare-bottom.png",
           "label": "Bare board, bottom view"
+        },
+        {
+          "url": "/images/extensions/three-channel-a5984-stepper-driver/xt30-top.png",
+          "sha256": "e2f15e7bf4a70772f32e4e3a6d147926c4e716bc29219133b64f0b592813d6e4",
+          "source_path": "extension-boards/src/three-channel-A5984-stepper-driver-board/attempt/versions/v11/renders/xt30-top.png",
+          "label": "XT30 population, top view"
+        },
+        {
+          "url": "/images/extensions/three-channel-a5984-stepper-driver/xt30-bottom.png",
+          "sha256": "4303981b123702e25f7d7d2c7583f46fc3fdbd81fef75271e688448e9338aecf",
+          "source_path": "extension-boards/src/three-channel-A5984-stepper-driver-board/attempt/versions/v11/renders/xt30-bottom.png",
+          "label": "XT30 population, bottom view"
+        },
+        {
+          "url": "/images/extensions/three-channel-a5984-stepper-driver/xt30-isometric.png",
+          "sha256": "83e1e573ff733eecc80c2a37b0eece2e3768d137ff007d51a3383eec89ce7c37",
+          "source_path": "extension-boards/src/three-channel-A5984-stepper-driver-board/attempt/versions/v11/renders/xt30-isometric.png",
+          "label": "XT30 population, isometric view"
         }
       ]
     }
@@ -3601,53 +3664,75 @@
   "basic-h-bridge-board": [
     {
       "role": "Basic H-bridge",
-      "version": "v01",
-      "cad_source_path": "extension-boards/src/basic-h-bridge-board/attempt/versions/v01/basic-h-bridge-board.kicad_pcb",
-      "cad_sha256": "afd245764b6d127c5eb32d96a3922b1761a2cdf27594583dee83a1ffd0f1e0ec",
+      "version": "v04",
+      "cad_source_path": "extension-boards/src/basic-h-bridge-board/attempt/versions/v04/basic-h-bridge-board.kicad_pcb",
+      "cad_sha256": "fc261e799d5c6225d5c9a910ee84feaac3c19629fbf67b0bacbefcaf3f9ccaf7",
       "diagram": {
         "url": "/images/extensions/basic-h-bridge-board/basic-h-bridge-board-assembly-diagram.png",
-        "sha256": "9494cdfac1714fed34e3f4cfd4cf1fb1f51982500ecf032d0c5052529a24b3f7",
-        "source_path": "smoothie-diagrams/data/extension-board-renders/basic-h-bridge-board/v01/basic-h-bridge-board.svg",
+        "sha256": "588b5ae50868967ef01a2d2e720aa86c7f3f009ed9627d72c73cfc74d85fec69",
+        "source_path": "smoothie-diagrams/data/extension-board-renders/basic-h-bridge-board/v04/basic-h-bridge-board.svg",
         "source_hash_matches": true,
-        "embedded_cad_sha256": "afd245764b6d127c5eb32d96a3922b1761a2cdf27594583dee83a1ffd0f1e0ec",
-        "caption": "v01 top-view drawing."
+        "embedded_cad_sha256": "fc261e799d5c6225d5c9a910ee84feaac3c19629fbf67b0bacbefcaf3f9ccaf7",
+        "caption": "Top-view drawing with the screw terminal assembly.",
+        "archived_svg": "smoothie-diagrams/data/website-extension-svg/basic-h-bridge-board/default-assembly.svg",
+        "archived_svg_sha256": "01a73811cacc075268cd4d4ffa0ca41d48f68233dfa1f3b20cb31de2e6fe037d"
       },
       "renders": [
         {
           "url": "/images/extensions/basic-h-bridge-board/populated-isometric.png",
-          "sha256": "73d4da71b64ab1d1407b66713f36d483e45323c55380cdcdec5755be9cf61270",
-          "source_path": "extension-boards/src/basic-h-bridge-board/attempt/versions/v01/renders/populated-isometric.png",
+          "sha256": "db397ecf5bc13bb7e3c2150ccc1147a1443bb5f91b766532e6514d8affa2bbae",
+          "source_path": "extension-boards/src/basic-h-bridge-board/attempt/versions/v04/renders/populated-isometric.png",
           "label": "Populated board, isometric view"
         },
         {
           "url": "/images/extensions/basic-h-bridge-board/populated-top.png",
-          "sha256": "8a0454200707c22740c58dd270ca493c0882b45eb1e7debd0d8c92434e129366",
-          "source_path": "extension-boards/src/basic-h-bridge-board/attempt/versions/v01/renders/populated-top.png",
+          "sha256": "73ebebf3efdca4076c17cfbda03ffb0d799b2b2380561282a8efff8948b1d924",
+          "source_path": "extension-boards/src/basic-h-bridge-board/attempt/versions/v04/renders/populated-top.png",
           "label": "Populated board, top view"
         },
         {
           "url": "/images/extensions/basic-h-bridge-board/populated-bottom.png",
-          "sha256": "21e8e69877ad8575937b0122284a80a8f48c9300e8ec01caf1b42ee441887cf3",
-          "source_path": "extension-boards/src/basic-h-bridge-board/attempt/versions/v01/renders/populated-bottom.png",
+          "sha256": "9e0bc243e85cac0914e1e612a36f3d4a2b8425871957fb0bdc122f7f7499e2a2",
+          "source_path": "extension-boards/src/basic-h-bridge-board/attempt/versions/v04/renders/populated-bottom.png",
           "label": "Populated board, bottom view"
         },
         {
           "url": "/images/extensions/basic-h-bridge-board/bare-isometric.png",
-          "sha256": "f06a21bce1dfd23da560c038d172941d5c1f4986cc2a71a98ea44a2709c4b239",
-          "source_path": "extension-boards/src/basic-h-bridge-board/attempt/versions/v01/renders/bare-isometric.png",
+          "sha256": "3740fc4b8c6a4d1f6e00b6a7df8057a1b3d1fc15250b596c54fc59a82dcbc89e",
+          "source_path": "extension-boards/src/basic-h-bridge-board/attempt/versions/v04/renders/bare-isometric.png",
           "label": "Bare board, isometric view"
         },
         {
           "url": "/images/extensions/basic-h-bridge-board/bare-top.png",
-          "sha256": "0775b747d73ca45bfee5268695b0942d689aa9261dac58e3e26fe57ba581f091",
-          "source_path": "extension-boards/src/basic-h-bridge-board/attempt/versions/v01/renders/bare-top.png",
+          "sha256": "2602b714d715d29ba7edf4d0367cabe571d6da0e3ed34a6fdca40d533845a5af",
+          "source_path": "extension-boards/src/basic-h-bridge-board/attempt/versions/v04/renders/bare-top.png",
           "label": "Bare board, top view"
         },
         {
           "url": "/images/extensions/basic-h-bridge-board/bare-bottom.png",
-          "sha256": "972a097dd7070b0351542fb20d0e114c931c56bacd5338168aaab8a77e03115c",
-          "source_path": "extension-boards/src/basic-h-bridge-board/attempt/versions/v01/renders/bare-bottom.png",
+          "sha256": "dcf3b8e984da6d5adb518d8ceff424c69a174c7ac5d9cf497dcbd5827bb144b8",
+          "source_path": "extension-boards/src/basic-h-bridge-board/attempt/versions/v04/renders/bare-bottom.png",
           "label": "Bare board, bottom view"
+        },
+        {
+          "url": "/images/extensions/basic-h-bridge-board/xt30-top.png",
+          "source_path": "extension-boards/src/basic-h-bridge-board/attempt/versions/v04/renders/variants/xt30/alternate-connector-top.png",
+          "sha256": "c05d7e44c6e488f5baecc26068312d07313f4190aef7aa6bb75eefd8a5fa3d65"
+        },
+        {
+          "url": "/images/extensions/basic-h-bridge-board/xt30-isometric.png",
+          "source_path": "extension-boards/src/basic-h-bridge-board/attempt/versions/v04/renders/variants/xt30/alternate-connector-isometric.png",
+          "sha256": "9509bd98cb0705d7449063d051c427aaa4f3e9c0abfb88fde797018e6a7bcb92"
+        },
+        {
+          "url": "/images/extensions/basic-h-bridge-board/pin-header-top.png",
+          "source_path": "extension-boards/src/basic-h-bridge-board/attempt/versions/v04/renders/variants/pin-header/alternate-connector-top.png",
+          "sha256": "680a4b42313c2e6f3be825a0491b30aa3fbcbc6d9d6c5bdc9a1e88593e8ed9d5"
+        },
+        {
+          "url": "/images/extensions/basic-h-bridge-board/pin-header-isometric.png",
+          "source_path": "extension-boards/src/basic-h-bridge-board/attempt/versions/v04/renders/variants/pin-header/alternate-connector-isometric.png",
+          "sha256": "e0cf9826a36cefeee7c96c28266a49aae6b4c1c5685185086588f4f9f4892315"
         }
       ]
     }

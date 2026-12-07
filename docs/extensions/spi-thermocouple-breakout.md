@@ -11,7 +11,7 @@ permalink: /extensions/spi-thermocouple-breakout
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Temperature</p>
-    <h1 id="spi-thermocouple-breakout">SPI Thermocouple Breakout</h1>
+    <span id="spi-thermocouple-breakout"></span>
     <p class="xb-lead">A MAX31856 converter that turns the small voltage of a thermocouple into a digital temperature over SPI. It is a sensor interface: it supplies no heater power and no independent over-temperature shutdown. Smoothieware has no driver for this converter.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -34,19 +34,6 @@ permalink: /extensions/spi-thermocouple-breakout
   <div class="xb-stat"><b>40 × 30</b><span>millimetres, two M3 holes</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -189,7 +176,7 @@ Do not bridge JP6 to add a second converter: both would be selected at once. A s
 <ol class="xb-steps">
   <li class="xb-step">
     <h3>Identify the board</h3>
-    <p>Confirm the board uses a MAX31856MUD+. A different board or a MAX31855 module does not have the same circuit.</p>
+    <p>Read the marking on the converter and check for MAX31856MUD+. Use the wiring and driver for the board and chip you actually have. A MAX31855 module uses a different circuit.</p>
   </li>
   <li class="xb-step">
     <h3>Check the cable</h3>
@@ -202,12 +189,21 @@ Do not bridge JP6 to add a second converter: both would be selected at once. A s
   </li>
   <li class="xb-step">
     <h3>Stop at the bench</h3>
-    <p>Without a driver there is nothing to read. There is no heater in this example.</p>
+    <p>Use a driver for the MAX31856 to read the probe. Leave the heater disconnected for this bench check.</p>
   </li>
 </ol>
 {:/nomarkdown}
 
 ## Configuration {#configuration}
+
+{::nomarkdown}
+<sl-alert variant="primary" open>
+  <sl-icon slot="icon" name="info-circle"></sl-icon>
+  If your intended use for this board is not fully supported by Smoothieware, or the firmware support or instructions here are incomplete or unclear, email <a href="mailto:wolf.arthur@gmail.com">wolf.arthur@gmail.com</a>. Include the board name, firmware version and what you want to do.
+</sl-alert>
+{:/nomarkdown}
+
+See [Temperature control](/temperaturecontrol) for the sensors you can set up in Smoothieware.
 
 {::nomarkdown}
 <div class="xb-tablewrap"><table>

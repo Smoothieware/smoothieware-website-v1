@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "ANALOG SPINDLE CONTROL BREAKOUT (bouni)"
+title: "Analog spindle control breakout (Bouni)"
 description: "Isolated PWM to 0–10 V spindle speed board with a run contact: pinout, wiring and configuration."
 permalink: /extensions/analog-spindle-control-breakout
 redirect_from:
@@ -13,8 +13,8 @@ redirect_from:
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Spindle</p>
-    <h1 id="analog-spindle-control-breakout">ANALOG SPINDLE CONTROL BREAKOUT (bouni)</h1>
-    <p class="xb-lead">Turns a PWM signal from the controller into an isolated analog speed command for a variable-frequency drive, with a separate run contact.</p>
+    <span id="analog-spindle-control-breakout"></span>
+    <p class="xb-lead">Use this board if your spindle drive takes a 0–10 V speed command. It converts a Smoothieboard PWM duty cycle to an isolated analog command and switches the drive’s low-voltage RUN input separately.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#pinout">Pinout</a>
       <a class="xb-btn" href="#how-it-works">How it works</a>
@@ -22,8 +22,8 @@ redirect_from:
     </div>
   </div>
   <figure>
-    <img src="https://assets.smoothieware.org/images/extensions/analog-spindle-control-breakout/directory-board-render.webp" alt="Top view of the ANALOG SPINDLE CONTROL BREAKOUT (bouni) board">
-    <figcaption>Top view drawn from the original board file. This is a drawing, not a photograph.</figcaption>
+    <img src="/images/extensions/analog-spindle-control-breakout/analog-spindle-control-breakout-diagram.webp" alt="Top view of the ANALOG SPINDLE CONTROL BREAKOUT (bouni) board">
+    <figcaption>Component side with the 5.08 mm screw terminal fitted and the alternate header pads left bare.</figcaption>
   </figure>
 </div>
 
@@ -32,24 +32,10 @@ redirect_from:
   <div class="xb-stat"><b>10 bit</b><span>conversion</span></div>
   <div class="xb-stat"><b>30 Hz–25 kHz</b><span>PWM input</span></div>
   <div class="xb-stat"><b>isolated</b><span>PWM and run</span></div>
-  <div class="xb-stat"><b>60 × 52 mm</b><span>board size</span></div>
+  <div class="xb-stat"><b>50 × 50 mm</b><span>board size with four M3 mounting holes</span></div>
   <div class="xb-stat"><b>5</b><span>drive terminals</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#chaining">Chaining</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting dimensions</a>
-  <a href="#electrical">Electrical specifications</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -57,21 +43,21 @@ redirect_from:
   <b>A PWM input stuck high commands full speed,</b> and RUN does not force the speed command to zero. Keep an independent way of stopping the spindle, and keep mains and motor wiring away from this board. For drives that take serial commands, see <a href="/extensions/rs485-spindle-control-breakout">RS485/SPINDLE CONTROL BREAKOUT (bouni)</a>.
 </sl-alert>
 
-## Tech specs {#specs}
+## Electrical targets {#specs}
 
 {::nomarkdown}
 <div class="xb-tablewrap"><table class="xb-spec">
   
   <tbody>
     <tr><td>Function</td><td>Isolated PWM to analog speed command, plus run contact</td></tr>
-    <tr><td>Drive terminals</td><td>J3: 10V, AOUT, GND, RUN, DCM</td></tr>
+    <tr><td>Drive terminals</td><td>J3 5.08 mm screw terminal or J4 2.54 mm header: 10V, AOUT, GND, RUN, DCM</td></tr>
     <tr><td>Host connector</td><td>J1 (Gadgeteer), chain on J2</td></tr>
-    <tr><td>Isolator</td><td>ISO7710F for PWM</td></tr>
-    <tr><td>Converter</td><td>LTC2644, 2.5 V full scale</td></tr>
-    <tr><td>Amplifier</td><td>TS912, nominal gain 4</td></tr>
-    <tr><td>Run path</td><td>ILD217T optocoupler between RUN and DCM</td></tr>
-    <tr><td>Field supply</td><td>The drive&rsquo;s 10 V; TPS70930 makes 3 V</td></tr>
-    <tr><td>Size</td><td>60 × 52 mm</td></tr>
+    <tr><td>Isolator</td><td><a href="/images/extensions/analog-spindle-control-breakout/datasheets/iso7710.pdf">ISO7710F</a> for PWM</td></tr>
+    <tr><td>Converter</td><td><a href="/images/extensions/analog-spindle-control-breakout/datasheets/ltc2644.pdf">LTC2644</a>, 2.5 V full scale</td></tr>
+    <tr><td>Amplifier</td><td><a href="/images/extensions/analog-spindle-control-breakout/datasheets/ts912.pdf">TS912</a>, nominal gain 4</td></tr>
+    <tr><td>Run path</td><td><a href="/images/extensions/analog-spindle-control-breakout/datasheets/ild217t.pdf">ILD217T</a> optocoupler between RUN and DCM</td></tr>
+    <tr><td>Field supply</td><td>The drive&rsquo;s 10 V; <a href="/images/extensions/analog-spindle-control-breakout/datasheets/tps709.pdf">TPS70930</a> makes 3 V</td></tr>
+    <tr><td>Size</td><td>50 × 50 mm</td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}
@@ -80,30 +66,34 @@ redirect_from:
 
 {::nomarkdown}
 <figure class="xb-tour">
-  <div class="xb-tour-scroll" tabindex="0" role="region" aria-label="Annotated top view">
+  <div class="xb-tour-scroll" tabindex="0" role="region" aria-label="Annotated component-side drawing">
     <div class="xb-tour-stage">
-      <img src="https://assets.smoothieware.org/images/extensions/analog-spindle-control-breakout/analog-spindle-control-breakout-diagram.webp" alt="Annotated top view of the ANALOG SPINDLE CONTROL BREAKOUT (bouni) board">
-      <a class="xb-mk xb-pb xb-pl" href="#tour-1" style="left:19.0%;top:11.1%" aria-label="1: Host connector J1">1<span class="xb-pop"><b>Host connector J1</b> — PWM, run enable and 3.3 V.</span></a>
-      <a class="xb-mk xb-pb" href="#tour-2" style="left:50.0%;top:11.1%" aria-label="2: Chain connector J2">2<span class="xb-pop"><b>Chain connector J2</b> — Next board.</span></a>
-      <a class="xb-mk xb-pb" href="#tour-3" style="left:73.2%;top:41.2%" aria-label="3: Isolator U3">3<span class="xb-pop"><b>Isolator U3</b> — ISO7710F, carries PWM across the barrier.</span></a>
-      <a class="xb-mk" href="#tour-4" style="left:63.9%;top:65.9%" aria-label="4: Converter U4">4<span class="xb-pop"><b>Converter U4</b> — LTC2644, duty cycle to voltage.</span></a>
-      <a class="xb-mk xb-pl" href="#tour-5" style="left:19.0%;top:65.9%" aria-label="5: Amplifier U2">5<span class="xb-pop"><b>Amplifier U2</b> — TS912, gain of 4.</span></a>
-      <a class="xb-mk xb-pb" href="#tour-6" style="left:34.5%;top:41.2%" aria-label="6: Optocoupler U1">6<span class="xb-pop"><b>Optocoupler U1</b> — Run contact.</span></a>
-      <a class="xb-mk xb-pr" href="#tour-7" style="left:85.6%;top:62.4%" aria-label="7: Regulator U5">7<span class="xb-pop"><b>Regulator U5</b> — TPS70930, field 3 V.</span></a>
-      <a class="xb-mk" href="#tour-8" style="left:26.8%;top:86.4%" aria-label="8: Drive terminals">8<span class="xb-pop"><b>Drive terminals</b> — 10V, AOUT, GND, RUN, DCM.</span></a>
+      <img src="/images/extensions/analog-spindle-control-breakout/analog-spindle-control-breakout-diagram.webp" alt="Component-side drawing of the analog spindle control breakout">
+      <a class="xb-mk xb-pb xb-pl" href="#tour-1" style="left:32.3%;top:9.6%" aria-label="1: Host input J1">1<span class="xb-pop"><b>Host input J1</b> — Keyed Gadgeteer input. Pin 6 is RUN and pin 7 is PWM.</span></a>
+      <a class="xb-mk xb-pb" href="#tour-2" style="left:68.3%;top:9.6%" aria-label="2: Chain output J2">2<span class="xb-pop"><b>Chain output J2</b> — The seven solder links govern signal forwarding.</span></a>
+      <a class="xb-mk xb-pb xb-pr" href="#tour-3" style="left:86.0%;top:22.7%" aria-label="3: Host status lights">3<span class="xb-pop"><b>Host status lights</b> — Blue PWM activity and red 5 V power. Each has a rear disconnect link.</span></a>
+      <a class="xb-mk" href="#tour-4" style="left:40.4%;top:42.3%" aria-label="4: RUN optocoupler U1">4<span class="xb-pop"><b>RUN optocoupler U1</b> — Switches the isolated digital contact between RUN and DCM.</span></a>
+      <a class="xb-mk" href="#tour-5" style="left:74.0%;top:42.3%" aria-label="5: PWM isolator U3">5<span class="xb-pop"><b>PWM isolator U3</b> — Transfers the speed command across the host and field barrier.</span></a>
+      <a class="xb-mk xb-pr" href="#tour-6" style="left:90.4%;top:50.0%" aria-label="6: Field reference light">6<span class="xb-pop"><b>Field reference light</b> — Red 10 V indicator. Open rear link JP13 to disconnect it.</span></a>
+      <a class="xb-mk xb-pl" href="#tour-7" style="left:21.2%;top:69.2%" aria-label="7: Voltage amplifier U2">7<span class="xb-pop"><b>Voltage amplifier U2</b> — Scales the converter output by four nominally.</span></a>
+      <a class="xb-mk" href="#tour-8" style="left:70.2%;top:66.3%" aria-label="8: Duty-cycle converter U4">8<span class="xb-pop"><b>Duty-cycle converter U4</b> — Converts PWM duty to an analog voltage.</span></a>
+      <a class="xb-mk" href="#tour-9" style="left:50.0%;top:72.1%" aria-label="9: Alternate header J4">9<span class="xb-pop"><b>Alternate header J4</b> — Five bare pads with the same pin order as J3.</span></a>
+      <a class="xb-mk" href="#tour-10" style="left:50.0%;top:86.5%" aria-label="10: Drive terminal J3">10<span class="xb-pop"><b>Drive terminal J3</b> — 5.08 mm screw terminal for the analog and digital drive connections.</span></a>
     </div>
   </div>
-  <ol class="xb-tour-list" start="1">
-    <li id="tour-1"><span class="xb-n">1</span><div><b>Host connector J1</b> — PWM, run enable and 3.3 V.</div></li>
-    <li id="tour-2"><span class="xb-n">2</span><div><b>Chain connector J2</b> — Next board.</div></li>
-    <li id="tour-3"><span class="xb-n">3</span><div><b>Isolator U3</b> — ISO7710F, carries PWM across the barrier.</div></li>
-    <li id="tour-4"><span class="xb-n">4</span><div><b>Converter U4</b> — LTC2644, duty cycle to voltage.</div></li>
-    <li id="tour-5"><span class="xb-n">5</span><div><b>Amplifier U2</b> — TS912, gain of 4.</div></li>
-    <li id="tour-6"><span class="xb-n">6</span><div><b>Optocoupler U1</b> — Run contact.</div></li>
-    <li id="tour-7"><span class="xb-n">7</span><div><b>Regulator U5</b> — TPS70930, field 3 V.</div></li>
-    <li id="tour-8"><span class="xb-n">8</span><div><b>Drive terminals</b> — 10V, AOUT, GND, RUN, DCM.</div></li>
+  <ol class="xb-tour-list">
+    <li id="tour-1"><span class="xb-n">1</span><div><b>Host input J1</b> — Keyed Gadgeteer input. Pin 6 is RUN and pin 7 is PWM.</div></li>
+    <li id="tour-2"><span class="xb-n">2</span><div><b>Chain output J2</b> — The seven solder links govern signal forwarding.</div></li>
+    <li id="tour-3"><span class="xb-n">3</span><div><b>Host status lights</b> — Blue PWM activity and red 5 V power. Each has a rear disconnect link.</div></li>
+    <li id="tour-4"><span class="xb-n">4</span><div><b>RUN optocoupler U1</b> — Switches the isolated digital contact between RUN and DCM.</div></li>
+    <li id="tour-5"><span class="xb-n">5</span><div><b>PWM isolator U3</b> — Transfers the speed command across the host and field barrier.</div></li>
+    <li id="tour-6"><span class="xb-n">6</span><div><b>Field reference light</b> — Red 10 V indicator. Open rear link JP13 to disconnect it.</div></li>
+    <li id="tour-7"><span class="xb-n">7</span><div><b>Voltage amplifier U2</b> — Scales the converter output by four nominally.</div></li>
+    <li id="tour-8"><span class="xb-n">8</span><div><b>Duty-cycle converter U4</b> — Converts PWM duty to an analog voltage.</div></li>
+    <li id="tour-9"><span class="xb-n">9</span><div><b>Alternate header J4</b> — Five bare pads with the same pin order as J3.</div></li>
+    <li id="tour-10"><span class="xb-n">10</span><div><b>Drive terminal J3</b> — 5.08 mm screw terminal for the analog and digital drive connections.</div></li>
   </ol>
-  <figcaption>Point at a number, or tap it, to read what the part is; the same text is in the list. On a small screen, scroll the drawing sideways.</figcaption>
+  <figcaption>Select a marker to jump to its description. On a small screen, scroll the drawing sideways.</figcaption>
 </figure>
 {:/nomarkdown}
 
@@ -131,17 +121,19 @@ redirect_from:
 </table></div>
 {:/nomarkdown}
 
-### Drive terminals J3
+### Drive connectors J3 and J4
+
+Use the fitted 5.08 mm screw terminal J3, or fit the 2.54 mm header J4 behind it in the alternate assembly. Both use the same order. Check the printed 10V and DCM labels before wiring. Keep the 10 V analog return and the RUN contact return separate.
 
 {::nomarkdown}
 <div class="xb-tablewrap"><table>
-  <thead><tr><th>J3 contact</th><th>Connected to</th></tr></thead>
+  <thead><tr><th>J3 or J4 pin</th><th>Label</th><th>Connects to</th></tr></thead>
   <tbody>
-    <tr><td>1</td><td><code>VFD_10V</code></td></tr>
-    <tr><td>2</td><td><code>VFD_AOUT</code></td></tr>
-    <tr><td>3</td><td><code>GND_VFD</code></td></tr>
-    <tr><td>4</td><td><code>VFD_RUN</code></td></tr>
-    <tr><td>5</td><td><code>VFD_DCM</code></td></tr>
+    <tr><td>1</td><td><code>10V</code></td><td>Low-voltage 10 V reference supply from the drive</td></tr>
+    <tr><td>2</td><td><code>AOUT</code></td><td>Analog speed input on the drive</td></tr>
+    <tr><td>3</td><td><code>GND</code></td><td>Analog reference return on the drive</td></tr>
+    <tr><td>4</td><td><code>RUN</code></td><td>Forward or RUN input designated by the drive manual. This is the optocoupler’s collector.</td></tr>
+    <tr><td>5</td><td><code>DCM</code></td><td>Digital common for the same drive input. This is the optocoupler’s emitter.</td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}
@@ -166,6 +158,21 @@ redirect_from:
 </table></div>
 {:/nomarkdown}
 
+### Status indicators
+
+{::nomarkdown}
+<div class="xb-tablewrap"><table class="xb-leds">
+<thead><tr><th>Light</th><th>Shows</th><th>Rear link</th></tr></thead>
+<tbody>
+<tr><td>Blue PWM</td><td>Host PWM is high. Brightness can vary with duty cycle.</td><td>JP11</td></tr>
+<tr><td>Red 5V</td><td>The host accessory 5 V rail is present.</td><td>JP12</td></tr>
+<tr><td>Red 10V</td><td>The field reference voltage is present.</td><td>JP13</td></tr>
+</tbody>
+</table></div>
+{:/nomarkdown}
+
+A light can be disconnected by opening its own rear solder link with the board unpowered. The 5V light stays dark during the three-wire bench test because that test uses the host 3.3 V rail. The PWM light also needs host 5 V to illuminate.
+
 ## What you need {#what-you-need}
 
 {::nomarkdown}
@@ -178,14 +185,16 @@ redirect_from:
 
 ## Get started {#get-started}
 
-A bench test with a voltmeter and no drive, motor or mains connected.
+Try this on the bench before connecting the drive. You need a voltmeter and a current-limited 10 V supply. Leave the drive, motor and mains disconnected.
 
 {::nomarkdown}
 <figure class="xb-fig">
-  <div class="xb-fig-scroll" tabindex="0" role="region" aria-label="Bench test: three wires from the controller, a 10 V supply and a voltmeter">
-  <svg viewBox="0 0 1000 660" role="img" aria-labelledby="xb-bsma-wire"><title id="xb-bsma-wire">Bench test wiring: Smoothieboard V2 Prime header J34 contacts 1, 7 and 10 to J1 contacts 1, 7 and 10; a 10 volt supply to J3 contacts 1 and 3; a voltmeter between J3 contacts 2 and 3.</title><rect x="20" y="16" width="200" height="150" rx="8" fill="#1f2226" stroke="#e4e4e4" stroke-width="1.5"/><text x="120" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#eaeaea">Smoothieboard V2 Prime</text><text x="120" y="56" text-anchor="middle" font-size="12" fill="#b3b3b3">header J34</text><image href="https://assets.smoothieware.org/images/extensions/analog-spindle-control-breakout/analog-spindle-control-breakout-diagram.webp" x="309.8" y="49.8" width="520.8" height="456.8"/><path d="M214 84H250V20H430.3V96.9" fill="none" stroke="#0d0f12" stroke-width="5.5" stroke-linejoin="round"/><path d="M214 84H250V20H430.3V96.9" fill="none" stroke="#939393" stroke-width="3" stroke-linejoin="round"/><circle cx="430.3" cy="96.9" r="3.6" fill="#939393" stroke="#fff" stroke-width="1"/><rect x="96" y="73" width="118" height="22" rx="11" fill="#939393"/><text x="155.0" y="88.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#111">10: ground</text><path d="M214 110H266V38H414.2V94.1L420.2 107.1" fill="none" stroke="#0d0f12" stroke-width="5.5" stroke-linejoin="round"/><path d="M214 110H266V38H414.2V94.1L420.2 107.1" fill="none" stroke="#2f7fe0" stroke-width="3" stroke-linejoin="round"/><circle cx="420.2" cy="107.1" r="3.6" fill="#2f7fe0" stroke="#fff" stroke-width="1"/><rect x="96" y="99" width="118" height="22" rx="11" fill="#2f7fe0"/><text x="155.0" y="114.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">7: PI6 PWM</text><path d="M214 136H282V56H383.7V94.1L389.7 107.1" fill="none" stroke="#0d0f12" stroke-width="5.5" stroke-linejoin="round"/><path d="M214 136H282V56H383.7V94.1L389.7 107.1" fill="none" stroke="#d92d2d" stroke-width="3" stroke-linejoin="round"/><circle cx="389.7" cy="107.1" r="3.6" fill="#d92d2d" stroke="#fff" stroke-width="1"/><rect x="96" y="125" width="118" height="22" rx="11" fill="#d92d2d"/><text x="155.0" y="140.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">1: 3.3 V</text><image href="https://assets.smoothieware.org/images/extensions/equipment/bench-power-supply-generic.webp" x="40" y="430" width="238.0" height="170.0"/><image href="https://assets.smoothieware.org/images/extensions/equipment/bench-multimeter-generic.webp" x="838" y="330" width="155.0" height="235.6"/><path d="M450.0 442.8V610H227.0V545.6" fill="none" stroke="#0d0f12" stroke-width="5.5" stroke-linejoin="round"/><path d="M450.0 442.8V610H227.0V545.6" fill="none" stroke="#d92d2d" stroke-width="3" stroke-linejoin="round"/><path d="M478.0 442.8V560H887.6V522.2" fill="none" stroke="#0d0f12" stroke-width="5.5" stroke-linejoin="round"/><path d="M478.0 442.8V560H887.6V522.2" fill="none" stroke="#e0b82f" stroke-width="3" stroke-linejoin="round"/><path d="M506.0 442.8V551a9 9 0 0 1 0 18V590H943.4V522.2" fill="none" stroke="#0d0f12" stroke-width="5.5" stroke-linejoin="round"/><path d="M506.0 442.8V551a9 9 0 0 1 0 18V590H943.4V522.2" fill="none" stroke="#939393" stroke-width="3" stroke-linejoin="round"/><path d="M506.0 590V640H169.2V545.6" fill="none" stroke="#0d0f12" stroke-width="5.5" stroke-linejoin="round"/><path d="M506.0 590V640H169.2V545.6" fill="none" stroke="#939393" stroke-width="3" stroke-linejoin="round"/><circle cx="506.0" cy="590.0" r="3.6" fill="#939393" stroke="#fff" stroke-width="1"/><circle cx="450.0" cy="442.8" r="3.6" fill="#d92d2d" stroke="#fff" stroke-width="1"/><circle cx="478.0" cy="442.8" r="3.6" fill="#e0b82f" stroke="#fff" stroke-width="1"/><circle cx="506.0" cy="442.8" r="3.6" fill="#939393" stroke="#fff" stroke-width="1"/><circle cx="227.0" cy="545.6" r="3.6" fill="#d92d2d" stroke="#fff" stroke-width="1"/><circle cx="169.2" cy="545.6" r="3.6" fill="#939393" stroke="#fff" stroke-width="1"/><circle cx="887.6" cy="522.2" r="3.6" fill="#e0b82f" stroke="#fff" stroke-width="1"/><circle cx="943.4" cy="522.2" r="3.6" fill="#939393" stroke="#fff" stroke-width="1"/><rect x="330" y="599" width="100" height="22" rx="11" fill="#d92d2d"/><text x="380.0" y="614.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">1: 10V +</text><rect x="690" y="549" width="100" height="22" rx="11" fill="#e0b82f"/><text x="740.0" y="564.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#111">2: AOUT</text><rect x="560" y="579" width="100" height="22" rx="11" fill="#939393"/><text x="610.0" y="594.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#111">3: GND</text><text x="159" y="420" text-anchor="middle" font-size="13" font-weight="700" fill="#eaeaea">10 V bench supply, current limited</text><text x="916" y="320" text-anchor="middle" font-size="13" font-weight="700" fill="#eaeaea">voltmeter, DC volts</text></svg>
+  <div class="xb-fig-scroll xb-fig-wide" tabindex="0" role="region" aria-label="Bench test: three wires from the controller, a 10 V supply and a voltmeter">
+  <div style="min-width: 42rem">
+    <img src="/images/extensions/analog-spindle-control-breakout/prime-analog-bench-wiring.png" alt="Smoothieboard V2 Prime J34 pins 1, 7 and 10 feed the board. A separate 10 V bench supply feeds J3 pins 1 and 3. The voltmeter measures across J3 pins 2 and 3.">
   </div>
-  <figcaption>Bench test: three wires from the controller, a 10 V supply and a voltmeter. No drive, motor or mains. The supply and meter are typical units, not specific models; check cable orientation by meter.</figcaption>
+  </div>
+  <figcaption>Bench test: three wires from the controller, a 10 V supply and a voltmeter. Keep the drive, motor and mains disconnected. Verify the ribbon or breakout orientation before applying power.</figcaption>
 </figure>
 <ol class="xb-steps">
   <li class="xb-step">
@@ -210,9 +219,18 @@ A bench test with a voltmeter and no drive, motor or mains connected.
 
 ## Configuration {#configuration}
 
+These examples use Smoothieware V2 Prime connector G_C (J34). The [Smoothieware V1 spindle module](/spindle-module) uses different settings.
+
+| You want | Module | Example |
+| --- | --- | --- |
+| Measure the analog speed request on the bench | Hardware PWM and Switch | [Set PWM duty](#prime-bench-pwm) |
+| Check whether the isolated RUN output switches | Digital Switch | [Test RUN independently](#prime-bench-run) |
+
+### Set PWM duty {#prime-bench-pwm}
+
 <span id="smoothieware-use"></span>
 
-A switch driving hardware PWM; S is percent duty, not RPM. Syntax checked against firmware commit `2a21c0108b1d095ecd8b2b9358e94055f053c003`.
+Add this [Switch module](/switch) example to your config to drive hardware PWM for the bench test. Start with `S25` for 25% duty cycle. The example uses percent and does not set a spindle speed in RPM. The syntax was checked against firmware commit `2a21c0108b1d095ecd8b2b9358e94055f053c003`.
 
 ```ini
 [pwm2]
@@ -230,27 +248,63 @@ spindle_request.halt_set_to = 0
 spindle_request.ignore_on_halt = false
 ```
 
-A drive installation also needs run control, speed-to-RPM mapping and a fault and stop policy suited to your machine.
+### Test RUN independently {#prime-bench-run}
+
+Keep the drive and motor disconnected. With power off, add the wire from Prime J34 pin 6 (PI5) to board J1 pin 6. Keep the existing host ground connection. Use a separate 3 V battery or isolated supply and a 10 kΩ pull-up to observe the contact. Connect supply negative to DCM (J3 pin 5), and connect supply positive through the resistor to RUN (J3 pin 4). Measure RUN relative to DCM. This test circuit stays separate from the analog field supply.
+
+{::nomarkdown}
+<figure class="xb-fig">
+  <div class="xb-fig-scroll xb-fig-wide" tabindex="0" role="region" aria-label="Isolated RUN bench wiring">
+    <div style="min-width: 42rem">
+      <img src="/images/extensions/analog-spindle-control-breakout/prime-isolated-run-wiring.png" alt="Prime J34 sends RUN and host ground to J1. On the separate field-side test circuit, a 3 V battery pulls RUN high through 10 kΩ, and the meter measures RUN relative to DCM.">
+    </div>
+  </div>
+  <figcaption>With RUN off, the resistor pulls the voltmeter reading up to the test supply voltage. Keep the drive disconnected.</figcaption>
+</figure>
+{:/nomarkdown}
+
+```ini
+[switch]
+spindle_run_check.enable = true
+spindle_run_check.output_type = digital
+spindle_run_check.output_pin = PI5
+spindle_run_check.input_on_command = M42
+spindle_run_check.input_off_command = M43
+spindle_run_check.subcode = 22
+spindle_run_check.startup_state = false
+spindle_run_check.halt_set_to = false
+spindle_run_check.ignore_on_halt = false
+```
+
+Start with `M43.22`. The meter should read approximately the test supply voltage. Send `M42.22` and look for the voltage to fall near DCM. Finish with `M43.22` and confirm the voltage rises again. This verifies switching against a test load of about 0.3 mA. The installed drive input must be checked separately. [ILD217T pinout and ratings](/images/extensions/analog-spindle-control-breakout/datasheets/ild217t.pdf)
+
+To use this with a drive, check how the drive starts, how it maps the analog voltage to speed, and what stops the spindle if the controller or drive faults.
 
 Good to know:
 
 - Merge these entries into your existing configuration; do not duplicate sections. Reserve PI6 and the timer it shares (TIM8).
 - With a 1 kHz signal, 25 % duty gives about 2.5 V and 50 % about 5 V. These are nominal values, not a stated accuracy, and a 10 V full-scale output is not guaranteed.
-- A signal stuck high can command full scale: losing the PWM signal is not a safe stop.
+- A PWM signal stuck high can request full speed. Use a separate stop circuit as described in [Emergency Stop](/emergencystop).
 - Never feed the 10 V field terminal from a controller pin, and do not join controller and field grounds through a meter or USB lead.
 
 ## How it works {#how-it-works}
 
-The ISO7710F carries PWM across the isolation barrier. The [LTC2644](https://www.analog.com/media/en/technical-documentation/data-sheets/ltc2644.pdf) measures its duty cycle and outputs a voltage, which the TS912 multiplies by 4: 25 % duty gives about 2.5 V and 50 % about 5 V (nominal values). A separate optocoupler closes RUN to DCM. The field side is powered by the drive&rsquo;s 10 V terminal; field and host returns stay separate.
+The [ISO7710F](/images/extensions/analog-spindle-control-breakout/datasheets/iso7710.pdf) carries PWM across the isolation barrier. The [LTC2644](/images/extensions/analog-spindle-control-breakout/datasheets/ltc2644.pdf) measures its duty cycle and outputs a voltage, which the [TS912](/images/extensions/analog-spindle-control-breakout/datasheets/ts912.pdf) multiplies by 4: 25 % duty gives about 2.5 V and 50 % about 5 V (nominal values). A separate optocoupler sinks the RUN input to DCM when enabled. The field side is powered by the drive&rsquo;s 10 V terminal; field and host returns stay separate.
 
 {::nomarkdown}
 <figure class="xb-fig">
-  <div class="xb-fig-scroll" tabindex="0" role="region" aria-label="Speed command path: duty cycle becomes a voltage on the field side">
-  <svg viewBox="0 0 1000 130" role="img" aria-labelledby="xb-bsma-path"><title id="xb-bsma-path">PWM on J1 contact 7 passes the isolator, the duty cycle converter and an amplifier to J3 contact 2.</title><rect x="20" y="20" width="168" height="90" rx="8" fill="#1f2226" stroke="#e4e4e4" stroke-width="1.5"/><text x="104" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">PWM input</text><text x="104" y="82" text-anchor="middle" font-size="12" fill="#b3b3b3">J1 contact 7</text><rect x="218" y="20" width="168" height="90" rx="8" fill="#1f2226" stroke="#e4e4e4" stroke-width="1.5"/><text x="302" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">Isolator U3</text><text x="302" y="82" text-anchor="middle" font-size="12" fill="#b3b3b3">ISO7710F</text><path d="M190 65H210" stroke="#5fb3ff" stroke-width="3"/><path d="M208 58L217 65L208 72Z" fill="#5fb3ff"/><rect x="416" y="20" width="168" height="90" rx="8" fill="#1f2226" stroke="#e4e4e4" stroke-width="1.5"/><text x="500" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">Converter U4</text><text x="500" y="82" text-anchor="middle" font-size="12" fill="#b3b3b3">LTC2644</text><path d="M388 65H408" stroke="#5fb3ff" stroke-width="3"/><path d="M406 58L415 65L406 72Z" fill="#5fb3ff"/><rect x="614" y="20" width="168" height="90" rx="8" fill="#1f2226" stroke="#e4e4e4" stroke-width="1.5"/><text x="698" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">Amplifier U2</text><text x="698" y="82" text-anchor="middle" font-size="12" fill="#b3b3b3">gain of 4</text><path d="M586 65H606" stroke="#5fb3ff" stroke-width="3"/><path d="M604 58L613 65L604 72Z" fill="#5fb3ff"/><rect x="812" y="20" width="168" height="90" rx="8" fill="#1f2226" stroke="#e4e4e4" stroke-width="1.5"/><text x="896" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">AOUT</text><text x="896" y="82" text-anchor="middle" font-size="12" fill="#b3b3b3">J3 contact 2</text><path d="M784 65H804" stroke="#5fb3ff" stroke-width="3"/><path d="M802 58L811 65L802 72Z" fill="#5fb3ff"/></svg>
+  <div class="xb-fig-scroll xb-fig-wide" tabindex="0" role="region" aria-label="Speed command path: duty cycle becomes a voltage on the field side">
+  <svg viewBox="0 0 1000 130" role="img" aria-labelledby="xb-bsma-path"><title id="xb-bsma-path">PWM on J1 contact 7 passes the isolator, the duty cycle converter and an amplifier to J3 contact 2.</title><rect x="20" y="20" width="168" height="90" rx="8" fill="#1f2226" stroke="#e4e4e4" stroke-width="1.5"/><text x="104" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">PWM input</text><text x="104" y="82" text-anchor="middle" font-size="12" fill="#b3b3b3">J1 contact 7</text><rect x="218" y="20" width="168" height="90" rx="8" fill="#1f2226" stroke="#e4e4e4" stroke-width="1.5"/><text x="302" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">Isolator U3</text><text x="302" y="82" text-anchor="middle" font-size="12" fill="#b3b3b3"><a href="/images/extensions/analog-spindle-control-breakout/datasheets/iso7710.pdf">ISO7710F</a></text><path d="M190 65H210" stroke="#5fb3ff" stroke-width="3"/><path d="M208 58L217 65L208 72Z" fill="#5fb3ff"/><rect x="416" y="20" width="168" height="90" rx="8" fill="#1f2226" stroke="#e4e4e4" stroke-width="1.5"/><text x="500" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">Converter U4</text><text x="500" y="82" text-anchor="middle" font-size="12" fill="#b3b3b3"><a href="/images/extensions/analog-spindle-control-breakout/datasheets/ltc2644.pdf">LTC2644</a></text><path d="M388 65H408" stroke="#5fb3ff" stroke-width="3"/><path d="M406 58L415 65L406 72Z" fill="#5fb3ff"/><rect x="614" y="20" width="168" height="90" rx="8" fill="#1f2226" stroke="#e4e4e4" stroke-width="1.5"/><text x="698" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">Amplifier U2</text><text x="698" y="82" text-anchor="middle" font-size="12" fill="#b3b3b3">gain of 4</text><path d="M586 65H606" stroke="#5fb3ff" stroke-width="3"/><path d="M604 58L613 65L604 72Z" fill="#5fb3ff"/><rect x="812" y="20" width="168" height="90" rx="8" fill="#1f2226" stroke="#e4e4e4" stroke-width="1.5"/><text x="896" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">AOUT</text><text x="896" y="82" text-anchor="middle" font-size="12" fill="#b3b3b3">J3 contact 2</text><path d="M784 65H804" stroke="#5fb3ff" stroke-width="3"/><path d="M802 58L811 65L802 72Z" fill="#5fb3ff"/></svg>
   </div>
   <figcaption>Speed command path: duty cycle becomes a voltage on the field side.</figcaption>
 </figure>
 {:/nomarkdown}
+
+## Connecting a drive {#drive}
+
+Use this example only for a drive whose manual specifies an isolated low-voltage 10 V reference, 0–10 V speed input and a low-voltage switch-to-common RUN input compatible with an optocoupler. Confirm the digital input voltage, required current and polarity against the schematic and the drive manual. A drive with a mains-referenced control terminal is outside the board’s intended use.
+
+With the drive isolated from power and discharged per its manual, plan the three analog conductors using pins 1–3 above. Route RUN and DCM as the independent digital pair on pins 4–5. Verify the drive’s stop behavior with the independent stop circuit before enabling motion. Keep the drive and motor disabled during the bench procedure.
 
 ## Chaining {#chaining}
 
@@ -276,7 +330,8 @@ J2 passes the Gadgeteer socket on to a further board. The PWM and run contacts a
   <tbody>
     <tr><td>No output voltage</td><td>Check 10 V between J3 contacts 1 and 3, and that PWM arrives on J1 contact 7.</td></tr>
     <tr><td>Output at full scale</td><td>The PWM input is high or held high. Send a low duty.</td></tr>
-    <tr><td>Drive does not run</td><td>Check the RUN and DCM wiring and the run signal.</td></tr>
+    <tr><td>Drive does not run</td><td>Check the RUN and DCM wiring and the host run signal on J1 pin 6. Check that the input is configured for external run command.</td></tr>
+      <tr><td>Analog voltage works but the blue LED is dark</td><td>Check host 5 V and JP11. The LED also stays dark when PWM is held low.</td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}
@@ -285,65 +340,69 @@ Still stuck? Read [how to ask for help](/help-guidelines) or see the general [tr
 
 ## Downloads {#downloads}
 
-{::nomarkdown}
-<div class="xb-tablewrap"><table>
-  <thead><tr><th>File</th><th>What it is</th></tr></thead>
-  <tbody>
-    <tr><td><a href="https://github.com/Smoothieware/SmoothieV2/blob/2a21c0108b1d095ecd8b2b9358e94055f053c003/Firmware/src/robot/Robot.cpp#L1138-L1147">M3/M5 handlers</a></td><td>Design source</td></tr>
-    <tr><td><a href="https://github.com/Smoothieware/SmoothieV2/blob/2a21c0108b1d095ecd8b2b9358e94055f053c003/Firmware/src/CommandShell.cpp#L1874-L1878">auxiliary UART shell output</a></td><td>Design source</td></tr>
-  </tbody>
-</table></div>
-{:/nomarkdown}
+- [Seven-sheet schematic PDF](/images/extensions/analog-spindle-control-breakout/schematic.pdf)
+- [KiCad project](/images/extensions/analog-spindle-control-breakout/kicad-project.zip) and [bill of materials](/images/extensions/analog-spindle-control-breakout/bom.csv)
+- [Screw terminal assembly from above](/images/extensions/analog-spindle-control-breakout/populated-top.png) and [rear view](/images/extensions/analog-spindle-control-breakout/populated-bottom.png)
+- [Alternate pin-header assembly from above](/images/extensions/analog-spindle-control-breakout/pin-header-top.png) and [perspective view](/images/extensions/analog-spindle-control-breakout/pin-header-isometric.png)
+- [Bare front view](/images/extensions/analog-spindle-control-breakout/bare-top.png) and [bare rear](/images/extensions/analog-spindle-control-breakout/bare-bottom.png)
 
-## Appendix: mounting dimensions {#mounting}
+## Mounting {#mounting}
 
-Outline and holes from the original board file. Millimetres, seen from the component side.
+Use four M3 standoffs on a 40 × 40 mm grid. Leave room to unplug the two ribbon cables and reach the drive terminal screws. Keep brackets and other conductive hardware away from the isolation gap.
 
 {::nomarkdown}
 <figure class="xb-fig">
-  <div class="xb-fig-scroll" tabindex="0" role="region" aria-label="Mounting drawing">
-  <svg viewBox="0 0 1000 480" role="img" aria-labelledby="xb-ndle-control-mount-t">
-  <title id="xb-ndle-control-mount-t">Mounting drawing of the analog-spindle-control-breakout, component side: outline 60 by 52 millimetres with 2 mounting holes. Hole positions are listed in the table below.</title>
-  <text x="480.0" y="24" text-anchor="middle" font-size="13" font-weight="700" letter-spacing="1" fill="#b3b3b3">COMPONENT SIDE · millimetres</text>
-  <rect x="283.8" y="78.0" width="392.3" height="340.0" rx="0.0" fill="#1f2226" stroke="#eaeaea" stroke-width="1.5"/>
-  <g stroke="#b3b3b3" stroke-width="1.2" fill="none"><path d="M283.8 56H676.2"/><path d="M283.8 50V62"/><path d="M676.2 50V62"/><path d="M702.2 78.0V418.0"/><path d="M696.2 78.0h12"/><path d="M696.2 418.0h12"/></g>
-  <text x="480.0" y="48" text-anchor="middle" font-size="15" font-weight="700" fill="#eaeaea">60</text>
-  <text x="714.2" y="253.0" font-size="15" font-weight="700" fill="#eaeaea">52</text>
-  <circle cx="283.8" cy="78.0" r="4" fill="#ffcc33"/>
-  <text x="271.8" y="83.0" text-anchor="end" font-size="14" font-weight="700" fill="#ffcc33">0, 0</text>
-  <g stroke="#ffcc33" stroke-width="1.5" fill="#ffcc33"><path d="M225.8 104.0h30" fill="none"/><path d="M259.8 104.0l-8 -4v8z"/><path d="M225.8 104.0v30" fill="none"/><path d="M225.8 138.0l-4 -8h8z"/></g>
-  <text x="263.8" y="109.0" font-size="12" font-weight="700" fill="#ffcc33">X</text>
-  <text x="221.8" y="154.0" font-size="12" font-weight="700" fill="#ffcc33">Y</text>
-  <circle cx="349.2" cy="215.3" r="10.5" fill="#191919" stroke="#ffcc33" stroke-width="2"/>
-  <path d="M334.8 215.3h28.9M349.2 200.8v28.9" stroke="#ffcc33" stroke-width=".8" fill="none"/>
-  <text x="338.8" y="245.8" text-anchor="start" font-size="13" fill="#eaeaea"><tspan font-weight="700" fill="#ffcc33">1</tspan>  10.00, 21.00</text>
-  <circle cx="480.0" cy="215.3" r="10.5" fill="#191919" stroke="#ffcc33" stroke-width="2"/>
-  <path d="M465.5 215.3h28.9M480.0 200.8v28.9" stroke="#ffcc33" stroke-width=".8" fill="none"/>
-  <text x="505" y="226" text-anchor="start" font-size="13" fill="#eaeaea"><tspan font-weight="700" fill="#ffcc33">2</tspan>  30.00, 21.00</text>
-  <text x="480.0" y="448.0" text-anchor="middle" font-size="13" fill="#b3b3b3">Numbered rings are mounting holes. Positions are hole centres, X then Y, from the marked corner.</text>
+  <div class="xb-fig-scroll xb-fig-wide" tabindex="0" role="region" aria-label="Mounting drawing">
+  <svg viewBox="0 0 1000 480" role="img" aria-labelledby="xb-analog-spindle-mount-mount-t">
+  <title id="xb-analog-spindle-mount-mount-t">Mounting drawing of the analog spindle control breakout, component side: outline 50 by 50 millimetres with 4 mounting holes. Hole positions are listed in the table below.</title>
+  <text x="480.0" y="24" text-anchor="middle" font-size="13" font-weight="700" letter-spacing="1" fill="#a9b4c2">COMPONENT SIDE · millimetres</text>
+  <rect x="310.0" y="78.0" width="340.0" height="340.0" rx="0.0" fill="#1f2226" stroke="#e6ebf2" stroke-width="1.5"/>
+  <g stroke="#a9b4c2" stroke-width="1.2" fill="none"><path d="M310.0 56H650.0"/><path d="M310.0 50V62"/><path d="M650.0 50V62"/><path d="M676.0 78.0V418.0"/><path d="M670.0 78.0h12"/><path d="M670.0 418.0h12"/></g>
+  <text x="480.0" y="48" text-anchor="middle" font-size="15" font-weight="700" fill="#e6ebf2">50</text>
+  <text x="688.0" y="253.0" font-size="15" font-weight="700" fill="#e6ebf2">50</text>
+  <circle cx="310.0" cy="78.0" r="4" fill="#ffcc33"/>
+  <text x="298.0" y="83.0" text-anchor="end" font-size="14" font-weight="700" fill="#ffcc33">0, 0</text>
+  <g stroke="#ffcc33" stroke-width="1.5" fill="#ffcc33"><path d="M252.0 104.0h30" fill="none"/><path d="M286.0 104.0l-8 -4v8z"/><path d="M252.0 104.0v30" fill="none"/><path d="M252.0 138.0l-4 -8h8z"/></g>
+  <text x="290.0" y="109.0" font-size="12" font-weight="700" fill="#ffcc33">X</text>
+  <text x="248.0" y="154.0" font-size="12" font-weight="700" fill="#ffcc33">Y</text>
+  <circle cx="344.0" cy="112.0" r="10.9" fill="#141920" stroke="#ffcc33" stroke-width="2"/>
+  <path d="M329.1 112.0h29.8M344.0 97.1v29.8" stroke="#ffcc33" stroke-width=".8" fill="none"/>
+  <text x="333.1" y="142.9" text-anchor="start" font-size="13" fill="#e6ebf2"><tspan font-weight="700" fill="#ffcc33">1</tspan>  5.00, 5.00</text>
+  <circle cx="616.0" cy="112.0" r="10.9" fill="#141920" stroke="#ffcc33" stroke-width="2"/>
+  <path d="M601.1 112.0h29.8M616.0 97.1v29.8" stroke="#ffcc33" stroke-width=".8" fill="none"/>
+  <text x="626.9" y="142.9" text-anchor="end" font-size="13" fill="#e6ebf2"><tspan font-weight="700" fill="#ffcc33">2</tspan>  45.00, 5.00</text>
+  <circle cx="344.0" cy="384.0" r="10.9" fill="#141920" stroke="#ffcc33" stroke-width="2"/>
+  <path d="M329.1 384.0h29.8M344.0 369.1v29.8" stroke="#ffcc33" stroke-width=".8" fill="none"/>
+  <text x="333.1" y="363.1" text-anchor="start" font-size="13" fill="#e6ebf2"><tspan font-weight="700" fill="#ffcc33">3</tspan>  5.00, 45.00</text>
+  <circle cx="616.0" cy="384.0" r="10.9" fill="#141920" stroke="#ffcc33" stroke-width="2"/>
+  <path d="M601.1 384.0h29.8M616.0 369.1v29.8" stroke="#ffcc33" stroke-width=".8" fill="none"/>
+  <text x="626.9" y="363.1" text-anchor="end" font-size="13" fill="#e6ebf2"><tspan font-weight="700" fill="#ffcc33">4</tspan>  45.00, 45.00</text>
+  <text x="480.0" y="448.0" text-anchor="middle" font-size="13" fill="#a9b4c2">Numbered rings are mounting holes. Positions are hole centres, X then Y, from the marked corner.</text>
   </svg>
   </div>
-  <figcaption>Board outline 60 × 52&nbsp;mm, square corners, board thickness 1.6&nbsp;mm. Drawn from the design files, component side up, in the same orientation as the board tour.</figcaption>
+  <figcaption>Board outline 50 × 50&nbsp;mm, square corners, board thickness 1.6&nbsp;mm. Drawn from the design files, component side up, in the same orientation as the board tour.</figcaption>
 </figure>
 
 <div class="xb-tablewrap"><table>
   <thead><tr><th>Hole</th><th>X (mm)</th><th>Y (mm)</th><th>Diameter</th><th>Use</th></tr></thead>
   <tbody>
-    <tr><td>1</td><td>10.00</td><td>21.00</td><td>3.2&nbsp;mm, not plated</td><td>Mounting, M3 screw</td></tr>
-    <tr><td>2</td><td>30.00</td><td>21.00</td><td>3.2&nbsp;mm, not plated</td><td>Mounting, M3 screw</td></tr>
+    <tr><td>1</td><td>5.00</td><td>5.00</td><td>3.2&nbsp;mm, not plated</td><td>Mounting, M3 screw</td></tr>
+    <tr><td>2</td><td>45.00</td><td>5.00</td><td>3.2&nbsp;mm, not plated</td><td>Mounting, M3 screw</td></tr>
+    <tr><td>3</td><td>5.00</td><td>45.00</td><td>3.2&nbsp;mm, not plated</td><td>Mounting, M3 screw</td></tr>
+    <tr><td>4</td><td>45.00</td><td>45.00</td><td>3.2&nbsp;mm, not plated</td><td>Mounting, M3 screw</td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}
 
 ## Appendix: electrical specifications {#electrical}
 
-Only what the design source states or the circuit fixes. Blank cells are not specified.
+These values come from the design files and the circuit. A blank cell means the design gives no value for it.
 
 {::nomarkdown}
 <div class="xb-tablewrap"><table class="xb-elec">
   <thead><tr><th>Parameter</th><th>Applies to</th><th>Lower</th><th>Nominal</th><th>Upper</th><th>Basis and conditions</th></tr></thead>
   <tbody>
-    <tr><td>PWM frequency</td><td>J1 contact 7</td><td>30 Hz</td><td>—</td><td>25 kHz</td><td>LTC2644 datasheet</td></tr>
+    <tr><td>PWM frequency</td><td>J1 contact 7</td><td>30 Hz</td><td>—</td><td>25 kHz</td><td><a href="/images/extensions/analog-spindle-control-breakout/datasheets/ltc2644.pdf">LTC2644</a> datasheet</td></tr>
     <tr><td>Field supply</td><td>J3 contacts 1 and 3</td><td>—</td><td>10 V</td><td>—</td><td>Design value</td></tr>
     <tr><td>Speed command</td><td>J3 contact 2</td><td>0 V</td><td>—</td><td>10 V</td><td>Nominal gain 4; swing near the rail not specified</td></tr>
   </tbody>
@@ -352,7 +411,17 @@ Only what the design source states or the circuit fixes. Blank cells are not spe
 
 ## Design source {#sources}
 
-The design files for this board are not published for download.
-See all boards on the [extension boards](/extension-boards) page.
+The downloadable KiCad sources and circuit drawings describe the board shown above. See the [spindle control breakout family](/extensions/spindle-control-breakouts) to compare drive interfaces, or browse all [extension boards](/extension-boards).
 
-See the [spindle control breakout family](/extensions/spindle-control-breakouts) to compare connections for analog, RS-232 and RS-485 drives.
+## Component datasheets {#datasheets}
+
+{::nomarkdown}
+<div class="xb-cards">
+<figure class="xb-card"><a href="/images/extensions/analog-spindle-control-breakout/datasheets/iso7710.pdf"><img width="145" loading="lazy" src="/images/extensions/analog-spindle-control-breakout/datasheets/iso7710-first-page.png" alt="First page of the ISO7710F datasheet"><b>ISO7710F datasheet</b></a><figcaption>High-speed single-channel digital isolator. Texas Instruments, 39 pages.</figcaption></figure>
+<figure class="xb-card"><a href="/images/extensions/analog-spindle-control-breakout/datasheets/ltc2644.pdf"><img width="145" loading="lazy" src="/images/extensions/analog-spindle-control-breakout/datasheets/ltc2644-first-page.png" alt="First page of the LTC2644 datasheet"><b>LTC2644 datasheet</b></a><figcaption>Dual PWM-to-voltage converter. Analog Devices, 20 pages.</figcaption></figure>
+<figure class="xb-card"><a href="/images/extensions/analog-spindle-control-breakout/datasheets/ts912.pdf"><img width="145" loading="lazy" src="/images/extensions/analog-spindle-control-breakout/datasheets/ts912-first-page.png" alt="First page of the TS912 datasheet"><b>TS912 datasheet</b></a><figcaption>Rail-to-rail CMOS dual operational amplifier. STMicroelectronics, 21 pages.</figcaption></figure>
+<figure class="xb-card"><a href="/images/extensions/analog-spindle-control-breakout/datasheets/ild217t.pdf"><img width="145" loading="lazy" src="/images/extensions/analog-spindle-control-breakout/datasheets/ild217t-first-page.png" alt="First page of the ILD217T datasheet"><b>ILD217T datasheet</b></a><figcaption>Dual phototransistor optocoupler. Vishay, 7 pages.</figcaption></figure>
+<figure class="xb-card"><a href="/images/extensions/analog-spindle-control-breakout/datasheets/tps709.pdf"><img width="145" loading="lazy" src="/images/extensions/analog-spindle-control-breakout/datasheets/tps709-first-page.png" alt="First page of the TPS70930 datasheet"><b>TPS70930 datasheet</b></a><figcaption>Low-quiescent-current voltage regulator. Texas Instruments, 43 pages.</figcaption></figure>
+<figure class="xb-card"><a href="/images/extensions/analog-spindle-control-breakout/datasheets/sm712.pdf"><img width="145" loading="lazy" src="/images/extensions/analog-spindle-control-breakout/datasheets/sm712-first-page.png" alt="First page of the SM712 datasheet"><b>SM712 datasheet</b></a><figcaption>Transient voltage suppression diode array. Littelfuse, 5 pages.</figcaption></figure>
+</div>
+{:/nomarkdown}

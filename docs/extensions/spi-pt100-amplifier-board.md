@@ -11,7 +11,7 @@ permalink: /extensions/spi-pt100-amplifier-board
 <div class="xb-hero">
   <div>
     <p class="xb-eyebrow">Extension board · Temperature</p>
-    <h1 id="spi-pt100-amplifier-board">SPI PT100 amplifier board</h1>
+    <span id="spi-pt100-amplifier-board"></span>
     <p class="xb-lead">A MAX31865 converter that reads one PT100 resistance and reports it over SPI, for two-, three- or four-wire sensors. It is not a thermocouple board and not the analogue PT100 amplifier. SmoothieV2 has no driver for this converter.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
@@ -34,19 +34,6 @@ permalink: /extensions/spi-pt100-amplifier-board
   <div class="xb-stat"><b>48 × 40</b><span>millimetres, four M3 holes</span></div>
 </div>
 
-<nav class="xb-nav" aria-label="On this page">
-  <a href="#specs">Tech specs</a>
-  <a href="#tour">Board tour</a>
-  <a href="#pinout">Pinout</a>
-  <a href="#what-you-need">What you need</a>
-  <a href="#get-started">Get started</a>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="#troubleshooting">Troubleshooting</a>
-  <a href="#downloads">Downloads</a>
-  <a href="#mounting">Mounting</a>
-  <a href="#electrical">Electrical</a>
-</nav>
 {:/nomarkdown}
 
 <sl-alert variant="warning" open>
@@ -209,16 +196,25 @@ No wiring mode is selected by the connector alone: two-, three- and four-wire us
   </li>
   <li class="xb-step">
     <h3>Connect the sensor</h3>
-    <p>Run four separate conductors from J3 terminals 1 to 4 (F+, RTD+, RTD&minus;, F&minus;) to the element. The force and sense pairs meet only at the element; do not add local links across J3 in four-wire mode.</p>
+    <p>Run four separate wires from J3 to the element. The terminal order is F+, RTD+, RTD&minus;, F&minus;. Join the matching force and sense wires at the element only. Leave the J3 terminals separate.</p>
   </li>
   <li class="xb-step">
     <h3>Stop at the bench</h3>
-    <p>Without a driver there is nothing to read. Do not attach a sensor to a live tool or a heater with this board.</p>
+    <p>Check that your firmware has a driver for the converter before trying to read the sensor. Use this setup on the bench and keep the sensor off live tools and heaters.</p>
   </li>
 </ol>
 {:/nomarkdown}
 
 ## Configuration {#configuration}
+
+{::nomarkdown}
+<sl-alert variant="primary" open>
+  <sl-icon slot="icon" name="info-circle"></sl-icon>
+  If your intended use for this board is not fully supported by Smoothieware, or the firmware support or instructions here are incomplete or unclear, email <a href="mailto:wolf.arthur@gmail.com">wolf.arthur@gmail.com</a>. Include the board name, firmware version and what you want to do.
+</sl-alert>
+{:/nomarkdown}
+
+See [Temperature control](/temperaturecontrol) for the sensors you can set up in SmoothieV2.
 
 {::nomarkdown}
 <div class="xb-tablewrap"><table>
