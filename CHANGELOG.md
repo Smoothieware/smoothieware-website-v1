@@ -6,6 +6,8 @@ History: see CHANGELOG.archive.md.
 
 ## [Unreleased]
 
+- Archived unused backup images and production originals with a Git restore manifest. Consolidated identical local PDF downloads while retaining their paths.
+
 - New ROS page at /robot-operating-system: the micro-ROS firmware for Smoothieboard V2 Prime (flashing, configuration, connecting, use, interfaces). /ros redirects to it; the previous USB and G-code ROS guide is now a chapter of it. The micro-ROS Prime firmware binary is available for download from it.
 - Rewrite the start of the ROS guide and link USB, extruder, Pronterface, and board configuration instructions.
 
