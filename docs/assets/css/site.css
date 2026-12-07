@@ -420,3 +420,22 @@ body:has(dialog.lightbox[open]) { overflow: hidden; }
 /* Long one-word titles must fit a phone without breaking inside the word. */
 @media (max-width: 480px) { h1.page-title { font-size: clamp(1.2rem, 6.4vw, 2rem); letter-spacing: 0; } }
 
+/* Landing pages: figure rows and picture cards */
+.markdown-body .lp-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1rem; align-items: start; }
+.markdown-body .lp-row figure.lp-f:not(.xb-tour) { width: 100%; margin: .8rem 0; }
+.markdown-body .lp-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 1rem; margin: 1rem 0 1.8rem; }
+.markdown-body .lp-cards a.lp-card { display: flex; flex-direction: column; gap: .4rem; padding: .8rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); text-decoration: none; }
+.markdown-body .lp-cards a.lp-card:hover { border-color: var(--line-strong); }
+.markdown-body .lp-cards a.lp-card img { width: 100%; max-width: 100% !important; height: 150px; object-fit: contain; margin: 0; }
+.lp-card strong { color: var(--strong); }
+.lp-card span { color: var(--muted); font-size: .86rem; line-height: 1.45; }
+.markdown-body .lp-lead { font-size: 1.25rem; line-height: 1.55; color: var(--strong); }
+.markdown-body .lp-buy { display: flex; flex-wrap: wrap; gap: .8rem; margin: 1.2rem 0 1.6rem; }
+.markdown-body .lp-buy a { padding: .8rem 1.4rem; border-radius: var(--radius); border: 1px solid var(--line-strong); font-weight: 700; text-decoration: none; color: var(--strong); }
+.markdown-body .lp-buy a:first-child { background: #2f7d32; border-color: #2f7d32; color: #fff; }
+/* Board renders on landing pages sit on the page with the same soft shadow as the cut-out board photos */
+.markdown-body .lp-lead ~ * img[src$="prime-2590.png"], .markdown-body .lp-lead ~ * img[src$="smoothieboard-v2-prime-2660.webp"] { filter: drop-shadow(0 2px 3px rgb(0 0 0 / .35)) drop-shadow(0 12px 22px rgb(0 0 0 / .28)); }
+/* A pool of light behind each board, so its shadow reads on the dark page */
+.markdown-body figure:has(img[src$="-cutout.webp"]), .markdown-body figure:has(img[src$="prime-2590.png"]), .markdown-body .lp-lead ~ * figure:has(img[src$="smoothieboard-v2-prime-2660.webp"]), .markdown-body .lp-lead ~ figure:has(img[src$="smoothieboard-v2-prime-2660.webp"]) { padding: 1.6rem 1rem; background: radial-gradient(ellipse closest-side, rgb(255 255 255 / .22), rgb(255 255 255 / .12) 55%, transparent); }
+/* Extension boards section on landing pages */
+.markdown-body figure.lp-wired:not(.xb-tour) img { width: 100%; max-height: 70vh !important; }

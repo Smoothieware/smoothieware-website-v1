@@ -6,6 +6,10 @@ History: see CHANGELOG.archive.md.
 
 ## [Unreleased]
 
+- Rewrite all the landing pages as Smoothieboard v2 sales pages, with board photos and renders, prices, shop buttons and the reasons to pick Smoothie for each use.
+- Cut the table background out of the board photos on the landing pages, with see-through mounting holes and a soft shadow.
+- Add an extension boards section to every landing page, with a link to the full list, relevant boards and a wiring drawing to a Smoothieboard v2.
+
 - New Bounce Stop debouncer guide (successor to the 2016 BounceStop page) with wiring figures and configuration examples.
 - Added a guide and catalog entry for the redesigned multi-motor single-axis splitter, with wiring, configuration and mounting dimensions; the original board page links to it.
 - Added a contact callout at the top of 47 extension-board configuration sections where firmware support is missing or incomplete.
