@@ -43,28 +43,44 @@ They can be quite fast due to the low moving mass, in particular in the Z direct
 
 ## Start with this file!
 
-{::nomarkdown}
-<sl-alert variant="neutral" open>
-  <sl-icon slot="icon" name="info-circle"></sl-icon>
-  <strong>Use the Delta Configuration File</strong>
-  <p>You can find an example linear delta configuration on GitHub <a href="https://github.com/Smoothieware/Smoothieware/blob/edge/ConfigSamples/Smoothieboard.delta/config">here</a>.</p>
-  <p>It is <strong>strongly recommended</strong> you start from this example configuration file instead of modifying the default cartesian configuration file.</p>
-</sl-alert>
-{:/nomarkdown}
+Start with a delta sample for your firmware. It already has the arm solution, endstops and homing direction set for a delta. Use the pins and dimensions for your own machine.
+
+- [V1 delta configuration](https://github.com/Smoothieware/Smoothieware/blob/edge/ConfigSamples/Smoothieboard.delta/config)
+- [V2 delta configuration](https://github.com/Smoothieware/SmoothieV2/blob/master/ConfigSamples/config-delta.ini)
 
 ## Enabling the Arm Solution
 
-To setup your Smoothieboard for control of a linear delta machine, you must select the <setting v1="arm_solution" v2="motion control.arm_solution"></setting> arm solution.
+Choose `linear_delta` and enter the measured arm length and radius. The values below are examples.
 
-This is true for all linear delta type bots - older versions of the firmware included separate configurations for Rostock and Kossel printers, but these have been unified.
+{::nomarkdown}
+<versioned orientation="vertical">
+<v1>
+{:/nomarkdown}
 
-To modify your configuration file for a linear delta arm solution, change/add the following:
-
-```markdown
-arm_solution                                 linear_delta
-arm_length                                   250.0            # this is the length of an arm from hinge to hinge
-arm_radius                                   124.0            # this is the horizontal distance from hinge to hinge when the effector is centered
+```text
+arm_solution     linear_delta
+arm_length       250.0
+arm_radius       124.0
 ```
+
+{::nomarkdown}
+</v1>
+<v2>
+{:/nomarkdown}
+
+```ini
+[motion control]
+arm_solution = linear_delta
+
+[linear delta]
+arm_length = 250.0
+arm_radius = 124.0
+```
+
+{::nomarkdown}
+</v2>
+</versioned>
+{:/nomarkdown}
 
 ## Base Parameters
 
@@ -73,7 +89,7 @@ Here is a labelled schematic of a normal linear delta:
 {::nomarkdown}
 <div style="text-align: center; margin: 20px 0;">
   <a href="https://reprap.org/mediawiki/images/4/40/Delta_geometry1.png">
-    <img src="https://reprap.org/mediawiki/images/4/40/Delta_geometry1.png" alt="Delta kinematics basic" style="min-width: 640px; max-width: 100%; height: auto;"/>
+    <img src="https://reprap.org/mediawiki/images/4/40/Delta_geometry1.png" alt="Delta kinematics basic" style="width: 100%; max-width: 640px; height: auto;"/>
   </a>
   <p><em>Delta printer geometry and terminology</em></p>
 </div>
@@ -130,10 +146,10 @@ The linear delta arm solution is pretty much useless without homing.
 
 Test the endstops with {::nomarkdown}<mcode>M119</mcode>{:/nomarkdown}, and make sure the X endstop triggers when the endstop on the X tower is activated, and same for Y and Z towers.
 
-Here is a generic delta homing configuration:
+Here is a V1 example. For V2, start with [config-delta.ini](https://github.com/Smoothieware/SmoothieV2/blob/master/ConfigSamples/config-delta.ini). Test the [endstops](/endstops) before homing.
 
 ```markdown
-endstops_enable                              false            # The endstop module is enabled by default and can be disabled here
+endstops_enable                              true             # Enable the endstop module
 delta_homing                                 true             # Forces all three axis to home at the same time regardless of what is specified in G28
 alpha_min_endstop                            nc               # Pin to read min endstop, add a ! to invert if endstop is NO connected to ground
 alpha_max_endstop                            1.25^            # Pin to read max endstop, uncomment this and comment the above if using max endstops
@@ -167,7 +183,7 @@ gamma_homing_retract_mm                      5                # Distance to retr
 
 ### Gamma Max
 
-`gamma_max` is the height the head is above the bed when homed to the top endstops.
+`gamma_max` is the height the head is above the bed when homed to the top endstops. See [setting gamma max](/gamma-max) for how to measure it.
 
 Homing the printer to the endstops establishes your printer's maximum Z position, as well as establishing the origin of the XY plane.
 
@@ -463,9 +479,9 @@ Where:
 For developers or those interested in the implementation details, the Linear Delta solution is implemented in:
 
 - v1: [LinearDeltaSolution.cpp](https://github.com/Smoothieware/Smoothieware/blob/edge/src/modules/robot/arm_solutions/LinearDeltaSolution.cpp)
-- v2: [LinearDeltaSolution.cpp](https://github.com/Smoothieware/Smoothieware-v2/blob/main/Firmware/src/robot/arm_solutions/LinearDeltaSolution.cpp)
+- v2: [LinearDeltaSolution.cpp](https://github.com/Smoothieware/SmoothieV2/blob/2a21c0108/Firmware/src/robot/arm_solutions/LinearDeltaSolution.cpp)
 
-The source code contains the kinematic equations used to convert between Cartesian coordinates and delta tower positions.
+The code converts X, Y and Z into positions for the three towers, and back again.
 
 ## See Also
 

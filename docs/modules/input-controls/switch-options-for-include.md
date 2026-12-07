@@ -22,7 +22,7 @@
             <td><setting no-version v2="switch.{name}.input_pin"></setting></td>
             <td class="description-cell">
                 <p>Specifies a GPIO pin that controls the switch state through hardware input. When the pin becomes high the switch changes to ON, and when it becomes low it changes to OFF (exact behavior depends on input_pin_behavior).</p>
-                <p>Input pins are polled at 100ms intervals. The pin can be configured with pullup (^) or inverted (!) modifiers.</p>
+                <p>The firmware checks the input 100 times a second on V1 and 50 times a second on V2. The pin can be configured with pullup (^) or inverted (!) modifiers.</p>
             </td>
         </tr>
         <tr>
@@ -144,7 +144,7 @@
             <td><setting no-version v1="switch.{name}.pwm_period_ms"></setting></td>
             <td><setting no-version v2="[pwm1] frequency"></setting></td>
             <td class="description-cell">
-                <p>Sets the PWM period in milliseconds for hardware PWM and software PWM outputs — this determines the PWM frequency. Only applies to HWPWM and SWPWM output types. A lower period means higher frequency and faster PWM switching.</p>
+                <p>On V1, set the period in milliseconds for hardware or software PWM. On V2, set the hardware PWM frequency in hertz in the PWM timer section. Match the period to the device you are driving.</p>
                 <ul>
                     <li>Servos: standard is 20ms (50Hz); some servos support 10ms (100Hz).</li>
                     <li>LEDs: higher frequencies prevent visible flicker.</li>
@@ -155,8 +155,8 @@
             <td><setting no-version v1="switch.{name}.failsafe_set_to"></setting></td>
             <td><setting no-version v2="switch.{name}.failsafe_set_to"></setting></td>
             <td class="description-cell">
-                <p>Defines the pin state (0 or 1) to set during a crash, watchdog reset, or debug halt condition — a safety feature ensuring outputs are in a safe state when the system fails.</p>
-                <p>Different from halt_set_to, which handles <mcode>M112</mcode> HALT commands specifically. Can be overridden by the ignore_on_halt setting. Choose a value that puts your system in a safe state for your hardware.</p>
+                <p>On V1, this sets the pin level used by the debug output handling. The V2 firmware reads the setting, but the code that applies it is disabled.</p>
+                <p>To set what happens when the firmware halts, use <code>halt_set_to</code>. For a stop that cuts machine power, use an <a href="/emergencystop">emergency-stop circuit</a>.</p>
             </td>
         </tr>
         <tr>
@@ -164,16 +164,14 @@
             <td><setting no-version v2="switch.{name}.halt_set_to"></setting></td>
             <td class="description-cell">
                 <p>Defines the switch state (true or false) to set during a HALT condition (typically triggered by <mcode>M112</mcode> emergency stop or system halt). When a halt occurs, the switch is set to this state unless ignore_on_halt is true.</p>
-                <p>For digital outputs, this boolean directly controls the pin state (high/low). For PWM outputs (hwpwm/swpwm), startup_value is used as the actual value instead.</p>
-                <p>Different from failsafe_set_to, which handles crash/debug conditions.</p>
+                <p>Digital and sigma-delta outputs use this state. Hardware PWM (and V1 software PWM) uses the configured duty cycle from <code>startup_value</code>.</p>
             </td>
         </tr>
         <tr>
             <td><setting no-version v1="switch.{name}.ignore_on_halt"></setting></td>
             <td><setting no-version v2="switch.{name}.ignore_on_halt"></setting></td>
             <td class="description-cell">
-                <p>When set to true, prevents the switch from changing state during HALT conditions (<mcode>M112</mcode> emergency stop) — the failsafe or startup_value is not applied when a HALT is triggered.</p>
-                <p>Automatically set to true for input-pin switches and cannot be overridden. Useful for non-safety-critical outputs (lights, status indicators) that should maintain their state during emergency stops.</p>
+                <p>Set this to true to leave an output as it is when the firmware halts. That may be useful for an indicator light.</p>
             </td>
         </tr>
     </tbody>

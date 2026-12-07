@@ -17,9 +17,7 @@ permalink: /temperaturecontrol
 </figure>
 {:/nomarkdown}
 
-This module reads temperature reading sensors (thermistors) and uses heater and cooler elements to maintain a set temperature.
-
-This is used for example for [extruder](extruder) hotends, or heated beds.
+A temperature controller reads a sensor and turns a heater or cooler on and off to hold the temperature you set. You can use one for an [extruder hotend](/extruder-guide) and another for the heated bed.
 
 {::nomarkdown}
 <a href="/images/jhead.png">
@@ -62,11 +60,11 @@ etc ...
 ```ini
 [temperature control]
 hotend.enable = true
-hotend.thermistor_pin = 0.23
+hotend.thermistor_pin = ADC1_1
 # etc ...
 
 bed.enable = true
-bed.thermistor_pin = 0.24
+bed.thermistor_pin = ADC1_2
 # etc ...
 ```
 
@@ -115,7 +113,7 @@ temperature_control.hotend.thermistor_pin        0.23
 
 ```ini
 [temperature control]
-hotend.thermistor_pin = 0.23
+hotend.thermistor_pin = ADC1_1
 ```
 
 {::nomarkdown}
@@ -161,26 +159,34 @@ hotend.thermistor_pin = 0.23
 
 ##### Choosing the right thermistor
 
-{% include modules/temperature/temperaturecontrol-thermistor-choice-for-include.md %}
+{::nomarkdown}
+<span id="learning-diagram-41-sensor-types"></span>
+<span id="thermistor-choice"></span>
+<span id="unknown-thermistor"></span>
+<span id="using-beta-values"></span>
+<span id="using-the-steinhart-hart-algorithm"></span>
+{:/nomarkdown}
+
+Find out which thermistor is fitted to your hotend or bed, then set its model in the config. If it is missing from the list, use the beta value or the Steinhart–Hart coefficients from the datasheet. See [choosing a thermistor](/temperaturecontrol-thermistor-choice) for the model list and both config examples.
 
 #### PT100
 
-Note PT100 as used by the e3d amplifier is supported in current edge, but not in the current pre-built binary firmware.
-
 ##### Configuration and usage
 
-{% include _includes/chapter.md file="modules/temperature/pt100-for-include.md" deeper="2" %}
+{::nomarkdown}
+<span id="pt100-temperature-sensors"></span>
+<span id="what-is-ptc"></span>
+<span id="supported-amplifiers"></span>
+<span id="configuration-1"></span>
+{:/nomarkdown}
+
+On V1, use the E3D analog PT100 amplifier on a spare ADC pin. The pull-up on the thermistor inputs interferes with this amplifier. Check [PT100 wiring and configuration](/pt100) before connecting it, including the 3.3 V supply requirement. On V2, use a supported thermistor or MAX31855 thermocouple.
 
 #### Thermocouple via SPI
 
-Thermocouples are currently supported by connecting a MAX31855 chip to one of the [SPI](https://en.wikipedia.org/wiki/Serial_Peripheral_Interface) channels. Thermocouples give a stable measurement over a wide temperature range, and can typically withstand higher temperatures than thermistors.
+Use a MAX31855 breakout when your hotend needs a thermocouple. Use an isolated probe with this chip. A probe tied to ground can trip its fault detection. For a grounded probe on V1, see the AD8495 example below.
 
-Note: the MAX31855 does not like having the thermocouple electrically connected to ground, and will flag an error if this happens. Make sure your thermocouple is isolated. If you must use a non-isolated thermocouple, try the AD8495 analog amplifier instead (see next section).
-Note: Connecting a thermocouple and a RRD GLCD panel to the same SPI bus does not work.
-Note: you need the latest edge build if you want to have multiple Thermocouples on the SPI bus.
-Note: As of 2/13/2018, the max31855 module does not work when configured without a heater pin
-
-Here is an example of how to connect the [Adafruit Thermocouple Amplifier MAX31855 breakout board](http://www.adafruit.com/products/269) to the Smoothieboard.
+The V1 RRD GLCD and MAX31855 examples need separate SPI buses. On V2 Prime, use the expansion SPI bus and give each MAX31855 its own chip-select pin. All MAX31855 sensors use the same bus.
 
 {::nomarkdown}
 <versioned orientation="vertical">
@@ -205,12 +211,12 @@ Here is an example of how to connect the [Adafruit Thermocouple Amplifier MAX318
 | ---------------- | -------------- |
 | 3v3              | Vin            |
 | GND              | GND            |
-| Any GPIO (e.g., from Gadgeteer) | CS  |
+| {::nomarkdown}<pin>PD15</pin>{:/nomarkdown} (GE contact 6, if free) | CS  |
 | {::nomarkdown}<pin>PB5</pin>{:/nomarkdown} SPI1 MOSI | Not used |
-| {::nomarkdown}<pin>PB3</pin>{:/nomarkdown} SPI1 SCK | CLK |
-| {::nomarkdown}<pin>PB4</pin>{:/nomarkdown} SPI1 MISO | DO  |
+| {::nomarkdown}<pin>PA5</pin>{:/nomarkdown} SPI1 SCK | CLK |
+| {::nomarkdown}<pin>PA6</pin>{:/nomarkdown} SPI1 MISO | DO  |
 
-The SPI1 pins are available on Smoothieboard v2 expansion headers. Use any available GPIO pin for chip select (CS).
+See [Prime header GE](/stm32h7-pin-usage#header-ge-j36---timer--pwm) for the connector contacts. The MAX31856 board needs a different driver and cannot use these settings.
 
 {::nomarkdown}
 </v2>
@@ -247,7 +253,7 @@ temperature_control.hotend.spi_channel         0    # SPI channel 0 or 1
 ```ini
 [temperature control]
 hotend.sensor = max31855
-hotend.spi_select_pin = 0.16
+hotend.spi_select_pin = PD15
 hotend.spi_channel = 0    # SPI channel 0 or 1
 ```
 
@@ -256,9 +262,7 @@ hotend.spi_channel = 0    # SPI channel 0 or 1
 </versioned>
 {:/nomarkdown}
 
-Note that when using max31855, you need to reduce the frequency at which temperatures are read. This is due to a limitation in the amplifier. For more information see [this pull request](https://github.com/Smoothieware/Smoothieware/pull/891).
-
-There is a quirk to the max31855 and max6675 chips: They take 100 and 220 milliseconds, respectively, to perform the temp conversion. Sampling them faster than this will interrupt the conversion process, causing the chip to return the same value every for every subsequent sampling. To resolve that issue, readings_per_second should be 9 for the max31855 and 4 for the max6675.
+Set `readings_per_second` to 9 for the MAX31855. If you clock it faster than it can finish a conversion, you can get the same reading back repeatedly.
 
 {::nomarkdown}
 <versioned orientation="vertical">
@@ -268,7 +272,7 @@ There is a quirk to the max31855 and max6675 chips: They take 100 and 220 millis
 **V1 Configuration:**
 
 ```markdown
-temperature_control.module_name.readings_per_second      4
+temperature_control.module_name.readings_per_second      9
 ```
 
 {::nomarkdown}
@@ -280,7 +284,7 @@ temperature_control.module_name.readings_per_second      4
 
 ```ini
 [temperature control]
-module_name.readings_per_second = 4
+module_name.readings_per_second = 9
 ```
 
 {::nomarkdown}
@@ -290,11 +294,7 @@ module_name.readings_per_second = 4
 
 #### Thermocouple via Amplifier
 
-Smoothie supports reading thermocouples via an ADC (the same kind used to read thermistors) if the analog value is converted by the [AD8495](https://www.adafruit.com/product/1778) thermocouple amplifier.
-
-This allows you to read values from a thermocouple without having to use a SPI port.
-
-To use the AD8495, you need to set the right sensor type:
+On V1, you can read a thermocouple through a spare analog input with an AD8495 amplifier. It leaves the SPI bus free.
 
 {::nomarkdown}
 <versioned orientation="vertical">
@@ -323,25 +323,7 @@ temperature_control.hotend.ad8495_offset   250
 
 {::nomarkdown}
 </v1>
-<v2>
-{:/nomarkdown}
-
-**V2 Configuration:**
-
-```ini
-[temperature control]
-hotend.sensor = ad8495
-hotend.ad8495_pin = 0.24
-hotend.ad8495_offset = 250
-```
-
-Configure the pin you'll be using to read the sensor with `ad8495_pin`.
-
-The `ad8495_offset` depends on the AD8495 wiring. If the REF pin (pin 2) is connected to ground or 0V then the offset is 0. This means that Smoothie can measure 0C to 660C, depending on thermocouple. If, like the Adafruit board, the REF pin is connected to 1.25V then the offset is 250. With a 250 offset, Smoothie can measure -250C to 410C. The formula for calculating offset is offset = REF/0.005. The simplest way to see if the offset is set incorrectly is that the temperature reading at room temperature will be wrong.
-
-NOTE from a community member: The AD8495 needs a GND and VCC. Using either GND or AGND from the Smoothieboard seems to work. Unclear which is preferred (if you know, please update this note!).
-
-{::nomarkdown}
+<v2>On V2, use the MAX31855 setup above. The firmware does not have an AD8495 driver.
 </v2>
 </versioned>
 {:/nomarkdown}
@@ -392,7 +374,7 @@ temperature_control.hotend.heater_pin        2.7
 
 ```ini
 [temperature control]
-hotend.heater_pin = 2.7
+hotend.heater_pin = PE0
 ```
 
 {::nomarkdown}
@@ -555,36 +537,66 @@ The default form of heater control is PID.
 
 ### PID
 
-{% include modules/temperature/temperaturecontrol-pid-for-include.md %}
+{::nomarkdown}
+<span id="learning-diagram-43-pid-control"></span>
+<span id="temperature-control-pid"></span>
+<span id="why-pid-is-important"></span>
+<span id="what-is-pid"></span>
+<span id="configuring-pid-values"></span>
+<span id="finding-the-right-values"></span>
+<span id="pid-auto-tuning"></span>
+<span id="manual-pid-tuning"></span>
+<span id="starting-values"></span>
+<span id="tuning-process"></span>
+<span id="different-heater-types"></span>
+<span id="high-power-heaters"></span>
+<span id="low-power-heaters"></span>
+<span id="heated-beds"></span>
+<span id="troubleshooting-pid-issues"></span>
+<span id="temperature-oscillates"></span>
+<span id="slow-to-reach-temperature"></span>
+<span id="overshoots-temperature"></span>
+<span id="wont-stabilize"></span>
+<span id="advanced-configuration"></span>
+<span id="pwm-frequency"></span>
+<span id="bang-bang-mode"></span>
+<span id="further-reading"></span>
+<span id="safety-notes"></span>
+{:/nomarkdown}
+
+PID is the default. It adjusts heater power as you get closer to the target, so the heater can settle instead of cycling fully on and off. Tune the hotend and bed separately. Use the values from the autotune below, or see [PID settings and manual tuning](/temperaturecontrol-pid) if you need to adjust them yourself.
 
 ### PID autotuning
 
-{% include modules/temperature/temperaturecontrol-pid-autotuning-for-include.md %}
+{::nomarkdown}
+<span id="learning-diagram-44-pid-autotune"></span>
+<span id="pid-autotuning-1"></span>
+{:/nomarkdown}
+
+Run `M303` from a serial terminal to tune at the temperature you actually use. V1 selects the controller with `E` and V2 selects the tool with `P`. Follow the [autotuning steps](/temperaturecontrol-pid-autotuning) to find the ID, run the tune and put the PID values in your config.
 
 ### Fine Tuning
 
-{% include _includes/chapter.md file="modules/temperature/temperaturecontrol-fine-tuning-for-include.md" deeper="2" %}
+{::nomarkdown}
+<span id="temperature-control-fine-tuning"></span>
+<span id="common-scenarios"></span>
+<span id="using-a-12v-heater-on-a-24v-system"></span>
+<span id="fixing-temperature-overshoot-10c-or-more"></span>
+<span id="setting-maximum-safe-temperature"></span>
+<span id="related-documentation"></span>
+{:/nomarkdown}
+
+If the temperature goes well past the target on its first climb, see [fixing overshoot](/temperaturecontrol-fine-tuning#fixing-temperature-overshoot-10c-or-more). Use a heater rated for your power supply and set the maximum temperature for your actual heater assembly.
 
 ## Safety
 
-This module controls temperature by actuating heating elements. Heat, if left unchecked, causes fire.
-
-Fires are painful, expensive, and can even cause death.
-
-You definitely should set up as many safety features as you can, even those that are disabled by default. This section explains how to do so.
-
-<sl-alert variant="danger" open>
-  <sl-icon slot="icon" name="exclamation-octagon"></sl-icon>
-  This can happen to you !<a href="https://chibidibidiwah.wdfiles.com/local--files/temperaturecontrol/fire.jpg">Fire</a> It has already been known to happen to Reprap/CNC enthusiasts.<br><br>For an example see <a href="http://www.soliforum.com/post/57749/#p57749">here</a>.
-</sl-alert>
-
-This chapter covers all of the safety features, and how to set them up if needed.
+A heater can start a fire if the temperature reading is wrong or the output gets stuck on. Set the temperature limits and runaway checks for your heater. Use a separate cutoff where the machine needs one, and read the [wiring warning](/warning) before wiring the output.
 
 ### Thermistor disconnect
 
 If a thermistor is disconnected from its thermistor input (cable gets cut, connector falls), Smoothie can detect the problem by itself, as this causes a recognizably different input.
 
-When this happens, Smoothie will detect the problem, turn off all heaters, and enter the [HALT state](/stopping-smoothie). It will also show you the following message:
+When this happens, Smoothie will detect the problem, turn off all heaters, and enter the [HALT state](/stopping-smoothie#halt-state). It will also show you the following message:
 
 ```markdown
 Temperature reading is unreliable on T, HALT asserted - reset or M999 required
@@ -596,17 +608,11 @@ You do not need to do anything to activate this safety check.
 
 ### Watchdog
 
-The watchdog is a peripheral inside the microcontroller. Smoothie must tell it « Hey, I'm alive and I have not crashed » on a regular basis.
-
-If Smoothie stops doing that, the watchdog knows Smoothie has crashed, and resets the board, which turns all heaters off.
-
-This ensures that if the firmware crashes, your board's heaters turn off, and everything is safe.
-
-You do not need to do anything to activate this, it is on by default.
+The watchdog checks whether the firmware is still running. On V1 it is enabled by default and a timeout enters the debug handler. Use the temperature checks below as well. A watchdog cannot turn off a heater if the power switch has failed on.
 
 ### Maximum temperature detection
 
-You activate this safety check (and you should) by adding the following to your configuration:
+Set a maximum temperature for your actual heater, sensor and mount. The value in the examples is just an example.
 
 {::nomarkdown}
 <versioned orientation="vertical">

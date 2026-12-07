@@ -7,14 +7,16 @@ permalink: /smoothieboard-v1-old
 <span id="smoothieboard-v1-old"></span>
 {:/nomarkdown}
 
+This is the old V1 page from around the Kickstarter. It has drawings and connector notes for the early boards. If you're setting up a V1 board, start with the [V1 guide](/smoothieboard-v1) and check the revision printed on your PCB.
+
 SmoothieBoard is an [Open Source Hardware](http://en.wikipedia.org/wiki/Open-source_hardware) [CNC controller board](http://en.wikipedia.org/wiki/Numerical_control) based on the [LPC 1769](http://www.nxp.com/products/microcontrollers-and-processors/arm-processors/lpc-cortex-m-mcus/lpc-cortex-m3/lpc1700-series/512kb-flash-64kb-sram-ethernet-usb-lqfp100-package:LPC1769FBD100) or LPC1768 Cortex-M3 chip.
 
 It is intended to run the [Smoothie modular firmware](http://smoothieware.org/) ( [GPL](http://en.wikipedia.org/wiki/Gpl) too ), and is targeted at [3D Printers](http://reprap.org), [Laser cutters](http://en.wikipedia.org/wiki/Laser_cutter), [CNC Mills](http://en.wikipedia.org/wiki/Milling_machine), [Pick and place](http://en.wikipedia.org/wiki/Pick_and_place) and other small-sized CNC machines.
 
-Larger machines can be driven using external drivers.
+Larger machines can be driven using [external drivers](/stepper-motors#external-stepper-driver).
 
 {::nomarkdown}
-<sl-button variant="primary" size="large" href="getting-smoothieboard">Get a Smoothieboard</sl-button>
+<sl-button variant="primary" size="large" href="/getting-smoothieboard">Get a Smoothieboard</sl-button>
 {:/nomarkdown}
 
 ## Status
@@ -23,15 +25,13 @@ The Kickstarter for the 5 axis version of Smoothieboard has been completed and a
 
 Thank you to all the backers who made this possible!
 
-You can now buy Smoothieboards [here](getting-smoothieboard).
-
 ## What can it be used for?
 
 The [Smoothie](http://smoothieware.org) firmware is designed for maximum usefulness in mind. The same thing goes for SmoothieBoard.
 
 Here are some of the machines it's already possible to control using the current firmware and a SmoothieBoard:
 
-- 3D printers, like [repraps](http://reprap.org/wiki/Main_Page) including extruder control, bed and hotend temp control.
+- 3D printers, like [repraps](http://reprap.org/wiki/Main_Page) including [extruder control](/extruder), bed and hotend temperature control.
 - CNC mills, CNC lathes.
 - Laser cutters
 
@@ -39,7 +39,7 @@ And with more to come: laser engraving, SMT pick and place machine, foam cutter,
 
 ## Getting one
 
-You can now get a smoothieboard [here](getting-smoothieboard).
+See [Getting a Smoothieboard](/getting-smoothieboard) for the boards you can get today.
 
 ## Features
 
@@ -279,4 +279,12 @@ See the same for small mosfets. It's just two jumpers instead of one, but it's t
 
 Breaking pins out doesn't cost much, right...
 
-{% include hardware/pins/pinout-for-include.md %}
+{::nomarkdown}
+<span id="wiring-diagram"></span>
+<span id="pin-capabilities"></span>
+<span id="important-notes"></span>
+{:/nomarkdown}
+
+## Pinout {#pinout}
+
+See the [V1 wiring diagram and pinout](/pinout#wiring-diagram). Check the drawing against your board revision before you connect anything.

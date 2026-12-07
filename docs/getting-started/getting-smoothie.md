@@ -87,12 +87,12 @@ Smoothie can be found on GitHub at the following address:
 You can retrieve the code using [git](http://git-scm.com/download):
 
 ```bash
-git clone git://github.com/Smoothieware/Smoothie.git
+git clone https://github.com/Smoothieware/Smoothieware.git
 ```
 
 For instruction to compile Smoothie from source, please see [compiling-smoothie](compiling-smoothie).
 
-{% include firmware/latest-firmware-compact-for-include.md %}
+{% include _includes/latest-firmware-compact.html %}
 
 ### Edge branch
 
@@ -112,8 +112,4 @@ Unless you can say «I fully understand why I need the master branch», it's pre
 
 ### Automated builds
 
-The edge branch is automatically built for every new commit to the repository.
-
-You can find these automatic builds below with different possible configurations, in particular the default build (for 3D printers), and the CNC build for different amounts of axes:
-
-{% include firmware/builds/builds-edge-for-include.md %}
+Use the firmware downloads above for the available binaries. If you need a particular Edge commit, [compile it from source](/compiling-smoothie).

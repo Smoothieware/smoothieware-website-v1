@@ -7,7 +7,7 @@ permalink: /queue-refactor
 <span id="queue-refactor-documentation"></span>
 {:/nomarkdown}
 
-The goal of this document is to describe the current problem with the queue, propose a possible solution, and describe its implementation (called the queue refactor).
+This is a proposal for the Smoothie V1 queue. The goal of this document is to describe the current problem with the queue, propose a possible solution, and describe its implementation (called the queue refactor).
 
 Writing a document is much less work than actually coding the refactor, and it allows discussion before implementation (avoiding having to do more refactors later).
 
@@ -28,7 +28,7 @@ It ended up not too bad, but still very very far from optimal.
 
 I guess we can start by explaining the problem the queue tries to solve before explaining the problem with the way we currently do it.
 
-A pretty good explanation can be found here: [howitworks](howitworks).
+A pretty good explanation can be found here: [how Smoothie plans and runs moves](/howitworks).
 
 ### How It Now Works
 
@@ -321,15 +321,15 @@ Note: If you don't find an on_gcode_execute there, wolfmanjm was faster than you
 
 ### Laser
 
-This one is pretty much exactly the same as Spindle above, with spindle speed replaced with laser power (which is a float too), no reason to repeat it.
+The [Laser module](/laser) is pretty much exactly the same as Spindle above, with spindle speed replaced with laser power (which is a float too), no reason to repeat it.
 
 ### Switch
 
-This is again extremely similar: on, off, pwm value.
+The [Switch module](/switch) is again extremely similar: on, off, pwm value.
 
 ### Extruder
 
-This is probably the hardest one (second hardest being Stepper/Planner) as it's the most complicated, and does both lead and follow actions.
+The [Extruder module](/extruder) is probably the hardest one (second hardest being Stepper/Planner) as it's the most complicated, and does both lead and follow actions.
 
 ## Lead or Follow Actions
 

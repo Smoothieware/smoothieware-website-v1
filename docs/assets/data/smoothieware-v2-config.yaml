@@ -1,7 +1,7 @@
 metadata:
   version: v2
-  total_settings: 335
-  total_modules: 14
+  total_settings: 340
+  total_modules: 15
   last_updated: '2025-11-07'
   firmware_repo: Smoothieware/Smoothieware2
   source_file: src/docs/smoothieware-v2-config.md
@@ -8866,3 +8866,62 @@ modules:
     - switch.spindle.output_pin
     related_pages:
     - switch
+- name: Player
+  description: SD card playback, startup files, suspend and resume
+  setting_count: 5
+  settings:
+  - name: on_boot_gcode_enable
+    type: bool
+    default: true
+    module: player
+    section: '[player]'
+    defined_in: Firmware/src/modules/utils/player/Player.cpp:74
+    corresponding_v1: on_boot_gcode_enable
+    corresponding_v2: player.on_boot_gcode_enable
+    description: Runs the startup G-code file if it is present. Turn this off if you do not want Smoothie to play a file at startup.
+    related_pages:
+    - on-boot-gcode
+  - name: on_boot_gcode
+    type: string
+    default: "/sd/on_boot.gcode"
+    module: player
+    section: '[player]'
+    defined_in: Firmware/src/modules/utils/player/Player.cpp:73
+    corresponding_v1: on_boot_gcode
+    corresponding_v2: player.on_boot_gcode
+    description: Path to the G-code file that Smoothie plays at startup when startup playback is enabled.
+    related_pages:
+    - on-boot-gcode
+  - name: after_suspend_gcode
+    type: string
+    default: ""
+    module: player
+    section: '[player]'
+    defined_in: Firmware/src/modules/utils/player/Player.cpp:77
+    corresponding_v1: after_suspend_gcode
+    corresponding_v2: player.after_suspend_gcode
+    description: Runs this command after the motion queue has emptied and the job state has been saved. Use underscores in place of spaces.
+    related_pages:
+    - player
+  - name: before_resume_gcode
+    type: string
+    default: ""
+    module: player
+    section: '[player]'
+    defined_in: Firmware/src/modules/utils/player/Player.cpp:78
+    corresponding_v1: before_resume_gcode
+    corresponding_v2: player.before_resume_gcode
+    description: Runs this command while resuming, before Smoothie returns to the saved position. Use underscores in place of spaces.
+    related_pages:
+    - player
+  - name: leave_heaters_on_suspend
+    type: bool
+    default: false
+    module: player
+    section: '[player]'
+    defined_in: Firmware/src/modules/utils/player/Player.cpp:76
+    corresponding_v1: leave_heaters_on_suspend
+    corresponding_v2: player.leave_heaters_on_suspend
+    description: Keeps the heaters on when you suspend a job. By default Smoothie turns the heaters off and restores the targets when you resume.
+    related_pages:
+    - player

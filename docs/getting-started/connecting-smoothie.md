@@ -14,36 +14,9 @@ title: Connecting to Smoothie
 </a>
 {:/nomarkdown}
 
-Smoothieboard supports multiple connection methods to communicate with your machine. Choose the method that best fits your use case and environment.
-
 ## Available connection methods
 
-Smoothie supports several ways to connect and communicate:
-
-{::nomarkdown}
-<versioned>
-<v1>
-{:/nomarkdown}
-
-- USB - Virtual serial port and mass storage device via single USB cable (easiest for beginners)
-- Ethernet - Remote connectivity via RJ45 Ethernet cable; requires network infrastructure
-- UART - Hardware serial port via USB-to-UART adapter (good for debugging boot messages)
-- Telnet - Access over Ethernet network (via network module)
-
-{::nomarkdown}
-</v1>
-<v2>
-{:/nomarkdown}
-
-- USB - Virtual serial port and mass storage via single USB cable; supports dual USB with host expansion
-- Ethernet - Network connectivity for remote control and OTA firmware updates
-- UART - Hardware serial port via USB-to-UART adapter (improved debug output)
-- Telnet - Network-based terminal access (similar to v1)
-
-{::nomarkdown}
-</v2>
-</versioned>
-{:/nomarkdown}
+Start with [USB](/usb) if the computer is next to the machine. Use [Ethernet](/network) if you want to send commands or transfer files over the network. The [UART](/uart) is useful when you need to see what the board says while it starts.
 
 ## Quick Start Guide
 
@@ -89,25 +62,13 @@ Smoothie supports several ways to connect and communicate:
 4. Select serial port - Choose your Smoothieboard's COM/serial port from the software
 5. For SD card access - Press the MSD button on the board to toggle mass storage mode, or use a command
 
-**V2 USB Advantages:**
-- Dual USB support (Device on USB2, Host expansion on USB1)
-- Controlled MSD mount (safer operation)
-- Standard drivers on all platforms
-- Better power delivery and stability
-
 ### For Ethernet
 
 1. Enable network - Set <setting v2="network.enable"></setting> to `true` in your config
-2. Configure IP - Use `network.ip_address = auto` for DHCP or specify static IP
+2. Configure IP - Set `ip_address = auto` in the network section for DHCP, or enter a fixed address
 3. Connect cable - Plug Ethernet cable into Smoothieboard and your router
 4. Access board - Use HTTP/WebSocket (port 80), the network shell (port 23), or standard FTP (port 21); see [V2 network services](/network#v2-network-services)
 5. Find IP address - Check router's interface, use network scanner, or enable serial console
-
-**V2 Network Advantages:**
-- OTA (Over-The-Air) firmware updates via network
-- Improved FreeRTOS+TCP stack (more reliable than v1's uIP)
-- Web interface for configuration and control
-- Better performance for multiple concurrent connections
 
 ### For UART (Debugging)
 
@@ -166,7 +127,6 @@ If your host reports **permission denied** when opening the USB serial port, see
 ### USB Reliability
 
 - Use a **short, high-quality USB cable** (under 2 meters / 6 feet)
-- V2's improved power delivery makes it **more tolerant of longer/cheaper cables** than v1
 - Avoid **EMI interference** from large motors and electrical noise
 - Provide **external 5V power** via the 5vin header if experiencing power-related issues
 - Allow **momentary stabilization** when entering MSD (mass storage) mode
@@ -177,7 +137,6 @@ If your host reports **permission denied** when opening the USB serial port, see
 - Connect via a **proper Ethernet router** for best reliability
 - Set a **static IP address** for predictable access
 - Check the **Ethernet link LED** on the RJ45 connector to verify connection
-- V2's FreeRTOS+TCP stack is **more robust** than v1's uIP and handles DHCP better
 
 {::nomarkdown}
 </v2>
@@ -197,7 +156,7 @@ For in-depth information on each connection method, see:
 ## Next Steps
 
 1. Connect to your board using your chosen method
-2. Send a test command - Try `M114` to query current position
+2. Send [`M114`](/supported-g-codes#m-codes) to see the current position
 3. See [Console Commands](console-commands) for available commands
 4. Explore [host software](software) - Pronterface, bCNC, LaserWeb, etc.
 5. Troubleshooting - See individual method documentation if issues arise

@@ -7,7 +7,7 @@ permalink: /linux-drivers
 <span id="linux--smoothie--️"></span>
 {:/nomarkdown}
 
-This is optional, but makes things more convenient.
+Start by plugging in your [Smoothieboard over USB](/usb#drivers). If you want a fixed device name or need access as a regular user, set up the rules below.
 
 ## udev rules
 
@@ -20,12 +20,10 @@ SUBSYSTEM=="usb", ATTRS{idVendor}=="1d50", ATTRS{idProduct}=="6015", MODE="0666"
 SUBSYSTEM=="tty", ATTRS{idVendor}=="1d50", ATTRS{idProduct}=="6015", SYMLINK+="smoothie%n"
 ```
 
-After you've done that, you need to reload the udev rules to get them working:
+Reload the rules, then unplug the board and plug it back in.
 
 ```bash
-udevadm control --reload-rules
-# or
-sudo service udev restart # ubuntu
+sudo udevadm control --reload-rules
 ```
 
 Then plug in Smoothie, and it should appear as `/dev/smoothie0`.
@@ -36,7 +34,7 @@ If you have two USB serial devices configured, the second one will be `/dev/smoo
 
 Under Fedora, Smoothieboard is handled by the modem manager (as an Openmoko).
 
-To avoid this, add the following to the udev rule:
+If ModemManager claims the board, add this property to the matching USB rule above, after `MODE="0666"` and separated by a comma.
 
 ```bash
 ENV{ID_MM_DEVICE_IGNORE}="1"
@@ -84,7 +82,7 @@ Replace `<username>` with the name of your user.
 
 To be able to upload firmware using `make upload` without needing to use `sudo`, you need the udev rule shown above.
 
-It sets the permissions for all users to read/write (0666).
+The USB rule above lets any local user read and write the matching USB device (mode `0666`). The rule only matches the vendor and product IDs shown. See [Flashing Smoothie firmware](/flashing-smoothie-firmware) for instructions for your board.
 
 ## PID problems
 

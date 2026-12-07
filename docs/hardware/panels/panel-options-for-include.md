@@ -11,13 +11,11 @@
     <tbody>
         <tr>
             <td><setting no-version v1="panel.enable"></setting></td>
-            <td><setting no-version v2="display.enable"></setting></td>
+            <td><tag type="unavailable">Not in V2</tag></td>
             <td class="description-cell">
                 <tag type="critical">Master enable</tag>
                 <tag type="module">Panel</tag>
-                <p>Enables the panel interface module. Panels provide a screen, an encoder wheel and/or a set of buttons, used to control your machine without requiring a computer connection.</p>
-                <p>When enabled, the panel module initializes the LCD driver, configures input devices, and registers for system events to display machine status and accept user input.</p>
-                <p>If disabled, the panel module is completely removed from memory.</p>
+                <p>Turn this on after you have wired the screen and controls. See the <a href="/panel-guide">panel guide</a> to choose a panel your firmware supports.</p>
             </td>
         </tr>
         <tr>
@@ -25,7 +23,7 @@
             <td><tag type="unavailable">Not in V2</tag></td>
             <td class="description-cell">
                 <tag type="critical">Required</tag>
-                <tag type="enum">reprap_discount_glcd, st7565_glcd, ssd1306_oled, viki2, mini_viki2, universal_adapter</tag>
+                <tag type="enum">reprap_discount_glcd, st7565_glcd, ssd1306_oled, viki2, mini_viki2, universal_adapter, sh1106_oled</tag>
                 <p>Specifies the type of panel connected to the Smoothieboard. Each panel has specific interface and driver requirements, so the correct panel type must be set.</p>
                 <p>The value determines which panel driver is loaded and initialized. Different panels have different pin requirements, button configurations, and display capabilities.</p>
                 <tag type="note">RRD GLCD does not support SPI CS pin sharing</tag>
@@ -43,7 +41,7 @@
         </tr>
         <tr>
             <td><setting no-version v1="panel.spi_cs_pin"></setting></td>
-            <td><setting no-version v2="PD3"></setting></td>
+            <td><tag type="unavailable">Not in V2</tag></td>
             <td class="description-cell">
                 <tag type="hardware">Pin</tag>
                 <tag type="default">nc</tag>

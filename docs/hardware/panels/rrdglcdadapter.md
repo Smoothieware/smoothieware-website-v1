@@ -3,57 +3,18 @@ title: "RRD GLCD adapter"
 permalink: /rrdglcdadapter
 ---
 
-{::nomarkdown}
-<versioned orientation="vertical">
-<v1>
-{:/nomarkdown}
-
-This adapter is designed for Smoothieboard V1.
-
-{::nomarkdown}
-</v1>
-<v2>
-{:/nomarkdown}
-
-This adapter is not compatible with V2 hardware. See the [V2 panel options](/panel).
-
-{::nomarkdown}
-</v2>
-</versioned>
-{:/nomarkdown}
-
 ## RRD GLCD Adapter board
 
-This adapter allows you to connect a [Reprapdiscount GLCD panel](/panel) to a Smoothieboard easily.
+Use this adapter to connect a RepRapDiscount Full Graphic Smart Controller to a Smoothieboard V1. You can use the screen, encoder, buttons, buzzer and SD card slot.
 
 ### Display Options Comparison
 
-**Smoothieware V1 (Smoothieboard):**
-- Smoothiepanel (recommended)
-- RRD GLCD with this adapter
-- Various LCD character displays
-
-**Smoothieware V2:**
-- ST7920-based displays (built-in support)
-- TM1638-based displays (built-in support)
+If you have a V2 board or a different display, see the [panel guide](/panel) for the wiring and driver for your board.
 
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
-  <a href="https://assets.smoothieware.org/images/rrdglcdadapter/glcdav2.jpg"><img src="https://assets.smoothieware.org/images/rrdglcdadapter/glcdav2.jpg" alt="GLCD Adapter" style="min-width: 640px; width: 80%; height: auto;"/></a>
+  <a href="https://assets.smoothieware.org/images/rrdglcdadapter/glcdav2.jpg"><img src="https://assets.smoothieware.org/images/rrdglcdadapter/glcdav2.jpg" alt="GLCD Adapter" style="width: 80%; max-width: 100%; height: auto;"/></a>
 </div>
-{:/nomarkdown}
-
-All of the panel's functionalities are available:
-
-- Display
-- Encoder selector
-- Button
-- Buzzer
-- SD card
-
-{::nomarkdown}
-<versioned orientation="vertical">
-<v1>
 {:/nomarkdown}
 
 ### Open Hardware
@@ -62,7 +23,7 @@ The Source is on [GitHub](https://github.com/llegoff/GlcdAdapter2)
 
 ### Getting one
 
-The RRDGLCD Adapter can be found from various electronics suppliers or built from the [GitHub source](https://github.com/llegoff/GlcdAdapter2).
+Look for the adapter from an electronics supplier, or use the files above to make one.
 
 ### Assembly
 
@@ -70,7 +31,7 @@ Place the 3-pin connectors below the PCB
 
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
-  <a href="https://assets.smoothieware.org/images/rrdglcdadapter/glcdav2_kit.jpg"><img src="https://assets.smoothieware.org/images/rrdglcdadapter/glcdav2_kit.jpg" alt="GLCD Adapter Kit" style="min-width: 640px; width: 80%; height: auto;"/></a>
+  <a href="https://assets.smoothieware.org/images/rrdglcdadapter/glcdav2_kit.jpg"><img src="https://assets.smoothieware.org/images/rrdglcdadapter/glcdav2_kit.jpg" alt="GLCD Adapter Kit" style="width: 80%; max-width: 100%; height: auto;"/></a>
 </div>
 {:/nomarkdown}
 
@@ -78,7 +39,7 @@ And solder
 
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
-  <a href="https://assets.smoothieware.org/images/rrdglcdadapter/glcdav2_weld0.jpg"><img src="https://assets.smoothieware.org/images/rrdglcdadapter/glcdav2_weld0.jpg" alt="GLCD Adapter Soldering" style="min-width: 640px; width: 80%; height: auto;"/></a>
+  <a href="https://assets.smoothieware.org/images/rrdglcdadapter/glcdav2_weld0.jpg"><img src="https://assets.smoothieware.org/images/rrdglcdadapter/glcdav2_weld0.jpg" alt="GLCD Adapter Soldering" style="width: 80%; max-width: 100%; height: auto;"/></a>
 </div>
 {:/nomarkdown}
 
@@ -86,13 +47,13 @@ Mount the EXP1 & EXP2 connectors, and solder
 
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
-  <a href="https://assets.smoothieware.org/images/rrdglcdadapter/glcdav2_orig.jpg"><img src="https://assets.smoothieware.org/images/rrdglcdadapter/glcdav2_orig.jpg" alt="GLCD Adapter Original" style="min-width: 640px; width: 80%; height: auto;"/></a>
+  <a href="https://assets.smoothieware.org/images/rrdglcdadapter/glcdav2_orig.jpg"><img src="https://assets.smoothieware.org/images/rrdglcdadapter/glcdav2_orig.jpg" alt="GLCD Adapter Original" style="width: 80%; max-width: 100%; height: auto;"/></a>
 </div>
 {:/nomarkdown}
 
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
-  <a href="https://assets.smoothieware.org/images/rrdglcdadapter/rrdglcdvo.png"><img src="https://assets.smoothieware.org/images/rrdglcdadapter/rrdglcdvo.png" alt="RRDGLCD Version" style="min-width: 640px; width: 80%; height: auto;"/></a>
+  <a href="https://assets.smoothieware.org/images/rrdglcdadapter/rrdglcdvo.png"><img src="https://assets.smoothieware.org/images/rrdglcdadapter/rrdglcdvo.png" alt="RRDGLCD Version" style="width: 80%; max-width: 100%; height: auto;"/></a>
 </div>
 {:/nomarkdown}
 
@@ -100,13 +61,13 @@ On some RRDGLCD the connector are reversed
 
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
-  <a href="https://assets.smoothieware.org/images/rrdglcdadapter/glcdav2_copy.jpg"><img src="https://assets.smoothieware.org/images/rrdglcdadapter/glcdav2_copy.jpg" alt="GLCD Adapter Copy" style="min-width: 640px; width: 80%; height: auto;"/></a>
+  <a href="https://assets.smoothieware.org/images/rrdglcdadapter/glcdav2_copy.jpg"><img src="https://assets.smoothieware.org/images/rrdglcdadapter/glcdav2_copy.jpg" alt="GLCD Adapter Copy" style="width: 80%; max-width: 100%; height: auto;"/></a>
 </div>
 {:/nomarkdown}
 
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
-  <a href="https://assets.smoothieware.org/images/rrdglcdadapter/rrdglcdcopy.png"><img src="https://assets.smoothieware.org/images/rrdglcdadapter/rrdglcdcopy.png" alt="RRDGLCD Copy" style="min-width: 640px; width: 80%; height: auto;"/></a>
+  <a href="https://assets.smoothieware.org/images/rrdglcdadapter/rrdglcdcopy.png"><img src="https://assets.smoothieware.org/images/rrdglcdadapter/rrdglcdcopy.png" alt="RRDGLCD Copy" style="width: 80%; max-width: 100%; height: auto;"/></a>
 </div>
 {:/nomarkdown}
 
@@ -116,7 +77,7 @@ If Smoothieboard has a good 5V regulator, or a 5V power supply, the panel of the
 
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
-  <a href="https://assets.smoothieware.org/images/rrdglcdadapter/glcdav2_power1.jpg"><img src="https://assets.smoothieware.org/images/rrdglcdadapter/glcdav2_power1.jpg" alt="GLCD Adapter Power Supply" style="min-width: 640px; width: 80%; height: auto;"/></a>
+  <a href="https://assets.smoothieware.org/images/rrdglcdadapter/glcdav2_power1.jpg"><img src="https://assets.smoothieware.org/images/rrdglcdadapter/glcdav2_power1.jpg" alt="GLCD Adapter Power Supply" style="width: 80%; max-width: 100%; height: auto;"/></a>
 </div>
 {:/nomarkdown}
 
@@ -124,7 +85,7 @@ If not, please install a voltage regulator Recom 785.0-1
 
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
-  <a href="https://assets.smoothieware.org/images/rrdglcdadapter/glcdav2_power2.jpg"><img src="https://assets.smoothieware.org/images/rrdglcdadapter/glcdav2_power2.jpg" alt="GLCD Adapter Voltage Regulator" style="min-width: 640px; width: 80%; height: auto;"/></a>
+  <a href="https://assets.smoothieware.org/images/rrdglcdadapter/glcdav2_power2.jpg"><img src="https://assets.smoothieware.org/images/rrdglcdadapter/glcdav2_power2.jpg" alt="GLCD Adapter Voltage Regulator" style="width: 80%; max-width: 100%; height: auto;"/></a>
 </div>
 {:/nomarkdown}
 
@@ -139,7 +100,7 @@ For v1.0 Smoothieboard, configure the PCB
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
   <a href="https://assets.smoothieware.org/images/rrdglcdadapter/glcdav2_config1.jpg">
-    <img src="https://assets.smoothieware.org/images/rrdglcdadapter/glcdav2_config1.jpg" alt="GLCD Adapter Configuration" style="min-width: 640px; width: 80%; height: auto;"/>
+    <img src="https://assets.smoothieware.org/images/rrdglcdadapter/glcdav2_config1.jpg" alt="GLCD Adapter Configuration" style="width: 80%; max-width: 100%; height: auto;"/>
   </a>
 </div>
 {:/nomarkdown}
@@ -147,7 +108,7 @@ For v1.0 Smoothieboard, configure the PCB
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
   <a href="https://assets.smoothieware.org/images/rrdglcdadapter/glcdav2_config2.jpg">
-    <img src="https://assets.smoothieware.org/images/rrdglcdadapter/glcdav2_config2.jpg" alt="GLCD Adapter Configuration 2" style="min-width: 640px; width: 80%; height: auto;"/>
+    <img src="https://assets.smoothieware.org/images/rrdglcdadapter/glcdav2_config2.jpg" alt="GLCD Adapter Configuration 2" style="width: 80%; max-width: 100%; height: auto;"/>
   </a>
 </div>
 {:/nomarkdown}
@@ -161,33 +122,14 @@ Solder the connector missing
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
   <a href="https://assets.smoothieware.org/images/rrdglcdadapter/glcdv2_smoothie.png">
-    <img src="https://assets.smoothieware.org/images/rrdglcdadapter/glcdv2_smoothie.png" alt="GLCD Adapter Smoothieboard" style="min-width: 640px; width: 80%; height: auto;"/>
+    <img src="https://assets.smoothieware.org/images/rrdglcdadapter/glcdv2_smoothie.png" alt="GLCD Adapter Smoothieboard" style="width: 80%; max-width: 100%; height: auto;"/>
   </a>
 </div>
 {:/nomarkdown}
 
-Update firmware (version after October 2014), see [Flashing Smoothie firmware](flashing-smoothie-firmware)
+The adapter needs firmware newer than October 2014. See [Flashing Smoothie firmware](/flashing-smoothie-firmware).
 
-{::nomarkdown}
-</v1>
-<v2>
-{:/nomarkdown}
-
-The adapter assembly and configuration-port instructions apply to the V1 adapter.
-
-{::nomarkdown}
-</v2>
-</versioned>
-{:/nomarkdown}
-
-Edit the config file on the µSD:
-
-{::nomarkdown}
-<versioned orientation="vertical">
-<v1>
-{:/nomarkdown}
-
-**V1 Configuration (flat namespace):**
+Add these lines to the config file on the [SD card](/sd-card):
 
 ```markdown
 # config settings
@@ -207,96 +149,15 @@ panel.external_sd.spi_cs_pin          0.28              # set spi chip select fo
 panel.external_sd.sdcd_pin            0.27!^            # sd detect signal (set to nc if no sdcard detect) (or any spare pin)
 ```
 
-{::nomarkdown}
-</v1>
-<v2>
-{:/nomarkdown}
-
-**V2 Configuration (INI sections):**
-
-```ini
-[panel]
-enable = true                      # set to true to enable the panel code
-lcd = reprap_discount_glcd         # set type of panel
-spi_channel = 0                    # spi channel to use  ; GLCD EXP1 Pins 3,5 (MOSI, SCLK)
-spi_cs_pin = P0_16                 # spi chip select     ; GLCD EXP1 Pin 4
-encoder_a_pin = P3_25!^            # encoder pin         ; GLCD EXP2 Pin 3
-encoder_b_pin = P3_26!^            # encoder pin         ; GLCD EXP2 Pin 5
-click_button_pin = P1_30!^         # click button        ; GLCD EXP1 Pin 2
-buzz_pin = P1_31                   # pin for buzzer      ; GLCD EXP1 Pin 1
-back_button_pin = P2_11!^          # 2.11 menu back      ; GLCD EXP2 Pin 8
-
-[panel.external_sd]
-enable = true                      # set to true if there is an external sdcard on the panel
-spi_channel = 1                    # set spi channel the sdcard is on
-spi_cs_pin = P0_28                 # set spi chip select for the sdcard (or any spare pin)
-sdcd_pin = P0_27!^                 # sd detect signal (set to nc if no sdcard detect) (or any spare pin)
-```
-
-{::nomarkdown}
-</v2>
-</versioned>
-{:/nomarkdown}
-
-{::nomarkdown}
-<versioned orientation="vertical">
-<v1>
-{:/nomarkdown}
-
 If you do not want to use the buzzer, leaving out the `panel.buzz_pin` line will leave the pin floating.
 
-As there is no pull-down on the buzzer, it will keep buzzing.
+The adapter has no pull-down on that pin, so the buzzer can stay on. Solder a pull-down resistor onto the adapter or set up a [Switch output](/switch) to pull the pin down:
 
-To avoid this, you can either solder a pull-down resistor on the adapter board or you can use this little hack:
-
-{::nomarkdown}
-</v1>
-<v2>
-{:/nomarkdown}
-
-These buzzer and soldering instructions apply to the V1 adapter.
-
-{::nomarkdown}
-</v2>
-</versioned>
-{:/nomarkdown}
-
-{::nomarkdown}
-<versioned orientation="vertical">
-<v1>
-{:/nomarkdown}
-
-**V1 Configuration:**
-
-```markdown
+```text
 switch.nonoise.enable                        true
 switch.nonoise.output_pin                    1.31v
 switch.nonoise.output_type                   digital
 ```
-
-{::nomarkdown}
-</v1>
-<v2>
-{:/nomarkdown}
-
-**V2 Configuration:**
-
-```ini
-[switch]
-nonoise.enable = true
-nonoise.output_pin = P1_31v
-nonoise.output_type = digital
-```
-
-{::nomarkdown}
-</v2>
-</versioned>
-{:/nomarkdown}
-
-{::nomarkdown}
-<versioned orientation="vertical">
-<v1>
-{:/nomarkdown}
 
 This will create a pseudo-switch that does nothing, but it will enable the pull-down on the pin.
 
@@ -305,7 +166,7 @@ You have to leave out the `panel.buzz_pin` line.
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
   <a href="https://assets.smoothieware.org/images/rrdglcdadapter/adapter.jpg">
-    <img src="https://assets.smoothieware.org/images/rrdglcdadapter/adapter.jpg" alt="GLCD Adapter" style="min-width: 640px; width: 80%; height: auto;"/>
+    <img src="https://assets.smoothieware.org/images/rrdglcdadapter/adapter.jpg" alt="GLCD Adapter" style="width: 80%; max-width: 100%; height: auto;"/>
   </a>
 </div>
 {:/nomarkdown}
@@ -317,7 +178,7 @@ This functionality can be made available on the v1 by cutting track on PCB
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
   <a href="https://assets.smoothieware.org/images/rrdglcdadapter/gcldv1_03.jpg">
-    <img src="https://assets.smoothieware.org/images/rrdglcdadapter/gcldv1_03.jpg" alt="GLCD Adapter V1" style="min-width: 640px; width: 80%; height: auto;"/>
+    <img src="https://assets.smoothieware.org/images/rrdglcdadapter/gcldv1_03.jpg" alt="GLCD Adapter V1" style="width: 80%; max-width: 100%; height: auto;"/>
   </a>
 </div>
 {:/nomarkdown}
@@ -327,19 +188,7 @@ And soldering a cable under the PCB
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
   <a href="https://assets.smoothieware.org/images/rrdglcdadapter/gcldv1_04.jpg">
-    <img src="https://assets.smoothieware.org/images/rrdglcdadapter/gcldv1_04.jpg" alt="GLCD Adapter V1 Soldering" style="min-width: 640px; width: 80%; height: auto;"/>
+    <img src="https://assets.smoothieware.org/images/rrdglcdadapter/gcldv1_04.jpg" alt="GLCD Adapter V1 Soldering" style="width: 80%; max-width: 100%; height: auto;"/>
   </a>
 </div>
-{:/nomarkdown}
-
-{::nomarkdown}
-</v1>
-<v2>
-{:/nomarkdown}
-
-The remaining adapter wiring notes apply to V1 hardware.
-
-{::nomarkdown}
-</v2>
-</versioned>
 {:/nomarkdown}

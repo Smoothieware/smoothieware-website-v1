@@ -13,13 +13,6 @@ permalink: /contact
 </a>
 {:/nomarkdown}
 
-For questions, support, or to get involved with the Smoothieware community, please see the [Community](community) page.
+If you’re stuck setting up your board, see the [help guidelines](/help-guidelines) and pick a place to ask on the [community page](/community).
 
-You can also reach out directly via email at [wolf.arthur@gmail.com](mailto:wolf.arthur@gmail.com).
-
-{::nomarkdown}
-<sl-alert variant="neutral" open>
-  <sl-icon slot="icon" name="info-circle"></sl-icon>
-  <strong>Note:</strong> Please change this page according to your needs
-</sl-alert>
-{:/nomarkdown}
+You can reach Arthur at [wolf.arthur@gmail.com](mailto:wolf.arthur@gmail.com).

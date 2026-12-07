@@ -7,9 +7,7 @@ A [Fuse](https://en.wikipedia.org/wiki/Fuse_(electrical)) is a device which sacr
 
 As such, adding a fuse between your power supply and a power input on your Smoothieboard protects you against short circuits, overloading, mismatched loads, or any kind of device failure.
 
-You need to choose a fuse with a value higher than your "normal" current for a given circuit.
-
-For example, if your heated bed consumes 10A, you want to have a 15A fuse protecting it, that way if everything is fine the fuse does not burn, but in case of a short circuit, it does.
+Choose a fuse that can carry the normal current and still protect the wiring and connectors. Check its DC voltage and interrupt ratings against the supply. For example, a 15 A fuse can carry the normal 10 A of a heated bed, but use it only if the circuit can safely carry the current until the fuse opens. See [main power wiring](/main-power-input) for how the power inputs are connected.
 
 ## Example Fuse Installation
 
@@ -17,7 +15,7 @@ Here is an example of a fuse protecting the mosfet power input:
 
 {::nomarkdown}
 <a href="https://assets.smoothieware.org/images/temporary/cable-duct-generic.jpg">
-  <img src="https://assets.smoothieware.org/images/temporary/cable-duct-generic.jpg" alt="Protecting your board with a fuse" style="min-width: 640px; display: block; margin: 2rem auto;"/>
+  <img src="https://assets.smoothieware.org/images/temporary/cable-duct-generic.jpg" alt="Protecting your board with a fuse" style="width: 100%; max-width: 640px; height: auto; display: block; margin: 2rem auto;"/>
 </a>
 <p style="text-align: center;"><em>Note: The fuse must have an adequate current rating for your application</em></p>
 {:/nomarkdown}

@@ -36,7 +36,7 @@ These are the names of the different stepper motors/drivers, and the correspondi
 
 ## Setting Current Values
 
-The value is in Amperes and is generally found on the motor itself or in its datasheet.
+Look up the rated current on the [stepper motor](/stepper-motors) or in its datasheet. Check the units for your driver. The V1 example below uses amps and the TMC2660 example uses milliamps.
 
 You can find and set these values in the [configuration file](configuring-smoothie).
 
@@ -80,11 +80,9 @@ beta.current = 1500          # Y stepper motor current in milliamps
 </versioned>
 {:/nomarkdown}
 
-{::nomarkdown}
-The current can also be set using `M907` where XYZ set the current for alpha, beta, gamma, and ABC set the current for delta, epsilon, and zeta respectively.
+You can also change the current with {::nomarkdown}<mcode>M907</mcode>{:/nomarkdown}. The axis letters X, Y, Z, A, B and C select alpha, beta, gamma, delta, epsilon and zeta respectively.
 
-These are saved with <mcode>M503</mcode> in the config-override, use <mcode>M503</mcode> to see the current setting.
-{:/nomarkdown}
+Use {::nomarkdown}<mcode>M500</mcode>{:/nomarkdown} to save to the [configuration override file](/configuring-smoothie#config-overrides), and {::nomarkdown}<mcode>M503</mcode>{:/nomarkdown} to see the settings.
 
 {::nomarkdown}
 <sl-alert variant="warning" open>

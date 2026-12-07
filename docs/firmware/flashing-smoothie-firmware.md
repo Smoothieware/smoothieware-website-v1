@@ -37,7 +37,7 @@ The SD card update method requires the [SD bootloader](/flashing-the-bootloader)
 <v2>
 {:/nomarkdown}
 
-These instructions are for Smoothieboard V2 Prime with **working firmware**. The running firmware performs the SD card update; it is not an independent preinstalled SD bootloader. Keep the machine's working `config.ini` in the SD card root. If the board cannot run its firmware, use the [recovery instructions](#recovery) instead.
+These instructions are for Smoothieboard V2 Prime with **working firmware**. The running firmware performs the SD card update; it is not an independent preinstalled SD bootloader. Keep the machine's working `config.ini` in the SD card root. If the board cannot run its firmware, use the [recovery instructions](#recovery) instead. If you are switching from a V1 board, read the [configuration format comparison](/migration-details#configuration-format-comparison) before reusing settings.
 
 {::nomarkdown}
 </v2>

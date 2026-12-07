@@ -67,7 +67,7 @@ This guide is an installation outline, not a safety approval. Check the finished
 
 ## Safety
 
-{% include machine-guides/laser-cutters/laser-warning-for-include.md %}
+{% include _includes/chapter.md file="machine-guides/laser-cutters/laser-warning-for-include.md" %}
 
 ## Safety warnings
 
@@ -97,7 +97,7 @@ This guide is an installation outline, not a safety approval. Check the finished
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
   <a href="https://assets.smoothieware.org/images/recovered/firebrick-laser-tube.jpg">
-    <img src="https://assets.smoothieware.org/images/recovered/firebrick-laser-tube.jpg" alt="A laser tube" style="min-width: 640px; width: 80%; height: auto;"/>
+    <img src="https://assets.smoothieware.org/images/recovered/firebrick-laser-tube.jpg" alt="A laser tube" style="width: 80%; max-width: 640px; height: auto;"/>
   </a>
   <p><em>They look nice but they are dangerous</em></p>
 </div>
@@ -105,11 +105,29 @@ This guide is an installation outline, not a safety approval. Check the finished
 
 ## Laser control
 
-{% include modules/laser/laser-for-include.md %}
+The steps below are for setting up the [laser module](/laser). Read them before you connect the laser power supply.
+
+{% include _includes/chapter.md file="modules/laser/laser-for-include.md" %}
 
 {% include _includes/chapter.md file="modules/endstops-probes/z-probe-guide-for-include.md" title="Z-Probe Guide" anchor="z-probe-guide" %}
 
-{% include _includes/chapter.md file="hardware/panels/panel-guide-for-include.md" title="Panel Guide" anchor="panel-guide" %}
+## Panel guide {#panel-guide}
+
+{::nomarkdown}
+<span id="what-can-you-do-with-a-panel"></span>
+<span id="supported-panel-types"></span>
+<span id="reprapdiscount-glcd"></span>
+<span id="viki2"></span>
+<span id="reprapdiscount-full-graphic-smart-controller"></span>
+<span id="universal-panel-adapter"></span>
+<span id="getting-started-1"></span>
+<span id="next-steps"></span>
+<span id="alternative-touchscreen-control"></span>
+<span id="related-documentation-1"></span>
+{:/nomarkdown}
+
+If you want to jog the cutter without a computer, you can fit a panel. See the [panel guide](/panel-guide) for the supported panels and [wiring and settings](/panel).
+
 
 ## Startup behavior and interlocks
 
@@ -155,7 +173,7 @@ You can also contact the [Community](irc) for help if you can't find an answer i
 
 ## bCNC configuration
 
-{% include software/host-software/bcnc-for-include.md %}
+{% include software/host-software/bcnc-for-include.md getting_started_anchor="getting-started-2" %}
 
 ## Software
 

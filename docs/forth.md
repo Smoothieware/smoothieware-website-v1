@@ -11,9 +11,9 @@ title: Forth on Smoothieboard V2 (Experimental)
 
 ## Forth on Smoothieboard V2
 
-Forth lets you write and run small programs on the board. You can define a function, try it from a terminal, change it, and try again without rebuilding the C++ firmware. Mecrisp-Stellaris, the Forth implementation used here, compiles your definitions into machine code on the board.
+Open a terminal and you can define a Forth word, run it, change it and try it again without rebuilding Smoothie. Mecrisp-Stellaris compiles each definition into machine code on the board.
 
-Smoothie keeps running on the M7 core. Your Forth program runs on the M4 core and can access hardware peripherals. The integration also aims to let your programs ask Smoothie to execute G-code, for probing routines, canned moves, and button-triggered macros.
+Smoothie keeps running on the M7. The Forth program runs on the M4 and can access hardware peripherals. One aim of the integration is to let Forth ask Smoothie to run G-code for jobs like probing or launching a move from a button.
 
 This walkthrough covers the branch at commit [`c87dac5c`](https://github.com/wolfmanjm/SmoothieV2/tree/c87dac5c9c37a52bedd96c25c044074548ad7390), checked on 2026-10-03. It does not apply to Smoothieboard V1 or to the single-core STM32H743.
 
@@ -37,7 +37,7 @@ The output is `smoothiev2_Prime/smoothiev2.bin`. This is the Smoothie firmware w
 
 On a board already running Smoothie V2, copy the new `smoothiev2.bin` to the SD card as `flashme.bin`. Safely eject the card or its USB mass-storage mount, then reboot the board. Smoothie flashes that image on boot when `flash_on_boot` is enabled, which is the default.
 
-Keep your working firmware and configuration available while testing this branch. For initial programming or recovery, follow the branch's [firmware flashing instructions](https://github.com/wolfmanjm/SmoothieV2/blob/add/forth/Firmware/README.md) or the [flashing guide](flashing-smoothie).
+Keep your working firmware and configuration available while testing this branch. See [flashing Smoothie firmware](/flashing-smoothie-firmware) when you want to go back to your usual build. For initial programming or recovery, follow the branch's [firmware flashing instructions](https://github.com/wolfmanjm/SmoothieV2/blob/add/forth/Firmware/README.md) or the [flashing guide](flashing-smoothie).
 
 #### 3. Enable Forth and install the M4 kernel
 

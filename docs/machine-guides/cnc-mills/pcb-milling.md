@@ -13,30 +13,20 @@ title: PCB Milling
   When using PCB milling one really needs to fully understand the CNC coordinate systems involved. See the <a href="http://wiki.linuxcnc.org/cgi-bin/wiki.pl?CoordinateSystems">LinuxCNC Coordinate Systems documentation</a> for more information.
 </sl-alert>
 
-Build-in leveling made Smoothieware a very powerful tool for PCB milling - no need to recalculate G-codes, just run leveling using {::nomarkdown}<gcode>G31</gcode>{:/nomarkdown}/{::nomarkdown}<gcode>G32</gcode>{:/nomarkdown} and mill.
+A PCB can sit a little higher at one end than the other. Probe the board with `G32` before you mill it and Smoothie will adjust Z as it moves across the grid.
 
 ## Grid Leveling "By Two Corners"
 
-Two corners rectangular mode of "rectangular-grid" made leveling even simpler.
+In this mode you give Smoothie a starting point and the size of the rectangle to probe. If you only need it for one job, jog to where you want the grid to start and use `G32 R1 X0 Y0 A30 B30` for a 30 × 30 mm grid. Allow room for the probe offset if the probe and cutter are in different places.
 
-You can use any grid position, grid size and number of probing points.
-
-It also allows for changing these parameters on the fly.
-
-Enable it in the configuration with:
-
-```gcode
-leveling-strategy.rectangular-grid.only_by_two_corners        true
-```
-
-**Configuration:**
+If you always want this mode, add one of these settings to your existing grid configuration.
 
 {::nomarkdown}
 <versioned orientation="vertical">
 <v1>
 {:/nomarkdown}
 
-```markdown
+```text
 leveling-strategy.rectangular-grid.only_by_two_corners true
 ```
 
@@ -57,9 +47,11 @@ only_by_two_corners = true
 
 ## PCB Milling Configuration Examples
 
-When setting up Smoothieware for PCB milling, you'll need to configure several key parameters for optimal performance.
+Use the examples to see where the settings go. Keep the steps per mm and travel limits that you have measured for your own mill.
 
 ### Basic Motion Settings
+
+Set up and check [motion control](/motion-control) before you try probing.
 
 {::nomarkdown}
 <versioned orientation="vertical">
@@ -88,27 +80,18 @@ gamma_max_rate                               300       # Slower Z for precision
 
 **V2 Configuration:**
 ```ini
-[actuator.alpha]
-steps_per_mm = 80        # Steps per mm for X axis
-
-[actuator.beta]
-steps_per_mm = 80        # Steps per mm for Y axis
-
-[actuator.gamma]
-steps_per_mm = 800       # Steps per mm for Z axis (higher resolution)
+[actuator]
+alpha.steps_per_mm = 80
+alpha.max_rate = 6000
+beta.steps_per_mm = 80
+beta.max_rate = 6000
+gamma.steps_per_mm = 800
+gamma.max_rate = 300
 
 [motion control]
 default_feed_rate = 500       # Default rate (mm/minute) for G1/G2/G3 moves
 default_seek_rate = 1000      # Default rate (mm/minute) for G0 moves
 
-[actuator.alpha]
-max_rate = 6000      # Maximum rate in mm/min
-
-[actuator.beta]
-max_rate = 6000
-
-[actuator.gamma]
-max_rate = 300       # Slower Z for precision
 ```
 
 {::nomarkdown}
@@ -117,6 +100,8 @@ max_rate = 300       # Slower Z for precision
 {:/nomarkdown}
 
 ### Z-Probe Configuration
+
+First check the signal and work through the [Z probe setup](/zprobe#configuration). If you have a V2 Prime with a free G_F connector, the [advanced endstop and probe board](/extensions/endstop-and-probe-inputs-advanced#config-probe) gives you an input for a powered probe. Input 7 takes a 12 or 24 V probe signal. For a tool touching a copper board to close a circuit, follow the wiring for a switch input.
 
 {::nomarkdown}
 <versioned orientation="vertical">
@@ -151,13 +136,13 @@ leveling-strategy.rectangular-grid.save      false    # Don't save grid to memor
 ```ini
 [zprobe]
 enable = true
-probe_pin = 1.28!^   # Pin probe is attached to
+probe_pin = nc         # Replace with the input and modifiers for your board
+leveling = cartesian grid
 slow_feedrate = 5        # Mm/sec probe feed rate
 fast_feedrate = 100      # Move feedrate
 probe_height = 5        # How much above the bed to start probe
 
 [cartesian grid leveling strategy]
-enable = true
 x_size = 100      # Grid size in X direction
 y_size = 100      # Grid size in Y direction
 grid_x_size = 10     # Number of probe points in X
@@ -197,18 +182,16 @@ gamma_acceleration                           100       # Lower Z acceleration fo
 
 **V2 Configuration:**
 ```ini
+[motion control]
+default_acceleration = 500  # mm/s²
+
 [planner]
-acceleration = 500       # Acceleration in mm/second/second
 junction_deviation = 0.01      # Similar to GRBL's "max_jerk" (lower = slower cornering)
 
-[actuator.alpha]
-acceleration = 500
-
-[actuator.beta]
-acceleration = 500
-
-[actuator.gamma]
-acceleration = 100       # Lower Z acceleration for precision
+[actuator]
+alpha.acceleration = 500
+beta.acceleration = 500
+gamma.acceleration = 100
 ```
 
 {::nomarkdown}
@@ -218,63 +201,11 @@ acceleration = 100       # Lower Z acceleration for precision
 
 ### Spindle Control
 
-{::nomarkdown}
-<versioned orientation="vertical">
-<v1>
-{:/nomarkdown}
-
-**V1 Configuration:**
-```
-# Spindle control for PCB milling
-spindle.enable                               true
-spindle.type                                 pwm       # PWM spindle control
-spindle.max_rpm                              10000     # Maximum spindle RPM
-spindle.pwm_pin                              2.5       # PWM output pin
-spindle.pwm_period                           1000      # PWM period in microseconds
-spindle.feedback_pin                         nc        # No feedback pin
-spindle.switch_on_pin                        nc        # No switch on pin
-```
-
-{::nomarkdown}
-</v1>
-<v2>
-{:/nomarkdown}
-
-**V2 Configuration:**
-```ini
-[spindle control]
-enable = true
-type = pwm       # PWM spindle control
-max_rpm = 10000     # Maximum spindle RPM
-pwm_pin = 2.5       # PWM output pin
-pwm_period = 1000      # PWM period in microseconds
-feedback_pin = nc        # No feedback pin
-switch_on_pin = nc        # No switch on pin
-```
-
-{::nomarkdown}
-</v2>
-</versioned>
-{:/nomarkdown}
-
-Before two corners mode, you had to correct machine (0,0) and bed size according to the desired probing grid position and size.
-
-"Two corners" is not an absolutely correct name for this mode, because it uses only one corner and rectangle size. Name from one of CAD.
-
-<sl-alert variant="neutral" open>
-  <sl-icon slot="icon" name="info-circle"></sl-icon>
-  <strong>Important:</strong> All positions for probing are in the MCS (Machine Coordinate System) and not in the WCS (Work Coordinate System).
-</sl-alert>
-
-In the latest version, there is a quick way to use two corners mode without enabling it in the configuration.
-
-{::nomarkdown}<gcode>G32</gcode>{:/nomarkdown} R1 X0 Y0 A30 B30
-
-The R1 sets a special two corners mode which uses the current position of the head as the start x and y, the X and Y specified in the {::nomarkdown}<gcode>G32</gcode>{:/nomarkdown} will be offsets from that and would usually be specified as 0.
-
-**NOTE:** If there is a probe offset, which is not recommended, then it will move the probe to where we asked it to start from.
+Set up the [spindle control](/spindle-control) for your drive before you run the job. Smoothie V1 has a [spindle module](/spindle-module). On V2 Prime, if your drive needs a 0–10 V speed input, see the [analog spindle breakout](/extensions/analog-spindle-control-breakout) for wiring and configuration.
 
 ### Usage
+
+With two-corners mode set in your config, X and Y are machine coordinates. With `R1`, they are offsets from the current position. In either case give all four of X, Y, A and B. Use `R0` to turn two-corners mode off.
 
 | Command | Description |
 | ------- | ----------- |
@@ -311,7 +242,6 @@ Probes the grid from X=50, Y=0, X size = 100, Y size = 50, X grid size = 9, Y gr
 
 ## Further Reading
 
-- [ZProbe module documentation](zprobe)
-- [Leveling strategies](/zprobe)
-- [CNC Mill Guide](cnc-mill-guide)
-- [G31 and G32 G-codes](supported-g-codes)
+- [Set up a Z probe](/zprobe#configuration)
+- [CNC Mill Guide](/cnc-mill-guide)
+- [G31 and G32 G-codes](/supported-g-codes)

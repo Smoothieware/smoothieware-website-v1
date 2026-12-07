@@ -17,19 +17,11 @@ Even small contributions can have a large impact and make lots of new user's liv
 
 ## How to Contribute
 
-In order to edit the documentation, you will need to:
+1. Fork the [website repository](https://github.com/Smoothieware/smoothieware-website-v1) on GitHub.
+2. Edit the Markdown file in `docs/`.
+3. Open a pull request with your changes.
 
-1. Fork the repository on GitHub
-
-2. Edit markdown files in the `/docs` folder
-
-3. Submit a pull request with your changes
-
-You can just write plain text, and it will be displayed, but there are ways to make it more useful using Markdown formatting.
-
-It is fairly simple, and you can very easily just copy the way it is done on existing pages.
-
-A good starting point is the [GitHub Flavored Markdown documentation](https://guides.github.com/features/mastering-markdown/).
+Write the step the reader needs. Say what to wire, type or measure, and link to a longer explanation if it helps. Keep useful details when you shorten a section. See [Markdown on GitHub](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax) for more examples.
 
 ## A few examples
 
@@ -57,11 +49,11 @@ Chapters start with two `#` signs, sub-chapters with three, and so on, without s
 ### Sub-chapter
 ```
 
-The table of contents on the right is built from those headers, don't write one by hand.
+The site builds the contents list from those headings. It follows the firmware version the reader selects. On a narrow screen, open it with the **On this page** button.
 
 ### Embedding other pages
 
-Only embed another page when the reader needs all of it at that point. Otherwise write a few lines about what matters there, and link to the full page.
+Only embed another page when the reader needs all of it at that point. Otherwise write the steps the reader needs on that page. Link to the full guide where it helps, and add a Learn more link at the end if you replaced a whole article.
 
 ### Links
 
@@ -78,6 +70,10 @@ To insert a link to a page on the wiki itself, do:
 ```
 This is a link to the [Editing the wiki](editing-the-wiki) page.
 ```
+
+Link to the page that helps with the step at hand. If you tell someone to set up an extruder, link to the [extruder guide](/extruder-guide) there. If a board would make that job easier, link to that board’s guide and say what it does. Check which controller and firmware it works with, which connector and pins it needs, and what voltages and loads it can handle before adding the link.
+
+Keep the old anchor when you rename a heading. Open the page in the preview and try the links you added or moved.
 
 ### Images
 
@@ -160,15 +156,7 @@ Available variants and their typical uses:
 
 ### Configuration Settings
 
-For documenting Smoothieware configuration options, we have a special `<setting>` tag that creates interactive tooltips with detailed information:
-
-{::nomarkdown}
-<sl-alert variant="primary" open>
-  <sl-icon slot="icon" name="lightbulb"></sl-icon>
-  <strong>Interactive Configuration Tags</strong><br>
-  The <code>&lt;setting&gt;</code> tag displays configuration options with rich tooltips showing defaults, valid values, and examples from our YAML configuration database.
-</sl-alert>
-{:/nomarkdown}
+Use `<setting>` when you name a setting. The popup shows the default, allowed values and examples from the settings files.
 
 #### Basic Syntax
 
@@ -311,15 +299,7 @@ You can test setting tags and see all available examples on the [Debug Settings]
 
 ### Raw Text Display
 
-For displaying raw text, code snippets, or technical values in a monospace black box, we have the `<raw>` tag:
-
-{::nomarkdown}
-<sl-alert variant="primary" open>
-  <sl-icon slot="icon" name="lightbulb"></sl-icon>
-  <strong>Simple Code Display</strong><br>
-  The <code>&lt;raw&gt;</code> tag displays text in a monospace black box with white text - perfect for inline code snippets, file paths, or technical values.
-</sl-alert>
-{:/nomarkdown}
+Use `<raw>` for short bits of technical text such as a filename. Put longer examples in a code block.
 
 #### Basic Syntax
 
@@ -388,15 +368,7 @@ Connect the signal wire to pin <raw>2.5</raw> on the board.
 
 ### G-code and M-code Display
 
-For displaying G-codes and M-codes, we have specialized tags:
-
-{::nomarkdown}
-<sl-alert variant="primary" open>
-  <sl-icon slot="icon" name="lightbulb"></sl-icon>
-  <strong>G-code and M-code Tags</strong><br>
-  Use <code>&lt;gcode&gt;</code> for G-codes and <code>&lt;mcode&gt;</code> for M-codes - same styling as <code>&lt;raw&gt;</code> but semantically correct.
-</sl-alert>
-{:/nomarkdown}
+Use `<gcode>` for a G-code and `<mcode>` for an M-code.
 
 #### Basic Syntax
 
@@ -456,15 +428,7 @@ The <gcode>G0</gcode> and <gcode>G1</gcode> commands control linear movement, wh
 
 ### Pin Number Display
 
-For displaying pin numbers and assignments with interactive tooltips, use the `<pin>` tag:
-
-{::nomarkdown}
-<sl-alert variant="primary" open>
-  <sl-icon slot="icon" name="lightbulb"></sl-icon>
-  <strong>Interactive Pin Tag</strong><br>
-  The <code>&lt;pin&gt;</code> tag displays pin numbers with rich interactive tooltips showing pin capabilities, peripheral assignments, warnings, and configuration examples from our YAML pin database. Supports pin modifiers for showing configured behavior.
-</sl-alert>
-{:/nomarkdown}
+Use `<pin>` when you give a pin number. Its popup shows what the pin can do and what any modifiers mean.
 
 #### Basic Syntax
 
@@ -593,15 +557,7 @@ Configure your endstop as <pin>1.29!^</pin> for inverted logic with pull-up enab
 
 ### Version-Specific Content
 
-For displaying content that differs between Smoothieware V1 and V2, we have the `<versioned>` tag system:
-
-{::nomarkdown}
-<sl-alert variant="primary" open>
-  <sl-icon slot="icon" name="lightbulb"></sl-icon>
-  <strong>Version-Specific Content Display</strong><br>
-  The <code>&lt;versioned&gt;</code> tag lets you show different content for V1 and V2 users based on their version preference. Content can be displayed side-by-side (horizontal) or stacked (vertical).
-</sl-alert>
-{:/nomarkdown}
+Put steps that differ between V1 and V2 in a `<versioned>` block. Keep shared steps outside it. Use the vertical layout when the examples need room.
 
 #### Basic Syntax
 
@@ -918,21 +874,13 @@ Users can click on the V1/V2 labels to open the version selector and switch betw
 <sl-alert variant="primary" open>
   <sl-icon slot="icon" name="lightbulb"></sl-icon>
   <strong>Test Your Versioned Content</strong><br>
-  See the <a href="/debug-versioned-tags">Debug Versioned Tags</a> page for comprehensive examples and to test how versioned content appears in different modes.
+  Open <a href="/debug-versioned-tags">Debug Versioned Tags</a> and switch firmware versions to try the examples.
 </sl-alert>
 {:/nomarkdown}
 
 ## Review Tags (For AI-Assisted Updates)
 
-The `<review>` tag is used during AI-assisted documentation updates to propose changes that require human review before being finalized.
-
-{::nomarkdown}
-<sl-alert variant="primary" open>
-  <sl-icon slot="icon" name="lightbulb"></sl-icon>
-  <strong>Review Workflow for Documentation Updates</strong><br>
-  The <code>&lt;review&gt;</code> tag enables a structured workflow where AI agents can propose documentation changes, and human reviewers can accept, reject, or comment on each change individually before finalizing.
-</sl-alert>
-{:/nomarkdown}
+Use `<review>` to show a proposed change in the local preview. Give each change its own ID so the reviewer can accept it, reject it or leave a comment.
 
 ### Combining Review and Versioned Tags
 

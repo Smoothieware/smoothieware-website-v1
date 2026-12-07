@@ -13,17 +13,7 @@ I ([Arthur Wolf](mailto:wolf.arthur@gmail.com), Smoothie project creator), was c
 
 We talked on the phone and exchanged quite a bit of info, this page is about listing that info for future reference, and to share it with other members of the project.
 
-{::nomarkdown}
-<sl-alert variant="warning" open>
-  <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
-  <div style="display: flex; align-items: center; gap: 1rem;">
-    <img src="/images/bacteria_1_.png" alt="Bacteria" width="80" height="80" style="flex-shrink: 0;"/>
-    <div>
-      <strong>About This Page:</strong> This page is an internal document with some information regarding the syringepump Open-Source project. If you found this at random, this probably doesn't matter to you.
-    </div>
-  </div>
-</sl-alert>
-{:/nomarkdown}
+These are notes from the 2020 syringe pusher discussion. The stock, lead times and firmware mentioned below are from that discussion.
 
 **Note**: I am also working on a *separate* Covid-19 project, so I can't be 100% on this to help, but I'll do my best.
 
@@ -57,7 +47,7 @@ A Force Sensitive Resistor between the screw's nut and the syringe's butt could 
 
 #### Endstop
 
-An endstop is essential for detecting when the syringe is empty and for homing. Mechanical endstops are recommended for their reliability.
+We discussed using a mechanical [endstop](/endstops) for homing and to detect the end of travel.
 
 ### Smoothieboard
 
@@ -72,15 +62,15 @@ For the supply of Smoothieboards, there are several options:
 
 ### Web GUI Control
 
-Smoothieboard can serve a web interface via its Ethernet port. This would be the simplest and fastest way to design a control interface for medical personnel.
+We discussed using Smoothieboard’s Ethernet connection to serve a web interface.
 
 ### Liquid Pressure Sensor
 
-A pressure sensor could be added to the output of the syringe to detect the pressure of the liquid being injected. This would allow the system to detect if everything is alright.
+A pressure sensor could be added to the output of the syringe to detect the pressure of the liquid being injected. That was one of the ways we discussed sensing the pressure.
 
 ### Safety
 
-Smoothieboard was not created as a safety-critical system. It is stable and well-crafted but has not been tested for medical use.
+These were design discussions. Use qualified medical equipment for patient care.
 
 ### The Plan
 
@@ -104,4 +94,6 @@ The full comparison spreadsheet can be found at: [Google Spreadsheet](https://do
 
 * I2C on the calipers: The calipers communicate via I2C, which isn't suitable for long wires. A UART-to-I2C circuit board will need to be designed or sourced.
 
-### Todo
+{::nomarkdown}
+<span id="todo"></span>
+{:/nomarkdown}

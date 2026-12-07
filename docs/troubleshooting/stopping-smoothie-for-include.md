@@ -2,213 +2,74 @@
 <span id="stopping-smoothie"></span>
 {:/nomarkdown}
 
-There are several different ways to stop Smoothie during operation, each with different behaviors and use cases.
-
-Understanding these methods is important for safe operation and troubleshooting.
+If you want to change filament and then carry on printing, use suspend. If you want to end a job running from the SD card, use `abort`. If you need to cut power to the machine, use a wired [emergency stop](/emergencystop).
 
 ## Stop Methods Comparison
 
-<table>
-<tr>
-  <th>Command</th>
-  <th>G-code</th>
-  <th>Movement</th>
-  <th>Heaters</th>
-  <th>File playing</th>
-  <th>Recoverable</th>
-  <th>Documentation</th>
-</tr>
-<tr>
-  <td>Feed hold / cycle start</td>
-  <td><code>!</code> / <code>~</code></td>
-  <td>V2 reduces the step rate to a stop without draining the queue</td>
-  <td>Not affected; laser output turns off during the hold</td>
-  <td>Paused while held</td>
-  <td>Yes, with <code>~</code></td>
-  <td><a href="feed-hold">Feed Hold</a></td>
-</tr>
-<tr>
-  <td>abort</td>
-  <td><mcode>M26</mcode></td>
-  <td>Stops SDCARD print immediately</td>
-  <td>Not affected</td>
-  <td>Aborts</td>
-  <td>Position maintained, file must be restarted</td>
-  <td><a href="player">Player</a></td>
-</tr>
-<tr>
-  <td>suspend</td>
-  <td><mcode>M600</mcode></td>
-  <td>Stops once queue is empty</td>
-  <td>Turned off (if option enabled)</td>
-  <td>Paused, can be resumed</td>
-  <td>Yes, with resume or <mcode>M601</mcode></td>
-  <td><a href="player">Player</a></td>
-</tr>
-<tr>
-  <td>Kill button</td>
-  <td><mcode>M112</mcode></td>
-  <td>Stops instantly (if button), waits for buffer (if host)</td>
-  <td>Turned off</td>
-  <td>Aborted</td>
-  <td>No, position lost, home required</td>
-  <td><a href="supported-g-codes">supported-g-codes</a></td>
-</tr>
-<tr>
-  <td>Control-X</td>
-  <td>-</td>
-  <td>Stops instantly, works during streaming</td>
-  <td>Turned off</td>
-  <td>Aborted</td>
-  <td>No, position lost, home required</td>
-  <td>-</td>
-</tr>
-</table>
+| What you want to do | What to use | What happens |
+| --- | --- | --- |
+| Hold a move on V2 | `!`, then `~` to continue | Slows to a stop. The laser output goes off during the hold and heater settings stay as they are. |
+| End a job from the SD card | `abort` | Stops playing the file and leaves the heaters as they are. |
+| Pause for a filament change | `suspend` or `M600` | Finishes queued moves and saves the state. Heaters turn off by default. |
+| Halt the firmware | [Kill button](/killbutton), `M112`, or Control-X | Drops queued motion and turns off heaters. Home again after clearing the halt. |
 
 ## Detailed Method Descriptions
 
 ### Feed Hold and Cycle Start (`!` / `~`, V2)
 
-Send the real-time character `!` to start a controlled deceleration without waiting for the planner queue to empty. Send `~` to accelerate and resume the interrupted motion. The Fall 2026 announcement describes this implemented V2 feature as work in progress.
+Send `!` to slow down and hold the current move. Send `~` to continue that move. This works while moves are still queued. See [Feed Hold and Cycle Start](/feed-hold) for console modes, laser behavior, and the limits of this V2 feature.
 
-Feed hold preserves the active move. It does not clear a halt, stop continuous jog mode, or replace `M600`/`M601` suspend and resume. See [Feed Hold and Cycle Start](feed-hold) for console-mode limits and laser behavior.
+{::nomarkdown}
+<span id="abort-command-abort--m26"></span>
+{:/nomarkdown}
 
-### Abort Command (abort / `M26`)
+### Abort Command (`abort`)
 
-Stops the execution of a file being played from SDCARD.
+Use `abort` to stop playing a file from the SD card. Give Smoothie time to finish the abort and clear the queue. Turn the heaters off yourself if you are done printing. To run the file again, start from the beginning.
 
-**Behavior:**
-- Completes the current G-code
-- Stops immediately after that
-- Discards the rest of the queued commands
-- Attempts to maintain the correct position after the abort
-- Heaters remain at their current state
-
-**Use Case:** Quick stop of a print job while preserving position and keeping heaters on.
-
-**Recovery:** Position is maintained, but the file must be restarted from the beginning.
-
-**Documentation:** [Player module](player)
+On V1, `M26` reloads the file at the beginning. On V2, it can start playing that file again. Use `abort` when you want the job to stay stopped. See the [Player module](/player#abort).
 
 ### Suspend Command (suspend / `M600`)
 
-Suspends the execution of a file being played from SDCARD or being streamed from a host.
+Wait for Smoothie to finish the queued moves and say that it has suspended. You can then jog or [change filament](/extruder-guide). Use `resume` or `M601` to continue. To keep the heaters on during the pause, see the options under [suspend](/player#suspend).
 
-**Behavior:**
-- Stops once the movement queue is empty
-- All state is saved
-- Heaters turned off by default (configurable)
-- Jogging and extruding are allowed during suspension
-- Can be resumed with resume or `M601`
-
-**Use Case:** Mid-print filament change or filament out detection.
-
-**Host Support:** Requires upstream support. Currently Pronterface and OctoPrint support it. Other hosts need to be manually paused.
-
-**Recovery:** Yes, fully recoverable with position maintained.
-
-**Documentation:** [Player module](player)
+If you are streaming the job, your host has to pause sending commands. Check your sender before relying on suspend. Pronterface and OctoPrint can handle the pause request.
 
 ### Kill Button / `M112`
 
-Emergency stop that instantly halts all operations.
-
-**Behavior:**
-- If kill button pressed: Stops instantly
-- If `M112` issued from host: Has to wait for the receive buffer to have room
-- All heaters turned off
-- File playing aborted
-- Position is lost
-- System enters Halt state until `M999` is sent
-
-**Use Case:** Emergency situations requiring immediate stop.
-
-**Recovery:** No, position is lost. Homing will be required.
-
-**Documentation:** [Supported G-codes](supported-g-codes), [Kill Button](killbutton)
-
-{::nomarkdown}
-<sl-alert variant="danger" open>
-  <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
-  <strong>Warning:</strong> Using the kill button or <mcode>M112</mcode> will cause position loss. You must home all axes before continuing normal operation.
-</sl-alert>
-{:/nomarkdown}
+A [kill button](/killbutton) can halt Smoothie without waiting for the host to send another command. If the receive buffer is full, an `M112` sent by the host has to wait for room. A halt turns off the heaters and aborts file playback. Assume that the machine has lost its position and home again before continuing.
 
 ### Control-X
 
-Sends a control character to stop Smoothie instantly.
-
-**Behavior:**
-- Works at any time, even when streaming
-- Same effect as the kill button
-- All heaters turned off
-- File playing aborted
-- Position is lost
-- System enters Halt state until `M999` or `$X` is sent
-
-**Use Case:** Emergency stop from terminal/console when streaming G-code.
-
-**Recovery:** No, position is lost. Homing will be required.
+Send Control-X from the console to ask for a halt while streaming. See the [console commands](/console-commands) for the controls available in your console mode.
 
 ## Halt State
 
-When the kill button is pressed (or there is a temperature fault, `M112` is issued, a limit switch is hit, or other error), the system enters the **Halt state**.
+A kill command, a temperature fault, or a configured limit switch can put Smoothie into halt.
 
 ### Halt State Behavior
 
-{::nomarkdown}
-<sl-alert variant="warning" open>
-  <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
-  <strong>Halt State Indicators:</strong>
-  <ul>
-    <li>Play LED flashes</li>
-    <li>Any command issued from host gets a <code>!!</code> response (with a few exceptions)</li>
-    <li>PSU may be turned off if a PSU Switch is defined</li>
-  </ul>
-</sl-alert>
-{:/nomarkdown}
+The play LED flashes and most commands from the host get a `!!` response. A configured [power supply switch](/power-supply-control) can also turn off the PSU.
 
 ### Clearing Halt State
 
-The Halt state can be cleared by:
-
-1. Issuing `M999` from the host
-2. Holding the flashing kill button for 2 seconds
-3. Using the LCD panel (if equipped)
+Find what caused the halt before clearing it. Send `M999` or `$X` from the host. A configured kill button can clear a halt if you hold it for two seconds. If your LCD has a clear-halt control, you can use that too.
 
 ## Using Buttons and Sensors
 
+Use a [Switch module](/switch) or a V2 [Button Box](/button-box) to send queued commands from a button or sensor. For example, you can ask for a suspend when a sensor detects that you have run out of filament. The feed-hold characters `!` and `~` go through the real-time console, so they don't go in the ordinary command queue.
+
 {::nomarkdown}
-<sl-alert variant="primary" open>
-  <sl-icon slot="icon" name="lightbulb"></sl-icon>
-  <strong>Tip:</strong> A <a href="switch">Switch module</a> or V2 <a href="button-box">Button Box</a> can trigger queued stop-related commands such as suspend or kill. The V2 feed-hold characters <code>!</code> and <code>~</code> use a real-time console path and are not ordinary queued G-code commands.
-</sl-alert>
+<span id="best-practices"></span>
+<span id="for-normal-operation"></span>
+<span id="for-emergencies"></span>
 {:/nomarkdown}
 
-## Best Practices
+## Recovery After Emergency Stop
 
-### For Normal Operation
-
-- Use **suspend/resume** (`M600`/`M601`) for planned interruptions like filament changes
-- Use **abort** when you need to stop quickly but keep heaters on
-
-### For Emergencies
-
-- Use the **kill button** or **Control-X** for immediate emergency stops
-- Remember that position will be lost and homing will be required
-
-### Recovery After Emergency Stop
-
-1. Clear the Halt state with `M999`
-2. Home all axes before attempting further movement
-3. Check that heaters are at safe temperatures before proceeding
-4. Verify machine state before resuming work
+Once the machine is safe, clear the halt and home again. Check heater temperatures and the state of the machine before starting another job.
 
 ## Further Reading
 
-- [Player module documentation](player)
-- [Kill Button setup](killbutton)
-- [Switch module](switch) - For configuring buttons and sensors
-- [Supported G-codes](supported-g-codes)
-- [Feed Hold and Cycle Start](feed-hold)
-- [Power Supply Control](power-supply-control) - PSU shutdown on halt
+- [Emergency stop wiring](/emergencystop)
+- [Supported G-codes](/supported-g-codes)

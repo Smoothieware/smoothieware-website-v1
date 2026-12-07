@@ -7,30 +7,7 @@ permalink: /compiling-smoothie
 <span id="compilation-from-source"></span>
 {:/nomarkdown}
 
-Smoothie can be compiled using [GCC](http://en.wikipedia.org/wiki/GNU_Compiler_Collection).
-
-First of all, [get Smoothie](getting-smoothie)'s source.
-
-You do not need to do any of this if you just want to use your board. This is only needed if you want the absolute latest firmware, or are modifying Smoothie's source.
-
-{::nomarkdown}
-<versioned orientation="horizontal">
-<v1>
-{:/nomarkdown}
-
-**V1 Compilation:** For Smoothieware v1 running on the LPC1769 platform, follow the guide below.
-
-{::nomarkdown}
-</v1>
-<v2>
-{:/nomarkdown}
-
-**V2 Compilation:** For Smoothieware v2 running on the STM32H745 platform, the build system and process differ from v1. See the version-specific sections below.
-
-{::nomarkdown}
-</v2>
-</versioned>
-{:/nomarkdown}
+First, [get the Smoothie source code](/getting-smoothie). If you only want to use your board, you can get the firmware there too. Build it yourself if you want to try a change that hasn’t made it into a binary yet, or if you are changing the source.
 
 ## Getting a toolchain
 
@@ -41,18 +18,14 @@ To compile smoothie, you need a [toolchain](http://en.wikipedia.org/wiki/Toolcha
 <v1>
 {:/nomarkdown}
 
-**V1 Toolchain:**
-
-Smoothie V1 provides install scripts to automatically install a working toolchain.
+Use the install script for your operating system below. It fetches the toolchain for you.
 
 {::nomarkdown}
 </v1>
 <v2>
 {:/nomarkdown}
 
-**V2 Toolchain:**
-
-Smoothie V2 requires a specific GCC version (10.3.1). Do NOT use newer or older versions, as the firmware depends on specific compiler behavior.
+Use GCC 10.3.1. The firmware depends on the way this version compiles parts of the code.
 
 {::nomarkdown}
 </v2>
@@ -68,8 +41,6 @@ Smoothie V2 requires a specific GCC version (10.3.1). Do NOT use newer or older 
 <versioned orientation="vertical">
 <v1>
 {:/nomarkdown}
-
-**V1 Installation:**
 
 Go into the Smoothie folder, then run the install script appropriate for your platform:
 

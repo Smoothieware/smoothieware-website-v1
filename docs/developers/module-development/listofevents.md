@@ -12,28 +12,16 @@ permalink: /listofevents
 <v1>
 {:/nomarkdown}
 
-This is a list of all the events that a Module can register for in Smoothieware V1.
-
-These events allow modules to respond to various system activities and communicate with each other.
+Here are the events a module can register for. If this is your first module, start with the [module example](/moduleexample).
 
 {::nomarkdown}
-<sl-alert variant="primary" open>
-  <sl-icon slot="icon" name="info-circle"></sl-icon>
-  This reference is essential for developers creating custom modules for Smoothieware V1. Each event provides a hook into specific system activities.
-</sl-alert>
-
 </v1>
 <v2>
 {:/nomarkdown}
 
-Smoothieware V2 does not use the event-based module system. Instead, V2 uses FreeRTOS with configuration-based modules that communicate via direct lookup and request methods.
+Modules in this firmware run under FreeRTOS and use `Module::lookup()` and `request()` to talk to one another. The event table is for V1.
 
 {::nomarkdown}
-<sl-alert variant="neutral" open>
-  <sl-icon slot="icon" name="info-circle"></sl-icon>
-  This page documents the V1 event system only. V2 modules are configured dynamically and use a registry-based approach with the <code>Module::lookup()</code> and <code>request()</code> interface rather than global events.
-</sl-alert>
-
 </v2>
 </versioned>
 
@@ -209,16 +197,15 @@ V2 modules use a registry and request-based communication model. See the [V2 mod
 <v1>
 {:/nomarkdown}
 
-- [Module Development Guide](/moduleexample) - General module development
-- [Module Example](/moduleexample) - Simple module example
-- Public Data System - Using ON_GET_PUBLIC_DATA and ON_SET_PUBLIC_DATA
+- [Write a module](/moduleexample)
+- See `ON_GET_PUBLIC_DATA` and `ON_SET_PUBLIC_DATA` in the table above for sharing data between modules.
 
 {::nomarkdown}
 </v1>
 <v2>
 {:/nomarkdown}
 
-This page is for Smoothieware V1 module development. For V2, see the V2 module documentation ({::nomarkdown}<a href="mailto:wolf.arthur@gmail.com">coming soon</a>{:/nomarkdown}).
+[Coming soon](mailto:wolf.arthur@gmail.com) — a guide to writing V2 modules.
 
 {::nomarkdown}
 </v2>

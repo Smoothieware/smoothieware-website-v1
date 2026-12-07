@@ -4,9 +4,9 @@ permalink: /software
 ---
 
 {::nomarkdown}
-<p>All software below either knows how to interface with (or how to generate G-code) for Smoothieware.</p>
+<p>Some of these programs send commands to Smoothieboard. Others make the G-code file you send. If you already have a file and just want to run it, start with <a href="#hostcontrol-software">host software</a>. If you're setting up the machine itself, start with <a href="/getting-started/">Getting started</a>.</p>
 
-<h2 id="software-list">Software list.</h2>
+<span id="software-list"></span>
 
 <div class="category-section">
   <h2 id="3d-printing-software" class="category-header">3D Printing Software</h2>
@@ -58,7 +58,7 @@ permalink: /software
           <sl-icon name="download" slot="prefix"></sl-icon>
           Download
         </sl-button>
-      </div>      <p>Host specifically written for Smoothieware, runs on rpi with touch screen or a desktop.</p>
+      </div>      <p><a href="/smoopi">Smoopi</a> is a Smoothieware host for a Raspberry Pi with a touchscreen or a desktop computer.</p>
 
       <sl-details summary="Smoothieboard Compatibility">
         <div class="compatibility-details">
@@ -98,7 +98,7 @@ permalink: /software
 
       <sl-details summary="Smoothieboard Compatibility">
         <div class="compatibility-details">
-          <p><strong>Native Smoothieware support.</strong> Users can select "Smoothie" as printer type. Generates standard G8/M80/M81 commands</p>
+          <p>Use a profile for your printer and check the G-code flavor and start and end commands. See the <a href="/3d-printer-guide">3D printer guide</a> to set up the machine.</p>
         </div>
       </sl-details>
 
@@ -138,7 +138,7 @@ permalink: /software
 
       <sl-details summary="Smoothieboard Compatibility">
         <div class="compatibility-details">
-          <p>Works with Smoothieware firmware through standard G-code output. Configure custom Smoothieware printer profiles</p>
+          <p>Set up a printer profile and check the G-code flavor and start and end commands against the <a href="/3d-printer-guide">3D printer guide</a>.</p>
         </div>
       </sl-details>
 
@@ -207,7 +207,7 @@ permalink: /software
 
       <sl-details summary="Smoothieboard Compatibility">
         <div class="compatibility-details">
-          <p>Connects via USB serial and treats Smoothieboard as standard RepRap/Marlin-compatible printer</p>
+          <p>Connects over USB serial. See <a href="/octoprint">OctoPrint on Smoothie</a> for setup.</p>
         </div>
       </sl-details>
 
@@ -245,7 +245,7 @@ permalink: /software
 
       <sl-details summary="Smoothieboard Compatibility">
         <div class="compatibility-details">
-          <p>Communicates through standard RepRap protocols over USB serial or network. Supports all basic printing functions</p>
+          <p>See the <a href="/pronterface">Pronterface guide</a> to connect and send your first commands.</p>
         </div>
       </sl-details>
 
@@ -322,7 +322,7 @@ permalink: /software
 
       <sl-details summary="Smoothieboard Compatibility">
         <div class="compatibility-details">
-          <p>Excellent compatibility through standard G-code output. Can be configured using "RepRap (Marlin)" G-code flavor</p>
+          <p>Set up the profile for your machine and check the commands it generates. See the <a href="/supported-g-codes">Smoothieware G-code reference</a>.</p>
         </div>
       </sl-details>
 
@@ -467,7 +467,7 @@ permalink: /software
 
       <sl-details summary="Smoothieboard Compatibility">
         <div class="compatibility-details">
-          <p>Generates G-code compatible with Smoothieboard. Host software does not support Smoothie correctly</p>
+          <p>See <a href="/simplify3d">using Simplify3D with Smoothie</a> for slicer settings and the limits of its host features.</p>
         </div>
       </sl-details>
 
@@ -584,7 +584,7 @@ permalink: /software
 
       <sl-details summary="Smoothieboard Compatibility">
         <div class="compatibility-details">
-          <p>Runs OctoPrint which connects to Smoothieboard via USB with full compatibility</p>
+          <p>OctoPi runs OctoPrint on a Raspberry Pi. See <a href="/octoprint">OctoPrint on Smoothie</a> to set up the USB connection.</p>
         </div>
       </sl-details>
 
@@ -638,7 +638,7 @@ permalink: /software
 
       <sl-details summary="Smoothieboard Compatibility">
         <div class="compatibility-details">
-          <p>Works with Smoothieboard through standard G-code communication protocols as GRBL/Marlin-compatible controller</p>
+          <p>Check the serial and firmware settings against the Repetier documentation before connecting.</p>
         </div>
       </sl-details>
 
@@ -679,7 +679,7 @@ permalink: /software
 
       <sl-details summary="Smoothieboard Compatibility">
         <div class="compatibility-details">
-          <p>Connects to Smoothieboard via standard serial communication and recognizes Smoothieware as RepRap/Marlin-compatible</p>
+          <p>Check the printer profile and serial settings before connecting.</p>
         </div>
       </sl-details>
 
@@ -720,7 +720,7 @@ permalink: /software
 
       <sl-details summary="Smoothieboard Compatibility">
         <div class="compatibility-details">
-          <p>Connects to Smoothieboard via WebSocket or serial communication as GRBL/Marlin-compatible controller</p>
+          <p>Use the workspace and connection settings for your controller. <a href="/grbl-mode">GRBL mode</a> describes what Smoothie can emulate.</p>
         </div>
       </sl-details>
 
@@ -761,7 +761,7 @@ permalink: /software
 
       <sl-details summary="Smoothieboard Compatibility">
         <div class="compatibility-details">
-          <p>Can communicate with Smoothieboard through standard serial communication as GRBL/Marlin-compatible controller</p>
+          <p>Duet3D documents this interface for Duet boards running RepRapFirmware. For a Smoothieboard, see <a href="/install-web-interface">installing the Smoothie web interface</a>.</p>
         </div>
       </sl-details>
 
@@ -818,7 +818,7 @@ permalink: /software
 
       <sl-details summary="Smoothieboard Compatibility">
         <div class="compatibility-details">
-          <p><strong>Explicit native support for Smoothieware firmware</strong> alongside GRBL, Marlin, and TinyG</p>
+          <p>Choose the Smoothieware controller type. See the <a href="/cnc-mill-guide">CNC mill guide</a> for machine setup.</p>
         </div>
       </sl-details>
 
@@ -881,7 +881,7 @@ permalink: /software
 
       <sl-details summary="Smoothieboard Compatibility">
         <div class="compatibility-details">
-          <p><strong>Explicit native support for Smoothieware firmware.</strong> Set machine type to Smoothieware and add <code>grbl_mode true</code></p>
+          <p>Choose Smoothieware if it is available in your UGS version. See <a href="/grbl-mode">GRBL mode</a> for the firmware settings.</p>
         </div>
       </sl-details>
 
@@ -923,11 +923,11 @@ permalink: /software
           <sl-icon name="download" slot="prefix"></sl-icon>
           Download
         </sl-button>
-      </div>      <p>On the wiki: <a href="bcnc">bCNC</a> Open-Source CNC host with great preview and other operations. Set machine type to smoothie, and add <code>grbl_mode true</code> to your smoothie config or even better use the firmware-cnc.bin build of smoothieware (<strong>Note</strong>: You must update to the latest version of Smoothieware to ensure compatibility with bCNC).</p>
+      </div>      <p>A CNC host with a toolpath preview. See <a href="/bcnc">setting up bCNC with Smoothie</a> for the controller type and firmware settings.</p>
 
       <sl-details summary="Smoothieboard Compatibility">
         <div class="compatibility-details">
-          <p>Set machine type to "smoothie" and add <code>grbl_mode true</code> to config. Supports autoleveling, G-code editing, CAM features</p>
+          <p>See the <a href="/bcnc">bCNC guide</a> for the controller type and the settings for your firmware version.</p>
         </div>
       </sl-details>
 
@@ -973,7 +973,7 @@ permalink: /software
 
       <sl-details summary="Smoothieboard Compatibility">
         <div class="compatibility-details">
-          <p>Works with Smoothieboard in GRBL mode (requires <code>grbl_mode true</code> in config)</p>
+          <p>See <a href="/grbl-mode">GRBL mode</a> for the firmware settings when trying a sender made for GRBL.</p>
         </div>
       </sl-details>
 
@@ -1077,7 +1077,7 @@ permalink: /software
 
       <sl-details summary="Smoothieboard Compatibility">
         <div class="compatibility-details">
-          <p>Generates standard CNC G-code compatible with Smoothieboard using GRBL/Marlin post-processors</p>
+          <p>Check the post-processor against the <a href="/supported-g-codes">commands your Smoothie firmware supports</a> before running a job.</p>
         </div>
       </sl-details>
 
@@ -1265,7 +1265,7 @@ permalink: /software
 
       <sl-details summary="Smoothieboard Compatibility">
         <div class="compatibility-details">
-          <p><strong>Excellent built-in support for Smoothieboard.</strong> Users can select "Smoothieboard" from controller list</p>
+          <p>Choose Smoothieware when adding the device. See the <a href="/laser-cutter-guide">laser cutter guide</a> for the machine setup.</p>
         </div>
       </sl-details>
 
@@ -1361,7 +1361,7 @@ permalink: /software
 
       <sl-details summary="Smoothieboard Compatibility">
         <div class="compatibility-details">
-          <p>Generates standard G-code that works with Smoothieboard. Not recommended for streaming rasters</p>
+          <p>See <a href="/laserweb">LaserWeb on Smoothie</a> for setup and limits when sending raster jobs.</p>
         </div>
       </sl-details>
 
@@ -1532,7 +1532,7 @@ permalink: /software
 
       <sl-details summary="Smoothieboard Compatibility">
         <div class="compatibility-details">
-          <p>Generates standard G-code that works with Smoothieboard through appropriate post-processors</p>
+          <p>See the <a href="/fusion360">Fusion 360 guide</a> for the post-processor and Smoothieware setup.</p>
         </div>
       </sl-details>
 
@@ -2039,11 +2039,11 @@ permalink: /software
         </sl-button>
       </div>
 
-      <p>Built-in web interface for Smoothieware firmware providing web-based control</p>
+      <p>A web interface for controlling Smoothieboard from a browser.</p>
 
       <sl-details summary="Smoothieboard Compatibility">
         <div class="compatibility-details">
-          <p><strong>Official web interface built into Smoothieware firmware</strong> and fully compatible with Smoothieboard</p>
+          <p>See <a href="/install-web-interface">installing the web interface</a> for the files and setup for your firmware version.</p>
         </div>
       </sl-details>
 
@@ -2086,7 +2086,7 @@ permalink: /software
 
       <sl-details summary="Smoothieboard Compatibility">
         <div class="compatibility-details">
-          <p>Can connect to Smoothieboard via serial communication and read position data while sending basic G-code commands</p>
+          <p>TouchDRO is a digital readout. For programs that send commands to Smoothieboard, see <a href="#hostcontrol-software">host software</a>.</p>
         </div>
       </sl-details>
 
@@ -2194,7 +2194,7 @@ permalink: /software
 
       <sl-details summary="Smoothieboard Compatibility">
         <div class="compatibility-details">
-          <p><strong>Successfully used with Smoothieboard controllers</strong> for pick and place machines with multi-axis capability and GPIO expansion</p>
+          <p>See <a href="/pick-and-place">pick and place</a> for how the host and Smoothieboard divide up the work.</p>
         </div>
       </sl-details>
 
@@ -2397,17 +2397,17 @@ permalink: /software
           <sl-icon name="globe" slot="prefix"></sl-icon>
           Official Site
         </sl-button>
-        <sl-button href="https://developer.mbed.org/compiler/" target="_blank" class="link-button" variant="default" size="small">
+        <sl-button href="https://os.mbed.com/ide/deprecation-warning/" target="_blank" class="link-button" variant="default" size="small">
           <sl-icon name="download" slot="prefix"></sl-icon>
           Compiler
         </sl-button>
       </div>
 
-      <p>Alternative web-based build method for Smoothieware firmware</p>
+      <p>This was an online tool for building firmware. Arm retired it at the end of 2022.</p>
 
       <sl-details summary="Smoothieboard Compatibility">
         <div class="compatibility-details">
-          <p>Can be used to build Smoothieware firmware for Smoothieboard without local toolchain</p>
+          <p>To build Smoothieware, use the toolchain for your version in <a href="/compiling-smoothie">Compiling Smoothie</a>.</p>
         </div>
       </sl-details>
 
@@ -2443,7 +2443,7 @@ permalink: /software
 
       <sl-details summary="Smoothieboard Compatibility">
         <div class="compatibility-details">
-          <p>Used to flash Smoothieware firmware to Smoothieboard when in DFU mode for initial installation and updates</p>
+          <p>See the <a href="/flashing-smoothie-firmware#recovery">firmware recovery instructions</a> for when to use DFU and which binary to use.</p>
         </div>
       </sl-details>
 
@@ -2479,7 +2479,7 @@ permalink: /software
 
       <sl-details summary="Smoothieboard Compatibility">
         <div class="compatibility-details">
-          <p>Used on Windows to install the correct USB driver (libusb-win32) for accessing Smoothieboard's DFU mode</p>
+          <p>For a board in DFU mode on Windows, follow the <a href="/flashing-smoothie-firmware#recovery">recovery instructions</a> before replacing a USB driver.</p>
         </div>
       </sl-details>
 
@@ -2685,7 +2685,5 @@ permalink: /software
   <br><br>
   <strong>CAM</strong> software, or <strong>CAM Package</strong>, for Computer Assisted Manufacturing, is software that is used to take a 2D or 3D file, and based on some settings you input, transform it into a list of tool movements (G-code file) for a machine that uses a tool to remove material from a workpiece.
 </sl-alert>
-
-      </section>
 
 {:/nomarkdown}

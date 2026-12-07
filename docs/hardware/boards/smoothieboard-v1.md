@@ -24,7 +24,7 @@ To find out where to purchase a Smoothieboard, see **[Getting Smoothieboard](get
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
   <a href="/images/smoothieboard-fritzing.png">
-    <img src="/images/smoothieboard-fritzing.png" alt="Smoothieboard Fritzing Diagram" style="min-width: 640px; width: 80%; height: auto;"/>
+    <img src="/images/smoothieboard-fritzing.png" alt="Smoothieboard Fritzing Diagram" style="width: 80%; max-width: 100%; height: auto;"/>
   </a>
 </div>
 {:/nomarkdown}
@@ -100,19 +100,16 @@ The card is used for:
 You can also add Gcode files to it and then [play them from the SD card](player), which is useful for files so dense that streaming them to the board isn't convenient.
 
 {::nomarkdown}
-<a href="https://assets.smoothieware.org/images/temporary/sd-card-slot-generic.jpg">
-  <img src="https://assets.smoothieware.org/images/temporary/sd-card-slot-generic.jpg" alt="SD Card"/>
-</a>
 {:/nomarkdown}
 See [SD Card](sd-card)
 
 ## Stepper Motor Drivers
 
-Stepper motors are used to move axes on your machine, or turn extruders.
+Stepper motors are used to move axes on your machine, or turn [extruders](/extruder).
 
 You plug them into stepper motor drivers on your Smoothieboard.
 
-The drivers on the v1 board are [A5984](https://www.allegromicro.com/en/search?q=A5984%20DMOS%20Microstepping%20Driver") drivers which offer:
+The drivers on the v1 board are [A5984](https://www.allegromicro.com/-/media/files/datasheets/a5984-datasheet.pdf) drivers which offer:
 
 - 1/32 (quieter) micro-stepping
 - Several protections making them sturdier
@@ -121,11 +118,8 @@ The drivers on the v1 board are [A5984](https://www.allegromicro.com/en/search?q
 
 The Smoothieboard 3X has 3 drivers, the 4X has 4 drivers, and the 5X has 5 drivers, thus their names.
 
-See [Current Control](currentcontrol).
+See [setting the motor current](/currentcontrol) and [connecting stepper motors](/stepper-motors).
 
-<a href="https://assets.smoothieware.org/images/temporary/stepper-motor-generic.jpg">
-  <img src="https://assets.smoothieware.org/images/temporary/stepper-motor-generic.jpg" alt="Stepper Motor Driver"/>
-</a>
 
 ## Mosfets
 
@@ -142,9 +136,6 @@ Smoothieboard 3X has two small mosfets, Smoothieboard 4X has two small and two b
 This is more than you need, which is nice if you ever break one, and also means a Smoothieboard 4X can be used for dual extrusion just by adding an external stepper driver, and a Smoothieboard 5X can be used for triple extrusion the same way, because you already have extra thermistor inputs and mosfets.
 
 See [Mosfets](mosfets).
-<a href="https://assets.smoothieware.org/images/temporary/mosfet-generic.jpg">
-  <img src="https://assets.smoothieware.org/images/temporary/mosfet-generic.jpg" alt="Mosfet"/>
-</a>  
 
 ## Temperature Reading
 
@@ -154,9 +145,6 @@ These can be used to read the resistance of thermistors in your hotend or heated
 
 See [Temperature Control](/temperaturecontrol)<br/>
 
-<a href="https://assets.smoothieware.org/images/temporary/circuit-board-generic.jpg">
-  <img src="https://assets.smoothieware.org/images/temporary/circuit-board-generic.jpg" alt="Temperature Reading"/>
-</a>
 
 ## Endstops
 
@@ -179,9 +167,6 @@ The board's logic power can be provided via USB, via the 5V power input, or by a
 
 See [Main power input](main-power-input) and [Logic power](logic-power).
 
-<a href="https://assets.smoothieware.org/images/temporary/voltage-regulator-generic.jpg">
-  <img src="https://assets.smoothieware.org/images/temporary/voltage-regulator-generic.jpg" alt="UPS"/>
-</a>
 
 ## Extensibility
 
@@ -194,7 +179,7 @@ See [Pinout](pinout).
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
   <a href="https://github.com/Bouni/smoothieboard-graphics/blob/master/smoothieboard-wiring.png?raw=true">
-    <img src="https://github.com/Bouni/smoothieboard-graphics/blob/master/smoothieboard-wiring.png?raw=true" alt="Smoothieboard Wiring" style="min-width: 640px; width: 80%; height: auto; background-color: #f8f8f8;"/>
+    <img src="https://github.com/Bouni/smoothieboard-graphics/blob/master/smoothieboard-wiring.png?raw=true" alt="Smoothieboard Wiring" style="width: 80%; max-width: 100%; height: auto; background-color: #f8f8f8;"/>
   </a>
 </div>
 {:/nomarkdown}
@@ -203,9 +188,8 @@ See [Pinout](pinout).
 
 Oh and by the way, it's all [Open Hardware](http://en.wikipedia.org/wiki/Open-source_hardware) (CERN OHL and GPL-licensed).
 
-You can find the Eagle files on [GitHub](https://github.com/arthurwolf/SmoothieBoard):
+See the [V1 schematic and board layout](/smoothieboard-schematic) for the design files.
 
-- If you are just hunting for part numbers, the bill of materials is [also available](https://github.com/arthurwolf/SmoothieBoard/blob/master/bom.xls?raw=true) in *.xls format on [GitHub](https://github.com/arthurwolf/SmoothieBoard)
 - [Components BOM](https://docs.google.com/spreadsheet/ccc?key=0Api7_ZbfikkKdGRDblUwMDFWcm1CT2M2bENkQWpZZ0E#gid=0)
 - [Connectors BOM](https://docs.google.com/spreadsheet/ccc?key=0Api7_ZbfikkKdHR5VkdXMFFwcHRFOG5CXzdpOGhqM3c#gid=0)
 

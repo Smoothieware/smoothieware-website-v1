@@ -7,28 +7,31 @@ permalink: /uart
 <span id="uart-ports"></span>
 {:/nomarkdown}
 
-Smoothieboard has hardware [UART](https://en.wikipedia.org/wiki/Universal_asynchronous_receiver/transmitter) serial ports independent from USB serial.
-
-This is a hardware "serial" port independent from the main "USB" serial port.
-
-You can connect to this serial port using a "USB to UART" adapter, such as an FTDI TTL cable.
+Smoothieboard has a hardware [serial port](https://en.wikipedia.org/wiki/Universal_asynchronous_receiver/transmitter) separate from USB. To read boot messages, errors, and warnings, plug in a USB-to-UART adapter such as a 3.3 V FTDI TTL cable. Connect TX to RX, RX to TX, and ground to ground.
 
 {::nomarkdown}
 <sl-alert variant="warning" open>
   <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
-  The Smoothieboard communicates with 3.3V TTL logic and can only handle a maximum of 5V on the inputs.
+  Use 3.3 V TTL signals. Use a level converter for RS-232 equipment. Never connect an RS-232 port directly to the UART pins.
 </sl-alert>
 {:/nomarkdown}
 
-The debug UART sends boot messages, errors, and warnings. Smoothieware V2 also lets you select one of two auxiliary UART channels as a command console or a serial-output target.
+## Read startup messages
 
-If you are running into trouble, this can sometimes be useful as errors and warnings are displayed there.
+Set your terminal to 8 data bits, no parity, 1 stop bit, and no flow control.
 
-With a UART configured as a console, you can use it like USB serial or the network shell: send commands or G-code and read the responses.
+- On V1, start at 9600 baud. After the configuration loads, use the rate set by <setting v1="uart0.baud_rate"></setting> in your [configuration file](/configuring-smoothie).
+- On V2, use 115200 baud for the debug port. On Prime, see the [debug UART pinout](/stm32h7-pin-usage#debug-uart-j30).
 
-As the UART has NO FLOW CONTROL, you MUST rigidly use the ping-pong protocol, sending ONE line of G-code per `ok` received.
+If the output on Linux appears to run off the right side of the terminal, tell Picocom to turn line feeds into carriage returns and line feeds. For example, for the V2 debug port:
 
-You configure the baud rate in the [configuration file](configuring-smoothie) with <setting v1="uart0.baud_rate" v2="uart console.baudrate"></setting>.
+```sh
+picocom -b 115200 /dev/ttyUSB0 --imap lfcrlf
+```
+
+## Send commands
+
+You can send commands and G-code to the V1 serial port or to a V2 auxiliary UART configured as a console. There is no flow control. Send one line of G-code and wait for its `ok` before sending the next line.
 
 {::nomarkdown}
 <versioned orientation="vertical">
@@ -51,6 +54,10 @@ parity = none
 
 `console = true` enables command input and output. Set it to `false` when an external device should receive only messages sent through `echo -1`.
 
+Set the rate for that port with <setting v2="uart console.baudrate"></setting>. On Prime, see [which header carries each channel](/stm32h7-pin-usage#uartusart).
+
+If your device uses three-wire RS-232, the [RS232 breakout](/extensions/rs232-breakout#host-in-and-chain) is a prototype for compatible U or K sockets with serial on contacts 4 and 5. Check the socket and cable pinouts first. You'll still need something that speaks your device's protocol.
+
 ## Send text to a connected device
 
 {% include modules/network/echo-uart-for-include.md %}
@@ -58,23 +65,11 @@ parity = none
 This lets Smoothie act as a simple serial-output controller: a command, GPIO input, or button can send a short command to a connected feeder, Arduino, PLC, or other serial device. For input-triggered examples, see [Switch](/switch) and [Button Box](/button-box).
 
 {::nomarkdown}
-<sl-alert variant="warning" open>
-  <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
-  On Linux machines, the output of the serial debug port is not nicely formatted because the Smoothieboard sends only a LF, but a CRLF is needed.<br><br>Picocom offers a parameter to fix that: <code>picocom -b 115200 /dev/ttyUSB0 --imap lfcrlf</code>.
-</sl-alert>
-{:/nomarkdown}
-
-{::nomarkdown}
 </v2>
 </versioned>
 {:/nomarkdown}
 
-For reading the initial debug startup messages, the serial port communication settings are:
-
-- Baudrate: 9600
-- Character bits: 8
-- Parity bit: None
-- Stop bit: 1
+## Terminal software
 
 The following software will give you a basic terminal interface to communicate with the Smoothieboard over UART:
 

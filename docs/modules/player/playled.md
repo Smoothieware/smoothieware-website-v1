@@ -7,101 +7,65 @@ permalink: /playled
 <span id="play-led"></span>
 {:/nomarkdown}
 
-The Play LED is a visual indicator that shows when Smoothieboard is actively executing G-code from a file.
-
-This is useful for knowing at a glance whether your machine is running a job.
+The play LED tells you whether Smoothie has motion queued and whether it is halted.
 
 ## What Does the Play LED Do?
 
-The Play LED:
+- On while the motion queue is busy, whether the moves came from an [SD file](/player) or from your host.
+- Off when the queue is idle.
+- Blinks when the firmware is halted.
 
-- Turns ON when a file is being played from the SD card
-- Turns OFF when no file is being executed
-- Provides visual feedback without needing to check a screen or computer
-
-This is particularly helpful when you want to quickly check if a long print job is still running from across the room.
+If you need to know whether a file is still running, use [Player progress](/player#progress). A file can be open while the motion queue is idle.
 
 ## LED Tactile Button Option
 
-You can solder an [LED Tactile Button](https://www.sparkfun.com/products/10442) directly onto the Smoothieboard.
+An [illuminated tactile button](https://www.sparkfun.com/products/10442) gives you an LED and a switch in the same part. If your board has the matching footprint, check its drawing before soldering it on.
 
-This provides both a visual indicator (LED) and a button for controlling playback.
-
-{::nomarkdown}
-<a href="https://assets.smoothieware.org/images/recovered/led-tactile-button.png">
-  <img src="https://assets.smoothieware.org/images/recovered/led-tactile-button.png" alt="LED Tactile Button mounted on Smoothieboard" style="display: block; margin: 2rem auto; min-width: 640px; width: 80%; max-width: 800px;"/>
-</a>
-{:/nomarkdown}
+[![Illuminated tactile button](https://assets.smoothieware.org/images/recovered/led-tactile-button.png)](https://assets.smoothieware.org/images/recovered/led-tactile-button.png)
 
 ### Features of LED Tactile Button
 
-- Integrated LED: Shows play status
-- Button function: Can be programmed to start/stop/pause execution
-- Easy installation: Solders directly to designated pads on the board
-- Low profile: Doesn't take up much space
+The LED and the switch have separate connections. Wire the LED to the indicator output. Set up the switch separately for the action you want. See the [kill button guide](/killbutton) if you are setting up a firmware halt button.
 
 ## Simple LED Option
 
-Alternatively, you can wire a simple LED to two pins on the board.
+You can also use an LED by itself.
 
-This is a more basic solution that only provides the visual indicator without a button.
-
-{::nomarkdown}
-<a href="https://assets.smoothieware.org/images/temporary/led-indicator-generic.jpg">
-  <img src="https://assets.smoothieware.org/images/temporary/led-indicator-generic.jpg" alt="Simple LED wired to Smoothieboard pins" style="display: block; margin: 2rem auto; min-width: 640px; width: 80%; max-width: 800px;"/>
-</a>
-{:/nomarkdown}
+[![Example indicator LED](https://assets.smoothieware.org/images/temporary/led-indicator-generic.jpg)](https://assets.smoothieware.org/images/temporary/led-indicator-generic.jpg)
 
 ### Simple LED Requirements
 
-- Standard LED: Any 5mm or 3mm LED will work
-- Current limiting resistor: Typically 330Ω to 1kΩ
-- Two wire connection: Connect to the designated play LED pins
-- Polarity matters: LED must be connected with correct polarity (anode to positive, cathode to negative)
+Use a current-limiting resistor. Choose it for the output voltage, the LED and the current the pin can supply. Check the polarity before turning it on. Use the [pinout](/pinout) to find an output that is free on your board.
 
 ## Configuration
-
-To enable and configure the play LED in your config file:
 
 {::nomarkdown}
 <versioned orientation="vertical">
 <v1>
 {:/nomarkdown}
 
-**V1 Configuration:**
-
-```
-# Play LED configuration
-play_led_disable                         false              # Enable the play LED
-leds_disable                             false              # Enable LED support
-```
+The Play LED is enabled by default. On Smoothieboard its default pin is `4.28!`. To move it, set `play_led_pin` to the output you have wired. Set `play_led_disable true` to turn the feature off.
 
 {::nomarkdown}
 </v1>
 <v2>
 {:/nomarkdown}
 
-**V2 Configuration:**
+For a second play LED, set `aux_play_led` under `[system]`. Leave it at `nc` if you have no second LED. This is the form of the setting. Replace the pin with the free output you wired.
 
 ```ini
-# Play LED configuration
-[player]
-play_led_disable = false              # Enable the play LED
-
-[leds]
-disable = false                       # Enable LED support
+[system]
+aux_play_led = PJ9
 ```
+
+Check the pin and connector on your [V2 board](/smoothieboards) before using it.
 
 {::nomarkdown}
 </v2>
 </versioned>
 {:/nomarkdown}
 
-The play LED will automatically turn on when a file is being executed from the SD card.
-
 ## Related Documentation
 
-- [Kill Button](killbutton) - Emergency stop button
-- [Panel](panel) - LCD panels with built-in indicators
-- [SD Card](sd-card) - Playing files from SD card
-- [Player](player) - File player module
+- [Panel](/panel) for a separate display and controls
+- [SD card](/sd-card) and [Player](/player) for running files

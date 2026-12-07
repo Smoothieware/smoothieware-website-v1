@@ -12,13 +12,35 @@ permalink: /extruder
   <figcaption style="margin-top: 0.6rem; font-size: 0.92rem; opacity: 0.82; text-align: center;">The extruder pushes filament through the hotend <a href="#learning-diagram-46-extruder-path" aria-label="Permanent link to The extruder pushes filament through the hotend" style="margin-left: 0.35rem; text-decoration: none;">#</a></figcaption>
 </figure>
 {:/nomarkdown}
-{% include machine-guides/3d-printers/extruder-guide-for-include.md %}
+<span id="extruder"></span>
+<span id="configuration"></span>
+
+## Set up the extruder
+
+The extruder pushes filament through the hotend. This module controls the motor. Use [Temperature control](/temperaturecontrol) for the hotend heater and temperature sensor.
+
+<span id="steps-per-millimeter"></span>
+
+Start with [steps per millimeter](/extruder-guide#steps-per-millimeter). This is how many steps the driver needs to move the filament one millimeter. It depends on your stepper motor, microstepping, gear ratio and the diameter of the part that grips the filament. Measure how much filament actually moves to check your setting.
+
+<span id="pins"></span>
+<span id="current"></span>
+<span id="wiring"></span>
+
+If you are wiring it for the first time, see [pins](/extruder-guide#pins), [motor current](/extruder-guide#current) and [wiring](/extruder-guide#wiring) in the guide.
+
+<span id="filament-diameter"></span>
+<span id="firmware-retract"></span>
+<span id="example"></span>
+<span id="configuration-1"></span>
+
+[Learn more in the extruder guide](/extruder-guide). It also covers [filament diameter](/extruder-guide#filament-diameter), [firmware retract](/extruder-guide#firmware-retract) and a [worked example](/extruder-guide#example).
 
 ## All options
 
-All of the options currently supported by the Extruder module:
+<span id="learning-diagram-48-extruder-options"></span>
 
-{% include modules/extruders/extruder-options-for-include.md %}
+See [extruder options](/extruder-options) for the settings and [the diagram](/extruder-options#learning-diagram-48-extruder-options) that goes with them.
 
 <sl-alert variant="neutral" open>
   <sl-icon slot="icon" name="info-circle"></sl-icon>
@@ -28,7 +50,7 @@ All of the options currently supported by the Extruder module:
 
 ## Version-Specific Configuration
 
-Smoothieware V1 and V2 use different configuration file formats. Understanding these differences is important when setting up your extruder.
+Use the example for your firmware version. V1 uses dotted setting names in a flat file. In V2, put the extruder settings under `[extruder]` and check the actuator and motion sections for their own settings.
 
 ### Configuration File Format Differences
 
@@ -198,7 +220,7 @@ hotend2.z_offset = 0.0
 
 ### Complete Single Extruder Example
 
-Here's a complete basic configuration for a single extruder in both formats:
+Start here if you have one extruder. Check the pins against your wiring and calculate the steps per millimeter for your own drive.
 
 {::nomarkdown}
 <versioned orientation="vertical">

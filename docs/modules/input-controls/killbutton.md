@@ -7,7 +7,7 @@ permalink: /killbutton
 <span id="smoothie-kill-button"></span>
 {:/nomarkdown}
 
-There are two solutions for implementing a kill button on the Smoothieboard:
+The kill button tells the firmware to halt. Use a separate [emergency-stop circuit](/emergencystop) to cut machine power. The two buttons shown below are V1 examples.
 
 ## LED Tactile Button
 
@@ -46,10 +46,12 @@ kill_button_pin                           2.12             # kill button pin. de
 <v2>
 {:/nomarkdown}
 
+On Prime, see the [advanced endstop board wiring](/extensions/endstop-and-probe-inputs-advanced#config-kill) for the PG1 example. If you wire directly to a different input, set the pin and polarity for your wiring.
+
 ```ini
 [kill button]
 enable = true                # set to true to enable a kill button
-pin = 2.12                   # kill button pin (Add ^ for external buttons)
+pin = PG1^                   # Prime example with the advanced endstop board
 ```
 
 {::nomarkdown}
@@ -115,7 +117,7 @@ unkill_enable = false        # do not unkill when button held or released
 
 <sl-alert variant="warning" open>
   <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
-  <strong>Normally Closed (NC) Kill Button Warning:</strong> If your kill button is "Normally Closed" (NC), it will be pressed at boot time. By default, the bootloader reads the <pin>2.12</pin> pin at boot time and if it is closed, will enter DFU mode. This means that you cannot use pin <pin>2.12</pin> for a normally closed kill button as it will prevent the board from booting normally. The solution is very simple: just use any other pin and edit the configuration accordingly.
+  <strong>Normally Closed (NC) Kill Button Warning:</strong> On V1 the bootloader checks <pin>2.12</pin> at startup. A normally closed switch on that pin can keep the board from starting normally. Choose a free input suitable for your switch and change the configuration to match.
 </sl-alert>
 
 ## Stopping Smoothie

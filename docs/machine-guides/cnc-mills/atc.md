@@ -13,11 +13,11 @@ permalink: /atc
 </a>
 {:/nomarkdown}
 
-An automated tool changer is a system allowing a CNC machine to automatically change tools/effectors.
+A tool changer lets your machine put one tool back and pick up another during a job.
 
-This is commonly seen in high-end CNC routers/machining centers where the spindle has the ability to use a set of different "collets", grabbed and released using compressed air.
+This is commonly seen in high-end CNC routers/machining centers where the [spindle](/spindle-module) has the ability to use a set of different "collets", grabbed and released using compressed air.
 
-But more recently we've also seen the Reprap community show different implementations for 3D printers, where different extruders can be grabbed and released independently.
+But more recently we've also seen the Reprap community show different implementations for 3D printers, where different [extruders](/extruder) can be grabbed and released independently.
 
 This page documents how to set up ATC with a Smoothieboard.
 
@@ -32,7 +32,7 @@ This page documents how to set up ATC with a Smoothieboard.
 
 ## Methods
 
-There are two different possible methods to implement ATC, depending on which part of the CAM toolchain actually implements the tool chain:
+The tool change commands can come from the CAM program that writes the G-code, or from the controller that runs it.
 
 - ATC in the post-processor: The post-processor adds to the program at the right moments the right G-codes to do the tool change.
 
@@ -47,7 +47,7 @@ There are two different possible methods to implement ATC, depending on which pa
 
 ### Smoothie ATC Method
 
-*To be implemented*
+[Coming soon](mailto:wolf.arthur@gmail.com)
 
 ### Fusion360 Post-Processor Method
 
@@ -63,7 +63,7 @@ Whenever a tool change has to occur, the post-processor inserts the right sequen
 
 3. In the post-processor options, configure your tool rack's position and design.
 
-4. Generate G-code and test
+4. Generate the G-code and check it before you run the tool change.
 
 ## DC motor carousels
 
@@ -71,7 +71,7 @@ If your tool changer uses a carousel with a DC motor and an encoder, like many l
 
 ## Physical setup example
 
-*To be added*
+[Coming soon](mailto:wolf.arthur@gmail.com)
 
 ## Example Gcode sequences
 

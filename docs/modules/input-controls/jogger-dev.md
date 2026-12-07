@@ -19,6 +19,8 @@ title: Jogger Developer Documentation
 </a>
 {:/nomarkdown}
 
+See [jogger setup](/jogger) if you are configuring an existing module.
+
 ## Writing a Custom Joystick Module
 
 There are a few devices which could be used for jogging, but don't fall into the analog potentiometer category, and can't be used with the base [joystick](joystick) module.

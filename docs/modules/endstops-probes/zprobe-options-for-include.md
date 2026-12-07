@@ -60,7 +60,7 @@
             <td><setting no-version v2="zprobe.max_travel"></setting></td>
             <td class="description-cell">
                 <p>Maximum distance the probe will travel downward before giving up on a probe attempt, in millimeters — a safety feature to prevent crashes if the probe fails to trigger.</p>
-                <p>If not defined, uses the gamma_max value from endstop configuration. Set to slightly less than your build height.</p>
+                <p>On V1 the default comes from <code>gamma_max</code>. On V2 it is 200 mm. Set a limit that stops the move before the probe or tool can hit anything if it fails to trigger.</p>
             </td>
         </tr>
         <tr>
@@ -77,19 +77,17 @@
             <td class="description-cell">Probe in +Z direction instead of -Z direction. Used for specialized machine setups where the probe moves upward to find the surface rather than downward. Rarely needed for standard configurations.</td>
         </tr>
         <tr>
-            <td><setting no-version v1="zprobe.before_probe_gcode"></setting></td>
-            <td><setting no-version v2="zprobe.before_probe_gcode"></setting></td>
+            <td><setting no-version v1="leveling-strategy.rectangular-grid.before_probe_gcode"></setting></td>
+            <td><setting no-version v2="cartesian grid leveling strategy.before_probe_gcode"></setting></td>
             <td class="description-cell">
-                <p>G-code command(s) to run before each probe point. Used for deployable probes like BLTouch/3DTouch that need to extend or deploy before probing. Multiple commands can be separated by semicolons.</p>
-                <p>Example: <mcode>M280 S10</mcode> to deploy BLTouch pin.</p>
+                <p>With the <a href="/rectangular-grid-calibration-options">Cartesian grid strategy</a>, use this to deploy a deployable probe. Check the command in the <a href="/extensions/bltouch-like-probe">probe guide</a>, then try it from the console before running a grid.</p>
             </td>
         </tr>
         <tr>
-            <td><setting no-version v1="zprobe.after_probe_gcode"></setting></td>
-            <td><setting no-version v2="zprobe.after_probe_gcode"></setting></td>
+            <td><setting no-version v1="leveling-strategy.rectangular-grid.after_probe_gcode"></setting></td>
+            <td><setting no-version v2="cartesian grid leveling strategy.after_probe_gcode"></setting></td>
             <td class="description-cell">
-                <p>G-code command(s) to run after each probe point. Used for deployable probes like BLTouch/3DTouch that need to retract after probing. Multiple commands can be separated by semicolons.</p>
-                <p>Example: <mcode>M280 S90</mcode> to retract BLTouch pin.</p>
+                <p>With the <a href="/rectangular-grid-calibration-options">Cartesian grid strategy</a>, use this to retract a deployable probe. Check the command in the <a href="/extensions/bltouch-like-probe">probe guide</a>, then try it from the console before running a grid.</p>
             </td>
         </tr>
         <tr>

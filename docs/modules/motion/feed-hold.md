@@ -52,7 +52,7 @@ During the held state:
 
 ## Choosing the right stop command
 
-Feed hold preserves the active motion and allows it to resume. Use [suspend and resume](/stopping-smoothie#suspend-command-suspend--m600) for a planned SD-card or streamed-job interruption that may include heater handling and jogging. Use a hardware emergency-stop circuit or Smoothie's [kill controls](/emergencystop) when safety requires power removal or a non-resumable halt.
+Feed hold preserves the active motion and allows it to resume. Use [suspend and resume](/stopping-smoothie#suspend-command-suspend--m600) for a planned SD-card or streamed-job interruption that may include heater handling and jogging. Use a hardware [emergency-stop circuit](/emergencystop) when you need to cut power to the machine. Use the [kill controls](/killbutton) to halt the firmware.
 
 See [Stopping Smoothie](/stopping-smoothie) for a side-by-side comparison.
 

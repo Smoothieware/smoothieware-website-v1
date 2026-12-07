@@ -19,18 +19,16 @@ It is intended to run the [Smoothie modular firmware](http://smoothieware.org/) 
 
 {::nomarkdown}
 <a href="https://farm8.static.flickr.com/7270/7759993256_5c9c881eb8_z.jpg">
-  <img src="https://farm8.static.flickr.com/7270/7759993256_5c9c881eb8_z.jpg" alt="Smoothieboard Beta" style="display: block; margin: 2rem auto; min-width: 640px; width: 80%; max-width: 800px;"/>
+  <img src="https://farm8.static.flickr.com/7270/7759993256_5c9c881eb8_z.jpg" alt="Smoothieboard Beta" style="display: block; margin: 2rem auto; width: 80%; max-width: 800px; height: auto;"/>
 </a>
 {:/nomarkdown}
 
 ## Status
-A first batch of *beta* smoothieboards has been made, and has been [sold out](http://trinitylabs.com/products/beta-smoothieboard).
-
-One other vendor currently has a small non-beta batch for sale, but it won't last long. We are working on having more non-beta boards made, as well as on the 5-axis version.
+Trinitylabs sold out of the first batch of beta boards. At the time these notes were written, another vendor had made a small batch of non-beta boards and work on a five-axis board was underway.
 
 ## What can it be used for ?
 The [Smoothie](http://smoothieware.org) firmware is designed for maximum usefulness in mind. The same thing goes for SmoothieBoard. Here are some of the machines it's already possible to control using the current firmware and a SmoothieBoard:
-- 3D printers, like [repraps](http://reprap.org/wiki/Main_Page) including extruder control, bed and hotend temp control.
+- 3D printers, like [repraps](http://reprap.org/wiki/Main_Page) including [extruder control](/extruder), bed and hotend temperature control.
 - CNC mills, CNC lathes.
 - Laser cutters
 
@@ -38,9 +36,12 @@ And with more to come: laser engraving, SMT pick and place machine, foam cutter,
 
 ## [Getting one](/getting-smoothieboard)
 
-You can now get a smoothieboard [here](/getting-smoothieboard).
+If you already have this board, use the [beta board setup guide](/smoothieboard-beta-guide). For later hardware, see [Getting a Smoothieboard](/getting-smoothieboard).
 
 ## Price
+
+These are the prices quoted for the first batch.
+
 We intend to have the best price possible right from the first batch. That would be $120 for the bare ( bare meaning working, just without connectors ) board, an additional $10 for the microSD card and USB cable if you don't have them already, and same thing $10 more for screw terminals, pin headers and power connectors.
 
 So **about $140** for a complete reprap controller, placing it in the same price range as the cheapest current barebones 8bit reprap controllers ( [Sanguinololu](http://reprap.org/wiki/Sanguinololu), [PrintrBoard](http://reprap.org/wiki/Printrboard) ), for a much more feature-packed board.
@@ -95,13 +96,13 @@ Most connectors on smoothieboard are broken out to the borders for easy access:
 
 {::nomarkdown}
 <a href="https://farm8.static.flickr.com/7263/7832149516_76d367a105_b.jpg">
-  <img src="https://farm8.static.flickr.com/7263/7832149516_76d367a105_b.jpg" alt="Smoothieboard Wiring" style="display: block; margin: 2rem auto; min-width: 640px; width: 80%; max-width: 800px;"/>
+  <img src="https://farm8.static.flickr.com/7263/7832149516_76d367a105_b.jpg" alt="Smoothieboard Wiring" style="display: block; margin: 2rem auto; width: 80%; max-width: 800px; height: auto;"/>
 </a>
 {:/nomarkdown}
 
 {::nomarkdown}
 <a href="https://github.com/Bouni/smoothieboard-graphics/blob/master/smoothieboard-wiring.png?raw=true">
-  <img src="https://github.com/Bouni/smoothieboard-graphics/blob/master/smoothieboard-wiring.png?raw=true" alt="Smoothieboard Diagram" style="display: block; margin: 2rem auto; min-width: 640px; width: 80%; max-width: 800px; background-color: #f8f8f8;"/>
+  <img src="https://github.com/Bouni/smoothieboard-graphics/blob/master/smoothieboard-wiring.png?raw=true" alt="Smoothieboard Diagram" style="display: block; margin: 2rem auto; width: 80%; max-width: 800px; height: auto; background-color: #f8f8f8;"/>
 </a>
 {:/nomarkdown}
 
@@ -198,7 +199,7 @@ Each thermistor has a couple of 2.54mm pins (allowing for pin connectors or scre
 
 {::nomarkdown}
 <a href="https://farm9.static.flickr.com/8437/7831724724_2e1f40d8f7_b.jpg">
-  <img src="https://farm9.static.flickr.com/8437/7831724724_2e1f40d8f7_b.jpg" alt="Smoothieboard Internal Components" style="display: block; margin: 2rem auto; min-width: 640px; width: 80%; max-width: 800px;"/>
+  <img src="https://farm9.static.flickr.com/8437/7831724724_2e1f40d8f7_b.jpg" alt="Smoothieboard Internal Components" style="display: block; margin: 2rem auto; width: 80%; max-width: 800px; height: auto;"/>
 </a>
 {:/nomarkdown}
 

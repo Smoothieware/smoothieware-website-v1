@@ -20,6 +20,8 @@ Smoothie is a community effort, and any help is very welcome.
 
 In order to make everybody's life easier, and keep the codebase clean and manageable, here are a few rules you should follow when coding Smoothie stuff:
 
+The examples below come from V1. See [Compiling Smoothie](/compiling-smoothie) for the build instructions for both firmware versions.
+
 ## Do not include other headers in a header file unless absolutely necessary to define something in that header
 
 Un-necessary includes clutter the code, and makes compile time longer.
@@ -94,7 +96,7 @@ This is rarely needed and is only currently used by the makefile and main.cpp to
 
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
-  <iframe width="640" height="360" src="https://www.youtube.com/embed/SsoOG6ZeyUI" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  <iframe width="640" height="360" style="max-width: 100%; aspect-ratio: 16 / 9; height: auto;" src="https://www.youtube.com/embed/SsoOG6ZeyUI" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 </div>
 {:/nomarkdown}
 
@@ -122,7 +124,7 @@ If other changes need to be made that are not directly related to this change bu
 
 ## Do not use blocking wait loops
 
-There must not be any blocking wait loops in the code, there is no RTOS here so a blocking wait loop stops everything from running, and if long enough will trigger the watchdog timer.
+On V1, a blocking wait loop stops the rest of the firmware from running. If it takes too long, the watchdog will reset the board.
 
 In the case of needing to wait for several milliseconds you can use the `safe_delay_ms` or `safe_delay_us` function call, which will call on_idle() to keep things going.
 
