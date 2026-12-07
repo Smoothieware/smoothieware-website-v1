@@ -133,7 +133,7 @@ The old Pro design was meant to have five drivers and an FPGA for step generatio
 
 In production since 2013. Smoothieboard v1 was the first released Smoothieboard and has received several updates over the years. It has gone from an experimental project to a widely used system trusted by thousands of makers worldwide.
 
-[![Smoothieboard v1](/images/smoothieboard-fritzing.png)](/images/smoothieboard-fritzing.png)
+[![Smoothieboard v1](/images/smoothieboard-v1/smoothieboard-v1.svg)](/images/smoothieboard-v1/smoothieboard-v1.svg)
 
 ### Features
 

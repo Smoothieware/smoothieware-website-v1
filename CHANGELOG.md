@@ -12,6 +12,8 @@ History: see CHANGELOG.archive.md.
 
 ### Changed
 
+- Update Smoothieboard V1 board art, pin diagrams, wiring figures and status LED illustrations across the documentation.
+
 - Review the documentation page by page, improve links between guides, and replace whole-article embeds with local instructions where useful. Update the wiki editing guide for generated titles, headings and contents navigation.
 - Bring ten extension-board guides into alignment with shared mounting, wiring and configuration examples.
 - Refresh ten extension-board guides with verified drawings, renders and downloads, and add the Basic H-bridge guide.

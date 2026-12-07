@@ -1,6 +1,6 @@
 {::nomarkdown}
-<a href="https://assets.smoothieware.org/images/recovered/limit-switch.png">
-  <img src="https://assets.smoothieware.org/images/recovered/limit-switch.png" alt="A mechanical limit switch" style="width: 200px; height: 200px; float: right; margin-left: 1rem;"/>
+<a href="/images/smoothieboard-v1/smoothieboard-v1-endstop-headers.svg">
+  <img src="/images/smoothieboard-v1/smoothieboard-v1-endstop-headers.svg" alt="A mechanical limit switch" style="width: 200px; height: 200px; float: right; margin-left: 1rem;"/>
 </a>
 {:/nomarkdown}
 
@@ -56,8 +56,8 @@ End-stops can also be used as limit switches which prevent the machine from atte
 
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
-  <a href="https://assets.smoothieware.org/images/recovered/limit-switch.png">
-    <img src="https://assets.smoothieware.org/images/recovered/limit-switch.png" alt="Six endstops" style="width: min(100%, 430px); height: auto;"/>
+  <a href="/images/smoothieboard-v1/smoothieboard-v1-endstop-headers.svg">
+    <img src="/images/smoothieboard-v1/smoothieboard-v1-endstop-headers.svg" alt="Six endstops" style="width: min(100%, 430px); height: auto;"/>
   </a>
   <p><em>There are 6 of them, two for each axis</em></p>
 </div>
@@ -90,8 +90,8 @@ Use **C** and **NC** for the usual wiring.
 
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
-  <a href="https://assets.smoothieware.org/images/recovered/end-stops.png">
-    <img src="https://assets.smoothieware.org/images/recovered/end-stops.png" alt="Endstop wiring diagram" style="display: block; width: min(100%, 720px); height: auto; margin: 0 auto;"/>
+  <a href="/images/smoothieboard-v1/smoothieboard-v1-endstop-switch-wiring.svg">
+    <img src="/images/smoothieboard-v1/smoothieboard-v1-endstop-switch-wiring.svg" alt="Endstop wiring diagram" style="display: block; width: min(100%, 720px); height: auto; margin: 0 auto;"/>
   </a>
   <p><em>You want to connect the <strong>Signal</strong> (green in the schematic) and <strong>Ground</strong> (blue in the schematic) pins for the end-stop on the Smoothieboard, to the <strong>C</strong> and <strong>NC</strong> connection points on the end-stop.</em></p>
 </div>

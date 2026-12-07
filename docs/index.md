@@ -217,8 +217,8 @@ Note, Smoothieboards come completely pre-flashed, you do not need to compile or 
 More: [Windows Drivers](windows-drivers), [Linux Drivers](linux-drivers), [Mac Drivers](mac-drivers), [New Features](new-features), [Gallery](gallery)
 
 {::nomarkdown}
-<a id="board-image-link" href="/images/smoothieboard-fritzing-blue.png">
-  <img id="board-image" src="/images/smoothieboard-fritzing-blue.png" alt="Smoothieboard Fritzing" style="float: right; margin-left: 1rem; min-width:300px; max-width: 400px"/>
+<a id="board-image-link" href="/images/smoothieboard-v1/smoothieboard-v1.svg">
+  <img id="board-image" src="/images/smoothieboard-v1/smoothieboard-v1.svg" alt="Smoothieboard V1.0a component-side view" style="float: right; margin-left: 1rem; min-width:300px; max-width: 400px"/>
 </a>
 {:/nomarkdown}
 

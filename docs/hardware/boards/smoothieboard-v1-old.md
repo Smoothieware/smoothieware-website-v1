@@ -104,8 +104,8 @@ If you are just hunting for part numbers, the bill of materials is [also availab
 - [Schematics](smoothieboard-schematic)
 
 {::nomarkdown}
-<a href="https://github.com/Bouni/smoothieboard-graphics/blob/master/smoothieboard.png?raw=true">
-  <img src="https://github.com/Bouni/smoothieboard-graphics/blob/master/smoothieboard.png?raw=true" alt="Smoothieboard Illustration" style="width: 640px; height: auto; display: block; margin: 2rem auto; background-color: #f8f8f8;"/>
+<a href="/images/smoothieboard-v1/smoothieboard-v1.svg">
+  <img src="/images/smoothieboard-v1/smoothieboard-v1.svg" alt="Smoothieboard Illustration" style="width: 640px; height: auto; display: block; margin: 2rem auto; background-color: #f8f8f8;"/>
 </a>
 {:/nomarkdown}
 

@@ -23,8 +23,8 @@ This is a step-by-step guide to connecting your board to the various components 
 This guide is a [community](/irc) effort, and this page is a Wiki. Please don't hesitate to [edit it](#_editpage) to fix mistakes and add information, any help is very welcome.
 
 {::nomarkdown}
-<a href="/images/smoothieboard-fritzing.png">
-  <img src="/images/smoothieboard-fritzing.png" alt="Smoothieboard Fritzing" style="width: 500px; float: right; margin-left: 1rem;"/>
+<a href="/images/smoothieboard-v1/smoothieboard-v1.svg">
+  <img src="/images/smoothieboard-v1/smoothieboard-v1.svg" alt="Smoothieboard V1.0a component-side view" style="width: 500px; float: right; margin-left: 1rem;"/>
 </a>
 {:/nomarkdown}
 

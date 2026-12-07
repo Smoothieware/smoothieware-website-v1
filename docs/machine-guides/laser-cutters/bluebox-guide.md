@@ -170,8 +170,8 @@ You will want to connect 24V power to the VBB input on the Smoothieboard, 5V pow
 
 </div>
 <div class="col md-6">
-<a href="/images/polarity.png">
-  <img src="/images/polarity.png" alt="Smoothieboard Polarity" style="width: 200px; height: 200px; float: right; margin-left: 1rem;"/>
+<a href="/images/smoothieboard-v1/smoothieboard-v1-power-polarity.svg">
+  <img src="/images/smoothieboard-v1/smoothieboard-v1-power-polarity.svg" alt="Smoothieboard Polarity" style="width: 200px; height: 200px; float: right; margin-left: 1rem;"/>
 </a>
 </div>
 </div>

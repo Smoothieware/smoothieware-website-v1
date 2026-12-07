@@ -28,7 +28,7 @@ function get_display_version() {
 }
 
 // src/site/page-specific/homepage.ts
-var V1_IMAGE = "/images/smoothieboard-fritzing-blue.png";
+var V1_IMAGE = "/images/smoothieboard-v1/smoothieboard-v1.svg";
 var V2_IMAGE = "https://assets.smoothieware.org/images/v2-prime-render.png";
 function is_homepage() {
   const path = window.location.pathname;

@@ -1,0 +1,10 @@
+Smoothieboard V1 illustrations
+
+The component-side board view and diagrams that incorporate it adapt Bouni’s
+Smoothieboard Graphics (https://github.com/Bouni/smoothieboard-graphics)
+under Creative Commons Attribution-ShareAlike 3.0
+(https://creativecommons.org/licenses/by-sa/3.0/).
+
+The adaptation restyles the board and its component detail and includes
+new wiring layouts. External driver illustrations reuse the DQ860MA face
+from the original Smoothieware external-driver.svg.

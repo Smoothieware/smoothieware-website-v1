@@ -8,8 +8,8 @@
 {:/nomarkdown}
 
 {::nomarkdown}
-<a href="/images/smoothieboard-logic-inputs.svg">
-  <img src="/images/smoothieboard-logic-inputs.svg" alt="Logic Power Inputs" style="width: 300px; float: right; margin-left: 1rem;"/>
+<a href="/images/smoothieboard-v1/smoothieboard-v1-logic-power-sources.svg">
+  <img src="/images/smoothieboard-v1/smoothieboard-v1-logic-power-sources.svg" alt="Logic Power Inputs" style="width: 300px; float: right; margin-left: 1rem;"/>
 </a>
 {:/nomarkdown}
 

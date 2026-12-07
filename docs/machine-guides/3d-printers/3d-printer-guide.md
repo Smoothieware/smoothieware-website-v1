@@ -22,8 +22,8 @@ This guide is a [community](/irc) effort, and this page is a Wiki. Please don't 
 On a typical 3D printer setup, installing a Smoothieboard will mean you do the following things: 
 
 {::nomarkdown}
-<a href="/images/smoothieboard-fritzing.png">
-  <img src="/images/smoothieboard-fritzing.png" alt="Smoothieboard Fritzing" style="float: right; margin-left: 1rem; width: 500px;"/>
+<a href="/images/smoothieboard-v1/smoothieboard-v1.svg">
+  <img src="/images/smoothieboard-v1/smoothieboard-v1.svg" alt="Smoothieboard V1.0a component-side view" style="float: right; margin-left: 1rem; width: 500px;"/>
 </a>
 {:/nomarkdown}
 
@@ -130,8 +130,8 @@ By reading that resistance, we can determine the temperature of a hot-end or a h
 This allows Smoothie to turn the heater on or off depending on the temperature it reads, to achieve the desired temperature.
 
 {::nomarkdown}
-<a href="/images/thermistor-inputs.png">
-  <img src="/images/thermistor-inputs.png" alt="Thermistor inputs" style="width: 300px; height: 200px; float: right; margin-left: 1rem;"/>
+<a href="/images/smoothieboard-v1/smoothieboard-v1-thermistor-inputs.svg">
+  <img src="/images/smoothieboard-v1/smoothieboard-v1-thermistor-inputs.svg" alt="Thermistor inputs" style="width: 300px; height: 200px; float: right; margin-left: 1rem;"/>
 </a>
 {:/nomarkdown}
 
@@ -309,8 +309,8 @@ This means we will make 4 connections:
 
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
-  <a href="/images/example-heating-setup.svg">
-    <img src="/images/example-heating-setup.svg" alt="Example wiring with a hotend and a heated bed" style="min-width: 640px; height: auto;"/>
+  <a href="/images/smoothieboard-v1/smoothieboard-v1-heating-example.svg">
+    <img src="/images/smoothieboard-v1/smoothieboard-v1-heating-example.svg" alt="Example wiring with a hotend and a heated bed" style="min-width: 640px; height: auto;"/>
   </a>
   <p><em>Note how the mosfets need power provided to their power inputs</em></p>
 </div>
@@ -360,8 +360,8 @@ Now wire the fan to the output for that MOSFET (here it is the first small MOSFE
 
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
-  <a href="/images/fan-basic.svg">
-    <img src="/images/fan-basic.svg" alt="Wiring a fan to a small mosfet" style="min-width: 640px; height: auto;"/>
+  <a href="/images/smoothieboard-v1/smoothieboard-v1-fan-wiring.svg">
+    <img src="/images/smoothieboard-v1/smoothieboard-v1-fan-wiring.svg" alt="Wiring a fan to a small mosfet" style="min-width: 640px; height: auto;"/>
   </a>
   <p><em>The fan is wired to the output for the first small mosfet (watch the polarity, and make sure you always add a diode when wiring a fan), and the small mosfets are getting power via their power input. (NB Note - newer revisions of the Smoothieboard now come with the Diodes installed on the Small Mosfets - do a visual check to confirm)</em></p>
 </div>

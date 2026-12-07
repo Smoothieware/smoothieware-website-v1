@@ -101,8 +101,8 @@ Most connectors on smoothieboard are broken out to the borders for easy access:
 {:/nomarkdown}
 
 {::nomarkdown}
-<a href="https://github.com/Bouni/smoothieboard-graphics/blob/master/smoothieboard-wiring.png?raw=true">
-  <img src="https://github.com/Bouni/smoothieboard-graphics/blob/master/smoothieboard-wiring.png?raw=true" alt="Smoothieboard Diagram" style="display: block; margin: 2rem auto; width: 80%; max-width: 800px; height: auto; background-color: #f8f8f8;"/>
+<a href="/images/smoothieboard-v1/smoothieboard-v1-wiring-chart.svg">
+  <img src="/images/smoothieboard-v1/smoothieboard-v1-wiring-chart.svg" alt="Smoothieboard Diagram" style="display: block; margin: 2rem auto; width: 80%; max-width: 800px; height: auto; background-color: #f8f8f8;"/>
 </a>
 {:/nomarkdown}
 

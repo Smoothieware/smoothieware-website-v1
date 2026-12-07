@@ -62,8 +62,8 @@ Personally, I got a MYJG40W from [jnmydy.com](http://www.jnmydy.com) and I can't
 But I made it work with this schema:
 
 {::nomarkdown}
-<a href="/images/k40-wiring.png">
-  <img src="/images/k40-wiring.png" alt="K40 Wiring" style="width:100%; max-width: 640px; display: block; margin: 1rem auto;"/>
+<a href="/images/smoothieboard-v1/smoothieboard-v1-k40-wiring.svg">
+  <img src="/images/smoothieboard-v1/smoothieboard-v1-k40-wiring.svg" alt="K40 Wiring" style="width:100%; max-width: 640px; display: block; margin: 1rem auto;"/>
 </a>
 {:/nomarkdown}
 

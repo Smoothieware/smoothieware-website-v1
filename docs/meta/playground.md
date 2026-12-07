@@ -45,8 +45,8 @@ M104 S200  ; Set hotend temperature
 
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
-  <a href="/images/smoothieboard-fritzing.png">
-    <img src="/images/smoothieboard-fritzing.png" alt="Example Image" style="width: 400px; max-width: 100%; height: auto;"/>
+  <a href="/images/smoothieboard-v1/smoothieboard-v1.svg">
+    <img src="/images/smoothieboard-v1/smoothieboard-v1.svg" alt="Example Image" style="width: 400px; max-width: 100%; height: auto;"/>
   </a>
   <p style="margin-top: 0.5rem; font-style: italic;">Example centered image with caption</p>
 </div>

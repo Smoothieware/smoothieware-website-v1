@@ -173,8 +173,8 @@ This is the related circuit diagram for the converter.
 
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
-  <a href="https://assets.smoothieware.org/images/recovered/analog-wiring.png">
-    <img src="https://assets.smoothieware.org/images/recovered/analog-wiring.png" alt="VFD adapter board wiring" style="min-width: 640px; width: 640px; max-width: 100%; height: auto;"/>
+  <a href="/images/smoothieboard-v1/smoothieboard-v1-analog-vfd-wiring.svg">
+    <img src="/images/smoothieboard-v1/smoothieboard-v1-analog-vfd-wiring.svg" alt="VFD adapter board wiring" style="min-width: 640px; width: 640px; max-width: 100%; height: auto;"/>
   </a>
   <p style="font-style: italic; margin-top: 0.5rem;">VFD adapter board wiring - How to connect it to your Smoothieboard and VFD</p>
 </div>
@@ -272,8 +272,8 @@ This is the related circuit diagram for the converter.
 
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
-  <a href="/images/rs485wiring.png">
-    <img src="/images/rs485wiring.png" alt="VFD Modbus wiring" style="min-width: 640px; width: 640px; max-width: 100%; height: auto;"/>
+  <a href="/images/smoothieboard-v1/smoothieboard-v1-modbus-vfd-wiring.svg">
+    <img src="/images/smoothieboard-v1/smoothieboard-v1-modbus-vfd-wiring.svg" alt="VFD Modbus wiring" style="min-width: 640px; width: 640px; max-width: 100%; height: auto;"/>
   </a>
   <p style="font-style: italic; margin-top: 0.5rem;">VFD Modbus wiring - How to connect it to the Smoothieboard and the VFD</p>
 </div>

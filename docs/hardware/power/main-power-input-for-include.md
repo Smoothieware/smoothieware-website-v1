@@ -208,10 +208,10 @@ On the Smoothieboard they are indicated simply as **+** and **-**.
 {::nomarkdown}
 <sl-alert variant = "primary" open>
 <sl-icon  slot    = "icon" name = "diagram-3"></sl-icon>
-  <a href="/images/main-power-input.png">
-    <img src="/images/main-power-input.png" style="width: 100%;"/>
+  <a href="/images/smoothieboard-v1/smoothieboard-v1-main-power-input.svg">
+    <img src="/images/smoothieboard-v1/smoothieboard-v1-main-power-input.svg" style="width: 100%;"/>
   </a>
-  <p><strong>Wiring Diagram:</strong> Refer to the <a href="https://github.com/Bouni/smoothieboard-graphics/blob/master/smoothieboard-power.png?raw=true">Smoothieboard power connection diagram</a> for visual reference on connecting power supplies. </p>
+  <p><strong>Wiring Diagram:</strong> Refer to the <a href="/images/smoothieboard-v1/smoothieboard-v1-main-power-input.svg">Smoothieboard power connection diagram</a> for visual reference on connecting power supplies. </p>
 </sl-alert>
 {:/nomarkdown}
 

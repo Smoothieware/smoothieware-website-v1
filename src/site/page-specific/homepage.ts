@@ -50,7 +50,7 @@ interface FireworksInstance {
 }
 
 // Image paths for v1 and v2 boards
-const V1_IMAGE = '/images/smoothieboard-fritzing-blue.png';
+const V1_IMAGE = '/images/smoothieboard-v1/smoothieboard-v1.svg';
 const V2_IMAGE = '/images/v2-prime-render.png';
 
 /**

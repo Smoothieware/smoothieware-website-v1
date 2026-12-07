@@ -41,7 +41,7 @@ This is an internal placeholder page used to work on icons for the top menu. If 
     <div style="font-size: 0.8em;">Manual</div>
   </div>
   <div style="text-align: center;">
-    <a href="/images/smoothieboard-fritzing.png"><img src="/images/smoothieboard-fritzing.png" alt="Smoothieboard" style="width: 40px;"/></a>
+    <a href="/images/smoothieboard-v1/smoothieboard-v1.svg"><img src="/images/smoothieboard-v1/smoothieboard-v1.svg" alt="Smoothieboard" style="width: 40px;"/></a>
     <div style="font-size: 0.8em;">Board</div>
   </div>
   <div style="text-align: center;">
@@ -76,7 +76,7 @@ This is an internal placeholder page used to work on icons for the top menu. If 
     <div style="font-size: 0.9em;">Manual</div>
   </div>
   <div style="text-align: center;">
-    <a href="/images/smoothieboard-fritzing.png"><img src="/images/smoothieboard-fritzing.png" alt="Smoothieboard" style="width: 64px;"/></a>
+    <a href="/images/smoothieboard-v1/smoothieboard-v1.svg"><img src="/images/smoothieboard-v1/smoothieboard-v1.svg" alt="Smoothieboard" style="width: 64px;"/></a>
     <div style="font-size: 0.9em;">Board</div>
   </div>
   <div style="text-align: center;">

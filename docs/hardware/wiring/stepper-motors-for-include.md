@@ -40,7 +40,7 @@ Smoothieboards have drivers for bipolar stepper motors. Check the driver current
   <br><br>
   The reprap community defines a good stepper motor like this: <em>Ideal stepper is (for reprap printers and similar small CNC using microstepping drivers on 12-24v supply) NEMA17 size, rated 1.5A to 1.8A or less, 1-4ohm winding resistance, 3 to 8 mH, 62oz.in (0.44Nm, 4.5kg.cm) or more of torque, 1.8 or 0.9 degrees per step (200/400 steps/rev respectively), for example the kysan 1124090/42BYGH4803 or the rattm 17HS8401 or Wantai</em>
   <br><br>
-  See: <a href="https://github.com/Bouni/smoothieboard-graphics/blob/master/smoothieboard-stepper-wiring.png?raw=true">Stepper motor wiring</a> - <strong>Be careful you get the coils right</strong>.
+  See: <a href="/images/smoothieboard-v1/smoothieboard-v1-stepper-wiring.svg">Stepper motor wiring</a> - <strong>Be careful you get the coils right</strong>.
 </sl-alert>
 {:/nomarkdown}
 
@@ -62,8 +62,8 @@ Now to connect the wires to the Smoothieboard. Let's call one coil A, and the ot
 
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
-  <a href="/images/smoothieboard-steppers-wiring.png">
-    <img src="/images/smoothieboard-steppers-wiring.png" alt="How to properly connect stepper motors" style="width: 640px; max-width: 100%; height: auto;"/>
+  <a href="/images/smoothieboard-v1/smoothieboard-v1-stepper-coil-pairs.svg">
+    <img src="/images/smoothieboard-v1/smoothieboard-v1-stepper-coil-pairs.svg" alt="How to properly connect stepper motors" style="width: 640px; max-width: 100%; height: auto;"/>
   </a>
   <p style="font-style: italic; margin-top: 0.5rem;">If you don't get it right, it won't work properly</p>
 </div>
@@ -73,8 +73,8 @@ Once your stepper motor is properly connected to your Smoothieboard, it is ready
 
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
-  <a href="/images/stepper-basic.png">
-    <img src="/images/stepper-basic.png" alt="Wiring a stepper motor to a stepper motor driver" style="width: 640px; max-width: 100%; height: auto;"/>
+  <a href="/images/smoothieboard-v1/smoothieboard-v1-stepper-wiring.svg">
+    <img src="/images/smoothieboard-v1/smoothieboard-v1-stepper-wiring.svg" alt="Wiring a stepper motor to a stepper motor driver" style="width: 640px; max-width: 100%; height: auto;"/>
   </a>
   <p style="font-style: italic; margin-top: 0.5rem;">In this example, a stepper motor is connected to the M1 driver, and power is provided to VBB (the main power input).</p>
 </div>

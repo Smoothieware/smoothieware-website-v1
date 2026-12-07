@@ -23,8 +23,8 @@ To find out where to purchase a Smoothieboard, see **[Getting Smoothieboard](get
 
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
-  <a href="/images/smoothieboard-fritzing.png">
-    <img src="/images/smoothieboard-fritzing.png" alt="Smoothieboard Fritzing Diagram" style="width: 80%; max-width: 100%; height: auto;"/>
+  <a href="/images/smoothieboard-v1/smoothieboard-v1.svg">
+    <img src="/images/smoothieboard-v1/smoothieboard-v1.svg" alt="Smoothieboard V1.0a component-side view" style="width: 80%; max-width: 100%; height: auto;"/>
   </a>
 </div>
 {:/nomarkdown}
@@ -156,8 +156,8 @@ The board has 6 endstop inputs. These can be used for [limit switches](endstops)
 They can also be used to connect probes, for example for bed leveling or [automated machine calibration](zprobe).
 
 See [Endstops](endstops) and [Probes](zprobe).
-<a href="https://assets.smoothieware.org/images/recovered/limit-switch.png">
-  <img src="https://assets.smoothieware.org/images/recovered/limit-switch.png" alt="Limit Switches"/>
+<a href="/images/smoothieboard-v1/smoothieboard-v1-endstop-headers.svg">
+  <img src="/images/smoothieboard-v1/smoothieboard-v1-endstop-headers.svg" alt="Limit Switches"/>
 </a>
 
 ## Power Inputs
@@ -187,13 +187,15 @@ See [Pinout](pinout).
 
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
-  <a href="https://github.com/Bouni/smoothieboard-graphics/blob/master/smoothieboard-wiring.png?raw=true">
-    <img src="https://github.com/Bouni/smoothieboard-graphics/blob/master/smoothieboard-wiring.png?raw=true" alt="Smoothieboard Wiring" style="width: 80%; max-width: 100%; height: auto; background-color: #f8f8f8;"/>
+  <a href="/images/smoothieboard-v1/smoothieboard-v1-wiring-chart.svg">
+    <img src="/images/smoothieboard-v1/smoothieboard-v1-wiring-chart.svg" alt="Smoothieboard Wiring" style="width: 80%; max-width: 100%; height: auto; background-color: #f8f8f8;"/>
   </a>
 </div>
 {:/nomarkdown}
 
 ## Sources
+
+[Illustration credits and license](/images/smoothieboard-v1/attribution.txt)
 
 Oh and by the way, it's all [Open Hardware](http://en.wikipedia.org/wiki/Open-source_hardware) (CERN OHL and GPL-licensed).
 
