@@ -6,6 +6,9 @@ History: see CHANGELOG.archive.md.
 
 ## [Unreleased]
 
+- New ROS page at /robot-operating-system: the micro-ROS firmware for Smoothieboard V2 Prime (flashing, configuration, connecting, use, interfaces). /ros redirects to it; the previous USB and G-code ROS guide is now a chapter of it. The micro-ROS Prime firmware binary is available for download from it.
+- Rewrite the start of the ROS guide and link USB, extruder, Pronterface, and board configuration instructions.
+
 - The PT100 guide now compares the Smoothieware V1 settings and wiring for PT100 and PT1000 probes and explains the firmware support on V2.
 - Clarify that the E3D PT100 amplifier setup uses Smoothie V1 firmware.
 
