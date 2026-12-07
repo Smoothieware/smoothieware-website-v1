@@ -4,9 +4,9 @@
 </a>
 {:/nomarkdown}
 
-[bCNC](https://github.com/vlachoudis/bCNC) is a free program you can use to send G-code to the Smoothieboard on your mill or laser cutter.
+[bCNC](https://github.com/vlachoudis/bCNC) is a program that makes it convenient to use Smoothie as a CNC mill or laser cutter, and better yet, it is free!
 
-You can set work coordinates, do some basic CAM and use the pendant from a browser.
+It also comes with several features useful for CNC and laser work, such as a work coordinate system, basic CAM, and a remote pendant web app (you can use the pendant from a browser).
 
 {::nomarkdown}
 <sl-alert variant="danger" open>
@@ -23,20 +23,20 @@ You can set work coordinates, do some basic CAM and use the pendant from a brows
 </a>
 {:/nomarkdown}
 
-For this setup, use the Edge CNC firmware build.
+The first step is to update your Smoothieboard to the latest edge version of the CNC firmware build, as support for bCNC is relatively new.
 
 Before you change firmware, save a copy of your config, config-override and old firmware.
 
 See [flashing firmware](/flashing-smoothie-firmware) for more help.
 
-Get bCNC from [its GitHub repository](https://github.com/vlachoudis/bCNC).
+The second step is to get bCNC, which is available at [bCNC's GitHub repository](https://github.com/vlachoudis/bCNC).
 
 Extract the archive and install the dependencies listed in its README. On Windows, run `bCNC.bat`.
 
 Once installed, select Smoothieboard from the drop-down menu on the communication panel under the File tab and edit the machine configuration under the Tools tab.
 
-Check that bCNC can send commands to Smoothie before you run a job.
+Once all of these things are done, you are ready to use bCNC with Smoothie. Check that bCNC can send commands to Smoothie before you run a job.
 
 ## Compatibility Note
 
-Try [feed hold](/feed-hold) before relying on it in a job. bCNC and Smoothie do not always agree on how to pause. If bCNC stops responding after an abort, close it and start it again. See [Stopping Smoothie](/stopping-smoothie) for the controls on the board.
+Unfortunately bCNC is not 100% compatible with Smoothie. It mostly works, but feed hold does not work as expected, and after an abort or stop bCNC may need to be exited and restarted, as it currently does not handle the way Smoothie does abort properly. Try [feed hold](/feed-hold) before relying on it in a job. bCNC and Smoothie do not always agree on how to pause. If bCNC stops responding after an abort, close it and start it again. See [Stopping Smoothie](/stopping-smoothie) for the controls on the board.

@@ -10,7 +10,7 @@
 {:/nomarkdown}
 ## PID Autotuning
 
-You can have Smoothie find the P, I and D values for your heater. It heats and cools the assembly several times and measures how it responds. Run this from a [serial terminal](/connecting-smoothie), with the heater and its sensor installed as you will use them. Stay with the machine while it runs.
+Smoothie can automatically tune (find) your P, I, and D factors using a process described [here](http://brettbeauregard.com/blog/2012/01/arduino-pid-autotune-library/). It heats and cools the assembly several times and measures how it responds. Run this from a [serial terminal](/connecting-smoothie), with the heater and its sensor installed as you will use them. Stay with the machine while it runs.
 
 {::nomarkdown}
 <versioned orientation="vertical">
@@ -23,7 +23,7 @@ Send `M301` by itself to list the controllers and find the one you want to tune.
 M303 E0 S190
 ```
 
-`E0` selects controller 0 and `S190` is the target temperature. To stop the tune, send `M304`. Use a serial terminal or Telnet for this command. On V1 the web interface can run out of memory while it collects the output.
+`E0` selects controller 0 (the number of the heater or bed temperature control module, determined by the order they appear in the config file: 0 for the hotend and 1 for the bed here) and `S190` is the target temperature. Use the temperature you will be using your heater at in real life. To stop the tune, send `M304`. Use a serial terminal or Telnet for this command. On V1 the web interface can run out of memory while it collects the output.
 
 {::nomarkdown}
 </v1>
@@ -43,6 +43,39 @@ Wait for the tune before sending more commands. To stop it, send Control-X from 
 </versioned>
 {:/nomarkdown}
 
-Use a temperature you actually run at, within the limits of your heater assembly. When the tune finishes, Smoothie prints `Kp`, `Ki` and `Kd` and starts using them. Put those numbers in `p_factor`, `i_factor` and `d_factor` in your configuration, respectively. You can also use `M500` to save the settings to the [configuration override file](/configuring-smoothie#config-overrides).
+When you run the command, tuning begins. The exact lines depend on the version, but the V1 output looks like this:
+
+```
+Target: 190.0
+Start PID tune, command is M303 E0 S190
+T: Starting PID Autotune, M304 aborts
+ok
+T:  21.3/190.0 @80 1 0/8
+T:  22.0/190.0 @80 1 0/8
+T:  22.3/190.0 @80 1 0/8
+T:  22.1/190.0 @80 1 0/8
+Etc...
+```
+
+It continues for 3 to 8 cycles, heating up, cooling down. Then:
+
+```
+Cycle 4: max: 246.189, min: 227.627, avg separation: 0.418274
+	Ku: 34.9838, Pu: 39.85
+	Trying:
+	Kp:  21.0
+	Ki: 1.053
+	Kd:   105
+PID Autotune Complete! The settings above have been loaded into memory, but not written to your config file.
+```
+
+Use a temperature you actually run at, within the limits of your heater assembly. When the tune finishes, Smoothie prints `Kp`, `Ki` and `Kd` and starts using them. Put those numbers in `p_factor`, `i_factor` and `d_factor` in your configuration, respectively. Alternatively, {::nomarkdown}<mcode>M301</mcode>{:/nomarkdown} can be used to set the PID values and they can be saved with `M500`. `M500` saves the settings to the [configuration override file](/configuring-smoothie#config-overrides) automatically.
 
 Heat it up again and watch how it settles. If it still goes too far past the target, see [fine-tuning temperature control](/temperaturecontrol-fine-tuning).
+
+{::nomarkdown}
+<sl-alert variant="warning" open>
+  <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
+  Do not send <mcode>M303</mcode> over the web interface, use Telnet, Pronterface, or any other serial terminal.<br><br>If sent over the web, the answers will accumulate in Smoothie's RAM and may crash it.
+</sl-alert>
+{:/nomarkdown}

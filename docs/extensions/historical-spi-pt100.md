@@ -147,7 +147,7 @@ Check the fitted links and the [pinout](#pinout) before wiring the probe. The st
   </li>
   <li class="xb-step">
     <h3>Set up and check</h3>
-    <p>Connect one probe lead to P3 contact 2 (RTDIN+) and the other to P2 contact 1 (RTDIN−). Leave the other probe terminals empty for this setup.</p>
+    <p>Connect one probe lead to P3 contact 2 (RTDIN+) and the other to P2 contact 1 (RTDIN−; contact 2 of P2 is FORCE−). Leave the other probe terminals empty for this setup.</p>
   </li>
   <li class="xb-step">
     <h3>Set up and check</h3>

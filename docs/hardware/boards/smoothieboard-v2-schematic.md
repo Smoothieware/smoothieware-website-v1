@@ -317,6 +317,10 @@ External 5V ────────────► MT9700 Current Limit ──�
 | **Output Inductor** | L3 (22µH) |
 | **Output Capacitors** | C112, C119 (22µF each) |
 
+The input is VMOT (12-24V, 36V maximum).
+
+**Disable jumper:** JP16 (near the OSHW logo, top side) is cut to disable the onboard 5V regulator.
+
 See the [TPS5430 datasheet](https://www.ti.com/product/TPS5430) for regulator specifications and [logic power](/logic-power) before changing how you power the board.
 
 ### 3.3 3.3V DC-DC Converter (MT3410L)
@@ -376,7 +380,7 @@ Uses SQ3493EV dual N-channel MOSFETs with MBT3906DW1 transistor control.
 </figure>
 {:/nomarkdown}
 
-The VMOT detection circuit uses U25 (BD4722G) to report a drop in motor supply voltage to the MCU.
+The VMOT detection circuit uses U25 (BD4722G) to report a drop in motor supply voltage to the MCU. It signals the MCU when VMOT falls below the safe operating threshold, which protects the motor drivers during brownout conditions.
 
 ### 3.7 External 5V and USB Power
 
@@ -406,7 +410,7 @@ Both USB 5V and external 5V inputs are protected by MT9700 current limiting swit
 </figure>
 {:/nomarkdown}
 
-The coin cell supplies the real-time clock when main power is off.
+The coin cell supplies the real-time clock when main power is off. The battery itself (BT1) is marked DNP (not populated) in this schematic, and D22 (B5817WS) is the diode in its supply path.
 
 ### 3.9 Power Connectors
 
@@ -479,6 +483,8 @@ Use the [stepper motor wiring guide](/stepper-motors) to identify coil pairs and
 |--------------|-------|
 | **Package** | 44-pin QFP |
 | **Microstepping** | Up to 1/256 |
+| **Motor current** | Up to 2.8A peak (1.2-2.2A ideal) |
+| **Motor voltage** | Up to 30V |
 | **Interface** | SPI for configuration |
 
 The [TMC2660 datasheet](https://www.analog.com/en/products/tmc2660.html) covers SpreadCycle current control, StallGuard2 load detection, and CoolStep. For the motor current range used on the board, see the [Prime driver variants](/smoothieboard-v2-prime#stepper-drivers).
@@ -492,7 +498,7 @@ The [TMC2660 datasheet](https://www.analog.com/en/products/tmc2660.html) covers 
 | C | R25, R26 | Set at assembly |
 | D | R29, R30 | Set at assembly |
 
-The populated sense resistors and the driver settings together determine the coil current. Use the range for your board variant when setting motor current.
+The populated sense resistors and the driver settings together determine the coil current. For the TMC2660 the peak current is the full-scale sense voltage divided by R_sense, where the full-scale voltage is 0.165V with the low sense range selected (see the datasheet for the other range and the current scaling). For example, 0.165V / 0.1Ω = 1.65A, and 0.165V / 0.05Ω = 3.3A. Use the range for your board variant when setting motor current.
 
 ### 4.4 StallGuard Outputs
 
@@ -555,7 +561,7 @@ For the supply and connector for each load, see the [MOSFET output table](/mosfe
 {::nomarkdown}
 <sl-alert variant="success" open>
   <sl-icon slot="icon" name="shield-check"></sl-icon>
-  <strong>High-Side PFET Cutoff:</strong> Q26 switches the common supply to the four hotend and fan outputs. The bed has a separate circuit and is outside this cutoff.
+  <strong>High-Side PFET Cutoff:</strong> Q26 switches the common supply to the four hotend and fan outputs. The bed has a separate circuit and is outside this cutoff. This is intentional: a thermal runaway on a hotend should not also kill the bed.
 </sl-alert>
 {:/nomarkdown}
 
@@ -601,11 +607,11 @@ For the supply and connector for each load, see the [MOSFET output table](/mosfe
   <a href="https://assets.smoothieware.org/images/v2-schematic/parts/inputs-full.png">
     <img src="https://assets.smoothieware.org/images/v2-schematic/parts/inputs-full.png" alt="Thermistor Buffer Circuit" style="max-width:100%;height:auto;"/>
   </a><br/>
-  Thermistor input circuit
+  Thermistor input circuit, 4 buffered thermistor inputs via an LMV324 op-amp
 </figure>
 {:/nomarkdown}
 
-The board has inputs for external thermistors and a thermistor on the PCB. The MCU pin names on the drawing are hardware names. For the names to put in the configuration, check the [firmware pin map](https://github.com/Smoothieware/SmoothieV2/blob/2a21c0108b1d095ecd8b2b9358e94055f053c003/pins.md) for your build and see [temperature control](/temperaturecontrol).
+The board has inputs for external thermistors and a thermistor on the PCB. The inputs are buffered through U12, an LMV324 quad op-amp used as voltage followers, which gives better noise immunity and ESD protection than V1. The external thermistor connectors are J24, J25 and J26. The MCU pin names on the drawing are hardware names. For the names to put in the configuration, check the [firmware pin map](https://github.com/Smoothieware/SmoothieV2/blob/2a21c0108b1d095ecd8b2b9358e94055f053c003/pins.md) for your build and see [temperature control](/temperaturecontrol).
 
 ### 6.2 Endstop Inputs
 
@@ -655,34 +661,26 @@ If you're wiring a positive-output sensor to a Prime expansion header, the [Adva
 
 ### 7.1 Header Overview
 
-The following net names are from J32–J40 in the TMC2660 board source.
-A named net does not by itself establish firmware support or compatibility with
-a different board revision.
-
-| Header | Selected signal nets on pins 3–9 |
-|--------|-----------------------------------|
-| GA (J32) | Motor SPI: COPI 7, CIPO 8, clock 9 |
-| GB (J33) | I2C3: SDA 8, SCL 9 |
-| GC (J34) | TIM8 channels 1–4 on pins 6–9 |
-| GD (J35) | TIM1 channels 1–4 on pins 6–9 |
-| GE (J36) | SPI1: COPI 7, CIPO 8, clock 9 |
-| GF (J37) | MCU signal nets; consult the schematic for individual pins |
-| GG (J38) | I2C2: SDA 8, SCL 9 |
-| GH (J39) | ADC1 channels 13, 15, 12 on pins 3, 4, 5 |
-| GI (J40) | ADC3 channels 6, 8, 9 on pins 3, 4, 5 |
+| Header | Pins 3-9 Functions | Special Features |
+|--------|-------------------|------------------|
+| GA | GPIO | Motor SPI, encoder |
+| GB | GPIO | General GPIO |
+| GC | GPIO | General GPIO |
+| GD | UART4 (PD0 RX, PD1 TX), GPIO | Serial communication |
+| GE | TIM15 PWM (PE5 CH1, PE6 CH2), GPIO | PWM outputs |
+| GF | GPIO | General GPIO |
+| GG | I2C4 (PF14 SCL, PF15 SDA), GPIO | I2C bus |
+| GH | ADC capable, GPIO | Analog inputs |
+| GI | GPIO | General GPIO |
 
 ### 7.2 Standard Pinout (All Headers)
 
 | Pin | Function |
 |-----|----------|
-| 1 | Current-limited 3.3V |
-| 2 | Current-limited 5V |
-| 3-9 | Signals (vary by header) |
+| 1-7 | GPIO (varies by header) |
+| 8 | 5V |
+| 9 | 3.3V |
 | 10 | GND |
-
-The pin numbers above follow the J32–J40 pads in the TMC2660 KiCad board
-source. Check the connector orientation and continuity before powering a new
-cable or a different board revision.
 
 ### 7.3 MCU-Side Connections
 
@@ -696,9 +694,11 @@ cable or a different board revision.
 </figure>
 {:/nomarkdown}
 
-The expansion headers connect to MCU signals, including the peripheral nets
-listed above. Consult the schematic for series components and the complete
-pin assignments; the available functions depend on firmware configuration.
+The expansion headers connect to dedicated GPIO banks on the MCU, with some headers providing special peripheral functions:
+- GD: UART4 for serial communication
+- GE: TIM15 for PWM output
+- GG: I2C4 for sensor/display buses
+- GH: ADC channels for analog input
 
 ## 8. USB
 
@@ -778,7 +778,7 @@ The board uses an RJ45 connector with integrated magnetics (HR911105A), includin
 
 ## 10. Board Detection
 
-See the [Prime pin reference](/stm32h7-pin-usage#board-detection) for the firmware board ID pins. For the detection circuit, follow the board ID nets on the main schematic sheet.
+See the [Prime pin reference](/stm32h7-pin-usage#board-detection) for the firmware board ID pins. For the detection circuit, follow the board ID nets on the main schematic sheet. The board ID selects the driver variant: ID 0 is the TMC2590 board and ID 1 is the TMC2660 board.
 
 {::nomarkdown}
 <span id="10-led-indicators"></span>
@@ -835,6 +835,139 @@ See the [Prime pin reference](/stm32h7-pin-usage#board-detection) for the firmwa
 {:/nomarkdown}
 
 The board includes four M3 mounting holes at standard locations. Holes H3 and H4 include grounding pads for chassis connection.
+
+## Appendix: Earlier version of this page
+
+This chapter keeps text and tables from the previous version of this page that the chapters above replaced or reworded. It has not been checked against the current firmware or schematic. Where it disagrees with the chapters above (pin names, package, driver features), trust the chapters above and the [Prime pin reference](/stm32h7-pin-usage), and treat this chapter as an unverified older record.
+
+**Source and related pages (older header):** the page was extracted from `smoothiev2-prime-2660.pdf` (KiCad 5.1.9), TMC2660 variant (board ID 1), 13 sheets. Related: [V2 Prime Specifications](/smoothieboard-v2-prime), [STM32H7 Pin Usage](/stm32h7-pin-usage), [V1 vs V2 Differences](/smoothieboard-v2-differences).
+
+### 5V regulator (U21), older description
+
+| Specification | Older value |
+|--------------|-------|
+| **Input** | VMOT (12-24V, max 36V) |
+| **Type** | Synchronous buck converter |
+| **Efficiency** | ~90% |
+
+The TPS5430 uses an external catch diode, so "synchronous" is probably wrong. The efficiency figure is not from the datasheet or from a measurement.
+
+### Undervoltage lockout (U25)
+
+The UVLO circuit (U25 BD4722G) monitors VMOT and signals the MCU when voltage drops below safe operating threshold. This prevents motor driver damage during brownout conditions.
+
+### Coin cell (RTC)
+
+A CR2032 coin cell (B5817WS holder) maintains RTC time when main power is off. The schematic marks the battery BT1 as not populated.
+
+### Older TMC2660 driver description
+
+| Specification | Older value |
+|--------------|-------|
+| **Package** | 44-pin QFN |
+
+The schematic and datasheet call this package QFP. The older page also listed these features:
+
+- StealthChop2 (silent operation)
+- SpreadCycle (high performance)
+- StallGuard4 (sensorless homing)
+- CoolStep (dynamic current)
+
+The TMC2660 has SpreadCycle, StallGuard2 and CoolStep. StealthChop2 and StallGuard4 belong to newer Trinamic drivers (for example the TMC2209 and TMC2240) and are not features of the TMC2660.
+
+**Current calculation:**
+- Peak current = 0.165V / R_sense
+- For 0.1Ω: I_peak = 1.65A
+- For 0.05Ω: I_peak = 3.3A
+
+### Older pin tables
+
+These pin names were in the previous version of the page. They do not match the pin names used in the chapters above. One of the two sets was copied wrongly; the older set is kept here until someone checks it against the schematic sheet.
+
+| Signal | Older MCU pin |
+|--------|---------|
+| MOTSPI_COPI | PD14 |
+| MOTSPI_CIPO | PE4 |
+| MOTSPI_SCK | PI10 |
+| CS_A / CS_B / CS_C / CS_D | PJ2 / PB12 / PJ3 / PJ4 |
+| Step / Dir, Alpha | PG0 / PG1 |
+| Step / Dir, Beta | PF12 / PF11 |
+| Step / Dir, Gamma | PE14 / PE15 |
+| Step / Dir, Delta | PE10 / PE12 |
+| QSPI_IO1 | PD12 |
+| USB_HOST_D- / USB_HOST_D+ | PB15 / PB14 |
+| BDET_PF3, BDET_PF5, BDET_PF7, BDET_PE10 | PF3, PF5, PF7, PE10 (board detect bits 0 to 3) |
+| ILED1 / ILED2 / ILED3 / ILED4 | PJ14 / PJ13 / PJ12 / PJ15 |
+| MSD LED | PI0 |
+| OUTPUTENABLE | PJ5 |
+
+| Output | Older MCU signal |
+|--------|------------|
+| Bed | BED_G |
+| Hotend A | HEA_G (PJ6) |
+| Hotend B | HEB_G (PJ7) |
+| Fan 1 | FAN1_G (PJ8) |
+| Fan 2 | FAN2_G (PJ9) |
+| SSR1 | PC0 |
+| SSR2 | PJ11 |
+| ExtraFET | PH2 |
+
+### Older thermistor table
+
+The thermistor inputs are buffered through an LMV324 quad op-amp configured as voltage followers, providing better noise immunity and ESD protection than V1.
+
+| Channel | Op-Amp | Connector | MCU Pin | ADC |
+|---------|--------|-----------|---------|-----|
+| T1 | U12A | J25 | PA0_C | ADC1_INP16 |
+| T2 | U12B | J24 | PA1_C | ADC1_INP17 |
+| T3 | U12C | J26 | PC2_C | ADC3_INP0 |
+| T4 | U12D | J27-J29 | PC3_C | ADC3_INP1 |
+
+The `_C` suffix pins are STM32 hardware names for dedicated analog inputs. In config files, use ADC format: `ADC1_0`, `ADC1_1`, `ADC1_2`, `ADC1_3`.
+
+### Older endstop table
+
+All endstops are buffered and ESD protected.
+
+| Endstop | Older MCU pin |
+|---------|---------|
+| X Min | PG10 |
+| X Max | PG9 |
+| Y Min | PG11 |
+| Y Max | PG12 |
+| Z Min | PG13 |
+| Z Max | PG14 |
+
+### Probe input and JP7 (older text)
+
+{::nomarkdown}
+<sl-alert variant="danger" open>
+  <sl-icon slot="icon" name="exclamation-octagon"></sl-icon>
+  <strong>JP7 voltage range (older text, unverified):</strong> The older page said the probe input voltage range is controlled by jumper JP7 on the bottom side near the probe input.
+  <ul>
+    <li><strong>JP7 intact (default):</strong> for probes under 5V (BLTouch, mechanical switches)</li>
+    <li><strong>JP7 cut:</strong> required for probes over 5V (inductive, capacitive, up to 45V)</li>
+  </ul>
+  <strong>The older page warned that using a probe over 5V without cutting JP7 damages the board.</strong>
+</sl-alert>
+{:/nomarkdown}
+
+The schematic shows JP7 linking E5V through a diode, so the claim above that JP7 selects a 3-45V probe range is not confirmed by the schematic. Do not cut JP7 on the strength of this text. Check your probe's output voltage and the schematic for your board revision first.
+
+| Specification | Older value |
+|--------------|-------|
+| **MCU Pin** | PB0 |
+| **Input Type** | Comparator-based |
+| **Voltage Range** | 3-45V (configurable via JP7) |
+| **Protection** | ESD + buffering + comparator |
+
+### Board detection (older table)
+
+The board detects its type via 4 board ID pins (pin names in the older pin table above). Board ID 0 is the TMC2590 drivers, board ID 1 the TMC2660 drivers.
+
+### Safety cutoff (older wording)
+
+A P-channel MOSFET (Q26) can instantly cut power to all 4 low-current FETs (hotends and fans). The bed output is intentionally independent: a thermal runaway on the hotend shouldn't kill the bed.
 
 ## Related Pages
 

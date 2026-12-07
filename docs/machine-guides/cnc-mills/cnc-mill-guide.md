@@ -119,14 +119,14 @@ Smoothieware V2 CNC installations can also use [slaved axes](/actuator-slaving),
 
 ## CNC firmware
 
-Set up Smoothie for CNC in your configuration file. See [getting Smoothie](/getting-smoothie) for the firmware files and [GRBL mode](/grbl-mode) for the changes you get with this setting.
+Smoothie firmware tries to create a single firmware for all types of machines (you then adapt the firmware to your machine type by changing the configuration). Set up Smoothie for CNC in your configuration file. See [getting Smoothie](/getting-smoothie) for the firmware files and [GRBL mode](/grbl-mode) for the changes you get with this setting.
 
 {::nomarkdown}
 <versioned orientation="vertical">
 <v1>
 {:/nomarkdown}
 
-The optional CNC build includes the spindle module and CNC [panel](/panel) screens. GRBL mode is already on in that build. To set it in the configuration file, use:
+V1 has limited flash space, so CNC users can choose an optional "CNC" firmware build. It includes the spindle module and a CNC version of the [Panel](/panel) screens. GRBL mode is already on in that build, which means Smoothie interprets G-code as CNC G-code rather than 3D-printing G-code. To set it in the configuration file, use:
 
 ```text
 grbl_mode true
@@ -137,7 +137,7 @@ grbl_mode true
 <v2>
 {:/nomarkdown}
 
-The CNC sample configuration turns on GRBL mode in `[general]`:
+The V2 GRBL mode setting uses the INI-style configuration. The CNC sample configuration turns on GRBL mode in `[general]`, which means Smoothie interprets G-code as CNC G-code rather than 3D-printing G-code:
 
 ```ini
 [general]
@@ -158,6 +158,8 @@ grbl_mode = true
 {% include _includes/chapter.md file="modules/endstops-probes/guide-endstops-for-include.md" title="Endstops" anchor="endstops" %}
 
 ## Endstop Configuration Differences
+
+When configuring endstops, note that the configuration syntax differs between V1 and V2. For more details on motion control configuration differences between V1 and V2, see the [Motion Control documentation](/motion-control). The older wiki version of the V2 example is kept in [the appendix at the end of this page](#appendix-old-v2-endstop-syntax).
 
 The examples below show where to enter the pins. Use the pin names for your board, and see [Endstops](/endstops) for homing direction, pull-ups and travel limits.
 
@@ -231,7 +233,7 @@ If you want to jog the mill without a computer, you can fit a panel. See the [pa
 
 ### Safe Startup Sequence
 
-If you want the controller to start with a known set of units, coordinates and plane, put the G-code below in `on_boot.gcode` at the root of the SD card. Leave homing and spindle starts out of this file. Do those when you've checked the work area.
+If you want the controller to start with a known set of units, coordinates and plane, put the G-code below in `on_boot.gcode` at the root of the SD card. Leave homing and spindle starts out of this file. Do those when you've checked the work area. For CNC mills, it's often safer to NOT automatically home axes on boot, especially if you have a mounted workpiece. Instead, set safe defaults and then manually home when ready.
 
 ```gcode
 G21          ; Metric units
@@ -240,13 +242,20 @@ G17          ; XY plane selection
 M5           ; Ask the firmware to turn the spindle off
 ```
 
+On V1, enable the file in your config:
+
+```text
+on_boot_gcode_enable true
+on_boot_gcode /sd/on_boot.gcode
+```
+
 See [on_boot.gcode](/on-boot-gcode) for how to set the filename and enable or disable playback on your firmware. The startup file runs automatically when the board boots.
 
 ## Appendixes
 
 ### External stepper drivers
 
-Check how your external driver expects to see STEP, DIR and ENABLE before you change the pin modifiers. See [external stepper driver wiring](/stepper-motors#external-stepper-driver) for open-drain and inversion examples.
+When using an external stepper driver, along with adding the 'o' to set the breakout pins to open drain you also need to add '!' to invert the step and enable pins. Check how your external driver expects to see STEP, DIR and ENABLE before you change the pin modifiers. See [external stepper driver wiring](/stepper-motors#external-stepper-driver) for open-drain and inversion examples.
 
 {::nomarkdown}
 <span id="drilling-canning-cycles"></span>
@@ -254,7 +263,7 @@ Check how your external driver expects to see STEP, DIR and ENABLE before you ch
 
 ### Drilling canned cycles
 
-For drilling canned cycles, see the [Drillingcycles module](/drillingcycles).
+Smoothie now supports drilling canning cycles, using the [Drillingcycles module](/drillingcycles).
 
 However, if you do not want to use the module, there are solutions to convert those into "normal" G-codes:
 
@@ -292,3 +301,27 @@ You can also contact the [Community](/irc) for help if you can't find an answer 
 ## Software
 
 See [software](/software) for other host programs you can use with the mill.
+
+{::nomarkdown}
+<span id="appendix-old-v2-endstop-syntax"></span>
+{:/nomarkdown}
+
+## Appendix: old V2 endstop syntax
+
+The older version of this page showed the V2 endstop configuration with one section per axis. This is not the syntax the current V2 firmware reads: it uses the single `[endstops]` section with `minx.enable`, `minx.pin`, `minx.axis` and `minx.homing_direction` settings shown in the endstop chapter above. The old text is kept here as it was written, and has not been checked against any firmware.
+
+In v2, endstops are configured using section syntax:
+
+```ini
+[alpha endstop]
+pin = 1.24^!
+type = min
+
+[beta endstop]
+pin = 1.26^!
+type = min
+
+[gamma endstop]
+pin = 1.28^!
+type = min
+```

@@ -15,7 +15,14 @@ title: TM1638 Display Module
 
 ## Overview
 
-The TM1638 board gives you eight digits, eight LEDs and eight buttons. It uses three signal wires. The [Electronic Leadscrew module](/els) uses it to show spindle speed and pitch and to read the buttons.
+The TM1638 module provides support for inexpensive TM1638-based LED display boards. These modules combine an 8-digit 7-segment display, 8 LEDs, and 8 buttons in a single compact unit, making them ideal for machine status displays and control panels. TM1638 display modules are widely available and very affordable. They provide:
+
+- 8-digit 7-segment display: show numeric values, text, and status
+- 8 bi-color LEDs: status indicators (red/green on some modules)
+- 8 push buttons: user input
+- 3-wire interface: simple clock, data, strobe connection
+
+The TM1638 board uses three signal wires. The [Electronic Leadscrew module](/els) uses it to show spindle speed and pitch and to read the buttons.
 
 ## Hardware
 
@@ -65,12 +72,14 @@ DIO  ─────────► GPIO (data_pin)
 <sl-alert variant="warning" open>
   <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
   <strong>Check the signal voltage.</strong> The display is powered from 5 V and DIO sends data back to the controller when it reads the buttons. Check the voltage limits for the pins you picked. Use a level shifter if needed, with a bidirectional channel for DIO.
+  <br><br>
+  The older wiki said: the TM1638 is a 5V device. While it often works with 3.3V logic, some modules may require level shifters for reliable operation. The STM32H7 GPIO pins are 5V tolerant on most pins. This has not been checked, so check the datasheet for the pins you use.
 </sl-alert>
 {:/nomarkdown}
 
 ## Configuration
 
-Use three free GPIO pins and enter the names that match your wiring. For a Prime, check the [expansion header pin assignments](/stm32h7-pin-usage#header-pin-assignments). The names in angle brackets below are placeholders.
+Use three free GPIO pins and enter the names that match your wiring. For a Prime, check the [expansion header pin assignments](/stm32h7-pin-usage#header-pin-assignments). The names in angle brackets below are placeholders. The older wiki example used `clock_pin = PG1`, `data_pin = PG0` and `strobe_pin = PG2`. That example has not been checked against the current pin assignments, so confirm those pins are free on your board before you use them.
 
 ```ini
 [tm1638]
@@ -160,7 +169,7 @@ enable = true
 When used with ELS, the display automatically shows:
 - Current RPM (left 4 digits)
 - Selected pitch (right 4 digits)
-- LEDs for running, end position set, and reverse
+- LEDs for running, end position set, and reverse (the older wiki described these as status LEDs for running, mode and direction)
 
 ## API for Module Developers
 

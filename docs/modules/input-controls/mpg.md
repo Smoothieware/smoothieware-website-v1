@@ -20,7 +20,12 @@ title: MPG (Manual Pulse Generator)
 </sl-alert>
 {:/nomarkdown}
 
-A manual pulse generator (MPG) is a handwheel you can use to jog an axis. Turn it a little to bring the tool up to a part or to line it up before a job.
+A manual pulse generator (MPG) is a handwheel you can use to jog an axis. Turn it a little to bring the tool up to a part or to line it up before a job. The MPG module lets you use rotary encoders (handwheels) to manually jog machine axes. This gives precise manual control similar to professional CNC machines, making it ideal for:
+
+- Tool positioning: precisely position tools before operations
+- Touch-off procedures: manually approach workpiece surfaces
+- Manual machining: fine control during manual operations
+- Setup and alignment: accurately position workpieces
 
 ## Overview
 
@@ -60,7 +65,7 @@ Connect the encoder to the Smoothieboard:
 | VCC | 3.3V or 5V (depending on encoder) |
 | GND | Ground |
 
-Check the encoder outputs before connecting them. If you have a 5 V handwheel, the [rotary encoder handwheel interface](/extensions/rotary-encoder-handwheel-interface#pinout) accepts differential, push-pull and open-collector signals and gives Smoothieboard V2 Prime 3.3 V signals. Use a socket with two free interrupt lines for A and B.
+If using 5V encoders, level shifting may be required for the signal pins. Check the encoder outputs before connecting them. If you have a 5 V handwheel, the [rotary encoder handwheel interface](/extensions/rotary-encoder-handwheel-interface#pinout) accepts differential, push-pull and open-collector signals and gives Smoothieboard V2 Prime 3.3 V signals. Use a socket with two free interrupt lines for A and B.
 
 ## Configuration
 

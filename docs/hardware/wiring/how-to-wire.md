@@ -15,6 +15,8 @@ permalink: /how-to-wire
 
 ## Introduction
 
+The main goal of this guide is to provide basic electrical knowledge to beginners and to share some useful tips and ideas on how to achieve nice wiring for your machines.
+
 If this is your first machine, start with the supplies and grounds. Then plan where the wires will go so you can get to them again when something needs fixing.
 
 There are thousands of awesome builders around the world with top-notch parts and genius concepts, but when it comes to wiring, a common approach is to hide everything behind some panels and place two zip ties.
@@ -55,6 +57,8 @@ Mains electricity is the general-purpose alternating-current (AC) electric power
 
 ### DC Power
 DC power is provided by power supply units (PSUs). Power supplies have input for the mains (L, N, and PE) and a few outputs of DC voltage of a fixed value. Our machines usually use 12V or 24V PSUs. 5V PSUs are often found for electronics. CO2 lasers have their own specific power supply.
+
+DC power at these voltages is not dangerous. You'll start to feel a small bite at 24V. You should always work on your electrical components without power, because the tiny circuit running on 3.3V isn't going to like to be touched by mistake by a 24V wire.
 
 Turn off and disconnect the supply before working on the wiring. A short on a 12 V or 24 V supply can still heat wires or start a fire. Keep the 24 V wires away from the 3.3 V electronics.
 

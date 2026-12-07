@@ -377,7 +377,7 @@ These steps bring the board up in stages: the low-voltage side first, the comman
 
 ## Configuration {#configuration}
 
-Use the [Switch module](/switch) to drive the power enable pin or either of the two spare lights. Pick the example that matches what you wired.
+Smoothieware V2 has no module for power supplies. The enable pin is an ordinary output pin, and the part of the firmware that drives it is the [Switch module](/switch). Three set-ups cover what this board can do, fewer than on other boards because it has one control input and two indicator lights. Use the [Switch module](/switch) to drive the power enable pin or either of the two spare lights. Pick the example that matches what you wired.
 
 {::nomarkdown}
 <div class="xb-tablewrap"><table>

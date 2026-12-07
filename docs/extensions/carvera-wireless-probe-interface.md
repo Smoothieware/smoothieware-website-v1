@@ -7,11 +7,6 @@ permalink: /extensions/carvera-wireless-probe-interface
 
 {% include _includes/extension-board-page.html %}
 
-<sl-alert variant="warning" open>
-  <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
-  <b>This board is not currently designed, and Smoothieware has no support for the probe receiver.</b> Do not connect anything built from this description to a controller or machine. If you need it sooner than currently planned, email <a href="mailto:wolf.arthur@gmail.com">wolf.arthur@gmail.com</a>.
-</sl-alert>
-
 {::nomarkdown}
 <div class="xb-hero">
   <div>
@@ -29,6 +24,11 @@ permalink: /extensions/carvera-wireless-probe-interface
 </div>
 
 {:/nomarkdown}
+
+<sl-alert variant="warning" open>
+  <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
+  <b>No board design is available and Smoothieware has no support for the probe receiver.</b> Do not connect anything built from this description to a controller or machine.
+</sl-alert>
 
 ## Tech specs {#specs}
 
@@ -80,11 +80,11 @@ Never apply 5 V to 3.3 V logic. The approximately 3 A host 5 V budget is shared 
 </sl-alert>
 {:/nomarkdown}
 
-Smoothieware cannot use this receiver yet. If you want to set up a wired probe, use the [Z probe guide](/zprobe).
+Smoothieware has no receiver driver, contact or fault input integration, probing configuration or command for this interface, and a generic probe setting cannot supply those functions. It cannot use this receiver yet. If you want to set up a wired probe, use the [Z probe guide](/zprobe).
 
 ## How it works {#how-it-works}
 
-The proposed receiver would check that a radio message came from the paired probe, then latch a valid contact before sending an answer. One wire to Smoothie would report contact. Another would report whether the probe is ready or has a fault. The serial link would carry setup and status messages.
+The proposed receiver would check that a radio message came from the paired probe, then latch a valid contact before sending an answer. One wire to Smoothie would report contact. Another would report whether the probe is ready or has a fault. The serial link would carry setup and status messages (management data). It is not the stop path.
 
 The machine would need to stop within a known distance on contact or loss of readiness. A late, missing or invalid message must never clear a contact or let probing continue, and any measurement taken during a fault must be thrown away.
 

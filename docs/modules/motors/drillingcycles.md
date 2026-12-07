@@ -14,6 +14,8 @@ title: Drilling Cycles Module
 </a>
 {:/nomarkdown}
 
+The canned drilling cycles module is a short G-Code produced by some serious CAM software to make holes. In addition to adding some features, this significantly reduces the number of instructions sent through the serial port.
+
 A canned drilling cycle lets your CAM program describe a hole in a line of G-code. Smoothie expands that line into the moves for the cycle. This module handles G81, G82 and G83 in absolute mode ({::nomarkdown}<gcode>G90</gcode>{:/nomarkdown}). See the [CNC mill guide](/cnc-mill-guide#drilling-canned-cycles) if you need to expand the cycles in your CAM output instead.
 
 For a complete list/description of G-Code, see [Tormach's G81-G89 Background](http://www.tormach.com/g81_g89_background).

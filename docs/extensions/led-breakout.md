@@ -162,7 +162,7 @@ This test switches the P3 light from G-code on Smoothieboard V2 Prime.
 <ol class="xb-steps">
   <li class="xb-step">
     <h3>Power off and reserve the pins</h3>
-    <p>Turn the power off. Each of the seven signal contacts has an LED and resistor to 3.3&nbsp;V. Check that any other circuit sharing a contact can work with that load.</p>
+    <p>Disconnect power. All seven pins are wired to lights, so make sure no other circuit on them minds a light and resistor to 3.3&nbsp;V. Each of the seven signal contacts has an LED and resistor to 3.3&nbsp;V. Check that any other circuit sharing a contact can work with that load.</p>
   </li>
   <li class="xb-step">
     <h3>Connect the cable</h3>

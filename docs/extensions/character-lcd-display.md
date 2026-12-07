@@ -201,7 +201,7 @@ Check contact numbering, and the module&rsquo;s pin 1 position, before applying 
 </table></div>
 {:/nomarkdown}
 
-To put text on the display, you need a driver that sends commands to the PCF8574. Smoothieware has no driver for this backpack. Start with the address set by the solder links below.
+There is nothing to add to `config.ini`. To put text on the display, you need a driver that sends commands to the PCF8574. Smoothieware has no driver for this backpack. Start with the address set by the solder links below.
 
 ## How it works {#how-it-works}
 
@@ -227,7 +227,7 @@ A character display wants parallel signals. The expander turns I2C bytes into th
 
 ## Solder links {#options}
 
-The display starts at address 0x27. If you connect a [16-key keypad](/extensions/sixteen-key-keypad) or another PCF8574 device on the same bus, check that its address is different. Change the links with the power off.
+Choose a free address when other PCF8574 devices, such as a keypad, share the bus. The display starts at address 0x27. If you connect a [16-key keypad](/extensions/sixteen-key-keypad) or another PCF8574 device on the same bus, check that its address is different. Change the links with the power off.
 
 {::nomarkdown}
 <figure class="xb-fig">

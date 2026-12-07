@@ -7,11 +7,17 @@ permalink: /override-warning
 <span id="config-override-warning"></span>
 {:/nomarkdown}
 
-If you changed a setting in the main config and the machine still uses the old value, check `config-override` on the SD card. Smoothie can load it after the main config and put the saved value back.
+**Override doing its job but the user not realizing the full extents of its effects**
+
+If you are here because you are editing your configuration file, but none of the changes you make seem to have any effect on the machine's behavior, it's possible your config-override file is "overriding" (it's its job) the main config file's settings, so you are seeing those override settings in action, not the settings you are modifying. Check `config-override` on the SD card.
+
+This is a fairly common situation for users who have set everything up, then go back to change something in the config, only to see no effect, because they do not remember or realize they have a config-override set up. So if you are modifying the config, think about the override and its effects, and if at all possible, while debugging issues, simply remove your config-override file (save it first, of course).
+
+If you changed a setting in the main config and the machine still uses the old value, the reason is that Smoothie loads `config-override` after the main config, and puts the saved value back.
 
 ## What is Config Override?
 
-Use the override to keep things you set from the console, such as calibration values. See [configuration overrides](/configuring-smoothie#config-overrides) for the commands that save and load it.
+The config-override file is a special file that Smoothie uses to store settings that should take precedence over your main configuration file. This is particularly useful when you want to save calibration values or other settings that shouldn't be in your main config file. Use the override to keep things you set from the console, such as calibration values. See [configuration overrides](/configuring-smoothie#config-overrides) for the commands that save and load it.
 
 ### Enabling Config Override
 
@@ -20,7 +26,7 @@ Use the override to keep things you set from the console, such as calibration va
 <v1>
 {:/nomarkdown}
 
-If the SD card has a file called `config-override`, Smoothie loads it at startup.
+In Smoothieware V1, the config-override file is automatically active if it exists on your SD card: you do not need to enable it. If the SD card has a file called `config-override`, Smoothie loads it at startup.
 
 {::nomarkdown}
 </v1>
@@ -34,7 +40,7 @@ To have Smoothie load `config-override` at startup, set this in `config.ini`:
 config-override = true
 ```
 
-Leave the setting off if you want to start with just the main config. The file is called `config-override`, with no extension.
+In Smoothieware V2, config-override must be explicitly enabled. Without this setting any existing override file is ignored, and only your main config file is used. Leave the setting off if you want to start with just the main config. The file is called `config-override`, with no extension.
 
 {::nomarkdown}
 </v2>

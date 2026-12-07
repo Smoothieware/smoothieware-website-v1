@@ -15,7 +15,7 @@ redirect_from:
   <div>
     <p class="xb-eyebrow">Extension board · Cabling adapters</p>
     <span id="d-sub-output-adapter"></span>
-    <p class="xb-lead">Put this board at the module end of a DE-9 cable from the <a href="/extensions/d-sub-input-adapter">IN adapter</a>. It passes the seven signals to the module socket and makes 3.3&nbsp;V from the 5&nbsp;V supply on the cable.</p>
+    <p class="xb-lead">Put this board at the module end of a DE-9 cable from the <a href="/extensions/d-sub-input-adapter">IN adapter</a>. It is the far end of a DE-9 cable extension: it receives seven signals and 5&nbsp;V, and passes the signals to the ten-contact module socket and makes 3.3&nbsp;V from the 5&nbsp;V supply on the cable.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
       <a class="xb-btn" href="#pinout">Pinout</a>
@@ -151,7 +151,7 @@ The numbers on the drawing match the list below it.
 
 ## Get started {#get-started}
 
-Start with the OUT adapter and one button on the Smoothieboard V2 Prime. Leave the far-end regulator unpowered for this test.
+Start with the OUT adapter and one button on the Smoothieboard V2 Prime. This example reads a button through the OUT adapter alone, on Smoothieboard V2 Prime GF/J37. Leave the far-end regulator unpowered for this test.
 
 {::nomarkdown}
 <figure class="xb-fig">

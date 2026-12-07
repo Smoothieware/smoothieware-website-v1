@@ -9,13 +9,13 @@ permalink: /smoopi
 
 ## Overview
 
-Smoopi is a host for Smoothie. Run it on a desktop computer or on a Raspberry Pi with a touchscreen at the machine. You can use it with a [3D printer](/3d-printer-guide), a [CNC mill](/cnc-mill-guide), or a [laser cutter](/laser-cutter-guide).
+Smoopi is a feature-rich host written specifically for Smoothie. It provides a complete control interface for your Smoothie-powered machine, and is suitable for controlling both 3D printers and CNC and laser machines. Run it on a desktop computer or on a Raspberry Pi with a touchscreen at the machine. You can use it with a [3D printer](/3d-printer-guide), a [CNC mill](/cnc-mill-guide), or a [laser cutter](/laser-cutter-guide).
 
 ## Installation
 
 Start with the project's [installation instructions](https://github.com/wolfmanjm/kivy-smoothie-host/blob/master/INSTALL.md).
 
-There is also an archived Raspberry Pi [image](https://web.archive.org/web/2020/http://smoothieware.org/_media/bin/smoopi.img) you can copy to an SD card. Check the installation instructions for your Pi before using the old image.
+There is a convenient Raspberry Pi [image](https://web.archive.org/web/2020/http://smoothieware.org/_media/bin/smoopi.img) that can be copied to an SD card for a ready-to-go installation (this is an archived copy). Check the installation instructions for your Pi before using the old image.
 
 ### Linux serial-port permissions
 
@@ -37,7 +37,7 @@ Log out and back in, then reopen Smoopi so the new group membership takes effect
 
 Alternatively, follow the upstream [udev rules instructions](https://github.com/wolfmanjm/kivy-smoothie-host/blob/master/INSTALL.md#L246) for rules under `/etc/udev/rules.d/`. Choose the approach appropriate to your system; group changes are not required if an applicable udev rule already grants access.
 
-The same Linux permissions apply to V1 and V2. See [USB serial setup](/usb) if you cannot find the port.
+This is a Linux host permission issue and applies to both Smoothieware V1 and V2 USB serial connections. See [USB serial setup](/usb) if you cannot find the port.
 
 ## Hardware Support
 
@@ -45,7 +45,7 @@ It also works with a popular Mach3 USB-based pendant called the HB04 (only teste
 
 All the buttons on the HB04 are configurable, and the LCD is fully operational.
 
-For a handwheel connected to the controller itself, see [manual pulse generators](/mpg).
+This is a great tool for CNC machines. For a handwheel connected to the controller itself, see [manual pulse generators](/mpg).
 
 ## Screenshots
 

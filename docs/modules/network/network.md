@@ -11,7 +11,9 @@ You can talk to Smoothie over your local network if your board has Ethernet. If 
 
 ## Settings
 
-Enable Ethernet in your [configuration file](/configuring-smoothie). Start with DHCP if your router gives out addresses. You can also set an address yourself, as shown below. In either case, enable only the services you plan to use.
+Smoothieboard has an RJ45 connector, which can be used to connect the board to your local Ethernet network and communicate with it over TCP/IP. This works similarly to how you would access your 2D printer or other network devices.
+
+Enable Ethernet in your [configuration file](/configuring-smoothie), by setting <setting v1="network.enable" v2="network.enable"></setting> to `true`. Start with DHCP if your router gives out addresses. You can also set an address yourself, as shown below. The IP address can be set statically or set to use DHCP, however, due to buffer size limitations, some DHCP servers are not supported. In either case, enable only the services you plan to use.
 
 {::nomarkdown}
 <versioned orientation="vertical">
@@ -89,7 +91,7 @@ ip_gateway = 192.168.3.1      # the gateway address
 
 The basic network configuration options appear in the V1 [configuration sample](https://github.com/Smoothieware/Smoothieware/blob/edge/ConfigSamples/Smoothieboard/config) and the V2 [CNC sample](https://github.com/Smoothieware/SmoothieV2/blob/master/ConfigSamples/config-cnc.ini).
 
-If your config has no Ethernet settings, compare it with the sample for your firmware and board. See [flashing Smoothie firmware](/flashing-smoothie-firmware) if you need to change the firmware.
+If your configuration file does not contain the network section, it probably means the version of Smoothie that shipped with your board is too old. You need to use the latest edge firmware and use the latest configuration file. Compare it with the sample for your firmware and board. See [flashing Smoothie firmware](/flashing-smoothie-firmware) if you need to change the firmware.
 
 ### All Options
 
@@ -97,7 +99,7 @@ If your config has no Ethernet settings, compare it with the sample for your fir
 
 ### Wiring
 
-Plug the Ethernet cable into the board and into a router or switch on your machine network. Save your settings and reset Smoothie so it reads the config again.
+Plug the Ethernet cable into the Smoothieboard at one end and into your Ethernet router at the other end. Please note that you can't connect a Smoothieboard directly to your computer unless you use a special type of cable and configuration on your computer. You want to use a router for this. Save your settings and reset Smoothie so it reads the config again.
 
 ## Accessing Smoothie
 
@@ -313,7 +315,7 @@ This only works from the computer you edit the hosts file on and requires Smooth
 
 ## Hardware Requirements
 
-On V1, the 4X and 5X boards support Ethernet. Early boards may need the magnetic RJ45 jack fitted. The 3X has no Ethernet. For the V2 connector, see the [Smoothieboard V2 Prime guide](/smoothieboard-v2-prime).
+On V1, the 4X and 5X boards support Ethernet. To use the network capabilities of the Smoothieboard, an RJ45 Magnetic Modular Jack (aka RJ45 network transformer, like the Hanrun HR911105A) needs to be soldered onto the board; early boards may not have it fitted. The 3X has no Ethernet. For the V2 connector, see the [Smoothieboard V2 Prime guide](/smoothieboard-v2-prime).
 
 They are available from various electronics suppliers (search for "HR911105A" or "RJ45 magnetic modular jack").
 

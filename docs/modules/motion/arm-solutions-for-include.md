@@ -16,7 +16,7 @@ This is the case, for example, of linear delta (often just called "delta") machi
 
 ## Supported Arm Solutions
 
-Find the way your machine moves in the table below. Follow its link for the wiring and settings that go with it.
+Smoothieware supports multiple arm/motion solutions to accommodate different machine architectures. The table below shows which solutions are available in each firmware version. Find the way your machine moves in it. Follow its link for the wiring and settings that go with it.
 
 | Setting | v1 | v2 | Description | Documentation |
 |---------|----|----|-------------|---------------|
@@ -31,7 +31,7 @@ Find the way your machine moves in the table below. Follow its link for the wiri
 {::nomarkdown}
 <sl-alert variant="primary" open>
   <sl-icon slot="icon" name="info-circle"></sl-icon>
-  Some of these settings have more than one name:
+  <strong>Configuration Aliases:</strong> Some arm solutions can be specified using multiple names:
   <ul>
     <li><code>linear_delta</code>, <code>delta</code>, <code>rostock</code>, or <code>kossel</code> all select Linear Delta</li>
     <li><code>hbot</code> or <code>corexy</code> both select HBot (they use the same implementation)</li>
@@ -42,7 +42,7 @@ Find the way your machine moves in the table below. Follow its link for the wiri
 
 ## Configuration
 
-Set <setting v1="arm_solution" v2="motion control.arm_solution"></setting> in your [configuration file](/configuring-smoothie) to tell Smoothie how the motors move the tool. Use the linked page above for the rest of the settings for your machine.
+Set <setting v1="arm_solution" v2="motion control.arm_solution"></setting> in your [configuration file](/configuring-smoothie) to tell Smoothie how the motors move the tool. Each arm solution has its own configuration parameters and requirements; use the linked page above for the rest of the settings for your machine.
 
 {::nomarkdown}
 <versioned orientation="vertical">

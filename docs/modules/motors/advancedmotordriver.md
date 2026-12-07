@@ -13,14 +13,14 @@ permalink: /advancedmotordriver
 </a>
 {:/nomarkdown}
 
-Use this page when you need to set up a [stepper motor driver](/stepper-motors) over SPI. On V1 that means the advanced driver module, for drivers such as the Panucatt Bigfoot series. On V2 the setup depends on the driver chip.
+Use this page when you need to set up a [stepper motor driver](/stepper-motors) over SPI. On V1 that means the advanced driver module, for SPI based stepper motor driver chips, like the Panucatt Bigfoot series. On V2 the setup depends on the driver chip.
 
 {::nomarkdown}
 <sl-alert variant="warning" open>
   <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
   The V1 module does not drive the chips fitted to a stock Smoothieboard V1 or Azteeg X5 Mini.
   <br><br>
-  An external driver needs the matching chip and a connection to the SPI bus. Check the board and driver pinouts before wiring it.
+  This does not work on Smoothieboards or Azteeg X5 Mini as is, as they do not use the required driver chips. If you really know what you are doing, you can hook the drivers to the SPI bus of those old boards. An external driver needs the matching chip and a connection to the SPI bus. Check the board and driver pinouts before wiring it.
   <br><br>
   Make sure your drivers have sufficient power filtering.
 </sl-alert>
@@ -270,7 +270,7 @@ beta.standstill_current = 0
 </versioned>
 {:/nomarkdown}
 
-SPI sets the driver registers. The driver still needs separate step and direction signals to move the motor. Here is how to set those pins.
+**NOTE:** The step and dir must be driven via the step and dir pins and cannot be driven over the SPI interface. SPI sets the driver registers. The driver still needs separate step and direction signals to move the motor. Here is how to set those pins.
 
 {::nomarkdown}
 <versioned orientation="vertical">
@@ -300,7 +300,7 @@ alpha.dir_pin = 0.5    # Pin for alpha stepper direction
 
 ## M code settings
 
-You can change some settings while Smoothie is running. Check the driver chip before using a chip-specific command.
+You can change some settings while Smoothie is running. Many of these M codes are specific to certain chips, so check the driver chip before using one.
 
 - {::nomarkdown}<mcode>M906</mcode>{:/nomarkdown} Xnnn change current to nnn in milliamps for motor designator X
 

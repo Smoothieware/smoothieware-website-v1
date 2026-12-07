@@ -13,7 +13,7 @@ permalink: /extensions/bidirectional-level-shifting-board
   <div>
     <p class="xb-eyebrow">Extension board · Signal interfaces</p>
     <span id="bidirectional-level-shifting-board"></span>
-    <p class="xb-lead">Use this board to connect 3.3 V push-pull signals to a peripheral that runs at a different voltage. Set the direction of each signal with its solder link.</p>
+    <p class="xb-lead">Use this board to connect 3.3 V push-pull signals to a peripheral that runs at a different voltage. Set the direction of each signal with its solder link. Seven logic signals are translated between the 3.3&nbsp;V controller side and a peripheral supply of your choice. Each channel has its own <a href="https://assets.smoothieware.org/datasheets/e6fbd84001613995/sn74lvc1t45.pdf">SN74LVC1T45</a> and its own direction link, so some channels can drive out while others read back.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
       <a class="xb-btn" href="#pinout">Pinout</a>
@@ -39,7 +39,7 @@ permalink: /extensions/bidirectional-level-shifting-board
 
 <sl-alert variant="warning" open>
   <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
-  Use this board for push-pull digital signals only. Set the direction of each signal with its solder link. Both sides share ground. For I2C or another open-drain bus, use a translator made for that bus. Turn off both supplies before plugging in a cable or changing a link.
+  Use this board for push-pull digital signals only. Set the direction of each signal with its solder link. Both sides share ground. It is not an I2C or open-drain translator, and it does not detect direction by itself. For I2C or another open-drain bus, use a translator made for that bus. Turn off both supplies before plugging in a cable or changing a link.
 </sl-alert>
 
 Check the [pin configuration guide](/pin-configuration) if you need to change the controller pin mode.
@@ -222,7 +222,7 @@ Start with one Prime output and a meter. Use the meter to check that the board t
 
 ### Setup {#config-main}
 
-For this test, set up PB1 as a digital output with the [Switch module](/switch). Check that PB1 and the commands M42.17 and M43.17 are free before adding the example.
+A level shifter needs no driver: configure the controller pin for what it does. For this test, set up PB1 as a digital output with the [Switch module](/switch). Check that PB1 and the commands M42.17 and M43.17 are free before adding the example.
 
 ```ini
 [switch]

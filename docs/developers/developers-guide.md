@@ -230,11 +230,118 @@ Use `get_float` or `get_int` for numbers. Check the range your module can accept
 
 ##### Pin Configuration
 
-Read the pin as a string, then pass it to the firmware’s pin handling code. See [Pin Configuration](/pin-configuration) for names such as `PG0` and for the suffixes.
+Read the pin as a string, then pass it to the firmware’s pin handling code. See [Pin Configuration](/pin-configuration) for names such as `PG0` and for the suffixes. V2 pin syntax uses STM32 naming conventions (for example `PG0`, `PJ2`) instead of V1's numeric format (for example `2.0`, `0.5`).
 
 #### Configuration Defaults
 
-Pass a default to the getter for a missing key. See the [firmware configuration reader](https://github.com/Smoothieware/SmoothieV2/blob/master/Firmware/src/ConfigReader.cpp) for the other getters.
+Pass a default to the getter for a missing key, for example `cr.get_float(settings, "acceleration", 1.0F)`. See the [firmware configuration reader](https://github.com/Smoothieware/SmoothieV2/blob/master/Firmware/src/ConfigReader.cpp) for the other getters.
+
+{::nomarkdown}
+</v2>
+</versioned>
+{:/nomarkdown}
+
+{::nomarkdown}
+<span id="v2-python-configuration-system"></span>
+<versioned orientation="vertical">
+<v2>
+{:/nomarkdown}
+
+## Appendix: older wiki text on V2 modules and configuration
+
+{::nomarkdown}
+<sl-alert variant="warning" open>
+  <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
+  This section comes from the older wiki and has not been checked against the current firmware. It describes V2 modules as Python with YAML configuration. The V2 source differs: modules are written in C++ and read <code>config.ini</code> with ConfigReader, as described in the chapter above. Where the two disagree, the chapter above and the V2 source win.
+</sl-alert>
+{:/nomarkdown}
+
+### Python configuration system (older wiki text)
+
+**Language:** Python
+
+#### Reading Configuration
+
+In Smoothieware V2, modules are written in Python and configuration is handled differently than V1.
+
+V2 reads configuration from YAML-formatted configuration files. Unlike V1's checksum-based string system, V2 configuration access is direct through the module's `config` object.
+
+Configuration is typically read in the module's initialization or during module loading phases:
+
+```python
+class MyModule:
+    def __init__(self):
+        # Configuration can be accessed directly from config
+        self.maximum_power = self.config.get("maximum_power", 100)
+```
+
+#### YAML Configuration Format
+
+V2 uses YAML configuration instead of flat key-value pairs:
+
+```yaml
+my_module:
+  maximum_power: 100000000000
+  enable: true
+  motor_type: stepper
+```
+
+#### Configuration Access Patterns
+
+Unlike V1's `ConfigValue` objects and checksums, V2 provides straightforward Python dictionary-like access:
+
+##### String Values
+
+```python
+self.option_value = self.config.get("option_name", "default_string")
+```
+
+##### Numeric Values
+
+```python
+self.power = float(self.config.get("maximum_power", 100))
+self.rate = int(self.config.get("step_rate", 3000))
+```
+
+##### Boolean Values
+
+```python
+if self.config.get("module_enable", False):
+    # Module initialization code
+    pass
+```
+
+V2 interprets: `true`, `yes`, `1` as truthy, and `false`, `no`, `0` as falsy.
+
+##### Pin Configuration
+
+Pin definitions in V2 are YAML-formatted and include port and pin number directly:
+
+```yaml
+my_module:
+  step_pin: "PG0"
+  dir_pin: "PG1"
+  enable_pin: "PJ2"
+```
+
+Accessing pins from Python:
+
+```python
+self.step_pin = self.config.get("step_pin", "1.0")
+```
+
+V2 pin syntax uses STM32 naming conventions (e.g., PG0, PJ2) instead of V1's numeric format (e.g., 2.0, 0.5).
+
+#### Configuration Defaults
+
+Set default values directly in the `config.get()` method:
+
+```python
+self.acceleration = float(self.config.get("acceleration", 1.0))
+self.step_pin = self.config.get("step_pin", "1.22")
+```
+
+No special methods required - defaults are simple Python function arguments.
 
 {::nomarkdown}
 </v2>

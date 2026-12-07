@@ -14,9 +14,36 @@ title: Connecting to Smoothie
 </a>
 {:/nomarkdown}
 
+Smoothieboard supports multiple connection methods to communicate with your machine. Choose the method that best fits your use case and environment.
+
 ## Available connection methods
 
 Start with [USB](/usb) if the computer is next to the machine. Use [Ethernet](/network) if you want to send commands or transfer files over the network. The [UART](/uart) is useful when you need to see what the board says while it starts.
+
+{::nomarkdown}
+<versioned>
+<v1>
+{:/nomarkdown}
+
+- USB: virtual serial port and mass storage device via a single USB cable (easiest for beginners)
+- Ethernet: remote connectivity via an RJ45 Ethernet cable; requires network infrastructure
+- UART: hardware serial port via a USB-to-UART adapter (good for debugging boot messages)
+- Telnet: access over the Ethernet network (via the network module)
+
+{::nomarkdown}
+</v1>
+<v2>
+{:/nomarkdown}
+
+- USB: virtual serial port and mass storage via a single USB cable; supports dual USB with host expansion
+- Ethernet: network connectivity for remote control and OTA (Over-The-Air) firmware updates via the network (not checked against the current firmware)
+- UART: hardware serial port via a USB-to-UART adapter (debug output)
+- Telnet: network-based terminal access (similar to V1)
+
+{::nomarkdown}
+</v2>
+</versioned>
+{:/nomarkdown}
 
 ## Quick Start Guide
 
@@ -62,6 +89,13 @@ Start with [USB](/usb) if the computer is next to the machine. Use [Ethernet](/n
 4. Select serial port - Choose your Smoothieboard's COM/serial port from the software
 5. For SD card access - Press the MSD button on the board to toggle mass storage mode, or use a command
 
+**V2 USB advantages:**
+
+- Dual USB support (Device on USB2, Host expansion on USB1)
+- Controlled MSD mount (safer operation)
+- Standard drivers on all platforms
+- Better power delivery and stability
+
 ### For Ethernet
 
 1. Enable network - Set <setting v2="network.enable"></setting> to `true` in your config
@@ -69,6 +103,13 @@ Start with [USB](/usb) if the computer is next to the machine. Use [Ethernet](/n
 3. Connect cable - Plug Ethernet cable into Smoothieboard and your router
 4. Access board - Use HTTP/WebSocket (port 80), the network shell (port 23), or standard FTP (port 21); see [V2 network services](/network#v2-network-services)
 5. Find IP address - Check router's interface, use network scanner, or enable serial console
+
+**V2 network advantages:**
+
+- A newer network stack (FreeRTOS+TCP, replacing V1's uIP)
+- OTA (Over-The-Air) firmware updates via the network (not checked against the current firmware)
+- A web interface for configuration and control, served over HTTP
+- Better performance for multiple concurrent connections
 
 ### For UART (Debugging)
 
@@ -127,6 +168,7 @@ If your host reports **permission denied** when opening the USB serial port, see
 ### USB Reliability
 
 - Use a **short, high-quality USB cable** (under 2 meters / 6 feet)
+- V2 handles power delivery better, so it is more tolerant of longer or cheaper cables than V1
 - Avoid **EMI interference** from large motors and electrical noise
 - Provide **external 5V power** via the 5vin header if experiencing power-related issues
 - Allow **momentary stabilization** when entering MSD (mass storage) mode
@@ -137,6 +179,7 @@ If your host reports **permission denied** when opening the USB serial port, see
 - Connect via a **proper Ethernet router** for best reliability
 - Set a **static IP address** for predictable access
 - Check the **Ethernet link LED** on the RJ45 connector to verify connection
+- V2's FreeRTOS+TCP stack is more robust than V1's uIP and handles DHCP better
 
 {::nomarkdown}
 </v2>

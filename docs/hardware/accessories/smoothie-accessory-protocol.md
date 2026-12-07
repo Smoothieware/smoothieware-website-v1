@@ -7,15 +7,17 @@ permalink: /smoothie-accessory-protocol
 <span id="smoothie-accessory-protocol-notes"></span>
 {:/nomarkdown}
 
-These are the design notes for the Smoothie accessory protocol. Use them if you are working on the messages that go between the controller and an accessory. If you are wiring an existing board, start with the [accessory guide](/accessory) for its connectors and signals.
+This document describes the protocol for communicating with Smoothie accessories and peripherals. It is technical documentation for developers implementing accessory communication; if you are just using a Smoothieboard, you don't need to read it. These are the design notes for the Smoothie accessory protocol. Use them if you are working on the messages that go between the controller and an accessory. If you are wiring an existing board, start with the [accessory guide](/accessory) for its connectors and signals.
 
 ## Protocol Overview
 
-- The controller starts each exchange. An accessory uses an interrupt (IRQ) to ask the controller to talk to it.
+The Smoothie Accessory Protocol has the following key characteristics:
+
+- Master/slave relationship: the protocol is based on a master/slave relationship. The master (the controller) always initiates communications, and slaves have IRQ lines to get the master's attention.
 - On [UART](/uart) the accessory sends `\0` on a timer instead of using a separate IRQ line. Stop the timer when the controller starts sending a command. Restart it after the reply, except after a Clear IRQ command.
 - An accessory should raise its IRQ at boot when it is ready for commands.
 - Reply to every command, even when the reply is just OK.
-- Keep the data in a simple binary command under 16 bytes. The early implementation was designed around 32-byte buffers, with space left for relaying queued messages to downstream devices.
+- Buffer limitations: the protocol allows for describing messages of great length, but this is limited by the practicality of buffer sizes. For now, all simple (not relayed or queued) binary commands should keep their command data under 16 bytes. 32-byte buffers are planned for early implementations, and this needs to allow room for relaying queued messages to downstream devices. This helps enforce a level of economy in the core protocol. Later this cap can be raised.
 
 ## Hardware Protocols
 

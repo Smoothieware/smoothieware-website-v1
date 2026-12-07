@@ -14,14 +14,14 @@ These are older builds from the V1 [feature/slaveswitch branch](https://github.c
 <v1>
 {:/nomarkdown}
 
-With this branch, a [switch output](/switch) can follow an axis. For example, the axis value 33 mm becomes 33% PWM.
+With this branch, a [switch output](/switch) can follow an axis. For example, the axis value 33 mm becomes 33% PWM. A switch module can mirror/slave the value of a robot axis, which allows dynamic control of switch outputs based on axis position or velocity.
 
 {::nomarkdown}
 </v1>
 <v2>
 {:/nomarkdown}
 
-These binaries run on V1 only.
+This feature branch is specific to Smoothieware V1. While Smoothieware V2 includes a switch module, the slaveswitch functionality has not been ported to V2. The binaries on this page are not compatible with V2 systems.
 
 {::nomarkdown}
 </v2>

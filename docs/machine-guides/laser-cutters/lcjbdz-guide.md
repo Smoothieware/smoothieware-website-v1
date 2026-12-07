@@ -79,5 +79,7 @@ The red box laser uses Fotek PL-05N inductive endstops only at the rear-right co
 
 See the [endstop guide](/guide-endstops) for wiring and configuration. Check the sensor supply voltage and output type before connecting it to Smoothieboard.
 
+![PL-05N Endstop](http://hk1.image4.pushauction.com/350/350/34eec82d-57d6-4488-948a-dc634d16b445/2c3b081a-b758-cec2-9fb3-60d428cf3d4e.jpg)
+
 ### Important Note
 The PL-05N uses the black wire as a signal wire NOT as ground. Ground is blue... for reasons. Don't mess this up or you could (probably, although I haven't tested this) fry your Smoothieboard.

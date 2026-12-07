@@ -194,3 +194,54 @@ These settings are for the [V1 spindle module](/spindle-module). For V2 Prime, s
     </tbody>
 </table>
 {:/nomarkdown}
+
+### Spindle settings on V2
+
+On V2 there is no spindle module. A spindle is a simple [Switch](/switch) module instance named `spindle` for basic on/off or PWM control, with no PID or tachometer feedback. See the [switch options](/switch-options) for every setting. These are the ones that correspond to the spindle settings above.
+
+{::nomarkdown}
+<table>
+    <thead>
+        <tr>
+            <th style="width: 30%;">V2 Setting</th>
+            <th style="width: 70%;">Description</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>switch.spindle.enable</code></td>
+            <td>Enables the spindle switch instance, available for G-code control (M3/M5 commands).</td>
+        </tr>
+        <tr>
+            <td><code>switch.spindle.output_type</code></td>
+            <td>V2 only supports <strong>digital</strong> (on/off relay) and <strong>pwm</strong> (variable speed, open-loop only).</td>
+        </tr>
+        <tr>
+            <td><code>switch.spindle.output_pin</code></td>
+            <td>Output pin for spindle control. It controls spindle speed either directly (for PWM-capable spindles) or through a VFD's analog input. The pin can be inverted with the ! suffix.</td>
+        </tr>
+        <tr>
+            <td><code>pwm1.frequency</code></td>
+            <td>PWM frequency in Hz, via the pwm1.frequency or pwm2.frequency settings. Most VFDs and spindle controllers work with 1-50 kHz, so check your VFD documentation for the required frequency.</td>
+        </tr>
+        <tr>
+            <td><code>switch.spindle.max_pwm</code></td>
+            <td>Maximum PWM duty cycle (0.0-1.0). It acts as both a safety limit and a calibration factor. Some spindle controllers (like MC2100) require less than 100% duty cycle for maximum speed (MC2100 uses 0.85). Setting it below 1.0 limits maximum spindle speed even when G-code requests full power, protecting the motor from overcurrent.</td>
+        </tr>
+        <tr>
+            <td><code>switch.spindle.ignore_on_halt</code></td>
+            <td><strong>false</strong> (recommended): the spindle stops immediately on any halt condition (emergency stop, limit switch trigger), for safety. <strong>true</strong>: the spindle continues running during halts. This is a safety-critical setting, use it with extreme caution.</td>
+        </tr>
+        <tr>
+            <td><code>switch.spindle.input_on_command</code></td>
+            <td>G-code command to turn the spindle on. Typically M3 for spindle clockwise, but it can be configured to any G-code or M-code (in V1, M3 is hardcoded).</td>
+        </tr>
+        <tr>
+            <td><code>switch.spindle.input_off_command</code></td>
+            <td>G-code command to turn the spindle off. Typically M5 for spindle stop, but it can be configured to any G-code or M-code (in V1, M5 is hardcoded).</td>
+        </tr>
+    </tbody>
+</table>
+{:/nomarkdown}
+
+The V1 settings for tachometer feedback, PID control, RPM limits, the enable pin and Modbus VFD control (`feedback_pin`, `pulses_per_rev`, `default_rpm`, `control_P/I/D`, `control_smoothing`, `min_rpm`, `max_rpm`, `switch_on_pin`, `vfd_type`, `rx_pin`, `tx_pin`, `dir_pin`) are not available in V2. Use a separate switch instance for a separate enable output.

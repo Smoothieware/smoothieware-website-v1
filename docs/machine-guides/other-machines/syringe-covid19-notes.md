@@ -13,7 +13,11 @@ I ([Arthur Wolf](mailto:wolf.arthur@gmail.com), Smoothie project creator), was c
 
 We talked on the phone and exchanged quite a bit of info, this page is about listing that info for future reference, and to share it with other members of the project.
 
-These are notes from the 2020 syringe pusher discussion. The stock, lead times and firmware mentioned below are from that discussion.
+{::nomarkdown}
+<img src="/images/bacteria_1_.png" alt="Bacteria" width="80" height="80" style="float: left; margin-right: 1rem;"/>
+{:/nomarkdown}
+
+This page is an internal document with some information regarding the syringepump open-source project. If you found this at random, this probably doesn't matter to you. These are notes from the 2020 syringe pusher discussion. The stock, lead times and firmware mentioned below are from that discussion.
 
 **Note**: I am also working on a *separate* Covid-19 project, so I can't be 100% on this to help, but I'll do my best.
 
@@ -47,7 +51,7 @@ A Force Sensitive Resistor between the screw's nut and the syringe's butt could 
 
 #### Endstop
 
-We discussed using a mechanical [endstop](/endstops) for homing and to detect the end of travel.
+An endstop is essential for detecting when the syringe is empty and for homing. We discussed using a mechanical [endstop](/endstops), recommended for its reliability.
 
 ### Smoothieboard
 
@@ -62,15 +66,15 @@ For the supply of Smoothieboards, there are several options:
 
 ### Web GUI Control
 
-We discussed using Smoothieboard’s Ethernet connection to serve a web interface.
+Smoothieboard can serve a web interface via its Ethernet port. We discussed this as the simplest and fastest way to design a control interface for medical personnel.
 
 ### Liquid Pressure Sensor
 
-A pressure sensor could be added to the output of the syringe to detect the pressure of the liquid being injected. That was one of the ways we discussed sensing the pressure.
+A pressure sensor could be added to the output of the syringe to detect the pressure of the liquid being injected. This would allow the system to detect if everything is alright.
 
 ### Safety
 
-These were design discussions. Use qualified medical equipment for patient care.
+Smoothieboard was not created as a safety-critical system. It is stable and well-crafted but has not been tested for medical use. These were design discussions: use qualified medical equipment for patient care.
 
 ### The Plan
 

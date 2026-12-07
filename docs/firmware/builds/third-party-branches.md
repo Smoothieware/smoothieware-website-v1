@@ -7,13 +7,13 @@ permalink: /third-party-branches
 <span id="third-party-branches"></span>
 {:/nomarkdown}
 
-Most of the branches here were made for V1. Check which board and firmware a branch was built for before trying it on your machine. If you have a V2, start with the [V2 ports](#smoothiev2-and-v2-ports).
+This page lists community-maintained branches and forks of Smoothie firmware that provide additional features or optimizations for specific use cases. Most of the branches here were made for V1 and are not compatible with V2, which has a significantly different codebase and architecture. Check which board and firmware a branch was built for before trying it on your machine. If you have a V2, start with the [V2 ports](#smoothiev2-and-v2-ports).
 
 If you've made a branch other Smoothie users might want to try, add a link and say what machine or board you've used it on.
 
 ## Available Branches
 
-- [Simulated annealing](https://github.com/626Pilot/Smoothieware): Simulated annealing auto-calibration for [delta printers](/delta), plus depth-map Z correction & probe calibration ([discussion](http://forum.seemecnc.com/viewtopic.php?f=82&t=7640&p=62978)).
+- [Simulated annealing](https://github.com/626Pilot/Smoothieware): Simulated annealing (AI) auto-calibration for [delta printers](/delta), plus depth-map Z correction & probe calibration ([discussion](http://forum.seemecnc.com/viewtopic.php?f=82&t=7640&p=62978)).
 - [Least squares levelling](https://github.com/purplefabr/SmoothiewareLSQ): Another auto-calibration method, originally by DC42 in ReprapFirmware.
 - [OpenTrons](https://github.com/OpenTrons/SmoothiewareOT): A custom fork that supports 6-axis movement ( but is not yet stable ) and some opentron-specific features
 - [Multiple Grids](https://github.com/pyjamasam/Smoothieware): Allows use of multiple grids for grid levelling

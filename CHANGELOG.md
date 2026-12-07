@@ -11,6 +11,10 @@ History: see CHANGELOG.archive.md.
 - New ROS page at /robot-operating-system: the micro-ROS firmware for Smoothieboard V2 Prime (flashing, configuration, connecting, use, interfaces). /ros redirects to it; the previous USB and G-code ROS guide is now a chapter of it. The micro-ROS Prime firmware binary is available for download from it.
 
 ### Changed
+
+- Review the documentation page by page, improve links between guides, and replace whole-article embeds with local instructions where useful. Update the wiki editing guide for generated titles, headings and contents navigation.
+- Bring ten extension-board guides into alignment with shared mounting, wiring and configuration examples.
+- Refresh ten extension-board guides with verified drawings, renders and downloads, and add the Basic H-bridge guide.
 - Small MOSFET advanced output v31: 60 x 60 mm (was 60 x 87), 5 mm terminals with 2.54 mm rows and XT30, rated 3.5 A (pin rows 2.2 A), seven firmware-checked examples; lamp row not on the edge, one A0 schematic sheet.
 - Single-channel AC relay v21: mains clearance 9.81 mm (was 8.84), population boards with own libraries and parity 0/0/0, figures scroll sideways on narrow screens, guide with six firmware-checked examples; lights not in one row and one hole off the corner (mains block).
 - Large MOSFET output v19: 70 x 60 mm (was 74 x 76), 15 A fuse with either connector, 5 mm terminal alternative to XT30, rated power paths at least 12.5 A (calculated), guide revised; no 2.54 mm pin row on purpose (cannot carry the current).
@@ -45,6 +49,8 @@ History: see CHANGELOG.archive.md.
 
 
 ### Fixed
+
+- Repair broken internal links and missing images, preserve old addresses and anchors, and fix Markdown rendering in the compilation guides.
 - Three-channel A5984 board drawing now shows the INPUT Y socket, the electrolytic capacitors and the screw terminals as the real parts.
 - Allegro stepper driver breakout guide shows revision 21, which corrects the reversed XT30 power connector.
 

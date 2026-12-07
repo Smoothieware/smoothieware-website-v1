@@ -20,10 +20,12 @@ SUBSYSTEM=="usb", ATTRS{idVendor}=="1d50", ATTRS{idProduct}=="6015", MODE="0666"
 SUBSYSTEM=="tty", ATTRS{idVendor}=="1d50", ATTRS{idProduct}=="6015", SYMLINK+="smoothie%n"
 ```
 
-Reload the rules, then unplug the board and plug it back in.
+Setting this up is optional, but makes things more convenient. After you've done that, reload the udev rules to get them working, then unplug the board and plug it back in.
 
 ```bash
 sudo udevadm control --reload-rules
+# or, on Ubuntu
+sudo service udev restart
 ```
 
 Then plug in Smoothie, and it should appear as `/dev/smoothie0`.
@@ -80,7 +82,7 @@ usermod -a -G uucp <username>
 
 Replace `<username>` with the name of your user.
 
-To be able to upload firmware using `make upload` without needing to use `sudo`, you need the udev rule shown above.
+To be able to upload firmware using `make upload` without needing to use `sudo`, you need the udev rule shown above. The rule sets the permissions for all users to read/write (0666).
 
 The USB rule above lets any local user read and write the matching USB device (mode `0666`). The rule only matches the vendor and product IDs shown. See [Flashing Smoothie firmware](/flashing-smoothie-firmware) for instructions for your board.
 

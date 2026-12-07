@@ -595,7 +595,7 @@ Still stuck? Read [how to ask for help](/help-guidelines) and include your confi
   <circle cx="480" cy="265" r="68" fill="none" stroke="#e0a877" stroke-width="2" stroke-dasharray="8 5"/>
   <path d="M468 265H492M480 253V277" stroke="#e0a877" stroke-width="2"/>
   <path d="M300 265H410" stroke="#e0a877" stroke-width="1.2"/><text x="294" y="261" text-anchor="end" font-size="13" fill="#e0a877">chip centre 20, 22</text><text x="294" y="279" text-anchor="end" font-size="13" fill="#e0a877">wheel clearance R8</text>
-  
+
   </svg>
   </div>
   <figcaption>Board outline 40 × 40&nbsp;mm, corners rounded to a 1&nbsp;mm radius, board thickness 1.6&nbsp;mm. Drawn from the design files, component side up, in the same orientation as the board tour. Holes 3.2&nbsp;mm for M3 screws.</figcaption>

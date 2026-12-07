@@ -10,7 +10,7 @@
 {:/nomarkdown}
 ## Thermistor Choice
 
-First find out which thermistor is in your hotend or bed. Two thermistors can both measure 100 kΩ at room temperature and give quite different readings when hot. If yours is in the table below, use its name in the config, like this:
+Different models of thermistors are used in hotends and heated beds, and each type translates temperature into resistance differently. It is essential to tell Smoothie the specific thermistor model you have, to get accurate temperature readings. First find out which thermistor is in your hotend or bed. Two thermistors can both measure 100 kΩ at room temperature and give quite different readings when hot. If yours is in the table below, use its name in the `thermistor` option of the config file and Smoothie handles the math accordingly, like this:
 
 {::nomarkdown}
 <versioned orientation="vertical">
@@ -81,11 +81,22 @@ hotend.beta = 4066   # set beta for thermistor
 </versioned>
 {:/nomarkdown}
 
-Check which temperatures were used to measure the beta. A value measured near room temperature can give the wrong reading at hotend temperatures. Use the curve or coefficients below if you have them. If your thermistor or input circuit differs from the defaults, check `r0`, `t0`, `r1` and `r2` in the [temperature control options](/temperaturecontrol-options).
+{::nomarkdown}
+<sl-alert variant="warning" open>
+  <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
+  Beta values provided by manufacturers are typically for the 0-80°C range, which can result in readings being about 7-10°C too high for the 185-230°C range.<br><br>This makes beta values generally suitable for heated beds but not for hotends.
+</sl-alert>
+{:/nomarkdown}
+
+Check which temperatures were used to measure the beta. Use the curve or coefficients below if you have them.
+
+If the thermistor is 100K ohms at 25°C, this setting is usually sufficient: additional settings like `r0`, `t0`, `r1` and `r2` are not typically needed, as the defaults work well. If your thermistor or input circuit differs from the defaults, check them in the [temperature control options](/temperaturecontrol-options).
+
+If you're unsure about your thermistor model, contact the designer or seller of your 3D printer, hotend or heated bed to obtain the specifications and beta value.
 
 #### Using the Steinhart Hart Algorithm
 
-If you have the three coefficients for your thermistor, put them in the config in order:
+This is the preferred method. If you have the three Steinhart Hart coefficients for your thermistor, put them in the config in order:
 
 {::nomarkdown}
 <versioned orientation="vertical">

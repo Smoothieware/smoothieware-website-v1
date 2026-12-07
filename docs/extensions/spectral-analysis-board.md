@@ -174,7 +174,7 @@ J2 is a Tag-Connect TC2050 style 10-contact service footprint for the flash and 
   </li>
   <li class="xb-step">
     <h3>Provide a driver</h3>
-    <p>Use a sensor driver to take a dark reading, a reference reading and a sample reading. Check for saturation before you normalise or classify the results.</p>
+    <p>Use a sensor driver to take a dark reading, a reference reading and a sample reading. Check for saturation before you normalise or classify the results. No reading can be taken without a driver.</p>
   </li>
 </ol>
 {:/nomarkdown}

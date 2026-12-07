@@ -204,7 +204,7 @@ Check contact numbering and the module&rsquo;s pin order before applying power.
 </table></div>
 {:/nomarkdown}
 
-You need firmware that can trigger the range measurement and time the echo pulse.
+There is nothing to add to `config.ini`. You need firmware that can trigger the range measurement and time the echo pulse.
 
 ## How it works {#how-it-works}
 

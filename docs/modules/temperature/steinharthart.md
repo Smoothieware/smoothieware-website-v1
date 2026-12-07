@@ -7,6 +7,8 @@ permalink: /steinharthart
 <span id="steinhart-hart-thermistor-configuration"></span>
 {:/nomarkdown}
 
+To add a new thermistor, you need to calculate the Steinhart Hart coefficients and then enter them into the [configuration file](/configuring-smoothie) or using {::nomarkdown}<mcode>M305</mcode>{:/nomarkdown} and save with {::nomarkdown}<mcode>M500</mcode>{:/nomarkdown}.
+
 If your thermistor is already in the [thermistor list](/temperaturecontrol-thermistor-choice), use its name in the [temperature control settings](/temperaturecontrol). For a different thermistor, you can enter three points from its resistance–temperature curve or enter the Steinhart–Hart coefficients yourself.
 
 Use the values for your own sensor. Check that the reported temperature makes sense before turning a heater on, and compare the readings against a reference across the range you will actually use.
@@ -45,7 +47,7 @@ Here: 126800Ω at 20°C, 1360Ω at 150°C, and 206.5Ω at 240°C
 
 It is best to use the resistance of the thermistors at temperatures around 25, 150, 250 degrees C.
 
-Use the resistance–temperature table in the datasheet or your own measurements. Pick three points that span the working range of your sensor.
+Use the resistance–temperature table in the datasheet or your own measurements. Pick three points that span the working range of your sensor. These can be measured empirically or taken from the R-C tables that most thermistor data sheets contain.
 
 ## Calculating Coefficients
 
@@ -102,11 +104,11 @@ On V1, you can also calculate and apply the coefficients in one command:
 calc_thermistor -s0 25,100000.0,150,1655.0,240,269.0
 ```
 
-Replace 0 with the tool number for the sensor you mean to change. Save the values with {::nomarkdown}<mcode>M500</mcode>{:/nomarkdown}.
+This sets the specified thermistor (0 is hotend) to the calculated values. Replace 0 with the tool number for the sensor you mean to change. Save the values with {::nomarkdown}<mcode>M500</mcode>{:/nomarkdown}.
 
 This will set up the new thermistor using the Steinhart Hart Equation to convert resistance to temperature.
 
-A beta value can also be used. Check the range it was measured over. A value from a low-temperature range can give a poor reading at hotend temperatures.
+A beta value can also be used. Check the range it was measured over. A value from a low-temperature range can give a poor reading at hotend temperatures: published beta numbers for most thermistors are for the 0-80 range rather than the 185-230 range you print at, so the readings will be around 7-10 degrees higher than the actual temperature. Using beta for the bed is fine as that is within the temperature range of the published betas.
 
 If there is a beta specified in the config, that will be used unless overridden by {::nomarkdown}<mcode>M500</mcode>{:/nomarkdown}. {::nomarkdown}<mcode>M503</mcode>{:/nomarkdown} will show an {::nomarkdown}<mcode>M305</mcode>{:/nomarkdown} command if there is an override active.
 

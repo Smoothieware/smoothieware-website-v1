@@ -38,12 +38,12 @@ permalink: /extensions/dc-ssr-board
 
 <sl-alert variant="danger" open>
   <sl-icon slot="icon" name="lightning-charge"></sl-icon>
-  <strong>DC only, and not for mains.</strong> The board is printed &ldquo;DC functional only, no mains, no hipot&rdquo;. Keep AC and mains away from this board. Its isolation keeps the control and switched circuits separate during normal operation and has no safety qualification. The <a href="/extensions/ac-ssr-board">AC SSR study</a> shows how a triac circuit differs and is also unqualified for mains.
+  <strong>DC only, and not for mains.</strong> The board is printed &ldquo;DC functional only, no mains, no hipot&rdquo;. Never connect an AC or mains circuit to this board. Its isolation keeps the control and switched circuits separate during normal operation and has no safety qualification. The <a href="/extensions/ac-ssr-board">AC SSR study</a> shows how a triac circuit differs and is also unqualified for mains.
 </sl-alert>
 
 <sl-alert variant="warning" open>
   <sl-icon slot="icon" name="cone-striped"></sl-icon>
-<strong>This board has no load current rating.</strong> Check the temperature of the switching transistors and their heat sink before increasing the DC load on the bench.
+<strong>This board has no load current rating.</strong> It is not suitable for AC loads, and the load must be given adequate heat sinking. Check the temperature of the switching transistors and their heat sink before increasing the DC load on the bench.
 </sl-alert>
 
 ## Tech specs {#specs}

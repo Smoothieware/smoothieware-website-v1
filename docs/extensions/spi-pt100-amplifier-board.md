@@ -207,6 +207,8 @@ No wiring mode is selected by the connector alone: two-, three- and four-wire us
 
 ## Configuration {#configuration}
 
+See [Temperature control](/temperaturecontrol) for the sensors you can set up in SmoothieV2.
+
 {::nomarkdown}
 <sl-alert variant="primary" open>
   <sl-icon slot="icon" name="info-circle"></sl-icon>

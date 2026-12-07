@@ -100,6 +100,9 @@ The card is used for:
 You can also add Gcode files to it and then [play them from the SD card](player), which is useful for files so dense that streaming them to the board isn't convenient.
 
 {::nomarkdown}
+<a href="https://assets.smoothieware.org/images/temporary/sd-card-slot-generic.jpg">
+  <img src="https://assets.smoothieware.org/images/temporary/sd-card-slot-generic.jpg" alt="SD card slot (generic placeholder photo)"/>
+</a>
 {:/nomarkdown}
 See [SD Card](sd-card)
 
@@ -167,6 +170,12 @@ The board's logic power can be provided via USB, via the 5V power input, or by a
 
 See [Main power input](main-power-input) and [Logic power](logic-power).
 
+{::nomarkdown}
+<a href="https://assets.smoothieware.org/images/temporary/voltage-regulator-generic.jpg">
+  <img src="https://assets.smoothieware.org/images/temporary/voltage-regulator-generic.jpg" alt="Voltage regulator (generic placeholder photo)"/>
+</a>
+{:/nomarkdown}
+
 
 ## Extensibility
 
@@ -188,7 +197,9 @@ See [Pinout](pinout).
 
 Oh and by the way, it's all [Open Hardware](http://en.wikipedia.org/wiki/Open-source_hardware) (CERN OHL and GPL-licensed).
 
-See the [V1 schematic and board layout](/smoothieboard-schematic) for the design files.
+You can find the Eagle files on [GitHub](https://github.com/arthurwolf/SmoothieBoard). See the [V1 schematic and board layout](/smoothieboard-schematic) for the design files.
+
+If you are just hunting for part numbers, the bill of materials is [also available](https://github.com/arthurwolf/SmoothieBoard/blob/master/bom.xls?raw=true) in .xls format on [GitHub](https://github.com/arthurwolf/SmoothieBoard).
 
 - [Components BOM](https://docs.google.com/spreadsheet/ccc?key=0Api7_ZbfikkKdGRDblUwMDFWcm1CT2M2bENkQWpZZ0E#gid=0)
 - [Connectors BOM](https://docs.google.com/spreadsheet/ccc?key=0Api7_ZbfikkKdHR5VkdXMFFwcHRFOG5CXzdpOGhqM3c#gid=0)

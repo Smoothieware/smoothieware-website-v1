@@ -7,9 +7,21 @@ permalink: /multiple-extruders
 <span id="multiple-extrusion"></span>
 {:/nomarkdown}
 
+Smoothie can handle up to 3 extruders (6 defined axes is the maximum the memory can handle). To add extruders, simply add `Extruder` (controlling the extruder motor) and `TemperatureControl` (controlling the hotend) modules to the configuration file for each new extruder.
+
+The default build of Smoothie only supports 2 extruders (5 axes). If you need 3 extruders, you need to compile with `make AXIS=6`.
+
 For each extra tool, set up another [extruder motor](/extruder) and, if it has its own hotend, another [temperature controller](/temperaturecontrol).
 
 ## Hardware Requirements
+
+For each extruder, you will need:
+
+- One temperature input for the hotend. Smoothieboard has 4 thermistor inputs, allowing for one heated bed and three hotends, or four hotends and no bed. Additional hotends can be added using thermocouple external boards connected to the SPI port.
+- One MOSFET output: Smoothieboard has 6 MOSFET outputs that can be used for hotends. External MOSFETs or SSRs can be wired to any free GPIO pin for additional outputs.
+- One stepper motor driver: Smoothieboard has 5 drivers, with 3 needed for 3-dimensional movement. Additional drivers can be wired using free GPIO pins.
+
+Assuming a heated bed is used, two extruders can be driven with the on-board Smoothieboard. For three extruders, one external stepper motor driver is needed, and so on.
 
 Count the outputs you already use before adding a tool. Each extruder needs a [stepper driver](/stepper-motors). Each separate hotend needs a [temperature input](/temperaturecontrol-thermistor-choice) and a [heater output](/mosfets-table) rated for its voltage and current. Count the heated bed too.
 
@@ -19,7 +31,7 @@ On Smoothieboard V2 Prime, if you have run out of onboard motor outputs, the [Po
 
 ## Configuration
 
-Keep the settings that already work for your first tool. Add the second tool, then check the motor direction and which heater and sensor respond before printing.
+The default configuration is for a single extruder. To set up a second one, use the "module generation" syntax as seen in the `TemperatureControl` and `Switch` modules. Keep the settings that already work for your first tool. Add the second tool, then check the motor direction and which heater and sensor respond before printing.
 
 ### Extruder Module Configuration
 
@@ -28,9 +40,21 @@ Keep the settings that already work for your first tool. Add the second tool, th
 <v1>
 {:/nomarkdown}
 
-Add another `extruder` instance, for example `extruder.hotend2.enable true`. Set its `steps_per_mm`, `step_pin`, `dir_pin` and `en_pin` using the [extruder guide](/extruder). Use the pins for the driver you actually wired. Here is what the second tool looks like on a V1 board with the matching M5 wiring. Set the current and motion values for your own motor.
+Add another `extruder` instance, for example `extruder.hotend2.enable true`. Set its `steps_per_mm`, `step_pin`, `dir_pin` and `en_pin` using the [extruder guide](/extruder). Use the pins for the driver you actually wired. Here is an example configuration for two extruders on a V1 board, the second one using the matching M5 wiring. Set the current and motion values for your own motor. Replace your current extruder configuration with this in the config file.
 
 ```text
+# Extruder module configuration
+extruder.hotend.enable                          true
+extruder.hotend.steps_per_mm                    140
+extruder.hotend.default_feed_rate               600
+extruder.hotend.acceleration                    500
+extruder.hotend.max_speed                       50
+extruder.hotend.step_pin                        2.3
+extruder.hotend.dir_pin                         0.22
+extruder.hotend.en_pin                          0.21
+delta_current                                   1.5
+
+# Second extruder module configuration
 extruder.hotend2.enable                         true
 extruder.hotend2.steps_per_mm                   140
 extruder.hotend2.default_feed_rate              600
@@ -63,9 +87,19 @@ If the new tool has its own hotend, add another [Temperature Control instance](/
 <v1>
 {:/nomarkdown}
 
-Here is an example of the second heater. Check the sensor and output pins on your board before using it.
+Here is an example configuration for two hotends. Check the sensor and output pins on your board before using it.
 
 ```text
+# Temperature control configuration
+temperature_control.hotend.enable            true
+temperature_control.hotend.thermistor_pin    0.23
+temperature_control.hotend.heater_pin        2.7
+temperature_control.hotend.thermistor        EPCOS100K
+temperature_control.hotend.set_m_code        104
+temperature_control.hotend.set_and_wait_m_code 109
+temperature_control.hotend.designator        T0
+
+# Second hotend configuration
 temperature_control.hotend2.enable            true
 temperature_control.hotend2.thermistor_pin    0.25
 temperature_control.hotend2.heater_pin        1.23
@@ -87,7 +121,9 @@ Match the temperature controller's `tool_id` to the extruder's. In `[temperature
 </versioned>
 {:/nomarkdown}
 
-If two extruder motors feed one hotend, set up the two extruder instances and one temperature controller. Give the controller a different instance name from the extruders so it can be used as a shared heater.
+Do not copy/paste the examples without understanding and adapting them to your specific setup.
+
+**Tip:** for two extruders going into one hotend, set up two extruder modules and one temperature control module. If two extruder motors feed one hotend, set up the two extruder instances and one temperature controller. Give the controller a different instance name from the extruders so it can be used as a shared heater.
 
 ## Wiring
 

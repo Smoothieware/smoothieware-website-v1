@@ -10,7 +10,7 @@ title: Welcome to Smoothie
 
 Smoothie is a brain for computer-controlled fabrication machines.
 
-Give it a G-code file and it moves the machine and switches its tools as the file tells it to.
+It executes lists of movements and tool actions to make things. Give it a G-code file and it moves the machine and switches its tools as the file tells it to.
 
 It is made by a community.
 
@@ -88,6 +88,8 @@ The main 3 machines supported currently, are laser cutters, 3D printers and CNC 
 <span id="smoothie-guides"></span>
 
 Pick your [machine guide](/guides) before you start wiring.
+
+{% include getting-started/guides-for-include.md %}
 
 Other machines machine types are possible, like vinyl cutters, and more machines are planned, like lathes, plasma cutters and 4/5-axis CNC mills.
 

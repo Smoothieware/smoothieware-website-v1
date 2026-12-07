@@ -15,7 +15,7 @@ redirect_from:
   <div>
     <p class="xb-eyebrow">Extension board · Bus adapters</p>
     <span id="can-bus-adapter"></span>
-    <p class="xb-lead">Use this board to connect a controller’s CAN transmit and receive pins to a CAN bus. The screw terminal has CANH, CANL and field ground, and the bus side has its own isolated power. To send messages you need firmware that handles CAN. See <a href="/communication">communication</a> for the interfaces you can use with stock Smoothie firmware.</p>
+    <p class="xb-lead">Use this board as an isolated CAN physical interface: it connects a controller’s CAN transmit and receive pins to a CAN bus. The screw terminal has CANH, CANL and field ground, and the bus side has its own isolated power. To send messages you need firmware that handles CAN. See <a href="/communication">communication</a> for the interfaces you can use with stock Smoothie firmware.</p>
     <div class="xb-actions">
       <a class="xb-btn xb-btn-primary" href="#get-started">Get started</a>
       <a class="xb-btn" href="#pinout">Pinout</a>
@@ -170,7 +170,7 @@ Start with two nodes on the bench. You will need your own firmware to send and r
   </li>
   <li class="xb-step">
     <h3>Terminate</h3>
-    <p>Fit one terminator at each end of the cable. Bridge SJ10 if this adapter is at an end and provides the terminator there. Leave SJ10 open if the end already has one or if the adapter is in the middle.</p>
+    <p>Fit terminators at both ends of the bus and nowhere else; bridge SJ10 only if this board is at an end of the bus. Bridge SJ10 if this adapter is at an end and provides the terminator there. Leave SJ10 open if the end already has one or if the adapter is in the middle.</p>
   </li>
   <li class="xb-step">
     <h3>Run your firmware</h3>

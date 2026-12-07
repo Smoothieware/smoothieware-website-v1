@@ -214,7 +214,7 @@ Check the [pinout](#pinout) for the sensor input and its matching trigger output
 
 <span id="smoothieware-use"></span>
 
-Fit the level converter first. With the controller disconnected, check that the converted output is safe for its input. Then connect it to PB1.
+Never connect the 5 V output directly to the controller. Fit the level converter first. With the controller disconnected, check that the converted output is safe for its input. Then connect it to PB1.
 
 This configuration reads the comparator output with homing and travel limits disabled. With machine loads disconnected, send `M119` on each side of the threshold to check that the input changes. See [endstops](/endstops) for details on reading the input. Syntax checked against firmware commit `2a21c0108b1d095ecd8b2b9358e94055f053c003`.
 

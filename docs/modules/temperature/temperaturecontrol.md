@@ -17,7 +17,7 @@ permalink: /temperaturecontrol
 </figure>
 {:/nomarkdown}
 
-A temperature controller reads a sensor and turns a heater or cooler on and off to hold the temperature you set. You can use one for an [extruder hotend](/extruder-guide) and another for the heated bed.
+This module reads temperature sensors (thermistors) and uses heater and cooler elements to maintain a set temperature. A temperature controller reads a sensor and turns a heater or cooler on and off to hold the temperature you set. It is used for example for [extruder](/extruder) hotends, or heated beds. You can use one for an [extruder hotend](/extruder-guide) and another for the heated bed.
 
 {::nomarkdown}
 <a href="/images/jhead.png">
@@ -171,6 +171,8 @@ Find out which thermistor is fitted to your hotend or bed, then set its model in
 
 #### PT100
 
+The PT100 as used by the E3D amplifier needs a firmware build that includes PT100 support. The pre-built binary firmware may not include it, so check the [PT100 page](/pt100).
+
 ##### Configuration and usage
 
 {::nomarkdown}
@@ -184,7 +186,15 @@ On V1, use the E3D analog PT100 amplifier on a spare ADC pin. The pull-up on the
 
 #### Thermocouple via SPI
 
-Use a MAX31855 breakout when your hotend needs a thermocouple. Use an isolated probe with this chip. A probe tied to ground can trip its fault detection. For a grounded probe on V1, see the AD8495 example below.
+Thermocouples are supported by connecting a MAX31855 chip to one of the [SPI](https://en.wikipedia.org/wiki/Serial_Peripheral_Interface) channels. Thermocouples give a stable measurement over a wide temperature range, and can typically withstand higher temperatures than thermistors.
+
+Use a MAX31855 breakout when your hotend needs a thermocouple, for example the [Adafruit Thermocouple Amplifier MAX31855 breakout board](http://www.adafruit.com/products/269). Use an isolated probe with this chip. A probe tied to ground can trip its fault detection. For a grounded probe on V1, see the AD8495 example below.
+
+Notes for V1:
+- The MAX31855 does not like having the thermocouple electrically connected to ground, and will flag an error if this happens. Make sure your thermocouple is isolated. If you must use a non-isolated thermocouple, try the AD8495 analog amplifier instead (see next section).
+- Connecting a thermocouple and a RRD GLCD panel to the same SPI bus does not work.
+- You need a recent edge build if you want to have multiple thermocouples on the SPI bus.
+- As of 2018-02-13, the max31855 module does not work when configured without a heater pin.
 
 The V1 RRD GLCD and MAX31855 examples need separate SPI buses. On V2 Prime, use the expansion SPI bus and give each MAX31855 its own chip-select pin. All MAX31855 sensors use the same bus.
 
@@ -211,7 +221,7 @@ The V1 RRD GLCD and MAX31855 examples need separate SPI buses. On V2 Prime, use 
 | ---------------- | -------------- |
 | 3v3              | Vin            |
 | GND              | GND            |
-| {::nomarkdown}<pin>PD15</pin>{:/nomarkdown} (GE contact 6, if free) | CS  |
+| {::nomarkdown}<pin>PD15</pin>{:/nomarkdown} (GE contact 6, if free) or any GPIO (e.g., from Gadgeteer) | CS  |
 | {::nomarkdown}<pin>PB5</pin>{:/nomarkdown} SPI1 MOSI | Not used |
 | {::nomarkdown}<pin>PA5</pin>{:/nomarkdown} SPI1 SCK | CLK |
 | {::nomarkdown}<pin>PA6</pin>{:/nomarkdown} SPI1 MISO | DO  |
@@ -262,7 +272,7 @@ hotend.spi_channel = 0    # SPI channel 0 or 1
 </versioned>
 {:/nomarkdown}
 
-Set `readings_per_second` to 9 for the MAX31855. If you clock it faster than it can finish a conversion, you can get the same reading back repeatedly.
+When using the MAX31855, you need to reduce the frequency at which temperatures are read. This is due to a limitation in the amplifier, see [this pull request](https://github.com/Smoothieware/Smoothieware/pull/891). The MAX31855 and MAX6675 chips take 100 and 220 milliseconds, respectively, to perform the temperature conversion. Sampling them faster than this will interrupt the conversion process, causing the chip to return the same value for every subsequent sampling. To resolve that, set `readings_per_second` to 9 for the MAX31855 and 4 for the MAX6675.
 
 {::nomarkdown}
 <versioned orientation="vertical">
@@ -294,7 +304,7 @@ module_name.readings_per_second = 9
 
 #### Thermocouple via Amplifier
 
-On V1, you can read a thermocouple through a spare analog input with an AD8495 amplifier. It leaves the SPI bus free.
+On V1, Smoothie supports reading thermocouples via an ADC (the same kind used to read thermistors) if the analog value is converted by the [AD8495](https://www.adafruit.com/product/1778) thermocouple amplifier. This allows you to read values from a thermocouple without having to use a SPI port. To use the AD8495, you need to set the right sensor type:
 
 {::nomarkdown}
 <versioned orientation="vertical">
@@ -590,6 +600,15 @@ If the temperature goes well past the target on its first climb, see [fixing ove
 
 ## Safety
 
+This module controls temperature by actuating heating elements. Heat, if left unchecked, causes fire. Fires are painful, expensive, and can even cause death. You definitely should set up as many safety features as you can, even those that are disabled by default. This section explains how to do so.
+
+{::nomarkdown}
+<sl-alert variant="danger" open>
+  <sl-icon slot="icon" name="exclamation-octagon"></sl-icon>
+  This can happen to you! <a href="https://chibidibidiwah.wdfiles.com/local--files/temperaturecontrol/fire.jpg">Fire</a> It has already been known to happen to Reprap/CNC enthusiasts.<br><br>For an example see <a href="http://www.soliforum.com/post/57749/#p57749">here</a>.
+</sl-alert>
+{:/nomarkdown}
+
 A heater can start a fire if the temperature reading is wrong or the output gets stuck on. Set the temperature limits and runaway checks for your heater. Use a separate cutoff where the machine needs one, and read the [wiring warning](/warning) before wiring the output.
 
 ### Thermistor disconnect
@@ -608,11 +627,11 @@ You do not need to do anything to activate this safety check.
 
 ### Watchdog
 
-The watchdog checks whether the firmware is still running. On V1 it is enabled by default and a timeout enters the debug handler. Use the temperature checks below as well. A watchdog cannot turn off a heater if the power switch has failed on.
+The watchdog is a peripheral inside the microcontroller. Smoothie must tell it "Hey, I'm alive and I have not crashed" on a regular basis. If Smoothie stops doing that, the watchdog knows Smoothie has crashed and puts the board into a safe state, which turns all heaters off. You do not need to do anything to activate this. On V1 it is enabled by default (10 second timeout, configurable with `watchdog_timeout`) and a timeout enters the debug handler. Use the temperature checks below as well. A watchdog cannot turn off a heater if the power switch has failed on.
 
 ### Maximum temperature detection
 
-Set a maximum temperature for your actual heater, sensor and mount. The value in the examples is just an example.
+You activate this safety check (and you should) by adding the following to your configuration. Set a maximum temperature for your actual heater, sensor and mount. The value in the examples is just an example.
 
 {::nomarkdown}
 <versioned orientation="vertical">
@@ -729,3 +748,18 @@ If the Smoothieboard is being a bit too strict with detecting the temperatures, 
 #### Out of range runaway detection
 
 This safety feature allows to detect if the current temperature
+
+## Appendix: older V2 AD8495 configuration
+
+This comes from the older wiki and has not been checked against the current firmware. The current V2 firmware has no AD8495 driver (see "Thermocouple via Amplifier" above), so these settings probably do nothing on V2.
+
+```ini
+[temperature control]
+hotend.sensor = ad8495
+hotend.ad8495_pin = 0.24
+hotend.ad8495_offset = 250
+```
+
+Configure the pin you will be using to read the sensor with `ad8495_pin`.
+
+The `ad8495_offset` depends on the AD8495 wiring. If the REF pin (pin 2) is connected to ground or 0V then the offset is 0. This means that Smoothie can measure 0C to 660C, depending on thermocouple. If, like the Adafruit board, the REF pin is connected to 1.25V then the offset is 250. With a 250 offset, Smoothie can measure -250C to 410C. The formula for calculating offset is offset = REF/0.005. The simplest way to see if the offset is set incorrectly is that the temperature reading at room temperature will be wrong.

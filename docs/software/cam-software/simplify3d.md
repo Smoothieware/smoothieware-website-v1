@@ -11,7 +11,7 @@ permalink: /simplify3d
 
 S3D has a problem generating way more line segments than is sane/reasonable, and older versions of Smoothie could choke on that.
 
-This was reported on Smoothieware V1. See the [July 2016 update](#july-2016-update) below.
+This was reported on Smoothieware V1. At the time, current edge versions did not find it an issue other than being very inefficient. See the [July 2016 update](#july-2016-update) below.
 
 Issue discussion here: [forum.smoothieware.org](http://forum.smoothieware.org/forum/t-1179593?from=email#post-2284378)
 
@@ -23,7 +23,7 @@ Discussion on smoothieware-support: [Google Groups Discussion](https://groups.go
 
 ### Online Cleanup Tool
 
-If you are working with a file from an old version of Simplify3D, this is one of the tools people used to clean it up:
+If you are working with a file from an old version of Simplify3D, this is one of the tools people used to clean it up. Simply pass your S3D G-code through this tool and the problem will stop occurring:
 
 [SimplifyS3D G-code Cleanup Tool](http://mikk36.eu/SimplifyS3D/)
 
@@ -42,7 +42,7 @@ A small update of the S3D issue:
 
 - The Smoothie firmware update at the time (see the [Smoothie blog](/blog)), which is a complete rewrite of step generation, is expected to make Smoothie resistant, if you are using an older version of S3D, or some other new slicing program which would make the same mistake.
 
-When reporting the problem, include the version of Simplify3D, the firmware version and a small G-code file that shows it.
+We'd really appreciate it if users of S3D and Smoothie would test the latest versions of both together. When reporting the problem, include the version of Simplify3D, the firmware version and a small G-code file that shows it.
 
 And if you run into any problem, report it to both.
 

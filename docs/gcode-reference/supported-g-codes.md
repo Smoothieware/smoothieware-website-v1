@@ -9,7 +9,7 @@ permalink: /supported-g-codes
 
 Smoothie is primarily a [G-code](http://en.wikipedia.org/wiki/G-code) interpreter.
 
-Look up commands by number below. For named commands, see the [console commands](/console-commands).
+Here is a list of the G-codes that are currently supported. Look up commands by number below. For named commands, see the [console commands](/console-commands).
 
 {::nomarkdown}
 <sl-alert variant="neutral" open>
@@ -198,3 +198,19 @@ Use `Tn` to select tool `n` for the commands that follow. See [setting up multip
   <strong>Important:</strong> In smoothie there must be a space in front of a line that is affected by a modal G code. Some G code processors like HeeksCNC don't prefix the space neither do they prefix each line with the modal G code.
 </sl-alert>
 {:/nomarkdown}
+
+## Appendix: older table entries
+
+This comes from the older wiki and has not been checked against the current firmware. These rows were in the table above in earlier versions of this page. The V1 and V2 source do not appear to implement M0, M1 or M1234, and the descriptions of M3, M5, M20, M21, M26 and M112 in the table above were corrected from the source. They are kept here so that the earlier text is not lost.
+
+| M-Code | Earlier description | Example |
+| ------ | ------------------- | ------- |
+| <gcode>M0</gcode> | Program stop - pauses execution unconditionally until user intervention | <gcode>M0</gcode> |
+| <gcode>M1</gcode> | Sleep or conditional stop - pauses execution (may be ignored if optional stop disabled) | <gcode>M1</gcode> |
+| <gcode>M3</gcode> [→](m3) | Spindle on, clockwise - starts spindle or laser at specified speed (S parameter in RPM or %) | <gcode>M3</gcode> S12000 |
+| <gcode>M5</gcode> [→](m5) | Spindle/laser/tool stop | <gcode>M5</gcode> |
+| <gcode>M20</gcode> [→](m20) | List SD card contents. Optional S parameter for output style, P for directory path | <gcode>M20</gcode> S0 |
+| <gcode>M21</gcode> [→](m21) | Initialize/mount SD card | <gcode>M21</gcode> |
+| <gcode>M26</gcode> | Abort SD print. Optional S parameter for byte position in file | <gcode>M26</gcode> S1024 |
+| <gcode>M112</gcode> | Emergency stop - instantly halts all operations, turns off heaters, loses position | <gcode>M112</gcode> |
+| <gcode>M1234</gcode> [→](m1234) | Undocumented M-code (purpose unknown) | <gcode>M1234</gcode> |

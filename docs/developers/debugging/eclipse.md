@@ -30,18 +30,18 @@ This guide is for **Smoothieware V1** development on the LPC1768 platform using 
 <v2>
 {:/nomarkdown}
 
-The steps below are for the LPC176x boards. To build for a V2 Prime, start with [Compiling Smoothie](/compiling-smoothie).
+For **Smoothieware V2** development on STM32H745, the development environment differs significantly. The steps below are for the LPC176x boards. To build for a V2 Prime, start with [Compiling Smoothie](/compiling-smoothie).
 
 **V2 Development Environment:**
 - IDE: STM32CubeIDE or Visual Studio Code recommended
 - Build System: Rake/Ruby-based build system (not make)
-- Toolchain: GNU Arm Embedded GCC, see the [toolchain instructions](/compiling-smoothie#getting-a-toolchain)
+- Toolchain: gcc-arm-none-eabi (same as V1) or ARM Compiler 6, see the [toolchain instructions](/compiling-smoothie#getting-a-toolchain)
 - Debugger: Hardware debuggers (ST-Link, J-Link, etc.) via SWD
 - Processor: STM32H745 dual-core (Cortex-M7 + M4)
 - Flash Method: ST-Link programmer or DFU mode
 - RTOS: FreeRTOS (V2 uses RTOS, V1 is bare-metal)
 
-The Eclipse setup described on this page will **not work** for V2 development. For the board’s flashing options, see [Flashing Smoothie firmware](/flashing-smoothie-firmware).
+The Eclipse setup described on this page will **not work** for V2 development. Refer to the [V2 build instructions](/compiling-smoothie) for the proper setup. For the board’s flashing options, see [Flashing Smoothie firmware](/flashing-smoothie-firmware).
 
 {::nomarkdown}
 </v2>

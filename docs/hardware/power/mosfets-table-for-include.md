@@ -1,7 +1,7 @@
 
 ## MOSFETs Table
 
-Check the rating of the output you plan to use before you connect the load. See [MOSFET wiring](/mosfets) for how the outputs switch.
+This page documents the MOSFET outputs available on Smoothieboard and their specifications. MOSFETs are used to control high-power devices like heated beds, hotends, fans and other accessories. Check the rating of the output you plan to use before you connect the load. See [MOSFET wiring](/mosfets) for how the outputs switch.
 
 ### MOSFET Specifications
 
@@ -75,11 +75,11 @@ These are the output groups on V2 Prime.
 - Current capacity: ~10-12A (dual parallel MOSFETs)
 - Power input: Direct from VFET (not through PFET watchdog)
 - Typical use: Heated bed
-- Note: The cutoff for the four fan and hotend outputs does not cut this rail
+- Note: Independent of the safety watchdog, for bed stability. The cutoff for the four fan and hotend outputs does not cut this rail
 
 #### SSR Outputs
 
-- Current capacity: Control signals only
+- Current capacity: Milliamps (logic level signals), control signals only
 - Use: Control external solid-state relays for high-power loads
 
 {::nomarkdown}
@@ -130,6 +130,18 @@ temperature_control.hotend.heater_pin  2.4
 {:/nomarkdown}
 
 Start with the configuration for your board revision. Pin assignments can differ between revisions. Check your board's schematic and config sample before setting a heater pin. See [setting up a heater](/temperaturecontrol) for the other settings in `[temperature control]`.
+
+The older wiki gave these V2 examples, using V1 pin numbers. They have not been checked against the current V2 firmware, and the section names do not match the current config format. Use them only to see which pin each example meant.
+
+```ini
+[temperature_control.bed]
+heater_pin = 2.7
+```
+
+```ini
+[temperature_control.hotend]
+heater_pin = 2.4
+```
 
 {::nomarkdown}
 </v2>

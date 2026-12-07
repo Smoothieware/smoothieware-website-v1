@@ -8,7 +8,7 @@ title: Menu Icons Reference
 <span id="menu-icons-reference"></span>
 {:/nomarkdown}
 
-Icon samples for the documentation menu. [Return to the documentation](/).
+This is an internal placeholder page used to work on icons for the top menu. If you got here, you probably took a wrong turn somewhere. Thanks for using the project and reading the documentation! Icon samples for the documentation menu. [Return to the documentation](/).
 
 ## Social Media Icons (24px)
 

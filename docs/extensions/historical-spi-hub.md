@@ -177,7 +177,7 @@ Find the shared clock and data lines in the [pinout](#pinout), then look up the 
 
 <span id="smoothieware-use"></span>
 
-Give each sensor its own driver entry. Set <code>spi_channel</code> to the bus you wired. For the select pin, use the controller pin that goes to contact 6 on that sensor’s port.
+The hub itself has no setting. Give each sensor its own driver entry, with a distinct select pin. Set <code>spi_channel</code> to the bus you wired. For the select pin, use the controller pin that goes to contact 6 on that sensor’s port.
 
 ## How it works {#how-it-works}
 

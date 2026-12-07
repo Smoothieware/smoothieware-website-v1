@@ -508,3 +508,17 @@ initial_height = 10         # Optionally an initial_height can be set that tell 
 #### Usage
 
 | <gcode>G29</gcode> | test probes in a grid pattern within the radius producing a map of offsets, this can be imported into a graphing program to visualize the bed (
+## Appendix: older V2 probe notes
+
+This comes from the older wiki and has not been checked against the current V2 firmware. The current V2 Prime configuration (see the V2 example above) uses STM32 pin names such as `PB10^` instead of the V1 pin `1.28`, and the endstop sections do not use the V1 `[endstops.gamma_min]` form. The older wiki gave this V2 example, which reuses the V1 pin number:
+
+```ini
+[endstops.gamma_min]
+pin = nc                 # normally 1.28. Change to nc to prevent conflict
+
+[zprobe]
+enable = true               # set to true to enable a zprobe
+probe_pin = 1.28!^          # pin probe is attached to if NC remove the !
+```
+
+The older wiki also said: "V2 Improvement: ZProbe no longer conflicts with endstop pins. You can use any available GPIO pin for the probe without worrying about endstop assignment conflicts." Keep the probe pin out of the endstop assignments anyway, as in the V2 text above.

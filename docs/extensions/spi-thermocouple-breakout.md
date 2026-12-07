@@ -196,6 +196,8 @@ Do not bridge JP6 to add a second converter: both would be selected at once. A s
 
 ## Configuration {#configuration}
 
+See [Temperature control](/temperaturecontrol) for the sensors you can set up in Smoothieware.
+
 {::nomarkdown}
 <sl-alert variant="primary" open>
   <sl-icon slot="icon" name="info-circle"></sl-icon>

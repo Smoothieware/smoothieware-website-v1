@@ -4338,6 +4338,7 @@ modules:
       power with a heater rated for your supply voltage.
     description_bullets:
     - 'PWM limits duty cycle. Each pulse still applies the full supply voltage to the heater.'
+    - 'Used to run a 12V heater from a 24V supply: use max_pwm 64 (25% duty cycle, about 6W instead of 24W average). The best fix is a heater rated for your supply.'
     - Also limits PID output maximum
     - Set i_max to similar value to prevent integral windup
     related_settings:
@@ -4350,6 +4351,7 @@ modules:
     - temperaturecontrol-fine-tuning
     examples:
     - 'temperature_control.hotend.max_pwm 255  # Full power (12V heater on 12V supply)'
+    - 'temperature_control.bed.max_pwm 64  # 25% duty cycle (12V heater on 24V supply)'
   - name: temperature_control.{name}.bang_bang
     type: bool
     default: false
@@ -11464,6 +11466,7 @@ modules:
     context: Global module setting
     defined_in: src/modules/utils/panel/Panel.cpp:110
     corresponding_v1: panel.enable
+    # Older wiki value, not checked against current firmware: corresponding_v2: display.enable
     description: Enables the panel interface module. Panels provide a screen, an encoder wheel and/or a set of buttons, used
       to control your machine without requiring a computer connection. When enabled, the panel module initializes the LCD
       driver, configures input devices, and registers for system events to display machine status and accept user input.
@@ -11538,6 +11541,7 @@ modules:
     context: Global module setting
     defined_in: src/modules/utils/panel/panels/ReprapDiscountGLCD.cpp:35
     corresponding_v1: panel.spi_cs_pin
+    # Older wiki value, not checked against current firmware: corresponding_v2: PD3
     description: Specifies the CS (Chip Select) pin used to select the panel device on the SPI bus. CS allows multiple devices
       to share the same SPI port by activating only the selected device. When CS is low (active), the panel responds to SPI
       commands; when high (inactive), the panel ignores SPI traffic.

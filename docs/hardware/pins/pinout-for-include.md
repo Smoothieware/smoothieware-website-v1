@@ -51,6 +51,13 @@ Also see the [pin usage table](/lpc1769-pin-usage) for detailed information abou
 
 ## V2 pin maps
 
+{::nomarkdown}
+<sl-alert variant="warning" open>
+  <sl-icon slot="icon" name="tools"></sl-icon>
+  <strong>Work in progress:</strong> The V2 pinout diagrams are still being created. Check back soon for updated wiring and pin capability diagrams for V2 boards.
+</sl-alert>
+{:/nomarkdown}
+
 See the [STM32H7 pin reference](/stm32h7-pin-usage) for pin names and capabilities. For actual connector positions and signal voltages, use the drawings in the [V2 Prime board guide](/smoothieboard-v2-prime#gadgeteer-expansion-headers), or the [original V2 board guide](/smoothieboard-v2-original) if that is the board you have.
 
 {::nomarkdown}

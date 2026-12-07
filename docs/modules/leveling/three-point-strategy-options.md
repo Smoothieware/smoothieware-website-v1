@@ -17,7 +17,7 @@ permalink: /three-point-strategy-options
 </figure>
 {:/nomarkdown}
 
-Use three-point levelling if the bed is flat but tilted. Smoothie probes three places and uses that plane to correct Z as the head moves. Set up your [Z probe](/zprobe) first.
+The three-point leveling strategy probes three points on your bed to define a plane, then keeps the Z axis parallel to that plane during printing. This is useful if your Z plate/bed is not perfectly aligned with your XY gantry. Use three-point levelling if the bed is flat but tilted. Smoothie probes three places and uses that plane to correct Z as the head moves. Set up your [Z probe](/zprobe) first.
 
 On V2 Prime, the [advanced endstop and probe board](/extensions/endstop-and-probe-inputs-advanced#sensors) gives you inputs for different kinds of probes. Check the sensor type and voltage before connecting it.
 

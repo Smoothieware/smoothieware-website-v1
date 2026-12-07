@@ -18,7 +18,7 @@ title: Using the Touchprobe
 </figure>
 {:/nomarkdown}
 
-These notes are for the old Touchprobe module and its `G31` command. The module is no longer built by default. For current firmware, set up [ZProbe](/zprobe) and use its `G38.2` straight probe command.
+This module is deprecated: it is no longer supported and is not compiled in by default. If someone fixes it, please let us know. This documentation is left here for historical purposes. These notes are for the old Touchprobe module and its `G31` command. The module is no longer built by default. For current firmware, set up [ZProbe](/zprobe) and use its `G38.2` straight probe command. The ZProbe module is actively maintained and supports more features.
 
 If you're wiring a probe to a V2 Prime, the [advanced endstop and probe board](/extensions/endstop-and-probe-inputs-advanced#sensors) has inputs for several sensor types. Use the input that matches your probe and its voltage.
 
@@ -33,11 +33,11 @@ If you're wiring a probe to a V2 Prime, the [advanced endstop and probe board](/
 </div>
 {:/nomarkdown}
 
-The old module uses {::nomarkdown}<gcode>G31</gcode>{:/nomarkdown}.
+Currently, the only operation regarding touchprobes supported by this module is {::nomarkdown}<gcode>G31</gcode>{:/nomarkdown}.
 
 {::nomarkdown}<gcode>G31</gcode>{:/nomarkdown} works similarly to {::nomarkdown}<gcode>G1</gcode>{:/nomarkdown} codes but stops if the probe is touched.
 
-Move along one axis at a time.
+**Important limitation:** coordinated moves are not supported. This means only moves along a single axis will work.
 
 ## Basic Usage Examples
 
@@ -190,7 +190,7 @@ A common CNC task is finding the center of circular holes or bosses.
 
 ## Alternatives
 
-For a machine running current firmware, start here:
+Since this module is deprecated, consider using the following on a machine running current firmware:
 
 - [ZProbe module](zprobe) - Modern, actively maintained probing system
 - [{::nomarkdown}<gcode>G30</gcode>{:/nomarkdown} command](g30) - Built-in probing command

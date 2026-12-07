@@ -202,7 +202,7 @@ Check contact numbering with the power removed before wiring by hand.
 </table></div>
 {:/nomarkdown}
 
-To read the stick and buttons, you need firmware with a driver for the Nunchuck.
+There is nothing to add to `config.ini`. To read the stick and buttons, you need firmware with a driver for the Nunchuck.
 
 ## How it works {#how-it-works}
 

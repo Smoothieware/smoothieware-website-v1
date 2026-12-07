@@ -17,7 +17,7 @@ permalink: /rectangular-grid-calibration-options
 </figure>
 {:/nomarkdown}
 
-With a [Z probe](/zprobe), Smoothie can measure the height of the bed at several points and adjust Z as the tool moves between them. Use this on a [printer with a warped bed](/3d-printer-guide) or when [milling a PCB](/pcb-milling).
+With a [Z probe](/zprobe), Smoothie can measure the height of the bed at several points and adjust Z as the tool moves between them. Use this on a [printer with a warped bed](/3d-printer-guide) or when [milling a PCB](/pcb-milling) on an uneven surface. The rectangular grid strategy probes multiple points on your bed in a grid pattern to compensate for uneven bed surfaces, which is useful for 3D printing on warped beds, PCB milling on uneven surfaces, and any application requiring precise Z-axis compensation.
 
 ## Configuration Options
 

@@ -71,6 +71,7 @@
             <td class="description-cell">
                 <p>Specific acceleration for Z axis movements. When set to a valid number, overrides the default <setting v1="acceleration" v2="motion control.default_acceleration"></setting> setting for the Z axis only.</p>
                 <p>When set to <raw>NAN</raw> (not a number) or omitted, the Z axis uses the global acceleration value.</p>
+                <p>The Z axis often benefits from lower acceleration than XY, to prevent layer artifacts.</p>
                 <p>On V2, use the gamma actuator setting below if that motor drives Z directly.</p>
             </td>
         </tr>

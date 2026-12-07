@@ -2040,7 +2040,7 @@ mcodes:
     notes:
       - Used to recover from hard or soft endstop hits.
       - Can also be used with `reset` command as alternative.
-      - After an emergency stop, M999 clears the halt state.
+      - Required to exit the Halt state after an emergency stop (see /troubleshooting).
       - "Three ways to clear Halt state: issue M999 from host, hold physical kill button for 2 seconds, or use LCD panel."
       - Position remains lost after emergency stop - must home all axes before attempting further movement.
       - Do not resume work without verifying machine state.

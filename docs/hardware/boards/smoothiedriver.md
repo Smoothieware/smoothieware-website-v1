@@ -7,7 +7,7 @@ permalink: /smoothiedriver
 <span id="smoothiedriver"></span>
 {:/nomarkdown}
 
-Smoothiedriver was a project to make motor driver boards for a Smoothieboard without on-board drivers. This page records the prototype and the proposed interface. For a machine you're wiring now, see [external driver wiring](/stepper-motors). For questions about the original project, [email Arthur](mailto:wolf.arthur@gmail.com).
+Smoothiedriver was a project to make motor driver boards for a Smoothieboard without on-board drivers: a series of motor driver PCBs designed to connect to the "no-driver" series of Smoothieboard (the project was still in development when this was written, and the no-driver board was "coming soon"). This page records the prototype and the proposed interface. For a machine you're wiring now, see [external driver wiring](/stepper-motors). For questions about the original project, [email Arthur](mailto:wolf.arthur@gmail.com).
 
 At the core of the system is the 3 pin parallel stepper system used on modern repraps: Enable, Direction, Step.
 
@@ -23,9 +23,9 @@ All Smoothiedrivers support at least this basic interface which is compatible wi
 
 The first Smoothiedriver is a DC motor controller with encoder feedback, implemented as a full H-bridge driven by an ARM Cortex-M0 microcontroller.
 
-The project described a three-channel prototype rated at 3.5 A per channel.
+The current prototype is a triple channel controller that can drive 3.5A per channel (the project described a three-channel prototype rated at 3.5 A per channel).
 
-The other designs proposed at the time included stepper drivers above 2 A with 64× microstepping and brushless DC motor controllers.
+More drivers are planned and are in development from stepper drivers that can handle over 2A with 64x microstepping to BLDC controllers!
 
 ## Board Layout
 
@@ -39,7 +39,7 @@ This image shows the board layout of the Smoothiedriver interface:
 </div>
 {:/nomarkdown}
 
-The original page listed these Eagle filenames for the layout:
+You can download the Eagle files for that image to check sizing here (the original page listed these filenames; the files themselves are not available on the website):
 
 - `SmoothieDriverPort.sch`
 - `SmoothieDriverPort.brd`
@@ -68,8 +68,8 @@ The Pololu A4988 breakout boards commonly used in RAMPS boards and the CW4050 ar
   - All requirements of Class 2
   - Hardware I2C bus fully supports the Smoothie Accessory Protocol
 
-The plan was for Smoothiedriver DC to start at Class 2. Class 1 would also need firmware support for the [Smoothie Accessory Protocol](/smoothie-accessory-protocol).
+The first true Smoothiedriver will probably be the Smoothiedriver DC. It will begin as a Class 2 Smoothiedriver until firmware for full Class 1 support has been completed on both sides (Smoothieware and Smoothieware Mini). (The plan was for Smoothiedriver DC to start at Class 2.) Class 1 would also need firmware support for the [Smoothie Accessory Protocol](/smoothie-accessory-protocol).
 
 ## Status
 
-The first DC-2 prototype had firmware for its original microcontroller. The follow-up design called for a different microcontroller and a firmware rewrite.
+The first Smoothiedriver DC-2 prototype had firmware but it was using a different MCU than is currently being targeted so the firmware will have to be rewritten. On the bright side, [mbed](https://www.mbed.org) had just gone open source, so the same libraries could be used for both [Smoothieware](/) and [Smoothieware Mini](/accessory).

@@ -217,7 +217,7 @@ Check the module&rsquo;s pin order before plugging it in: copies differ.
 </table></div>
 {:/nomarkdown}
 
-To read a tag, you need firmware with an RC522 driver.
+There is nothing to add to `config.ini`. To read a tag, you need firmware with an RC522 driver.
 
 ## How it works {#how-it-works}
 

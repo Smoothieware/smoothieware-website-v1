@@ -7,12 +7,12 @@ permalink: /uart
 <span id="uart-ports"></span>
 {:/nomarkdown}
 
-Smoothieboard has a hardware [serial port](https://en.wikipedia.org/wiki/Universal_asynchronous_receiver/transmitter) separate from USB. To read boot messages, errors, and warnings, plug in a USB-to-UART adapter such as a 3.3 V FTDI TTL cable. Connect TX to RX, RX to TX, and ground to ground.
+Smoothieboard has hardware [UART](https://en.wikipedia.org/wiki/Universal_asynchronous_receiver/transmitter) serial ports independent from USB serial. This is a hardware "serial" port independent from the main "USB" serial port. The debug UART sends boot messages, errors, and warnings, which can be useful when you are running into trouble. Smoothieware V2 also lets you select one of two auxiliary UART channels as a command console or a serial-output target. To read boot messages, errors, and warnings, plug in a USB-to-UART adapter such as a 3.3 V FTDI TTL cable. Connect TX to RX, RX to TX, and ground to ground.
 
 {::nomarkdown}
 <sl-alert variant="warning" open>
   <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
-  Use 3.3 V TTL signals. Use a level converter for RS-232 equipment. Never connect an RS-232 port directly to the UART pins.
+  The Smoothieboard communicates with 3.3V TTL logic and can only handle a maximum of 5V on the inputs. Use 3.3 V TTL signals. Use a level converter for RS-232 equipment. Never connect an RS-232 port directly to the UART pins.
 </sl-alert>
 {:/nomarkdown}
 

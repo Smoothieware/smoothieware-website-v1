@@ -7,15 +7,17 @@ permalink: /communication
 <span id="communication-modules"></span>
 {:/nomarkdown}
 
-Pick the connection that suits your machine:
+Communication modules are the ways the Smoothieboard communicates with the rest of the world: USB serial, hardware UARTs and Ethernet services. Pick the connection that suits your machine:
 
 - [USB](/usb) for a serial console or access to the SD card over USB.
-- [UART](/uart) for a hardware serial connection, such as a [Bluetooth serial module](/bluetooth-serial).
-- [Network](/network) for Ethernet. Check the services listed for your firmware version.
+- [UART](/uart) for a hardware serial connection, such as a [Bluetooth serial module](/bluetooth-serial). On V2 the UART page also covers auxiliary `echo -1` output targeting.
+- [Network](/network) for Ethernet. Check the services listed for your firmware version: V2 has a shell, FTP, HTTP/WebSocket and NTP, and the page also documents the different V1 services.
+
+The [homepage](/) links the rest of the communication documentation.
 
 ## Understanding the Protocol
 
-Send one line of G-code and wait for `ok` before sending the next. This is the RepRap ping-pong protocol.
+Developers need to be aware that Smoothie uses the "standard" RepRap "ping-pong" protocol. Send one line of G-code and you **MUST** wait for `ok` before sending the next. If this is not strictly adhered to, odd things may happen.
 
 ## Important Details About `ok` Responses
 
@@ -37,4 +39,4 @@ In addition, if the planning queue is empty, a G-code will not be executed immed
 
 However, there is a special jog command `$J` which bypasses this delay and executes its move immediately.
 
-Use this when writing a pendant or other manual control. See [Jogger](/jogger) for the commands.
+This is useful for pendants and manual control interfaces. Use this when writing a pendant or other manual control. See [Jogger](/jogger) for the commands.

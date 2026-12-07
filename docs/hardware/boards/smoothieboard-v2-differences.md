@@ -9,6 +9,8 @@ title: Smoothieboard V2 vs V1 - Complete Comparison
 
 If you are moving a machine from a [V1 board](/smoothieboard-v1) to [V2 Prime](/smoothieboard-v2-prime), check the wiring and config changes below before you move the cables. Use the [migration guide](/migrating) when you are ready to move the settings. The [original V2](/smoothieboard-v2-original) uses a different processor and has its own board guide.
 
+This guide documents the differences between Smoothieboard V2 and V1, including hardware specifications, firmware architecture, configuration changes, and migration considerations. It is for users migrating from V1 to V2, developers porting code, and anyone choosing which version to use. For the basic V2 specifications, see [Smoothieboard V2 Prime](/smoothieboard-v2-prime).
+
 {::nomarkdown}
 <a href="https://assets.smoothieware.org/images/v2-prime.png">
   <img src="https://assets.smoothieware.org/images/v2-prime.png" alt="Smoothieboard V2 Prime" style="float: right; margin-left: 1rem; max-width: 300px"/>
@@ -22,9 +24,12 @@ If you are moving a machine from a [V1 board](/smoothieboard-v1) to [V2 Prime](/
 | **CPU Clock** | 120 MHz | 480 MHz | 4x faster |
 | **Flash** | 512 KB | 2 MB | 4x more |
 | **RAM** | 64 KB | 1 MB | 16x more |
+| **Step Rate** | 100 kHz | 200 kHz | 2x faster |
 | **Microstepping** | 1/32 | 1/256 | 8x finer |
+| **SD Card Speed** | 0.4-0.5 MB/s | 10-25 MB/s | 20-50x faster |
 | **Stepper Drivers** | A5984 (basic) | TMC2660/2590 (SpreadCycle) | SPI-configurable drivers |
-| **Expansion** | V1 headers | Nine Gadgeteer headers | Check which signals each connector carries |
+| **Expansion GPIO** | Limited | 90 pins (nine Gadgeteer headers) | Extensive. Check which signals each connector carries |
+| **Price** | $100-150 | $230 | Higher |
 
 ## 1. Hardware Platform
 
@@ -187,9 +192,17 @@ Key changes:
 
 | Output | V1 | V2 |
 |--------|----|----|
-| **Low-current outputs** | Count depends on the variant | Four outputs for heaters or fans |
-| **Bed output** | Check the large outputs on your variant | Separate output with two parallel FETs |
-| **High-side cutoff** | See board schematic | Switches the common supply to the four low-current outputs |
+| **Low-current outputs** | 3x ~5A (count depends on the variant) | 4x ~5A (hotend1, hotend2, fan1, fan2) |
+| **Bed output** | 3x ~12A (check the large outputs on your variant) | Separate output with 2 parallel FETs, ~10-12A |
+| **High-side cutoff** | None | High-side PFET watchdog, switches the common supply to the four low-current outputs |
+| **SSR outputs** | None | 2x logic-level outputs |
+
+{::nomarkdown}
+<sl-alert variant="warning" open>
+  <sl-icon slot="icon" name="shield-check"></sl-icon>
+  <strong>Thermal runaway protection:</strong> V2's high-side PFET can instantly kill all 4 low-current outputs. If a MOSFET fails shorted, the watchdog can still disconnect power, a significant safety improvement over V1. The bed output has its own circuit and is not covered by it.
+</sl-alert>
+{:/nomarkdown}
 
 See the [MOSFET output table](/mosfets-table) for the supply and connector for each output. The Prime bed output has its own circuit. Do not count on the low-current cutoff to switch the bed off.
 
@@ -214,6 +227,19 @@ See the [MOSFET output table](/mosfets-table) for the supply and connector for e
 | **Current Limiting** | No | Yes (3.3V and 5V outputs) |
 
 ### 4.3 Probe Input
+
+{::nomarkdown}
+<sl-alert variant="danger" open>
+  <sl-icon slot="icon" name="exclamation-octagon"></sl-icon>
+  <strong>Critical warning:</strong> The JP7 jumper controls the probe input voltage range. With JP7 intact (the default) the input is for 0 to 5V only. For probes above 5V (like many inductive probes), you <strong>must cut JP7</strong> or you will damage the board. See <a href="/stm32h7-pin-usage">STM32H7 pin usage</a> for the voltage ranges.
+</sl-alert>
+{:/nomarkdown}
+
+| Feature | V1 | V2 |
+|---------|----|----|
+| **Input Type** | Basic | Comparator-based |
+| **Voltage Range** | ~5V | 0-5V by default, up to 26V with JP7 cut |
+| **Protection** | Basic | ESD + buffering + comparator |
 
 Check the probe output and the input circuit on your board revision before you connect them. Start with [Z probe wiring](/zprobe). On Prime, check the dedicated probe connector against the [schematic](/smoothieboard-v2-schematic) before changing any jumper.
 
@@ -244,7 +270,15 @@ Prime has nine Gadgeteer headers (GA through GI). Check the [Prime expansion pin
 
 ### 5.1 Storage
 
-V1 reads the card over SPI. Prime uses SDIO. Speed depends on the card, firmware and how you access it. See [SD card setup](/sd-card) for card format, file names and safe access.
+The SD card speed was the number one user complaint about V1, and V2's SDIO interface is 20-50x faster than V1's SPI interface. Speed still depends on the card, firmware and how you access it.
+
+| Feature | V1 | V2 |
+|---------|----|----|
+| **Interface** | SPI | SDIO |
+| **Speed** | 0.4-0.5 MB/s | 10-25 MB/s |
+| **Max Capacity** | 32 GB SDHC | 32 GB SDHC |
+
+V1 reads the card over SPI. Prime uses SDIO. See [SD card setup](/sd-card) for card format, file names and safe access.
 
 ### 5.2 USB
 
@@ -261,6 +295,7 @@ V1 reads the card over SPI. Prime uses SDIO. Speed depends on the card, firmware
 |---------|----|----|
 | **Speed** | 10/100 Mbps | 10/100 Mbps |
 | **Stack** | uIP (lightweight) | FreeRTOS+TCP (full-featured) |
+| **Throughput** | ~1 Mbps | ~10 Mbps |
 
 **V2 Network Services:**
 - [HTTP and WebSocket](/network#v2-http-and-websocket-server) (port 80): static web files plus command and upload sockets
@@ -432,9 +467,25 @@ Example: {::nomarkdown}<pin>PG10^</pin>{:/nomarkdown} (PG10 with pullup enabled)
 
 ### Choose V2 If:
 
-Choose Prime if you need its expansion connectors, its SPI-configurable drivers or a firmware feature such as [lathe threading](/lathe). Check the [Prime guide](/smoothieboard-v2-prime) for the hardware and firmware that go with your revision.
+- You need 200 kHz step rates (fast motion, fine microstepping)
+- You want SPI-configurable Prime stepper drivers with SpreadCycle current control and StallGuard2 load detection
+- You need extensive expansion (90 GPIO pins on nine Gadgeteer headers)
+- You need fast SD card access (large G-code files)
+- You want network features (web, telnet, OTA updates)
+- You are building a CNC lathe ([G33 threading](/lathe))
+- You want a platform with ongoing development
+- Your budget allows $230
+
+Check the [Prime guide](/smoothieboard-v2-prime) for the hardware and firmware that go with your revision.
 
 ### Choose V1 If:
+
+- Your budget is limited ($100-120)
+- You need mature, stable firmware
+- You prefer extensive documentation
+- You have a simple application (basic 3D printer)
+- You need 5 on-board drivers (V1 5X variant)
+- You want long-proven reliability
 
 If you already have a V1 board and it runs your machine, you can keep using it. The [5X](/smoothieboard-v1-specifications#board-variants) also has five onboard drivers if your machine needs the extra driver.
 
@@ -472,6 +523,10 @@ If you already have a V1 board and it runs your machine, you can keep using it. 
 - Check IP assignment (DHCP or static)
 - Try ping from computer
 - Test Telnet (port 23) or HTTP (port 80) individually
+
+## Appendix: older wiki figures not checked
+
+The older version of this page gave the V2 probe input voltage range as 3-45V (configurable via JP7). The table above uses 0-5V by default and up to 26V with JP7 cut. This has not been checked against the schematic; verify it before relying on either figure.
 
 ## Related Pages
 

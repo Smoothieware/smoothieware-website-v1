@@ -156,6 +156,7 @@
             <td><setting no-version v2="switch.{name}.failsafe_set_to"></setting></td>
             <td class="description-cell">
                 <p>On V1, this sets the pin level used by the debug output handling. The V2 firmware reads the setting, but the code that applies it is disabled.</p>
+                <p>The older wiki described it as the pin state (0 or 1) to set during a crash, watchdog reset or debug halt condition, as a safety feature (not checked against the current firmware). Different from halt_set_to, which handles <mcode>M112</mcode> HALT commands specifically. It can be overridden by the ignore_on_halt setting. Choose a value that puts your system in a safe state for your hardware.</p>
                 <p>To set what happens when the firmware halts, use <code>halt_set_to</code>. For a stop that cuts machine power, use an <a href="/emergencystop">emergency-stop circuit</a>.</p>
             </td>
         </tr>
@@ -165,13 +166,14 @@
             <td class="description-cell">
                 <p>Defines the switch state (true or false) to set during a HALT condition (typically triggered by <mcode>M112</mcode> emergency stop or system halt). When a halt occurs, the switch is set to this state unless ignore_on_halt is true.</p>
                 <p>Digital and sigma-delta outputs use this state. Hardware PWM (and V1 software PWM) uses the configured duty cycle from <code>startup_value</code>.</p>
+                <p>Different from failsafe_set_to, which handles crash/debug conditions.</p>
             </td>
         </tr>
         <tr>
             <td><setting no-version v1="switch.{name}.ignore_on_halt"></setting></td>
             <td><setting no-version v2="switch.{name}.ignore_on_halt"></setting></td>
             <td class="description-cell">
-                <p>Set this to true to leave an output as it is when the firmware halts. That may be useful for an indicator light.</p>
+                <p>Set this to true to leave an output as it is when the firmware halts. That may be useful for an indicator light, or any non-safety-critical output (lights, status indicators) that should keep its state during an emergency stop. The firmware does not apply the failsafe or startup_value when a halt is triggered on such a switch. The older wiki also said this is automatically set to true for input-pin switches and cannot be overridden (not checked against the current firmware).</p>
             </td>
         </tr>
     </tbody>

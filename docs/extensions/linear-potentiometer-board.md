@@ -143,7 +143,7 @@ Check contact numbering with the power removed before wiring by hand.
 <ol class="xb-steps">
   <li class="xb-step">
     <h3>Mount the board</h3>
-    <p>Mount the board using the four M3 holes. If you fit it behind a panel, leave room for the slider to reach both ends of its travel.</p>
+    <p>Mount the board using the four M3 holes. If you fit it behind a panel, cut a slot at least as long as the travel and leave room for the slider to reach both ends of its travel.</p>
   </li>
   <li class="xb-step">
     <h3>Connect with the power off</h3>

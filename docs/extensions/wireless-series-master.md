@@ -196,7 +196,7 @@ Bring the board up on the bench before connecting it to a machine.
   </li>
   <li class="xb-step">
     <h3>Test failures</h3>
-    <p>Leave loads disconnected for this test. Check the output state with the other node absent, with interference, and during a reset at each end.</p>
+    <p>Remove the other node, add interference and reset each side, and check that outputs go to the state you intend. Leave loads disconnected for this test. Check the output state with the other node absent, with interference, and during a reset at each end.</p>
     <p class="xb-expect">The link and fault lights follow your firmware.</p>
   </li>
 </ol>

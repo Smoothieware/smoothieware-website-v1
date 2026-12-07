@@ -5,7 +5,15 @@ permalink: /spindle-module
 
 ## Basics
 
-The spindle turns the cutter. If you want Smoothie to control it, start with [choosing a control method](/spindle-control). That depends on what your drive takes as an input.
+The spindle is the main effector on your CNC mill/router. It holds the end mill or drill bit, makes it turn and remove material.
+
+While manual control is sometimes fine (turn it on before starting your G-code, off when you are done), it is so much neater to have G-codes to control it automatically. Simply put an ON G-code at the beginning of your G-code file, and an off G-code at the end of your G-code file, and you don't have to think about it anymore.
+
+The spindle module supports different types of spindles which are described in the following subsections.
+
+The spindle module is NOT compiled into the normal Smoothie build, you need to use the CNC build.
+
+If you want Smoothie to control it, start with [choosing a control method](/spindle-control). That depends on what your drive takes as an input.
 
 This page is for the spindle module in the Smoothieware V1 CNC build. Smoothieware V2 does not use these spindle settings. If you're wiring a V2 Prime to a drive with a 0–10 V speed input and a separate run input, see the [Analog Spindle Control Breakout setup](/extensions/analog-spindle-control-breakout#configuration).
 
@@ -279,3 +287,76 @@ This example shows how to wire the Smoothieboard to a Huanyang VFD using the PCB
   If you want to learn more about this module, or are curious how it works, Smoothie is Open-Source and you can simply go look at the code, <a href="https://github.com/Smoothieware/Smoothieware/blob/edge/src/modules/tools/spindle/ModbusSpindleControl.cpp">here</a>.
 </sl-alert>
 {:/nomarkdown}
+
+## Appendix: older V2 configuration examples
+
+This section comes from the older wiki and has not been checked against the current V2 firmware. The current V2 firmware does not have a spindle module with these settings, see the note near the top of this page. They are kept here so that the earlier examples are not lost. The V1 examples above are the ones that match the firmware.
+
+### General
+
+```ini
+[spindle]
+enable = true                # set this to false to disable the spindle module
+ignore_on_halt = false       # set to false to turn off spindle during HALT (safe, recommended)
+                             # set to true to keep spindle running during emergency stop/limit hit (use with extreme caution)
+```
+
+### PWM spindle
+
+```ini
+[spindle]
+type = pwm                   # sets the spindle module to PWM mode
+pwm_pin = 2.5                # Big Mosfet Q7. Pin must be hardware PWM capable.
+pwm_period = 1000            # default 1000, sets the PWM frequency
+max_pwm = 1.0                # maximum PWM duty cycle (0.0 to 1.0)
+                             # limits power to protect motor from overcurrent
+                             # set lower if motor runs too hot at full power
+feedback_pin = 2.7           # Pin must be interrupt capable.
+pulses_per_rev = 1.0         # default 1. Defines the number of pulses occur for each rotation
+default_rpm = 5000           # default 5000. Defines a default RPM value in case no RPM value is provided.
+control_P = 0.1              # default 0.0001. P value for the PID controller
+control_I = 0.1              # default 0.0001. I value for the PID controller
+control_D = 0.1              # default 0.0001. D value for the PID controller
+control_smoothing = 0.1      # default 0.1. This value is low pass filter time constant in seconds.
+```
+
+### Servo (switch) example
+
+```ini
+[switch]
+servo.enable = true
+servo.input_on_command = M3
+servo.input_off_command = M5
+servo.output_pin = 1.23o!
+servo.output_type = hwpwm
+servo.startup_state = true
+servo.startup_value = 7.5
+servo.default_on_value = 7.5
+servo.failsafe_set_to = 0
+```
+
+### Analog spindle
+
+```ini
+[spindle]
+type = analog                # set the spindle type to analog, can also be used for ESC spindles controlled by a PWM
+max_rpm = 24000              # set the max spindle speed that is achieved at 100% PWM
+min_rpm = 100                # minimum spindle speed in RPM
+                             # prevents unstable low-speed operation
+                             # RPM below this (but > 0) are clamped to min_rpm
+                             # M5 or S0 still turns spindle completely off
+pwm_pin = 2.4                # the pin which emits the PWM signal
+pwm_period = 1000            # the PWM frequency
+switch_on_pin = 2.6          # the pin which is used to enable the VFD (optional)
+```
+
+### Modbus spindle
+
+```ini
+[spindle]
+type = modbus                # set the spindle type to modbus/RS485
+vfd_type = huanyang          # set the VFD type, this is necessary because each inverter uses its own commands
+rx_pin = 2.6                 # RX pin for the soft serial
+tx_pin = 2.4                 # TX pin for the soft serial
+dir_pin = 2.5                # RS485 is only half-duplex, so we need a pin to switch between sending and receiving
+```
