@@ -12,6 +12,10 @@ History: see CHANGELOG.archive.md.
 
 ### Changed
 
+- Link to the extension board catalog from the V2 buying guide, simplify the homepage purchase banner, and put Prime and Core last in the board quick reference.
+
+- Compare Smoothieboard V2 Prime and Core in the buying guide, link directly to RoboSprout’s products, and point the homepage and machine landing pages to the relevant board choices. Replace the old Prime price and delivery estimate with the retailer listing.
+
 - Update Smoothieboard V1 board art, pin diagrams, wiring figures and status LED illustrations across the documentation.
 
 - Review the documentation page by page, improve links between guides, and replace whole-article embeds with local instructions where useful. Update the wiki editing guide for generated titles, headings and contents navigation.

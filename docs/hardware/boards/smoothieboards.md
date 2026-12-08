@@ -20,15 +20,16 @@ All Smoothieboards are designed to run on the most powerful hardware in their pr
 | Board | Status | Processor | On-board stepper drivers | Best for | Where to start |
 |-------|--------|-----------|--------------------------|----------|----------------|
 | v1 3X, 4X or 5X | In production | LPC1769 (120MHz) | 3, 4 or 5 A5984 | Budget builds, proven reliability | [Smoothieboard v1 guide](/smoothieboard-v1) |
-| v2 Prime | In production | STM32H745 (480MHz) | 4 TMC2660 or 4 TMC2590 | High performance, configurable drivers | [Smoothieboard v2 Prime guide](/smoothieboard-v2-prime) |
 | v2-mini | Postponed | LPC4330 | 4 Heroic | Budget v2 experience | see [below](#smoothieboard-v2-mini) |
 | v2-pro | Never produced | LPC4330 + FPGA | 5 TMC drivers | High-end experimentation | see [below](#smoothieboard-v2-pro) |
+| v2 Prime | In production | STM32H745 (480MHz) | 4 TMC2660 or 4 TMC2590 | High performance, configurable drivers | [Smoothieboard v2 Prime guide](/smoothieboard-v2-prime) |
+| v2 Core | Retail listing | STM32H745 (480MHz) | None | Machines with external drivers | [Core buying advice](/getting-smoothieboard#choose-a-v2-board) |
 
 For the differences between the boards that shipped, see [v1 and v2 differences](/smoothieboard-v2-differences).
 
 ## Detailed Specifications Comparison
 
-This table compares all Smoothieboard variants, including the different v1 models (3X, 4X, 5X) and the v2-prime. See the [v1 specifications](/smoothieboard-v1-specifications) and [Prime specifications](/smoothieboard-v2-prime) for the full details.
+This table compares the v1 models (3X, 4X and 5X) and v2 Prime. For v2 Core, see the [buying guide](/getting-smoothieboard#choose-a-v2-board). See the [v1 specifications](/smoothieboard-v1-specifications) and [Prime specifications](/smoothieboard-v2-prime) for the full details.
 
 | Specification | **v1 (3X)** | **v1 (4X)** | **v1 (5X)** | **v2-prime** |
 |---------------|-------------|-------------|-------------|--------------|
@@ -83,7 +84,7 @@ Prime uses an STM32H745, an SDIO card interface and nine Gadgeteer headers. Chec
 
 ### Documentation & Purchase
 
-Use the [Prime guide](/smoothieboard-v2-prime) to wire the board and find the firmware and configuration. See [Getting a Smoothieboard](/getting-smoothieboard) for where to get one, for example [RoboSprout](https://www.robosprout.com/product-category/smoothieboards/v2-smoothieboard/). Technical details are in the [Smoothieboard v2 Prime specifications](/smoothieboard-v2-prime).
+Use the [Prime guide](/smoothieboard-v2-prime) to wire the board and find the firmware and configuration. [Buy v2 Prime from RoboSprout](https://www.robosprout.com/product/smoothieboard-v2-prime-2/), or [compare Prime and Core](/getting-smoothieboard#choose-a-v2-board) if you have external drivers.
 
 ## Smoothieboard v2-mini
 

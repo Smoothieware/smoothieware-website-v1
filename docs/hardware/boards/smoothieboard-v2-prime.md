@@ -11,7 +11,7 @@ Smoothieboard v2 Prime is the board covered by this guide. It has four on-board 
 
 It is the current production version of the Smoothie controller board, a complete redesign from v1: a dual-core STM32H745 microcontroller, TMC2660 or TMC2590 stepper drivers, expansion through Gadgeteer headers, and much faster SD card access.
 
-Smoothieboard v2 Prime is in production and available for retail purchase since February 2025, from [RoboSprout](https://www.robosprout.com/). It took three years longer than planned because of the chip shortage.
+Smoothieboard v2 Prime is in production and available for retail purchase since February 2025, from [RoboSprout](https://www.robosprout.com/product/smoothieboard-v2-prime-2/). It took three years longer than planned because of the chip shortage.
 
 The v2 was originally designed around an LPC4330 processor. That chip went out of stock worldwide in 2020 (Covid), weeks before the final prototype. The board was redesigned around the STM32H745, which turned out to be a better chip anyway. See [Smoothieboard v2 Original](/smoothieboard-v2-original) for the full story.
 
@@ -29,7 +29,7 @@ If you're wiring a machine, start with the [3D printer guide](/3d-printer-guide)
 | **Power Regulation** | On-board 3A @ 5V regulator                      |
 | **Networking**       | Ethernet (HTTP, Telnet, auto-update)            |
 | **OSHWA Cert**       | FR000021                                        |
-| **Retail Price**     | ~$200 USD                                       |
+| **Retail Price**     | [See current price at RoboSprout](https://www.robosprout.com/product/smoothieboard-v2-prime-2/) |
 
 ## What's Better Than v1
 
@@ -66,7 +66,7 @@ The improvements are substantial, some of them:
 
 **What v1 Has That v2 Doesn't:**
 - More on-board drivers (v1 5X has 5 drivers, v2 has 4)
-- Lower price (v1 is $100-150, v2 is $200)
+- See the [buying guide](/getting-smoothieboard) for board choices and retailer links.
 
 If you need 5 on-board drivers, `v1 5X` is your only option right now. Otherwise `v2` is better in almost every way. Also note it's very easy to wire external drivers, `v2` is designed to be very modular and extendable.
 
@@ -806,26 +806,11 @@ KiCAD schematics, PCB layouts, BOM (bill of materials), Gerber files all availab
 
 ## Pricing and Availability
 
-See [Getting a Smoothieboard](/getting-smoothieboard) for where to get one and check [RoboSprout](https://www.robosprout.com/) for the current variants and what's included.
+[Buy Smoothieboard v2 Prime at RoboSprout](https://www.robosprout.com/product/smoothieboard-v2-prime-2/). Select TMC2660 or TMC2590 on the product page and check the current price, stock and delivery estimate.
 
-**Current Status (February 2025):**
-- In production
-- Retail availability
-- Kickstarter fulfilled
-- Lead time: immediate to 1-2 weeks
+Before ordering, confirm the box contents with RoboSprout. Plan for your own motors, power supply, wiring and any machine-specific parts.
 
-**Where to Buy:**
-The official retailer is RoboSprout: [robosprout.com](https://www.robosprout.com/)
-
-**Price:** ~$200 USD for either the TMC2660 or the TMC2590 variant.
-
-**What's Included:**
-- Board (fully assembled, tested)
-- MicroSD card with firmware and config
-- Documentation links
-
-**Not Included:**
-- Motors, power supply, cables, heaters, thermistors, mechanical parts
+If you already have external drivers, [compare Prime and Core](/getting-smoothieboard#choose-a-v2-board). The [buying guide](/getting-smoothieboard#europe-and-rest-of-the-world) also explains what to check when ordering internationally.
 
 ## Known Limitations
 

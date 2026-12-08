@@ -33,7 +33,7 @@ permalink: /landing-pages
 
 {::nomarkdown}
 
-<div class="lp-buy"><a href="https://www.robosprout.com/product-category/smoothieboards/">Get a Smoothieboard v2</a><a href="/community">Ask the community</a></div>
+<div class="lp-buy"><a href="#pick-your-board">Compare Prime and Core</a><a href="/community">Ask the community</a></div>
 
 {:/nomarkdown}
 
@@ -188,7 +188,7 @@ See the [list of new features](/new-features).
 
 {::nomarkdown}
 
-<div class="lp-buy"><a href="https://www.robosprout.com/product-category/smoothieboards/">Get a Smoothieboard v2</a><a href="/community">Ask the community</a></div>
+<div class="lp-buy"><a href="#pick-your-board">Compare Prime and Core</a><a href="/community">Ask the community</a></div>
 
 {:/nomarkdown}
 Already have a board ? Go to the [setup guides](/guides).

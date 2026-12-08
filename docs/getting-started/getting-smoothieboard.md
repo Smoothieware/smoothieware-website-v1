@@ -7,53 +7,43 @@ permalink: /getting-smoothieboard
 <span id="getting-smoothieboard"></span>
 {:/nomarkdown}
 
-[Smoothieboard](/smoothieboards) comes in two main versions available for purchase. Choose the version that best fits your needs, then select a reseller in your region.
+Choose the board that fits your machine, then check the retailer for the current price, stock and shipping options.
 
 ## Which Board Should You Get?
 
-Both Smoothieboard v1 and v2-prime are currently in production. Here's a quick comparison:
+### Choose a v2 board
 
-{::nomarkdown}
-<versioned orientation="horizontal">
-<v1>
-{:/nomarkdown}
+**Prime** is the starting point if four on-board drivers cover your stepper motors. **Core** makes sense if your machine already uses external drivers or you plan to buy them separately.
 
-**Smoothieboard v1**
+| Board | When to choose it | Order from RoboSprout |
+| --- | --- | --- |
+| **v2 Prime** | You want four on-board stepper drivers. Choose TMC2660 or TMC2590 to match your motors and cooling. See the [Prime driver options](/smoothieboard-v2-prime#tmc-features-both-variants). | [Buy v2 Prime](https://www.robosprout.com/product/smoothieboard-v2-prime-2/) |
+| **v2 Core** | You have external drivers. Core has no on-board stepper drivers and uses lower-power switching outputs than Prime. Check your heater and accessory loads before choosing it. | [Buy v2 Core](https://www.robosprout.com/product/smoothieboard-v2-core-2/) |
 
-- Processor: LPC1769 (32-bit, 120 MHz)
-- Drivers: 3-5× A5984 stepper drivers
-- Flash/RAM: 512 KB / 64 KB
-- Best for: Budget-conscious makers, proven reliability
-- Status: In production since 2013
+RoboSprout listed Prime at **US$230** and Core at **US$180** in December 2026. A [six-axis breakout](https://www.robosprout.com/product-category/smoothieboards/v2-smoothieboard/) for Core adds **US$50** at those prices, for **US$230 before external drivers and shipping**. Use the product pages for today's prices and availability.
 
-{::nomarkdown}
-</v1>
-<v2>
-{:/nomarkdown}
+Browse the [extension boards](/extension-boards) for ways to add motor drivers, sensors and other connections to your machine.
 
-**Smoothieboard v2-prime**
+### Smoothieboard v1
 
-- Processor: STM32H745 dual-core (480 MHz + 240 MHz)
-- Drivers: 4× TMC2660/2590 (SpreadCycle current control; no StealthChop2)
-- Flash/RAM: 2 MB / 1 MB
-- Best for: High-performance builds and expansion; see the [qualified driver features](smoothieboard-v2-prime#tmc-features-both-variants)
-- Status: In production since 2023
+The [v1 boards](/smoothieboard-v1) have three, four or five on-board drivers and run Smoothieware v1. The 5X is an option if you need five on-board drivers. See [the board specifications](/smoothieboards) for details.
 
-{::nomarkdown}
-</v2>
-</versioned>
-{:/nomarkdown}
+## Before you order
 
-For detailed specifications and comparison, see [Smoothieboards Overview](/smoothieboard).
+Start with the guide for your [CNC mill](/cnc-mill-guide), [laser cutter](/laser-cutter-guide) or [3D printer](/3d-printer-guide). Check the wiring and the features your machine needs, especially if you are replacing a controller.
+
+Plan for a compatible power supply, motors, wiring and your machine's switches and loads. Count the motors you need to drive independently. A Prime setup with more than four independently driven motors needs external drivers for the extra motors. With Core, plan for external drivers and the wiring or breakout to connect them.
+
+Confirm the contents of the box with the retailer before ordering an SD card, cables or accessories.
 
 ## North America
 
-- [Robosprout](https://www.robosprout.com/product-category/smoothieboards) (USA) - Official US reseller. Stocks both **v1 and v2-prime** (**In Stock**)
-- [Everlast Concepts LLC](https://www.amazon.com/dp/B0786SVQ9Z?ref=myi_title_dp) (USA & Amazon USA) - v1 reseller
+- [RoboSprout](https://www.robosprout.com/product-category/smoothieboards/) (USA) sells Smoothieboards. The links above go straight to the v2 product pages.
+- [Everlast Concepts LLC](https://www.amazon.com/dp/B0786SVQ9Z?ref=myi_title_dp) (USA) is a v1 reseller.
 
 ## Europe and Rest of the World
 
-*No current European resellers. For EU orders, contact [Robosprout](https://www.robosprout.com/) (ships internationally) or check the historical resellers below.*
+[RoboSprout](https://www.robosprout.com/) ships from the USA. Check shipping cost and estimated delivery for your destination before paying. For international orders, also check whether import taxes, duties or carrier fees are collected at checkout or due on delivery. Ask RoboSprout if checkout does not show the details you need.
 
 ## List of historical resellers
 

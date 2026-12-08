@@ -17,22 +17,12 @@ description: "Set up Smoothieboard with Smoothieware for laser cutters, CNC mill
 {:/nomarkdown}
 
 {::nomarkdown}
-<div id="v2-announcement-container" style="position: relative;">
+<div id="v2-announcement-container">
   <sl-alert id="v2-announcement" variant="primary" open>
     <sl-icon slot="icon" name="rocket-takeoff"></sl-icon>
-    <div style="display:flex;align-items:center;gap:15px;">
-      <a href="https://www.robosprout.com/product-category/smoothieboards" style = "font-size:clamp(28px,8vw,48px);font-weight:bold;">SmoothieBoard v2 is HERE!</a>
-      <a href="/images/fiesta-junina.png">
-        <img src="/images/fiesta-junina.png" alt="Party" style="width:50px;height:50px;"/>
-      </a>
-    </div>
+    <a href="/getting-smoothieboard#choose-a-v2-board" style="font-size:clamp(28px,8vw,48px);font-weight:bold;">Choose your Smoothieboard v2</a>
   </sl-alert>
-  <canvas id="fireworks-canvas" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 10;"></canvas>
 </div>
-{:/nomarkdown}
-
-{::nomarkdown}
-<script src="https://cdn.jsdelivr.net/npm/fireworks-js@2.10.8/dist/index.umd.min.js"></script>
 {:/nomarkdown}
 
 The Smoothie project is always looking for help. Whatever your skills are, there are things you can do to improve the project with the other volunteers. If you feel that you could give us some of your free time, please [contact us](mailto:wolf.arthur@gmail.com), **help and working together** is what has made this project so neat, advanced and precious over the years, and is **very welcome**.
@@ -266,9 +256,9 @@ More: [Windows Drivers](windows-drivers), [Linux Drivers](linux-drivers), [Mac D
 
 {::nomarkdown}
 <div style="clear: both; text-align: center; margin: 2rem 0;">
-  <sl-button variant="primary" size="large" href="getting-smoothieboard">
+  <sl-button variant="primary" size="large" href="/getting-smoothieboard">
     <sl-icon slot="prefix" name="cart-fill"></sl-icon>
-    Get a Smoothieboard here
+    See boards and where to buy
   </sl-button>
 </div>
 {:/nomarkdown}

@@ -51,7 +51,7 @@ title: "3D printing with Smoothie"
 
 {::nomarkdown}
 
-<div class="lp-buy"><a href="https://www.robosprout.com/product-category/smoothieboards/">Get a Smoothieboard v2</a><a href="/community">Ask the community</a></div>
+<div class="lp-buy"><a href="#pick-your-board">Compare Prime and Core</a><a href="/community">Ask the community</a></div>
 
 {:/nomarkdown}
 
@@ -243,7 +243,7 @@ See the [list of new features](/new-features).
 
 {::nomarkdown}
 
-<div class="lp-buy"><a href="https://www.robosprout.com/product-category/smoothieboards/">Get a Smoothieboard v2</a><a href="/community">Ask the community</a></div>
+<div class="lp-buy"><a href="#pick-your-board">Compare Prime and Core</a><a href="/community">Ask the community</a></div>
 
 {:/nomarkdown}
 Already have the board on your bench ? The [3D printer guide](/3d-printer-guide) covers every step to a first print.
