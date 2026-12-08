@@ -13,6 +13,8 @@ History: see CHANGELOG.archive.md.
 
 ### Changed
 
+- Link Smoothieboard V2 Prime and Core to their product listings and put technical specifications at the top of the board selection section.
+
 - Link to the extension board catalog from the V2 buying guide, simplify the homepage purchase banner, and put Prime and Core last in the board quick reference.
 
 - Compare Smoothieboard V2 Prime and Core in the buying guide, link directly to RoboSprout’s products, and point the homepage and machine landing pages to the relevant board choices. Replace the old Prime price and delivery estimate with the retailer listing.

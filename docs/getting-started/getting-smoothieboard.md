@@ -11,16 +11,19 @@ Choose the board that fits your machine, then check the retailer for the current
 
 ## Which Board Should You Get?
 
-### Choose a v2 board
+### Choose your board
+{: #choose-a-v2-board}
 
-**Prime** is the starting point if four on-board drivers cover your stepper motors. **Core** makes sense if your machine already uses external drivers or you plan to buy them separately.
+See the [Prime technical specifications](/smoothieboard-v2-prime#quick-specs) and [Core hardware specifications](https://www.robosprout.com/product/smoothieboard-v2-core-2/).
+
+[**Smoothieboard v2 Prime**](https://www.robosprout.com/product/smoothieboard-v2-prime-2/) is the starting point if four on-board drivers cover your stepper motors. [**Smoothieboard v2 Core**](https://www.robosprout.com/product/smoothieboard-v2-core-2/) makes sense if your machine already uses external drivers or you plan to buy them separately.
 
 | Board | When to choose it | Order from RoboSprout |
 | --- | --- | --- |
-| **v2 Prime** | You want four on-board stepper drivers. Choose TMC2660 or TMC2590 to match your motors and cooling. See the [Prime driver options](/smoothieboard-v2-prime#tmc-features-both-variants). | [Buy v2 Prime](https://www.robosprout.com/product/smoothieboard-v2-prime-2/) |
-| **v2 Core** | You have external drivers. Core has no on-board stepper drivers and uses lower-power switching outputs than Prime. Check your heater and accessory loads before choosing it. | [Buy v2 Core](https://www.robosprout.com/product/smoothieboard-v2-core-2/) |
+| [**v2 Prime**](https://www.robosprout.com/product/smoothieboard-v2-prime-2/) | You want four on-board stepper drivers. Choose TMC2660 or TMC2590 to match your motors and cooling. See the [Prime driver options](/smoothieboard-v2-prime#tmc-features-both-variants). | [Buy v2 Prime](https://www.robosprout.com/product/smoothieboard-v2-prime-2/) |
+| [**v2 Core**](https://www.robosprout.com/product/smoothieboard-v2-core-2/) | You have external drivers. The board has no on-board stepper drivers and uses lower-power switching outputs than the [Prime](https://www.robosprout.com/product/smoothieboard-v2-prime-2/). Check your heater and accessory loads before choosing it. | [Buy v2 Core](https://www.robosprout.com/product/smoothieboard-v2-core-2/) |
 
-RoboSprout listed Prime at **US$230** and Core at **US$180** in December 2026. A [six-axis breakout](https://www.robosprout.com/product-category/smoothieboards/v2-smoothieboard/) for Core adds **US$50** at those prices, for **US$230 before external drivers and shipping**. Use the product pages for today's prices and availability.
+RoboSprout listed [Prime](https://www.robosprout.com/product/smoothieboard-v2-prime-2/) at **US$230** and [Core](https://www.robosprout.com/product/smoothieboard-v2-core-2/) at **US$180** in December 2026. A [six-axis breakout](https://www.robosprout.com/product-category/smoothieboards/v2-smoothieboard/) adds **US$50** at those prices, for **US$230 before external drivers and shipping**. Use the product pages for today's prices and availability.
 
 Browse the [extension boards](/extension-boards) for ways to add motor drivers, sensors and other connections to your machine.
 
@@ -32,13 +35,13 @@ The [v1 boards](/smoothieboard-v1) have three, four or five on-board drivers and
 
 Start with the guide for your [CNC mill](/cnc-mill-guide), [laser cutter](/laser-cutter-guide) or [3D printer](/3d-printer-guide). Check the wiring and the features your machine needs, especially if you are replacing a controller.
 
-Plan for a compatible power supply, motors, wiring and your machine's switches and loads. Count the motors you need to drive independently. A Prime setup with more than four independently driven motors needs external drivers for the extra motors. With Core, plan for external drivers and the wiring or breakout to connect them.
+Plan for a compatible power supply, motors, wiring and your machine's switches and loads. Count the motors you need to drive independently. A [Prime](https://www.robosprout.com/product/smoothieboard-v2-prime-2/) setup with more than four independently driven motors needs external drivers for the extra motors. With [Core](https://www.robosprout.com/product/smoothieboard-v2-core-2/), plan for external drivers and the wiring or breakout to connect them.
 
 Confirm the contents of the box with the retailer before ordering an SD card, cables or accessories.
 
 ## North America
 
-- [RoboSprout](https://www.robosprout.com/product-category/smoothieboards/) (USA) sells Smoothieboards. The links above go straight to the v2 product pages.
+- [RoboSprout](https://www.robosprout.com/product-category/smoothieboards/) (USA) sells Smoothieboards. The links above go straight to the product pages.
 - [Everlast Concepts LLC](https://www.amazon.com/dp/B0786SVQ9Z?ref=myi_title_dp) (USA) is a v1 reseller.
 
 ## Europe and Rest of the World
