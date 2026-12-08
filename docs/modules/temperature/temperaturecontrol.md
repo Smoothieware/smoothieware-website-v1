@@ -64,7 +64,7 @@ hotend.thermistor_pin = ADC1_1
 # etc ...
 
 bed.enable = true
-bed.thermistor_pin = ADC1_2
+bed.thermistor_pin = ADC1_3
 # etc ...
 ```
 
@@ -87,18 +87,20 @@ To reach a desired temperature, you must be able to know what the current temper
 
 #### Thermistor
 
-A given controller board only has a given number of [ADCs](http://en.wikipedia.org/wiki/Analog-to-digital_converter) (analog (temperature) to digital (Smoothie) converter) capable pins.
+##### Wire the thermistor harness {#thermistor-harness}
 
-On the [Smoothieboard](smoothieboards) for example, there are 4 thermistor inputs, labelled from **T0** (or th1) to **T3** (or th4), and corresponding in the same order to the pins {::nomarkdown}<pin>0.23</pin>{:/nomarkdown} to {::nomarkdown}<pin>0.26</pin>{:/nomarkdown}. T0 is usually used for the hotend, and T1 for the bed.
+A bare thermistor has two wires. Run both from the sensor to the two contacts of its input socket. Either wire can go to either contact. If you fit a plug halfway along the hotend cable, give the thermistor two contacts there too.
 
-Thermistor inputs are not polarized, the direction you connect them in on your board is not important.
+Keep the sensor return separate from the heater and fan returns. A shared wire carries their current, and the voltage drop along it changes as the outputs switch. The board can then report a temperature change even though the block is at the same temperature.
 
 {::nomarkdown}
 <versioned orientation="vertical">
 <v1>
 {:/nomarkdown}
 
-**V1 Configuration:**
+The four sockets beside the SD card are T0 through T3. The usual pair is T0 for the hotend and T1 for the bed. The second contact on each socket is the analog return (AGND).
+
+[![Four thermistor sockets beside the SD card](/images/smoothieboard-v1/smoothieboard-v1-thermistor-inputs.svg)](/images/smoothieboard-v1/smoothieboard-v1-thermistor-inputs.svg)
 
 ```markdown
 temperature_control.hotend.thermistor_pin        0.23
@@ -109,11 +111,12 @@ temperature_control.hotend.thermistor_pin        0.23
 <v2>
 {:/nomarkdown}
 
-**V2 Configuration:**
+The Prime printer sample uses T1 for the hotend and T3 for the bed.
 
 ```ini
 [temperature control]
 hotend.thermistor_pin = ADC1_1
+bed.thermistor_pin = ADC1_3
 ```
 
 {::nomarkdown}

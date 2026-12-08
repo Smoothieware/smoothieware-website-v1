@@ -13,12 +13,14 @@ Set up a [Temperature Control module](/temperaturecontrol) to read the sensor an
 
 ## Configuration examples
 
+For the fan wiring and a cold-to-hot test, see [printer heatsink fans](/printer-fans#temperature-controlled-heatsink-fan).
+
 {::nomarkdown}
 <versioned orientation="vertical">
 <v1>
 {:/nomarkdown}
 
-**Basic hotend cooling fan configuration (V1):**
+Choose a spare switched output for the heatsink fan. This example uses pin 2.4. Check your heater and part-fan assignments first.
 
 ```
 # automatically toggle a switch at a specified temperature
@@ -33,7 +35,8 @@ temperatureswitch.hotend.cooldown_poll       60               # poll cooldown at
 switch.fan2.enable                           true             # enable
 switch.fan2.input_on_command                 M42              # gcode to turn on
 switch.fan2.input_off_command                M43              # gcode to turn off
-switch.fan2.output_pin                       2.4              # pin that controls the fan
+switch.fan2.output_type                      digital          # full speed when cooling is needed
+switch.fan2.output_pin                       2.4              # only if this output is free
 ```
 
 Many temperatureswitch instances can be defined that monitor different temperatures and trigger different switches. For instance, one to turn a motor fan on and off. Also note that a readonly temperature control can be defined:
@@ -77,7 +80,7 @@ temperatureswitch.psu_off.inverted            false            # turn the switch
 <v2>
 {:/nomarkdown}
 
-**Basic hotend cooling fan configuration (V2):**
+On Prime, leave FAN_A for the slicer and connect the heatsink fan to FAN_B. The printer sample already defines `fan2` and the hotend temperature switch. Edit those entries in place. Choose the threshold for your hotend.
 
 ```ini
 [temperature switch]
@@ -94,10 +97,12 @@ hotend.inverted = false                 # normal operation (fan on when hot)
 
 [switch]
 fan2.enable = true                      # enable
-fan2.input_on_command = M42             # gcode to turn on
-fan2.input_off_command = M43            # gcode to turn off
+fan2.input_on_command = M106
+fan2.input_off_command = M107
+fan2.subcode = 1                        # M106.1 and M107.1 address only fan2
+fan2.ignore_on_halt = true              # keep cooling through a halt
 fan2.output_type = digital              # switch the fan fully on or off
-fan2.output_pin = PE1                   # Prime Fan 1 output, if free
+fan2.output_pin = PI11                  # Prime Fan 2 (FAN_B)
 ```
 
 Many temperatureswitch instances can be defined that monitor different temperatures and trigger different switches. For instance, one to turn a motor fan on and off. Also note that a readonly temperature control can be defined:
