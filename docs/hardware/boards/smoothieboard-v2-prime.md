@@ -31,44 +31,62 @@ If you're wiring a machine, start with the [3D printer guide](/3d-printer-guide)
 | **OSHWA Cert**       | FR000021                                        |
 | **Retail Price**     | [See current price at RoboSprout](https://www.robosprout.com/product/smoothieboard-v2-prime-2/) |
 
-## What's Better Than v1
+## Board tour {#tour}
 
-Prime uses SDIO for the SD card, has 5 V regulation on the board, and gives you more ways to add I/O. It has four on-board motor drivers. If you already have a v1 5X, that board has a fifth driver on it. See [the v1 and v2 comparison](/smoothieboard-v2-differences) for the differences in wiring and configuration.
+{% include _includes/extension-board-page.html %}
 
-The improvements are substantial, some of them:
-
-**Processing Power:**
-- 4× faster core (480MHz M7 vs 120MHz M3)
-- 4× more Flash (2MB vs 512kB)
-- 16× more RAM (1MB vs 64kB)
-- Actual floating-point hardware (v1 used software emulation)
-- Dual-core vs single-core
-
-**SD Card Speed:**
-- v1 used SPI interface (~400-500 kB/s)
-- v2 uses SDIO interface (10-25 MB/s)
-- This was the #1 user complaint about v1 - finally fixed
-
-**Drivers:**
-- Modern TMC drivers vs old A5984
-- Configurable SpreadCycle current control
-- Up to 1/256 microstepping vs 1/32
-- StallGuard2 motor-load detection; sensorless homing requires configuration and validation
-- Higher currents available (TMC2590 up to 4.6A vs 2A on v1)
-
-**Expansion:**
-- Nine Gadgeteer headers with header-specific signals; some share on-board functions
-- Standardized Gadgeteer headers
-- Can add displays, sensors, external drivers easily
-
-**Power:**
-- On-board 3A 5V regulator (v1 required external 5V or soldering optional regulator)
-
-**What v1 Has That v2 Doesn't:**
-- More on-board drivers (v1 5X has 5 drivers, v2 has 4)
-- See the [buying guide](/getting-smoothieboard) for board choices and retailer links.
-
-If you need 5 on-board drivers, `v1 5X` is your only option right now. Otherwise `v2` is better in almost every way. Also note it's very easy to wire external drivers, `v2` is designed to be very modular and extendable.
+{::nomarkdown}
+<figure class="xb-tour">
+  <div class="xb-tour-scroll" tabindex="0" role="region" aria-label="Annotated top view">
+    <div class="xb-tour-stage">
+      <img src="/images/smoothieboard-v2-prime/prime-2660-tour.png" alt="Top view of Smoothieboard v2 Prime with numbered markers explained in the list.">
+      <a class="xb-mk xb-pb xb-pr" href="#tour-1" style="left:90.6%;top:42.7%" aria-label="1: Motor power input (VMOT)">1<span class="xb-pop"><b>Motor power input (VMOT)</b> — 12 to 24 V on an XT30 connector. It also feeds the on-board 3 A regulator, so one supply can run the motors and the logic.</span></a>
+      <a class="xb-mk" href="#tour-2" style="left:42.9%;top:86.8%" aria-label="2: Load power input (VFET IN)">2<span class="xb-pop"><b>Load power input (VFET IN)</b> — two XT30 connectors, 15 A each, for the heaters and fans, separate from the motor supply.</span></a>
+      <a class="xb-mk xb-pb xb-pr" href="#tour-3" style="left:87.7%;top:17.1%" aria-label="3: Motor connectors (MOTOR 1 to 4)">3<span class="xb-pop"><b>Motor connectors (MOTOR 1 to 4)</b> — four stepper motors plug straight in, one connector each.</span></a>
+      <a class="xb-mk xb-pb" href="#tour-4" style="left:71.8%;top:33.2%" aria-label="4: Stepper drivers">4<span class="xb-pop"><b>Stepper drivers</b> — four Trinamic drivers : TMC2660 ( 1.2 to 2.2 A ) or TMC2590 for bigger motors ( 2.5 to 4.6 A ). Up to 1/256 microstepping, SpreadCycle current control, and StallGuard2 load detection and CoolStep current reduction once configured.</span></a>
+      <a class="xb-mk xb-pb" href="#tour-5" style="left:34.3%;top:6.9%" aria-label="5: Endstop inputs">5<span class="xb-pop"><b>Endstop inputs</b> — six inputs with ESD protection, filtering and a buffer between your switch and the processor. Each connector powers its sensor with 3.3 V or 5 V, current limited.</span></a>
+      <a class="xb-mk xb-pb" href="#tour-6" style="left:62.5%;top:5.4%" aria-label="6: Probe input (PROBE)">6<span class="xb-pop"><b>Probe input (PROBE)</b> — its own comparator circuit takes probe signals up to 26 V, so 12 V and 24 V probes connect directly. The connector can power the probe too.</span></a>
+      <a class="xb-mk xb-pl" href="#tour-7" style="left:6.9%;top:81.4%" aria-label="7: Thermistor inputs (T1 to T3)">7<span class="xb-pop"><b>Thermistor inputs (T1 to T3)</b> — three ESD protected, filtered and buffered inputs, for stable temperature readings.</span></a>
+      <a class="xb-mk xb-pl" href="#tour-8" style="left:23.7%;top:92.1%" aria-label="8: Fan and hotend outputs">8<span class="xb-pop"><b>Fan and hotend outputs</b> — four PWM MOSFET outputs, about 5 A each, with flyback diodes and a light on each. A safety switch lets the firmware cut the power to all four at once.</span></a>
+      <a class="xb-mk" href="#tour-9" style="left:56.1%;top:88.2%" aria-label="9: Bed output (BED OUT)">9<span class="xb-pop"><b>Bed output (BED OUT)</b> — up to 15 A, with two MOSFETs in parallel, an XT30 connector, a flyback diode and its own light.</span></a>
+      <a class="xb-mk" href="#tour-10" style="left:27.2%;top:78.9%" aria-label="10: SSR outputs (SSR1 and SSR2)">10<span class="xb-pop"><b>SSR outputs (SSR1 and SSR2)</b> — two 5 V switched outputs, ready to drive solid-state relays for mains heaters, spindles or pumps.</span></a>
+      <a class="xb-mk xb-pl" href="#tour-11" style="left:16.9%;top:67.5%" aria-label="11: 5 V input and output">11<span class="xb-pop"><b>5 V input and output</b> — the on-board 3 A regulator can power your accessories from 5V OUT, or you can bring your own supply to 5V IN. Ideal diodes pick the source and limit backfeeding.</span></a>
+      <a class="xb-mk xb-pl" href="#tour-12" style="left:5.9%;top:67.3%" aria-label="12: Reset button (RESET)">12<span class="xb-pop"><b>Reset button (RESET)</b> — restarts the board without unplugging anything.</span></a>
+      <a class="xb-mk" href="#tour-13" style="left:37.5%;top:66.6%" aria-label="13: MSC button">13<span class="xb-pop"><b>MSC button</b> — press it and the SD card appears as a USB drive, to edit the configuration or update the firmware. It never mounts by surprise in the middle of a job.</span></a>
+      <a class="xb-mk xb-pb xb-pl" href="#tour-14" style="left:10.1%;top:25.1%" aria-label="14: USB device socket">14<span class="xb-pop"><b>USB device socket</b> — serial port for your host software, and access to the SD card.</span></a>
+      <a class="xb-mk xb-pb xb-pl" href="#tour-15" style="left:11.1%;top:14.3%" aria-label="15: USB host socket">15<span class="xb-pop"><b>USB host socket</b> — the hardware for USB devices is on the board, firmware support is not written yet.</span></a>
+      <a class="xb-mk xb-pl" href="#tour-16" style="left:11.8%;top:54.4%" aria-label="16: Ethernet socket">16<span class="xb-pop"><b>Ethernet socket</b> — 10/100 Mbit network with a web server, a network shell, FTP and firmware updates over the network.</span></a>
+      <a class="xb-mk xb-pb xb-pl" href="#tour-17" style="left:10.0%;top:39.6%" aria-label="17: microSD card slot">17<span class="xb-pop"><b>microSD card slot</b> — fast SDIO interface, 10 to 25 MB/s, 20 to 50 times faster than on v1. Configuration, firmware and G-code all live here.</span></a>
+      <a class="xb-mk xb-pb" href="#tour-18" style="left:47.7%;top:47.1%" aria-label="18: Gadgeteer headers (G_A to G_I)">18<span class="xb-pop"><b>Gadgeteer headers (G_A to G_I)</b> — nine expansion connectors with SPI, I2C, UART, PWM, analog and digital signals, and current limited power, for plug-in extension boards.</span></a>
+      <a class="xb-mk xb-pb" href="#tour-19" style="left:34.1%;top:31.9%" aria-label="19: Processor">19<span class="xb-pop"><b>Processor</b> — STM32H745 : 480 MHz Cortex-M7 plus a second 240 MHz core, 2 MB of flash, 1 MB of RAM and hardware floating point.</span></a>
+      <a class="xb-mk xb-pr" href="#tour-20" style="left:80.3%;top:91.0%" aria-label="20: Status lights">20<span class="xb-pop"><b>Status lights</b> — see at a glance that VFET, VMOT and 3.3 V are present, plus four lights the firmware controls.</span></a>
+    </div>
+  </div>
+  <ol class="xb-tour-list" start="1">
+    <li id="tour-1"><span class="xb-n">1</span><div><b>Motor power input (VMOT)</b> — 12 to 24 V on an XT30 connector. It also feeds the on-board 3 A regulator, so one supply can run the motors and the logic.</div></li>
+    <li id="tour-2"><span class="xb-n">2</span><div><b>Load power input (VFET IN)</b> — two XT30 connectors, 15 A each, for the heaters and fans, separate from the motor supply.</div></li>
+    <li id="tour-3"><span class="xb-n">3</span><div><b>Motor connectors (MOTOR 1 to 4)</b> — four stepper motors plug straight in, one connector each.</div></li>
+    <li id="tour-4"><span class="xb-n">4</span><div><b>Stepper drivers</b> — four Trinamic drivers : TMC2660 ( 1.2 to 2.2 A ) or TMC2590 for bigger motors ( 2.5 to 4.6 A ). Up to 1/256 microstepping, SpreadCycle current control, and StallGuard2 load detection and CoolStep current reduction once configured.</div></li>
+    <li id="tour-5"><span class="xb-n">5</span><div><b>Endstop inputs</b> — six inputs with ESD protection, filtering and a buffer between your switch and the processor. Each connector powers its sensor with 3.3 V or 5 V, current limited.</div></li>
+    <li id="tour-6"><span class="xb-n">6</span><div><b>Probe input (PROBE)</b> — its own comparator circuit takes probe signals up to 26 V, so 12 V and 24 V probes connect directly. The connector can power the probe too.</div></li>
+    <li id="tour-7"><span class="xb-n">7</span><div><b>Thermistor inputs (T1 to T3)</b> — three ESD protected, filtered and buffered inputs, for stable temperature readings.</div></li>
+    <li id="tour-8"><span class="xb-n">8</span><div><b>Fan and hotend outputs</b> — four PWM MOSFET outputs, about 5 A each, with flyback diodes and a light on each. A safety switch lets the firmware cut the power to all four at once.</div></li>
+    <li id="tour-9"><span class="xb-n">9</span><div><b>Bed output (BED OUT)</b> — up to 15 A, with two MOSFETs in parallel, an XT30 connector, a flyback diode and its own light.</div></li>
+    <li id="tour-10"><span class="xb-n">10</span><div><b>SSR outputs (SSR1 and SSR2)</b> — two 5 V switched outputs, ready to drive solid-state relays for mains heaters, spindles or pumps.</div></li>
+    <li id="tour-11"><span class="xb-n">11</span><div><b>5 V input and output</b> — the on-board 3 A regulator can power your accessories from 5V OUT, or you can bring your own supply to 5V IN. Ideal diodes pick the source and limit backfeeding.</div></li>
+    <li id="tour-12"><span class="xb-n">12</span><div><b>Reset button (RESET)</b> — restarts the board without unplugging anything.</div></li>
+    <li id="tour-13"><span class="xb-n">13</span><div><b>MSC button</b> — press it and the SD card appears as a USB drive, to edit the configuration or update the firmware. It never mounts by surprise in the middle of a job.</div></li>
+    <li id="tour-14"><span class="xb-n">14</span><div><b>USB device socket</b> — serial port for your host software, and access to the SD card.</div></li>
+    <li id="tour-15"><span class="xb-n">15</span><div><b>USB host socket</b> — the hardware for USB devices is on the board, firmware support is not written yet.</div></li>
+    <li id="tour-16"><span class="xb-n">16</span><div><b>Ethernet socket</b> — 10/100 Mbit network with a web server, a network shell, FTP and firmware updates over the network.</div></li>
+    <li id="tour-17"><span class="xb-n">17</span><div><b>microSD card slot</b> — fast SDIO interface, 10 to 25 MB/s, 20 to 50 times faster than on v1. Configuration, firmware and G-code all live here.</div></li>
+    <li id="tour-18"><span class="xb-n">18</span><div><b>Gadgeteer headers (G_A to G_I)</b> — nine expansion connectors with SPI, I2C, UART, PWM, analog and digital signals, and current limited power, for <a href="/extension-boards">plug-in extension boards</a>.</div></li>
+    <li id="tour-19"><span class="xb-n">19</span><div><b>Processor</b> — STM32H745 : 480 MHz Cortex-M7 plus a second 240 MHz core, 2 MB of flash, 1 MB of RAM and hardware floating point.</div></li>
+    <li id="tour-20"><span class="xb-n">20</span><div><b>Status lights</b> — see at a glance that VFET, VMOT and 3.3 V are present, plus four lights the firmware controls.</div></li>
+  </ol>
+  <figcaption>Point at a number, or tap it, to read what the part is. This is a drawing of the TMC2660 variant.</figcaption>
+</figure>
+{:/nomarkdown}
 
 ## Processor
 
@@ -182,7 +200,7 @@ There are four low-current outputs for hotends and fans. A high-side switch can 
 ### Heated Bed Output
 
 - 2× MOSFETs in parallel for higher current
-- ~10-12A combined capacity
+- Up to 15A
 - Independent of high-side watchdog (deliberate design choice)
 - Handles typical heated bed loads (200-300W)
 
@@ -811,6 +829,45 @@ KiCAD schematics, PCB layouts, BOM (bill of materials), Gerber files all availab
 Before ordering, confirm the box contents with RoboSprout. Plan for your own motors, power supply, wiring and any machine-specific parts.
 
 If you already have external drivers, [compare Prime and Core](/getting-smoothieboard#choose-a-v2-board). The [buying guide](/getting-smoothieboard#europe-and-rest-of-the-world) also explains what to check when ordering internationally.
+
+## What's Better Than v1
+
+Prime uses SDIO for the SD card, has 5 V regulation on the board, and gives you more ways to add I/O. It has four on-board motor drivers. If you already have a v1 5X, that board has a fifth driver on it. See [the v1 and v2 comparison](/smoothieboard-v2-differences) for the differences in wiring and configuration.
+
+The improvements are substantial, some of them:
+
+**Processing Power:**
+- 4× faster core (480MHz M7 vs 120MHz M3)
+- 4× more Flash (2MB vs 512kB)
+- 16× more RAM (1MB vs 64kB)
+- Actual floating-point hardware (v1 used software emulation)
+- Dual-core vs single-core
+
+**SD Card Speed:**
+- v1 used SPI interface (~400-500 kB/s)
+- v2 uses SDIO interface (10-25 MB/s)
+- This was the #1 user complaint about v1 - finally fixed
+
+**Drivers:**
+- Modern TMC drivers vs old A5984
+- Configurable SpreadCycle current control
+- Up to 1/256 microstepping vs 1/32
+- StallGuard2 motor-load detection; sensorless homing requires configuration and validation
+- Higher currents available (TMC2590 up to 4.6A vs 2A on v1)
+
+**Expansion:**
+- Nine Gadgeteer headers with header-specific signals; some share on-board functions
+- Standardized Gadgeteer headers
+- Can add displays, sensors, external drivers easily
+
+**Power:**
+- On-board 3A 5V regulator (v1 required external 5V or soldering optional regulator)
+
+**What v1 Has That v2 Doesn't:**
+- More on-board drivers (v1 5X has 5 drivers, v2 has 4)
+- See the [buying guide](/getting-smoothieboard) for board choices and retailer links.
+
+If you need 5 on-board drivers, `v1 5X` is your only option right now. Otherwise `v2` is better in almost every way. Also note it's very easy to wire external drivers, `v2` is designed to be very modular and extendable.
 
 ## Known Limitations
 

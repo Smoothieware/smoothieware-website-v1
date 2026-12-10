@@ -228,9 +228,9 @@ The table also has older designs. Check the connector, pinout and voltages on th
     <td><p class="extension-board-name"><a href="/extensions/rfid-reader">RFID reader</a></p><p>Reads 13.56 MHz tags with a plug-in RC522 module.</p></td>
   </tr>
   <tr>
-    <td class="extension-board-picture"><a href="/extensions/simple-pt100-amplifier-board" aria-label="Open the Simple PT100 amplifier board guide (top view)"><img src="https://assets.smoothieware.org/images/extensions/simple-pt100-amplifier-board/directory-top-3fbbb191.webp" alt="Simple PT100 amplifier board, top view" width="584" height="520" loading="lazy" decoding="async"></a></td>
-    <td class="extension-board-picture"><a href="/extensions/simple-pt100-amplifier-board" aria-label="Open the Simple PT100 amplifier board guide (3D view)"><img src="https://assets.smoothieware.org/images/extensions/simple-pt100-amplifier-board/directory-3d-a2ce9783.webp" alt="Simple PT100 amplifier board, 3D view" width="637" height="520" loading="lazy" decoding="async"></a></td>
-    <td><p class="extension-board-name"><a href="/extensions/simple-pt100-amplifier-board">Simple PT100 amplifier board</a></p><p>This analogue front end converts a PT100 resistance into an analogue voltage for a controller ADC.</p></td>
+    <td class="extension-board-picture"><a href="/extensions/simple-pt100-amplifier-board" aria-label="Open the Simple PT100 amplifier board guide (top view)"><img src="/images/extensions/simple-pt100-amplifier-board/directory-top-ceaed82d.webp" alt="Simple PT100 amplifier board, top view" width="640" height="481" loading="lazy" decoding="async"></a></td>
+    <td class="extension-board-picture"><a href="/extensions/simple-pt100-amplifier-board" aria-label="Open the Simple PT100 amplifier board guide (3D view)"><img src="/images/extensions/simple-pt100-amplifier-board/directory-3d-63952f2f.webp" alt="Simple PT100 amplifier board, 3D view" width="640" height="495" loading="lazy" decoding="async"></a></td>
+    <td><p class="extension-board-name"><a href="/extensions/simple-pt100-amplifier-board">Simple PT100 amplifier board</a></p><p>Reads a PT100 probe, four-wire or two-wire, from 0 to 450&nbsp;&deg;C on an analogue header, with Smoothieware&rsquo;s own thermistor module; three boards share one header.</p></td>
   </tr>
   <tr>
     <td class="extension-board-picture"><a href="/extensions/smoke-detector" aria-label="Open the SCD41 environmental sensor (smoke-detector family) guide (top view)"><img src="https://assets.smoothieware.org/images/extensions/smoke-detector/directory-top-1fd7714b.webp" alt="SCD41 environmental sensor (smoke-detector family), top view" width="533" height="520" loading="lazy" decoding="async"></a></td>
@@ -253,9 +253,9 @@ The table also has older designs. Check the connector, pinout and voltages on th
     <td><p class="extension-board-name"><a href="/extensions/spi-pt100-amplifier-board">SPI PT100 amplifier board</a></p><p>This board reads one PT100 resistance with a MAX31865 SPI converter.</p></td>
   </tr>
   <tr>
-    <td class="extension-board-picture"><a href="/extensions/spi-thermocouple-breakout" aria-label="Open the SPI Thermocouple breakout guide (top view)"><img src="https://assets.smoothieware.org/images/extensions/spi-thermocouple-breakout/directory-top-5fcc936e.webp" alt="SPI Thermocouple breakout, top view" width="640" height="481" loading="lazy" decoding="async"></a></td>
-    <td class="extension-board-picture"><a href="/extensions/spi-thermocouple-breakout" aria-label="Open the SPI Thermocouple breakout guide (3D view)"><img src="https://assets.smoothieware.org/images/extensions/spi-thermocouple-breakout/directory-3d-45e0ed60.webp" alt="SPI Thermocouple breakout, 3D view" width="640" height="499" loading="lazy" decoding="async"></a></td>
-    <td><p class="extension-board-name"><a href="/extensions/spi-thermocouple-breakout">SPI Thermocouple breakout</a></p><p>Connects a thermocouple to a MAX31856 converter.</p></td>
+    <td class="extension-board-picture"><a href="/extensions/spi-thermocouple-breakout" aria-label="Open the SPI Thermocouple breakout guide (top view)"><img src="/images/extensions/spi-thermocouple-breakout/directory-top-9af3add0.webp" alt="SPI Thermocouple breakout, top view" width="459" height="520" loading="lazy" decoding="async"></a></td>
+    <td class="extension-board-picture"><a href="/extensions/spi-thermocouple-breakout" aria-label="Open the SPI Thermocouple breakout guide (3D view)"><img src="/images/extensions/spi-thermocouple-breakout/directory-3d-2cf2015f.webp" alt="SPI Thermocouple breakout, 3D view" width="559" height="520" loading="lazy" decoding="async"></a></td>
+    <td><p class="extension-board-name"><a href="/extensions/spi-thermocouple-breakout">SPI Thermocouple breakout</a></p><p>Reads a type K thermocouple through a MAX31855K converter.</p></td>
   </tr>
   <tr>
     <td class="extension-board-picture"><a href="/extensions/historical-thermistortrigger" aria-label="Open the ThermistorTrigger — Dual thermistor hardware setpoint trigger guide (top view)"><img src="https://assets.smoothieware.org/images/extensions/historical-thermistortrigger/directory-top-ec9fad35.webp" alt="ThermistorTrigger — Dual thermistor hardware setpoint trigger, top view" width="520" height="520" loading="lazy" decoding="async"></a></td>
@@ -376,8 +376,8 @@ The table also has older designs. Check the connector, pinout and voltages on th
     <td><p class="extension-board-name"><a href="/extensions/historical-pipower">PiPower — Pi power, UART and button shield</a></p><p>PiPower is a small Raspberry Pi header shield that distributes 5 V, exposes serial TX/RX and provides a button interface for computer startup/shutdown behavior.</p></td>
   </tr>
   <tr>
-    <td class="extension-board-picture"><a href="/extensions/power-supply-connector-board" aria-label="Open the Power supply connector board guide (top view)"><img src="https://assets.smoothieware.org/images/extensions/power-supply-connector-board/directory-top-0f9af3bb.webp" alt="Power supply connector board, top view" width="640" height="471" loading="lazy" decoding="async"></a></td>
-    <td class="extension-board-picture"><a href="/extensions/power-supply-connector-board" aria-label="Open the Power supply connector board guide (3D view)"><img src="https://assets.smoothieware.org/images/extensions/power-supply-connector-board/directory-3d-47e7a235.webp" alt="Power supply connector board, 3D view" width="640" height="468" loading="lazy" decoding="async"></a></td>
+    <td class="extension-board-picture"><a href="/extensions/power-supply-connector-board" aria-label="Open the Power supply connector board guide (top view)"><img src="/images/extensions/power-supply-connector-board/directory-top-a0c951dd.webp" alt="Power supply connector board, top view" width="640" height="470" loading="lazy" decoding="async"></a></td>
+    <td class="extension-board-picture"><a href="/extensions/power-supply-connector-board" aria-label="Open the Power supply connector board guide (3D view)"><img src="/images/extensions/power-supply-connector-board/directory-3d-8aa90cc1.webp" alt="Power supply connector board, 3D view" width="640" height="468" loading="lazy" decoding="async"></a></td>
     <td><p class="extension-board-name"><a href="/extensions/power-supply-connector-board">Power supply connector board</a></p><p>Protected power interfaces for main and always-on control power.</p></td>
   </tr>
   <tr>
@@ -426,8 +426,8 @@ The table also has older designs. Check the connector, pinout and voltages on th
     <td><p class="extension-board-name"><a href="/extensions/historical-small-mosfet-kicad">Small MOSFET — KiCad layout</a></p><p>This is the KiCad small low-side DC power switch.</p></td>
   </tr>
   <tr>
-    <td class="extension-board-picture"><a href="/extensions/single-channel-small-mosfet-basic-output" aria-label="Open the Single-channel small MOSFET basic output guide (top view)"><img src="https://assets.smoothieware.org/images/extensions/single-channel-small-mosfet-basic-output/directory-top-dea48840.webp" alt="Single-channel small MOSFET basic output, top view" width="640" height="500" loading="lazy" decoding="async"></a></td>
-    <td class="extension-board-picture"><a href="/extensions/single-channel-small-mosfet-basic-output" aria-label="Open the Single-channel small MOSFET basic output guide (3D view)"><img src="https://assets.smoothieware.org/images/extensions/single-channel-small-mosfet-basic-output/directory-3d-9702295d.webp" alt="Single-channel small MOSFET basic output, 3D view" width="640" height="514" loading="lazy" decoding="async"></a></td>
+    <td class="extension-board-picture"><a href="/extensions/single-channel-small-mosfet-basic-output" aria-label="Open the Single-channel small MOSFET basic output guide (top view)"><img src="/images/extensions/single-channel-small-mosfet-basic-output/directory-top-297523c7.webp" alt="Single-channel small MOSFET basic output, top view" width="386" height="520" loading="lazy" decoding="async"></a></td>
+    <td class="extension-board-picture"><a href="/extensions/single-channel-small-mosfet-basic-output" aria-label="Open the Single-channel small MOSFET basic output guide (3D view)"><img src="/images/extensions/single-channel-small-mosfet-basic-output/directory-3d-bfb327e2.webp" alt="Single-channel small MOSFET basic output, 3D view" width="551" height="520" loading="lazy" decoding="async"></a></td>
     <td><p class="extension-board-name"><a href="/extensions/single-channel-small-mosfet-basic-output">Single-channel small MOSFET basic output</a></p><p>A single low-side DC load switch with a small MOSFET, in its basic version.</p></td>
   </tr>
 </tbody>
@@ -499,9 +499,9 @@ The table also has older designs. Check the connector, pinout and voltages on th
     <td><p class="extension-board-name"><a href="/extensions/historical-rs232-level-adapter">RS-232 level adapter</a></p><p>A MAX3232 converts host UART/control signals into bipolar RS-232 electrical levels.</p></td>
   </tr>
   <tr>
-    <td class="extension-board-picture"><a href="/extensions/can-bus-adapter" aria-label="Open the CAN bus adapter guide (top view)"><img src="https://assets.smoothieware.org/images/extensions/can-bus-adapter/directory-top-3545f3cd.webp" alt="CAN bus adapter, top view" width="640" height="413" loading="lazy" decoding="async"></a></td>
-    <td class="extension-board-picture"><a href="/extensions/can-bus-adapter" aria-label="Open the CAN bus adapter guide (3D view)"><img src="https://assets.smoothieware.org/images/extensions/can-bus-adapter/directory-3d-391a1bb9.webp" alt="CAN bus adapter, 3D view" width="640" height="455" loading="lazy" decoding="async"></a></td>
-    <td><p class="extension-board-name"><a href="/extensions/can-bus-adapter">CAN bus adapter</a></p><p>An isolated CAN transceiver between a controller CAN transmit and receive pair and a three-way CAN bus terminal.</p></td>
+    <td class="extension-board-picture"><a href="/extensions/can-bus-adapter" aria-label="Open the CAN bus adapter guide (top view)"><img src="/images/extensions/can-bus-adapter/directory-top-8e7bd9e3.webp" alt="CAN bus adapter, top view" width="640" height="508" loading="lazy" decoding="async"></a></td>
+    <td class="extension-board-picture"><a href="/extensions/can-bus-adapter" aria-label="Open the CAN bus adapter guide (3D view)"><img src="/images/extensions/can-bus-adapter/directory-3d-68b62296.webp" alt="CAN bus adapter, 3D view" width="640" height="491" loading="lazy" decoding="async"></a></td>
+    <td><p class="extension-board-name"><a href="/extensions/can-bus-adapter">CAN bus adapter</a></p><p>An isolated CAN and CAN FD transceiver: the controller&rsquo;s CAN pins on one side, CANH, CANL and an isolated ground on a screw terminal on the other, with a listen-only input and a switchable terminator. Smoothieware has no CAN code yet.</p></td>
   </tr>
   <tr>
     <td class="extension-board-picture"><a href="/extensions/historical-jauart-usb-uart-adapter" aria-label="Open the jaUART CP2104 USB-UART adapter guide (top view)"><img src="https://assets.smoothieware.org/images/extensions/historical-jauart-usb-uart-adapter/directory-top-a5e3d8ee.webp" alt="jaUART CP2104 USB-UART adapter, top view" width="309" height="520" loading="lazy" decoding="async"></a></td>
@@ -534,8 +534,8 @@ The table also has older designs. Check the connector, pinout and voltages on th
     <td><p class="extension-board-name"><a href="/extensions/serial-to-wifi-board">Serial to WiFi Board</a></p><p>An ESP32-C3 module on a Gadgeteer UART socket, for building a network serial bridge to the controller.</p></td>
   </tr>
   <tr>
-    <td class="extension-board-picture"><a href="/extensions/spi-hub" aria-label="Open the SPI Hub guide (top view)"><img src="https://assets.smoothieware.org/images/extensions/spi-hub/directory-top-0285d2f5.webp" alt="SPI Hub, top view" width="640" height="379" loading="lazy" decoding="async"></a></td>
-    <td class="extension-board-picture"><a href="/extensions/spi-hub" aria-label="Open the SPI Hub guide (3D view)"><img src="https://assets.smoothieware.org/images/extensions/spi-hub/directory-3d-71846ac0.webp" alt="SPI Hub, 3D view" width="640" height="439" loading="lazy" decoding="async"></a></td>
+    <td class="extension-board-picture"><a href="/extensions/spi-hub" aria-label="Open the SPI Hub guide (top view)"><img src="/images/extensions/spi-hub/directory-top-db0d8d4e.webp" alt="SPI Hub, top view" width="640" height="377" loading="lazy" decoding="async"></a></td>
+    <td class="extension-board-picture"><a href="/extensions/spi-hub" aria-label="Open the SPI Hub guide (3D view)"><img src="/images/extensions/spi-hub/directory-3d-b755ee31.webp" alt="SPI Hub, 3D view" width="640" height="441" loading="lazy" decoding="async"></a></td>
     <td><p class="extension-board-name"><a href="/extensions/spi-hub">SPI Hub</a></p><p>One SPI bus shared by four sockets, each with its own chip select and bus switch.</p></td>
   </tr>
   <tr>
@@ -632,8 +632,8 @@ The table also has older designs. Check the connector, pinout and voltages on th
     <td><p class="extension-board-name"><a href="/extensions/led-bar-8">LED bar, 8 lamps</a></p><p>Eight indicator LEDs switched by controller pins.</p></td>
   </tr>
   <tr>
-    <td class="extension-board-picture"><a href="/extensions/led-breakout" aria-label="Open the LED breakout guide (top view)"><img src="https://assets.smoothieware.org/images/extensions/led-breakout/directory-top-c9e74003.webp" alt="LED breakout, top view" width="640" height="459" loading="lazy" decoding="async"></a></td>
-    <td class="extension-board-picture"><a href="/extensions/led-breakout" aria-label="Open the LED breakout guide (3D view)"><img src="https://assets.smoothieware.org/images/extensions/led-breakout/directory-3d-20895a5c.webp" alt="LED breakout, 3D view" width="640" height="496" loading="lazy" decoding="async"></a></td>
+    <td class="extension-board-picture"><a href="/extensions/led-breakout" aria-label="Open the LED breakout guide (top view)"><img src="/images/extensions/led-breakout/directory-top-393df2db.webp" alt="LED breakout, top view" width="640" height="459" loading="lazy" decoding="async"></a></td>
+    <td class="extension-board-picture"><a href="/extensions/led-breakout" aria-label="Open the LED breakout guide (3D view)"><img src="/images/extensions/led-breakout/directory-3d-8241e5a1.webp" alt="LED breakout, 3D view" width="640" height="496" loading="lazy" decoding="async"></a></td>
     <td><p class="extension-board-name"><a href="/extensions/led-breakout">LED breakout</a></p><p>Seven low-current indicators make GPIO activity visible for bench debugging.</p></td>
   </tr>
   <tr>
@@ -770,8 +770,8 @@ The table also has older designs. Check the connector, pinout and voltages on th
     <td><p class="extension-board-name"><a href="/extensions/parallel-port-breakout">Parallel-port bench test jig</a></p><p>A bench fixture with digital isolators for exercising twelve parallel-port outputs and five inputs against a dummy DB25.</p></td>
   </tr>
   <tr>
-    <td class="extension-board-picture"><a href="/extensions/perma-proto-breadboard" aria-label="Open the Perma-proto breadboard guide (top view)"><img src="https://assets.smoothieware.org/images/extensions/perma-proto-breadboard/directory-top-c281d4a1.webp" alt="Perma-proto breadboard, top view" width="640" height="350" loading="lazy" decoding="async"></a></td>
-    <td class="extension-board-picture"><a href="/extensions/perma-proto-breadboard" aria-label="Open the Perma-proto breadboard guide (3D view)"><img src="https://assets.smoothieware.org/images/extensions/perma-proto-breadboard/directory-3d-8cc8a4e0.webp" alt="Perma-proto breadboard, 3D view" width="640" height="450" loading="lazy" decoding="async"></a></td>
+    <td class="extension-board-picture"><a href="/extensions/perma-proto-breadboard" aria-label="Open the Perma-proto breadboard guide (top view)"><img src="/images/extensions/perma-proto-breadboard/directory-top-dc31e152.webp" alt="Perma-proto breadboard, top view" width="640" height="385" loading="lazy" decoding="async"></a></td>
+    <td class="extension-board-picture"><a href="/extensions/perma-proto-breadboard" aria-label="Open the Perma-proto breadboard guide (3D view)"><img src="/images/extensions/perma-proto-breadboard/directory-3d-10e2852c.webp" alt="Perma-proto breadboard, 3D view" width="640" height="462" loading="lazy" decoding="async"></a></td>
     <td><p class="extension-board-name"><a href="/extensions/perma-proto-breadboard">Perma-proto breadboard</a></p><p>Use this passive board to solder a low-voltage prototype on existing Smoothieboard pins, with power lamps and a second connector you wire yourself.</p></td>
   </tr>
   <tr>

@@ -309,7 +309,7 @@ The remote passes any 3.3&nbsp;V SPI board with the usual ten-pin pinout. These 
 <div class="xb-tablewrap"><table>
   <thead><tr><th>Board</th><th>Chip</th><th>What it would do at the far end</th></tr></thead>
   <tbody>
-    <tr><td><a href="/extensions/spi-thermocouple-breakout">SPI thermocouple breakout</a></td><td>MAX31856</td><td>Any thermocouple type, with cold-junction and fault reporting</td></tr>
+    <tr><td><a href="/extensions/spi-thermocouple-breakout">SPI thermocouple breakout</a></td><td>MAX31855K</td><td>Type K thermocouple, with cold-junction compensation and fault reporting</td></tr>
     <tr><td><a href="/extensions/spi-pt100-amplifier-board">SPI PT100 amplifier</a></td><td>MAX31865</td><td>A platinum resistance probe, for an accurate chamber or bed reading</td></tr>
     <tr><td><a href="/extensions/spi-io-expander">SPI I/O expander</a></td><td>Port expander</td><td>Inputs and outputs at an operator station</td></tr>
     <tr><td><a href="/extensions/sd-card-breakout">SD card breakout</a></td><td>SD card</td><td>Not useful at a distance: keep it next to the controller</td></tr>

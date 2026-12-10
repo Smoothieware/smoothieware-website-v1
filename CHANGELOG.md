@@ -8,12 +8,20 @@ History: see CHANGELOG.archive.md.
 
 ### Added
 - Add an opt-in Meta (Facebook) advertising cookie banner and a privacy page at /privacy.
+- Add a numbered board tour to the Smoothieboard V2 Prime page: point at or tap a number on the board drawing to see what each part is.
 - Add a printer fan wiring guide for V1 and Prime. Explain fan output protection, thermistor wiring, and how to add up heater loads on a shared supply.
 - The PT100 guide now compares the Smoothieware V1 settings and wiring for PT100 and PT1000 probes and explains the firmware support on V2.
 - New ROS page at /robot-operating-system: the micro-ROS firmware for Smoothieboard V2 Prime (flashing, configuration, connecting, use, interfaces). /ros redirects to it; the previous USB and G-code ROS guide is now a chapter of it. The micro-ROS Prime firmware binary is available for download from it.
 
 ### Changed
 
+- Perma-proto breadboard guide rewritten for board v18 (100 x 60 mm): local images, board-specific chaining figure, project drawings redone, troubleshooting table, calculations appendix.
+- LED breakout guide rewritten for board v19 (30 x 25 mm), switch-module configuration checked against the firmware, local directory thumbnails.
+- SPI hub guide rewritten for board v15 (58 x 34 mm), chip-select order matching the SPI sensor boards, configuration checked against the firmware.
+- Power supply connector board guide rewritten (v25): installation steps, supply-aligned wiring figure, chaining and solder-link map, output examples, troubleshooting.
+- Simple PT100 amplifier guide rewritten for board v23 (40 x 30 mm), configuration through the thermistor module checked against the firmware, calibration and PT500 warnings.
+- CAN bus adapter guide rewritten for board v23 (48 x 38 mm), with an honest note that Smoothieware has no CAN support yet.
+- SPI thermocouple breakout guide rewritten for board v17 (30 x 34 mm, MAX31855K, four boards chainable), new wiring figures and configuration checked against the firmware.
 - Link Smoothieboard V2 Prime and Core to their product listings and put technical specifications at the top of the board selection section.
 
 - Link to the extension board catalog from the V2 buying guide, simplify the homepage purchase banner, and put Prime and Core last in the board quick reference.

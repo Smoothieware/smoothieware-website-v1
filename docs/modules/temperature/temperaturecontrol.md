@@ -229,7 +229,7 @@ The V1 RRD GLCD and MAX31855 examples need separate SPI buses. On V2 Prime, use 
 | {::nomarkdown}<pin>PA5</pin>{:/nomarkdown} SPI1 SCK | CLK |
 | {::nomarkdown}<pin>PA6</pin>{:/nomarkdown} SPI1 MISO | DO  |
 
-See [Prime header GE](/stm32h7-pin-usage#header-ge-j36---timer--pwm) for the connector contacts. The MAX31856 board needs a different driver and cannot use these settings.
+See [Prime header GE](/stm32h7-pin-usage#header-ge-j36---timer--pwm) for the connector contacts. The [SPI thermocouple breakout](/extensions/spi-thermocouple-breakout) uses a MAX31855K and these settings: one ribbon cable to header G_E, chip select PD15, and up to four boards chained on the same header.
 
 {::nomarkdown}
 </v2>
