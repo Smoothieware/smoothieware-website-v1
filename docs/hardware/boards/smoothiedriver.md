@@ -33,8 +33,8 @@ This image shows the board layout of the Smoothiedriver interface:
 
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
-  <a href="https://assets.smoothieware.org/images/recovered/smoothie-driver-port.png">
-    <img src="https://assets.smoothieware.org/images/recovered/smoothie-driver-port.png" alt="SmoothieDriver Port Layout" style="width: 80%; max-width: 640px; height: auto;"/>
+  <a href="/images/smoothiedriver-port.png">
+    <img src="/images/smoothiedriver-port.png" alt="SmoothieDriver Port Layout" style="width: 80%; max-width: 640px; height: auto;"/>
   </a>
 </div>
 {:/nomarkdown}

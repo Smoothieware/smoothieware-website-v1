@@ -15,6 +15,8 @@ History: see CHANGELOG.archive.md.
 
 ### Changed
 
+- Redraw the older wiring diagrams and schematics (power, stepper motors, endstops, thermistors, buttons, MOSFET outputs, fans, solid state relays, external drivers, K40 wiring, VFD, pull resistors, breadboard series and others) in the current dark style, with separate Smoothieboard v1 and v2 versions where the wiring is documented for both. Pages that already use the newer V1 SVG diagrams keep them.
+
 - Perma-proto breadboard guide rewritten for board v18 (100 x 60 mm): local images, board-specific chaining figure, project drawings redone, troubleshooting table, calculations appendix.
 - LED breakout guide rewritten for board v19 (30 x 25 mm), switch-module configuration checked against the firmware, local directory thumbnails.
 - SPI hub guide rewritten for board v15 (58 x 34 mm), chip-select order matching the SPI sensor boards, configuration checked against the firmware.

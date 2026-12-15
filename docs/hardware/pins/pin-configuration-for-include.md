@@ -60,7 +60,7 @@ The following sections explain what each pin mode means and when you would use i
 
 ### Open-Drain Mode (`o`)
 
-[![Open-drain circuit](/images/open-drain-diagram.png)](/images/open-drain-diagram.png)
+[![Open-drain circuit](/images/open-drain-output.png)](/images/open-drain-output.png)
 
 **What it is:**
 An open-drain pin is like a switch that can only connect to ground (0V) or disconnect completely. Think of it like a light switch that can only turn the light off or leave it "floating": it cannot actively turn the light on by itself.
@@ -79,7 +79,7 @@ Use open-drain (`o`) when you need to connect multiple switches or sensors to a 
 
 ### Pull-Up Mode (`^`)
 
-[![Pull-up resistor circuit](/images/pull-up-resistor-diagram.png)](/images/pull-up-resistor-diagram.png)
+[![Pull-up resistor circuit](/images/pull-up-resistor.png)](/images/pull-up-resistor.png)
 
 **What it is:**
 A pull-up resistor is like a weak spring that gently pulls the pin voltage up to 3.3V when nothing else is controlling it. It's the default mode for most pins on the Smoothieboard. A pull-up keeps an input high until something pulls it down.
@@ -105,7 +105,7 @@ Use pull-up (`^`) for most switches, buttons, and sensors. This is the default a
 
 ### Pull-Down Mode (`v`)
 
-[![Pull-down resistor circuit](/images/pull-down-resistor-diagram.png)](/images/pull-down-resistor-diagram.png)
+[![Pull-down resistor circuit](/images/pull-down-resistor.png)](/images/pull-down-resistor.png)
 
 **What it is:**
 A pull-down resistor is the opposite of pull-up: it's like a weak spring that gently pulls the pin voltage down to 0V (ground) when nothing else is controlling it.
