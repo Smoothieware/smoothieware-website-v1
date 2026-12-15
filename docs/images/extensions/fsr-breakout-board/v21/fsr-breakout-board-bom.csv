@@ -1,0 +1,25 @@
+References,Value,Package,Manufacturer,Manufacturer part number,Quantity
+C1 C2 C3 C4,100nF,0603,,,4
+D1 D2 D3 D4,Blue LED,0603,,,4
+D5,Green LED,0603,,,1
+J1,Socket Y IN,2x5 1.27 mm socket,Samtec,SHF-105-01-L-D-TH-LC,1
+J2,Socket Y CHAIN,2x5 1.27 mm socket,Samtec,SHF-105-01-L-D-TH-LC,1
+J3,FSR1 2-wire,KK 254 2-pin vertical,Molex,22-27-2021,1
+J4,FSR2 2-wire,KK 254 2-pin vertical,Molex,22-27-2021,1
+J5,FSR3 2-wire,KK 254 2-pin vertical,Molex,22-27-2021,1
+J6,ENDSTOP S/G/5V,KK 254 3-pin (or JST PH 3-pin),Molex,"22-27-2031 (or JST B3B-PH-K-S, alternative population)",1
+Q1 Q2 Q3 Q4,BSS138,SOT-23,onsemi,BSS138,4
+R1 R2 R3,470R,0603,,,3
+R4 R5 R6,4.7k,0603,,,3
+R7 R8 R9 R10 R11 R12,10k,0603,,,6
+R13 R14 R15,470k,0603,,,3
+R16 R17 R18,22k,0603,,,3
+R19 R20 R21 R25,100k,0603,,,4
+R22 R23 R24 R31 R32,330R,0603,,,5
+R26,18k,0603,,,1
+R27 R30,47k,0603,,,2
+R28,1M,0603,,,1
+R29,220R,0603,,,1
+RV1 RV2 RV3,5k trimmer,Bourns 3314J,Bourns,3314J-1-502E,3
+U1,LMV339IDR,SOIC-14,Texas Instruments,LMV339IDR,1
+U2 U3,TPD4E1U06DCKR,SC-70-6 (DCK),Texas Instruments,TPD4E1U06DCKR,2

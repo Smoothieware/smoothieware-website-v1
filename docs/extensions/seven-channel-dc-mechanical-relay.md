@@ -20,7 +20,7 @@ permalink: /extensions/seven-channel-dc-mechanical-relay
     </div>
   </div>
   <figure>
-    <img src="https://assets.smoothieware.org/images/extensions/seven-channel-dc-mechanical-relay/seven-channel-dc-mechanical-relay-diagram.webp" alt="Top view of the seven-channel relay board: seven green three-way screw terminals along the top edge, seven relays below them, two ribbon-cable connectors at the bottom left, a two-way screw terminal on the left edge and a yellow XT30 connector on the right edge.">
+    <img src="/images/extensions/seven-channel-dc-mechanical-relay/seven-channel-dc-mechanical-relay-diagram.webp" alt="Top view of the seven-channel relay board: seven green three-way screw terminals along the top edge, seven relays below them, two ribbon-cable connectors at the bottom left, a two-way screw terminal on the left edge and a yellow XT30 connector on the right edge.">
     <figcaption>Top view, drawn from the board's design files. This is a drawing, not a photograph.</figcaption>
   </figure>
 </div>
@@ -75,7 +75,7 @@ The numbers on the drawing match the list below it. The board is shown from the 
 <figure class="xb-tour">
   <div class="xb-tour-scroll" tabindex="0" role="region" aria-label="Annotated top view of the board">
     <div class="xb-tour-stage">
-      <img src="https://assets.smoothieware.org/images/extensions/seven-channel-dc-mechanical-relay/seven-channel-dc-mechanical-relay-diagram.webp" alt="Top view of the relay board with fourteen numbered markers that are explained in the list below.">
+      <img src="/images/extensions/seven-channel-dc-mechanical-relay/seven-channel-dc-mechanical-relay-diagram.webp" alt="Top view of the relay board with fourteen numbered markers that are explained in the list below.">
       <span class="xb-ch" style="left:8.8%;top:35%">RELAY 1</span>
       <span class="xb-ch" style="left:22.2%;top:35%">RELAY 2</span>
       <span class="xb-ch" style="left:35.7%;top:35%">RELAY 3</span>
@@ -96,7 +96,7 @@ The numbers on the drawing match the list below it. The board is shown from the 
       <a class="xb-mk" href="#tour-11" style="left:72.6%;top:84.3%" aria-label="11: 12 volt input selector">11<span class="xb-pop"><b>12&nbsp;V input selector</b> — three pins: screw terminal (left) or XT30 (right). <i>Delivered with no jumper fitted, so the coils have no power until you choose.</i></span></a>
       <a class="xb-mk xb-pr" href="#tour-12" style="left:80.7%;top:84.3%" aria-label="12: coil source selector">12<span class="xb-pop"><b>Coil source selector</b> — three pins: external 12&nbsp;V (left) or host-powered (right). Delivered on external.</span></a>
       <a class="xb-mk xb-pr" href="#tour-13" style="left:98.2%;top:79.4%" aria-label="13: XT30 12 volt input">13<span class="xb-pop"><b>XT30 12&nbsp;V input</b> — polarised connector, + and − are printed beside it.</span></a>
-      <a class="xb-mk xb-pb xb-pl" href="#tour-14" style="left:3.8%;top:48.0%" aria-label="14: TERM 12V input">14<span class="xb-pop"><b>TERM 12V input</b> — two-way screw terminal on the left edge. Upper screw 0&nbsp;V, lower screw +12&nbsp;V.</span></a>
+      <a class="xb-mk xb-pb xb-pl" href="#tour-14" style="left:3.8%;top:48.0%" aria-label="14: TERM 12V input">14<span class="xb-pop"><b>TERM 12V input</b> — two-way screw terminal, wires enter from the left edge. Upper screw 0&nbsp;V, lower screw +12&nbsp;V. <i>The 2.54&nbsp;mm pin pair to its right, marked − and +, is a not-fitted alternative in the same order.</i></span></a>
     </div>
   </div>
   <ol class="xb-tour-list">
@@ -113,7 +113,7 @@ The numbers on the drawing match the list below it. The board is shown from the 
     <li id="tour-11"><span class="xb-n">11</span><div><b>12&nbsp;V input selector</b> — three pins: screw terminal (left) or XT30 (right). <small>Delivered with no jumper fitted, so the coils have no power until you choose.</small></div></li>
     <li id="tour-12"><span class="xb-n">12</span><div><b>Coil source selector</b> — three pins: external 12&nbsp;V (left) or host-powered (right). Delivered on external.</div></li>
     <li id="tour-13"><span class="xb-n">13</span><div><b>XT30 12&nbsp;V input</b> — polarised connector, + and − are printed beside it.</div></li>
-    <li id="tour-14"><span class="xb-n">14</span><div><b>TERM 12V input</b> — two-way screw terminal on the left edge. Upper screw 0&nbsp;V, lower screw +12&nbsp;V.</div></li>
+    <li id="tour-14"><span class="xb-n">14</span><div><b>TERM 12V input</b> — two-way screw terminal, wires enter from the left edge. Upper screw 0&nbsp;V, lower screw +12&nbsp;V. <small>The 2.54&nbsp;mm pin pair to its right, marked − and +, is a not-fitted alternative in the same order.</small></div></li>
   </ol>
   <figcaption>Point at a number, or tap it, to read what the part is; the same text is in the list. On a small screen, scroll the drawing sideways.</figcaption>
 </figure>
@@ -246,6 +246,8 @@ Every relay has the same three screws. They are not connected to anything else o
   <tbody>
     <tr><td rowspan="2">TERM 12V<br><span class="xb-note">screw terminal</span></td><td>Upper screw</td><td><span class="xb-pill xb-p-gnd">0 V</span></td></tr>
     <tr><td style="font-weight:400;color:inherit">Lower screw</td><td><span class="xb-pill xb-p-12v">+12 V</span></td></tr>
+    <tr><td rowspan="2">TERM 12V pin pair<br><span class="xb-note">2.54&nbsp;mm, not fitted, to the right of the screw terminal</span></td><td>Upper pin (−)</td><td><span class="xb-pill xb-p-gnd">0 V</span></td></tr>
+    <tr><td style="font-weight:400;color:inherit">Lower pin (+)</td><td><span class="xb-pill xb-p-12v">+12 V</span></td></tr>
     <tr><td rowspan="2">XT30<br><span class="xb-note">polarised plug</span></td><td>Contact marked +</td><td><span class="xb-pill xb-p-12v">+12 V</span></td></tr>
     <tr><td style="font-weight:400;color:inherit">Contact marked −</td><td><span class="xb-pill xb-p-gnd">0 V</span></td></tr>
   </tbody>
@@ -739,9 +741,9 @@ Still stuck? Read [how to ask for help](/help-guidelines) or see the general [tr
 <div class="xb-tablewrap"><table>
   <thead><tr><th>File</th><th>What it is</th></tr></thead>
   <tbody>
-    <tr><td><a href="https://assets.smoothieware.org/images/extensions/seven-channel-dc-mechanical-relay/seven-channel-dc-mechanical-relay-schematic.pdf">Schematic (PDF)</a></td><td>The complete circuit diagram</td></tr>
-    <tr><td><a href="https://assets.smoothieware.org/images/extensions/seven-channel-dc-mechanical-relay/seven-channel-dc-mechanical-relay-bom.csv">Parts list (CSV)</a></td><td>Every component with its value, footprint and manufacturer part number</td></tr>
-    <tr><td><a href="https://assets.smoothieware.org/images/extensions/seven-channel-dc-mechanical-relay/seven-channel-dc-mechanical-relay-diagram.webp">Board drawing (WebP)</a></td><td>The top view used on this page, at full resolution</td></tr>
+    <tr><td><a href="/images/extensions/seven-channel-dc-mechanical-relay/seven-channel-dc-mechanical-relay-schematic.pdf">Schematic (PDF)</a></td><td>The complete circuit diagram</td></tr>
+    <tr><td><a href="/images/extensions/seven-channel-dc-mechanical-relay/seven-channel-dc-mechanical-relay-bom.csv">Parts list (CSV)</a></td><td>Every component with its value, footprint and manufacturer part number</td></tr>
+    <tr><td><a href="/images/extensions/seven-channel-dc-mechanical-relay/seven-channel-dc-mechanical-relay-diagram.webp">Board drawing (WebP)</a></td><td>The top view used on this page, at full resolution</td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}

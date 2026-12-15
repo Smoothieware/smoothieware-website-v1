@@ -23,7 +23,7 @@ redirect_from:
     </div>
   </div>
   <figure>
-    <img src="https://assets.smoothieware.org/images/extensions/perma-proto-breadboard/perma-proto-breadboard-diagram.webp" alt="Top view of the perma-proto board: two fields of gold holes joined by gold copper links, four power rails, the host connector in the middle and the chain connector with its wiring holes at the left">
+    <img src="/images/extensions/perma-proto-breadboard/v18/perma-proto-breadboard-diagram.png" alt="Top view of the perma-proto board: two fields of gold holes joined by gold copper links, four power rails, the host connector J1 in the middle; at the left edge, on the same line, the chain connector J2 with its ten labelled wiring holes below it and the red and green power lamps above it">
     <figcaption>Top view, drawn from the board&rsquo;s design files. This is a drawing, not a photograph.</figcaption>
   </figure>
 </div>
@@ -34,10 +34,15 @@ redirect_from:
   <div class="xb-stat"><b>4 × 30</b><span>rail holes</span></div>
   <div class="xb-stat"><b>2 × 5</b><span>holes to wire the chain connector</span></div>
   <div class="xb-stat"><b>3.3 V + 5 V</b><span>rails, each with its own lamp</span></div>
-  <div class="xb-stat"><b>110 × 60 mm</b><span>board size</span></div>
+  <div class="xb-stat"><b>100 × 60 mm</b><span>board size, four M3 holes</span></div>
 </div>
 
 {:/nomarkdown}
+
+<sl-alert variant="warning" open>
+  <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
+  <b>Prototype design, not built or tested yet.</b> The board exists as design files only. The numbers on this page come from data sheets and calculations, not from measurements on a real board.
+</sl-alert>
 
 <sl-alert variant="warning" open>
   <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
@@ -56,17 +61,19 @@ redirect_from:
     <tr><td>Copper links</td><td>Bare on the front between every pair of joined holes, so you can see each connection and cut it</td></tr>
     <tr><td>Hole pitch</td><td>2.54 mm; 7.62 mm across the middle, the width of a narrow DIP chip</td></tr>
     <tr><td>Host connector</td><td>J1: Gadgeteer type Y, 10 pins, 1.27 mm pitch, Samtec SHF-105-01-L-D-TH-LC</td></tr>
-    <tr><td>Chain connector</td><td>J2: the same connector, left of the prototype area, wired pin for pin to ten labelled 2.54 mm holes (J3) and to nothing else</td></tr>
+    <tr><td>Chain connector</td><td>J2: the same connector at the left edge, on the same line as J1 and turned the same way, wired pin for pin to ten labelled 2.54 mm holes (J3) and to nothing else</td></tr>
     <tr><td>Signals</td><td>Seven, connected straight to the controller</td></tr>
-    <tr><td>Lamps</td><td>Red: 5 V rail powered. Orange: 3.3 V rail powered</td></tr>
+    <tr><td>Lamps</td><td>Red: 5 V rail powered. Green: 3.3 V rail powered. Side by side at the upper left, above J2</td></tr>
     <tr><td>Solder jumpers</td><td>Four, closed as made: each supply rail and each lamp</td></tr>
     <tr><td>Supply load</td><td>100 mA per positive rail (design target); less if your controller or cable allows less</td></tr>
-    <tr><td>Size</td><td>110 × 60 mm, four M3 mounting holes</td></tr>
+    <tr><td>Size</td><td>100 × 60 mm, four M3 mounting holes on a 90 × 50 mm rectangle</td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}
 
 Every figure with its basis is in the [electrical specifications](#electrical) appendix; hole positions are in the [mounting dimensions](#mounting) appendix.
+
+Why 100 × 60 mm: the soldering area keeps the 30 columns, two halves and four rails of a common half-size breadboard, so a layout planned on a breadboard transfers column for column. The 60 mm height is what twelve rows, four rails and the middle gap need. The chain connector, its wiring holes and the lamps share a strip 18 mm wide at the left edge instead of taking strip holes, and the mounting holes sit on the 10 mm grid used by the whole board family, which makes 100 mm the narrowest width that keeps all 30 columns.
 
 ## Board tour {#tour}
 
@@ -76,36 +83,40 @@ The numbers on the drawing match the list below it.
 <figure class="xb-tour">
   <div class="xb-tour-scroll" tabindex="0" role="region" aria-label="Annotated top view">
     <div class="xb-tour-stage">
-      <img src="https://assets.smoothieware.org/images/extensions/perma-proto-breadboard/perma-proto-breadboard-diagram.webp" alt="Top view of the perma-proto board with numbered markers">
-      <a class="xb-mk xb-pb" href="#tour-1" style="left:60.2%;top:49.6%" aria-label="1: Host connector J1">1<span class="xb-pop"><b>Host connector J1</b> — Ten pins to the controller. Check the notch before plugging in.</span></a>
-      <a class="xb-mk xb-pb xb-pl" href="#tour-2" style="left:10.5%;top:40.9%" aria-label="2: Chain connector J2">2<span class="xb-pop"><b>Chain connector J2</b> — A second connector, left of the prototype area, linked only to the wiring holes below it.</span></a>
-      <a class="xb-mk xb-pl" href="#tour-3" style="left:10.5%;top:58.1%" aria-label="3: Chain wiring holes J3">3<span class="xb-pop"><b>Chain wiring holes J3</b> — Solder wires here to choose what the chain connector carries; each hole is labelled with its pin.</span></a>
-      <a class="xb-mk xb-pb xb-pr" href="#tour-4" style="left:76.3%;top:12.7%" aria-label="4: +5 V rail">4<span class="xb-pop"><b>+5 V rail</b> — Thirty joined holes fed by connector pin 2.</span></a>
-      <a class="xb-mk xb-pb xb-pl" href="#tour-5" style="left:18.3%;top:12.7%" aria-label="5: 5 V lamp">5<span class="xb-pop"><b>5 V lamp</b> — Red; lit while the 5 V rail is powered.</span></a>
-      <a class="xb-mk xb-pl" href="#tour-6" style="left:21.6%;top:86.5%" aria-label="6: 3.3 V rail jumper">6<span class="xb-pop"><b>3.3 V rail jumper</b> — Closed as made; cut it to separate the bottom rail from connector pin 1.</span></a>
-      <a class="xb-mk xb-pb xb-pr" href="#tour-7" style="left:80.8%;top:33.5%" aria-label="7: Upper strips">7<span class="xb-pop"><b>Upper strips</b> — Each column of rows A to F is one connection, shown by the gold link.</span></a>
-      <a class="xb-mk" href="#tour-8" style="left:53.6%;top:64.0%" aria-label="8: Column 14, GPIO 1">8<span class="xb-pop"><b>Column 14, GPIO 1</b> — The first signal arrives here. Columns 15 to 20 carry GPIO 2 to 7.</span></a>
-      <a class="xb-mk xb-pb" href="#tour-9" style="left:56.9%;top:39.1%" aria-label="9: Dashed guide lines">9<span class="xb-pop"><b>Dashed guide lines</b> — Each line runs from a J1 pin to the strip or rail it feeds.</span></a>
-      <a class="xb-mk xb-pr" href="#tour-10" style="left:80.8%;top:68.0%" aria-label="10: Lower strips">10<span class="xb-pop"><b>Lower strips</b> — Each column of rows G to L is one connection.</span></a>
-      <a class="xb-mk xb-pr" href="#tour-11" style="left:76.3%;top:86.5%" aria-label="11: +3.3 V rail">11<span class="xb-pop"><b>+3.3 V rail</b> — Thirty joined holes fed by connector pin 1. Use it for signal pull-ups.</span></a>
-      <a class="xb-mk xb-pl" href="#tour-12" style="left:18.3%;top:86.5%" aria-label="12: 3.3 V lamp">12<span class="xb-pop"><b>3.3 V lamp</b> — Orange; lit while the 3.3 V rail is powered.</span></a>
-      <a class="xb-mk xb-pb xb-pr" href="#tour-13" style="left:94.4%;top:9.3%" aria-label="13: Mounting hole">13<span class="xb-pop"><b>Mounting hole</b> — One of four; see the dimensions appendix.</span></a>
+      <img src="/images/extensions/perma-proto-breadboard/v18/perma-proto-breadboard-diagram.png" alt="Top view of the perma-proto board with numbered markers">
+      <a class="xb-mk" href="#tour-1" style="left:58.5%;top:50.0%" aria-label="1: Host connector J1">1<span class="xb-pop"><b>Host connector J1</b> — Ten pins to the controller. Check the notch before plugging in.</span></a>
+      <a class="xb-mk xb-pl" href="#tour-2" style="left:9.4%;top:50.0%" aria-label="2: Chain connector J2">2<span class="xb-pop"><b>Chain connector J2</b> — A second connector at the left edge, on the same line as J1 and turned the same way. It is joined only to the wiring holes below it.</span></a>
+      <a class="xb-mk xb-pl" href="#tour-3" style="left:9.4%;top:64.5%" aria-label="3: Chain wiring holes J3">3<span class="xb-pop"><b>Chain wiring holes J3</b> — Solder wires here to choose what the chain connector carries; each hole is labelled with its pin.</span></a>
+      <a class="xb-mk xb-pb xb-pr" href="#tour-4" style="left:80.9%;top:13.2%" aria-label="4: +5 V rail">4<span class="xb-pop"><b>+5 V rail</b> — Thirty joined holes fed by connector pin 2.</span></a>
+      <a class="xb-mk xb-pb xb-pl" href="#tour-5" style="left:6.5%;top:35.5%" aria-label="5: 5 V lamp">5<span class="xb-pop"><b>5 V lamp</b> — Red; lit while the 5 V rail is powered.</span></a>
+      <a class="xb-mk xb-pb xb-pl" href="#tour-6" style="left:12.4%;top:35.5%" aria-label="6: 3.3 V lamp">6<span class="xb-pop"><b>3.3 V lamp</b> — Green; lit while the 3.3 V rail is powered.</span></a>
+      <a class="xb-mk xb-pb xb-pl" href="#tour-7" style="left:9.4%;top:23.3%" aria-label="7: Lamp jumpers">7<span class="xb-pop"><b>Lamp jumpers</b> — LED LINKS, closed as made: cut one to keep its lamp dark without touching the rail.</span></a>
+      <a class="xb-mk xb-pb xb-pl" href="#tour-8" style="left:11.4%;top:13.2%" aria-label="8: 5 V rail jumper">8<span class="xb-pop"><b>5 V rail jumper</b> — 5V LINK, closed as made; cut it to separate the top rail from connector pin 2.</span></a>
+      <a class="xb-mk xb-pb xb-pr" href="#tour-9" style="left:83.4%;top:33.5%" aria-label="9: Upper strips">9<span class="xb-pop"><b>Upper strips</b> — Each column of rows A to F is one connection, shown by the gold link.</span></a>
+      <a class="xb-mk" href="#tour-10" style="left:51.0%;top:64.4%" aria-label="10: Column 14, GPIO 1">10<span class="xb-pop"><b>Column 14, GPIO 1</b> — The first signal arrives here. Columns 15 to 20 carry GPIO 2 to 7.</span></a>
+      <a class="xb-mk xb-pb" href="#tour-11" style="left:53.5%;top:42.4%" aria-label="11: Dashed guide lines">11<span class="xb-pop"><b>Dashed guide lines</b> — Each line runs from a J1 pin to the strip or rail it feeds.</span></a>
+      <a class="xb-mk xb-pr" href="#tour-12" style="left:83.4%;top:68.0%" aria-label="12: Lower strips">12<span class="xb-pop"><b>Lower strips</b> — Each column of rows G to L is one connection.</span></a>
+      <a class="xb-mk xb-pr" href="#tour-13" style="left:80.9%;top:86.9%" aria-label="13: +3.3 V rail">13<span class="xb-pop"><b>+3.3 V rail</b> — Thirty joined holes fed by connector pin 1. Use it for signal pull-ups.</span></a>
+      <a class="xb-mk xb-pl" href="#tour-14" style="left:11.4%;top:86.9%" aria-label="14: 3.3 V rail jumper">14<span class="xb-pop"><b>3.3 V rail jumper</b> — 3V3 LINK, closed as made; cut it to separate the bottom rail from connector pin 1.</span></a>
+      <a class="xb-mk xb-pb xb-pr" href="#tour-15" style="left:94.1%;top:9.7%" aria-label="15: Mounting hole">15<span class="xb-pop"><b>Mounting hole</b> — One of four; see the dimensions appendix.</span></a>
     </div>
   </div>
   <ol class="xb-tour-list" start="1">
     <li id="tour-1"><span class="xb-n">1</span><div><b>Host connector J1</b> — Ten pins to the controller. Check the notch before plugging in.</div></li>
-    <li id="tour-2"><span class="xb-n">2</span><div><b>Chain connector J2</b> — A second connector, left of the prototype area, linked only to the wiring holes below it.</div></li>
+    <li id="tour-2"><span class="xb-n">2</span><div><b>Chain connector J2</b> — A second connector at the left edge, on the same line as J1 and turned the same way. It is joined only to the wiring holes below it.</div></li>
     <li id="tour-3"><span class="xb-n">3</span><div><b>Chain wiring holes J3</b> — Solder wires here to choose what the chain connector carries; each hole is labelled with its pin.</div></li>
     <li id="tour-4"><span class="xb-n">4</span><div><b>+5 V rail</b> — Thirty joined holes fed by connector pin 2.</div></li>
     <li id="tour-5"><span class="xb-n">5</span><div><b>5 V lamp</b> — Red; lit while the 5 V rail is powered.</div></li>
-    <li id="tour-6"><span class="xb-n">6</span><div><b>3.3 V rail jumper</b> — Closed as made; cut it to separate the bottom rail from connector pin 1.</div></li>
-    <li id="tour-7"><span class="xb-n">7</span><div><b>Upper strips</b> — Each column of rows A to F is one connection, shown by the gold link.</div></li>
-    <li id="tour-8"><span class="xb-n">8</span><div><b>Column 14, GPIO 1</b> — The first signal arrives here. Columns 15 to 20 carry GPIO 2 to 7.</div></li>
-    <li id="tour-9"><span class="xb-n">9</span><div><b>Dashed guide lines</b> — Each line runs from a J1 pin to the strip or rail it feeds.</div></li>
-    <li id="tour-10"><span class="xb-n">10</span><div><b>Lower strips</b> — Each column of rows G to L is one connection.</div></li>
-    <li id="tour-11"><span class="xb-n">11</span><div><b>+3.3 V rail</b> — Thirty joined holes fed by connector pin 1. Use it for signal pull-ups.</div></li>
-    <li id="tour-12"><span class="xb-n">12</span><div><b>3.3 V lamp</b> — Orange; lit while the 3.3 V rail is powered.</div></li>
-    <li id="tour-13"><span class="xb-n">13</span><div><b>Mounting hole</b> — One of four; see the dimensions appendix.</div></li>
+    <li id="tour-6"><span class="xb-n">6</span><div><b>3.3 V lamp</b> — Green; lit while the 3.3 V rail is powered.</div></li>
+    <li id="tour-7"><span class="xb-n">7</span><div><b>Lamp jumpers</b> — LED LINKS, closed as made: cut one to keep its lamp dark without touching the rail.</div></li>
+    <li id="tour-8"><span class="xb-n">8</span><div><b>5 V rail jumper</b> — 5V LINK, closed as made; cut it to separate the top rail from connector pin 2.</div></li>
+    <li id="tour-9"><span class="xb-n">9</span><div><b>Upper strips</b> — Each column of rows A to F is one connection, shown by the gold link.</div></li>
+    <li id="tour-10"><span class="xb-n">10</span><div><b>Column 14, GPIO 1</b> — The first signal arrives here. Columns 15 to 20 carry GPIO 2 to 7.</div></li>
+    <li id="tour-11"><span class="xb-n">11</span><div><b>Dashed guide lines</b> — Each line runs from a J1 pin to the strip or rail it feeds.</div></li>
+    <li id="tour-12"><span class="xb-n">12</span><div><b>Lower strips</b> — Each column of rows G to L is one connection.</div></li>
+    <li id="tour-13"><span class="xb-n">13</span><div><b>+3.3 V rail</b> — Thirty joined holes fed by connector pin 1. Use it for signal pull-ups.</div></li>
+    <li id="tour-14"><span class="xb-n">14</span><div><b>3.3 V rail jumper</b> — 3V3 LINK, closed as made; cut it to separate the bottom rail from connector pin 1.</div></li>
+    <li id="tour-15"><span class="xb-n">15</span><div><b>Mounting hole</b> — One of four; see the dimensions appendix.</div></li>
   </ol>
   <figcaption>Point at a number, or tap it, to read what the part is; the same text is in the list. On a small screen, scroll the drawing sideways.</figcaption>
 </figure>
@@ -155,7 +166,7 @@ Start with the simplest circuit, one button between a signal and ground, to prov
 
 {::nomarkdown}
 <figure class="xb-fig">
-  <a href="https://assets.smoothieware.org/images/extensions/perma-proto-breadboard/projects/button.webp"><img src="https://assets.smoothieware.org/images/extensions/perma-proto-breadboard/projects/button.webp" alt="Perma-proto board with a push button connected through a two-pin screw terminal to column 14 and ground" style="display:block;width:100%;height:auto;margin:0 auto"></a>
+  <a href="/images/extensions/perma-proto-breadboard/projects/button.webp"><img src="/images/extensions/perma-proto-breadboard/projects/button.webp" alt="Perma-proto board with a push button connected through a two-pin screw terminal to column 14 and ground" style="display:block;width:100%;height:auto;margin:0 auto"></a>
   <figcaption>One normally-open button on screw terminal CN1: yellow is GPIO 1 (column 14, pin PB1), black is ground. Select the drawing to open it full size.</figcaption>
 </figure>
 {:/nomarkdown}
@@ -217,10 +228,10 @@ Seven connector pins and both supplies are wired to fixed columns and rails; eve
 ### Power lamps and solder jumpers {#jumpers}
 
 {::nomarkdown}
-<div class="xb-tablewrap"><table class="xb-leds"><thead><tr><th></th><th><span class="xb-led xb-led-red"></span>5 V lamp</th><th><span class="xb-led xb-led-amber"></span>3.3 V lamp</th></tr></thead><tbody><tr><th>Where</th><td>Left end of the +5&nbsp;V rail</td><td>Left end of the +3.3&nbsp;V rail</td></tr><tr><th>Lit means</th><td>The +5&nbsp;V rail has voltage</td><td>The +3.3&nbsp;V rail has voltage</td></tr><tr><th>Dark means</th><td>No power, rail jumper cut, or lamp jumper cut</td><td>No power, rail jumper cut, or lamp jumper cut</td></tr></tbody></table></div>
+<div class="xb-tablewrap"><table class="xb-leds"><thead><tr><th></th><th><span class="xb-led xb-led-red"></span>5 V lamp</th><th><span class="xb-led xb-led-green"></span>3.3 V lamp</th></tr></thead><tbody><tr><th>Where</th><td>Upper left, above J2, printed 5V</td><td>Upper left, above J2, printed 3V3</td></tr><tr><th>Lit means</th><td>The +5&nbsp;V rail has voltage</td><td>The +3.3&nbsp;V rail has voltage</td></tr><tr><th>Dark means</th><td>No power, rail jumper cut, or lamp jumper cut</td><td>No power, rail jumper cut, or lamp jumper cut</td></tr></tbody></table></div>
 {:/nomarkdown}
 
-The red lamp sits at the left of the +5 V rail and the orange lamp at the left of the +3.3 V rail. All four jumpers are closed as made. To open one, cut the thin copper bridge between its two pads with a sharp knife and check with a meter; to close it again, bridge the pads with solder. Do this with the cable unplugged.
+The red and green lamps sit side by side at the upper left, above the chain connector, under the word POWER: 5&nbsp;V is red and 3.3&nbsp;V green, as on every board of the family. The rail jumpers sit at the left ends of their rails, and the two lamp jumpers above the lamps. All four jumpers are closed as made. To open one, cut the thin copper bridge between its two pads with a sharp knife and check with a meter; to close it again, bridge the pads with solder. Do this with the cable unplugged.
 
 {::nomarkdown}
 <div class="xb-tablewrap"><table>
@@ -228,8 +239,8 @@ The red lamp sits at the left of the +5 V rail and the orange lamp at the left o
   <tbody>
     <tr><td>5V LINK</td><td>JP1</td><td>The +5 V rail and its lamp are separated from connector pin 2</td></tr>
     <tr><td>3V3 LINK</td><td>JP2</td><td>The +3.3 V rail and its lamp are separated from connector pin 1</td></tr>
-    <tr><td>5V LED LINK</td><td>JP3</td><td>The red lamp stays dark; the rail is unaffected</td></tr>
-    <tr><td>3V3 LED LINK</td><td>JP4</td><td>The orange lamp stays dark; the rail is unaffected</td></tr>
+    <tr><td>LED LINKS, above 5V</td><td>JP3</td><td>The red lamp stays dark; the rail is unaffected</td></tr>
+    <tr><td>LED LINKS, above 3V3</td><td>JP4</td><td>The green lamp stays dark; the rail is unaffected</td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}
@@ -238,14 +249,35 @@ The lamps show that a rail has voltage, not that the voltage is correct. The gro
 
 ### Chain connector {#chain}
 
-J2 and its wiring holes J3 sit left of the prototype area, so they take no strip holes. J2 carries nothing until you wire it. Solder a wire from a J3 hole to a strip or rail for each line the next board needs, for example J3 pin 10 to a ground rail and a signal pin to the matching column. Wiring J3 pin *n* to the destination of J1 pin *n* passes that line straight on. Check every wire with a meter: crossing a supply onto a signal can damage the controller. Anything on the chain shares the controller&rsquo;s pins and supply budget, and signals stay limited to 3.3 V.
+J2 sits at the left edge on the same line as J1 and turned the same way, with its wiring holes J3 below it, so neither takes a strip hole. J2 carries nothing until you wire it. Solder a wire from a J3 hole to a strip or rail for each line the next board needs, for example J3 pin 10 to a ground rail and a signal pin to the matching column. Wiring J3 pin *n* to the destination of J1 pin *n* passes that line straight on. Check every wire with a meter: crossing a supply onto a signal can damage the controller. Anything on the chain shares the controller&rsquo;s pins and supply budget, and signals stay limited to 3.3 V.
 
 {::nomarkdown}
 <figure class="xb-fig">
-  <div class="xb-fig-scroll" tabindex="0" role="region" aria-label="Signal path">
-  <svg viewBox="0 0 1000 142" role="img" aria-labelledby="xb-perma-proto-breadboard-path"><title id="xb-perma-proto-breadboard-path">J1 connector pins and supplies then Fixed copper columns and rails then Your components and wires then Signals stay between 0 and 3.3 V.</title><rect x="20" y="14" width="214" height="112" rx="8" fill="#1f2226" stroke="#e4e4e4" stroke-width="1.5"/><text x="127" y="56" text-anchor="middle" font-size="15" font-weight="700" fill="#eaeaea">J1 connector pins and</text><text x="127" y="74" text-anchor="middle" font-size="15" font-weight="700" fill="#eaeaea">supplies</text><text x="127" y="94" text-anchor="middle" font-size="13" fill="#b3b3b3"></text><rect x="268" y="14" width="214" height="112" rx="8" fill="#1f2226" stroke="#e4e4e4" stroke-width="1.5"/><text x="376" y="56" text-anchor="middle" font-size="15" font-weight="700" fill="#eaeaea">Fixed copper columns</text><text x="376" y="74" text-anchor="middle" font-size="15" font-weight="700" fill="#eaeaea">and rails</text><text x="376" y="94" text-anchor="middle" font-size="13" fill="#b3b3b3"></text><path d="M238.5 70H259.5" fill="none" stroke="#5fb3ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M258 63L266 70L258 77Z" fill="#5fb3ff"/><rect x="517" y="14" width="214" height="112" rx="8" fill="#1f2226" stroke="#e4e4e4" stroke-width="1.5"/><text x="624" y="56" text-anchor="middle" font-size="15" font-weight="700" fill="#eaeaea">Your components and</text><text x="624" y="74" text-anchor="middle" font-size="15" font-weight="700" fill="#eaeaea">wires</text><text x="624" y="94" text-anchor="middle" font-size="13" fill="#b3b3b3"></text><path d="M487.0 70H508.0" fill="none" stroke="#5fb3ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M506 63L515 70L506 77Z" fill="#5fb3ff"/><rect x="766" y="14" width="214" height="112" rx="8" fill="#1f2226" stroke="#e4e4e4" stroke-width="1.5"/><text x="873" y="56" text-anchor="middle" font-size="15" font-weight="700" fill="#eaeaea">Signals stay between 0</text><text x="873" y="74" text-anchor="middle" font-size="15" font-weight="700" fill="#eaeaea">and 3.3 V</text><text x="873" y="94" text-anchor="middle" font-size="13" fill="#b3b3b3"></text><path d="M735.5 70H756.5" fill="none" stroke="#5fb3ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M754 63L764 70L754 77Z" fill="#5fb3ff"/></svg>
+  <div class="xb-fig-scroll" tabindex="0" role="region" aria-label="Passing the port on to a second board">
+  <svg viewBox="0 0 1000 300" role="img" aria-labelledby="xb-pp-chain-t">
+    <title id="xb-pp-chain-t">The controller's ribbon cable goes to J1 of the perma-proto breadboard. Each J1 pin feeds a fixed rail or column. J2 is joined only to the wiring holes J3; a line reaches the next board only where you solder a wire from its J3 hole to the matching rail or column. In the example 5 V and ground are wired and GPIO 1 is not.</title>
+    <rect x="14" y="90" width="150" height="110" rx="8" fill="#1f2226" stroke="#e4e4e4" stroke-width="1.5"/>
+    <text x="80" y="140" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">Controller</text>
+    <text x="80" y="160" text-anchor="middle" font-size="12" fill="#b3b3b3">one ten-pin port</text>
+    <rect x="136" y="112" width="22" height="66" rx="3" fill="#0d0f12" stroke="#939393"/>
+    <path d="M158 145H266" stroke="#939393" stroke-width="20"/><g stroke="#656565"><path d="M158 139H266"/><path d="M158 145H266"/><path d="M158 151H266"/></g>
+    <rect x="258" y="36" width="450" height="218" rx="8" fill="#1f2226" stroke="#e4e4e4" stroke-width="1.5"/>
+    <text x="483" y="60" text-anchor="middle" font-size="15" font-weight="700" fill="#eaeaea">Perma-proto breadboard</text>
+    <rect x="266" y="88" width="22" height="114" rx="3" fill="#0d0f12" stroke="#939393"/>
+    <rect x="678" y="88" width="22" height="114" rx="3" fill="#0d0f12" stroke="#939393"/>
+    <text x="264" y="222" text-anchor="start" font-size="12" font-weight="700" fill="#ffcc33">J1 HOST</text>
+    <text x="702" y="222" text-anchor="end" font-size="12" font-weight="700" fill="#ffcc33">J2 CHAIN OUT</text>
+    <text x="596" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="#ffcc33">J3</text>
+    <text x="300" y="96" font-size="12" fill="#b3b3b3">pin 2, 5 V</text><path d="M288 105H392" stroke="#5fb3ff" stroke-width="3"/><rect x="392" y="94" width="104" height="22" rx="4" fill="#2a2f35" stroke="#e0b84a"/><text x="444" y="109" text-anchor="middle" font-size="11" fill="#eaeaea">+5 V rail</text><path d="M496 105H588" stroke="#4be07f" stroke-width="3"/><text x="542" y="98" text-anchor="middle" font-size="11" fill="#4be07f">your wire</text><circle cx="596" cy="105" r="7" fill="#e0b84a" stroke="#6b5310"/><circle cx="596" cy="105" r="2.6" fill="#0d0f12"/><path d="M603 105H678" stroke="#5fb3ff" stroke-width="3"/><text x="640" y="98" text-anchor="middle" font-size="11" fill="#4be07f">passed on</text><text x="300" y="136" font-size="12" fill="#b3b3b3">pin 3, GPIO 1</text><path d="M288 145H392" stroke="#5fb3ff" stroke-width="3"/><rect x="392" y="134" width="104" height="22" rx="4" fill="#2a2f35" stroke="#e0b84a"/><text x="444" y="149" text-anchor="middle" font-size="11" fill="#eaeaea">column 14</text><path d="M496 145H588" stroke="#5fb3ff" stroke-width="3" opacity=".25" stroke-dasharray="5 5"/><text x="542" y="138" text-anchor="middle" font-size="11" fill="#ff9f43">no wire</text><circle cx="596" cy="145" r="7" fill="#e0b84a" stroke="#6b5310"/><circle cx="596" cy="145" r="2.6" fill="#0d0f12"/><path d="M603 145H678" stroke="#5fb3ff" opacity=".25" stroke-width="3"/><text x="640" y="138" text-anchor="middle" font-size="11" fill="#ff9f43">stops here</text><text x="300" y="176" font-size="12" fill="#b3b3b3">pin 10, GND</text><path d="M288 185H392" stroke="#5fb3ff" stroke-width="3"/><rect x="392" y="174" width="104" height="22" rx="4" fill="#2a2f35" stroke="#e0b84a"/><text x="444" y="189" text-anchor="middle" font-size="11" fill="#eaeaea">ground rail</text><path d="M496 185H588" stroke="#4be07f" stroke-width="3"/><text x="542" y="178" text-anchor="middle" font-size="11" fill="#4be07f">your wire</text><circle cx="596" cy="185" r="7" fill="#e0b84a" stroke="#6b5310"/><circle cx="596" cy="185" r="2.6" fill="#0d0f12"/><path d="M603 185H678" stroke="#5fb3ff" stroke-width="3"/><text x="640" y="178" text-anchor="middle" font-size="11" fill="#4be07f">passed on</text>
+    <text x="483" y="240" text-anchor="middle" font-size="11" fill="#b3b3b3">fixed copper from J1 · wires you solder · J3 holes joined to J2</text>
+    <path d="M700 145H808" stroke="#939393" stroke-width="20"/><g stroke="#656565"><path d="M700 139H808"/><path d="M700 145H808"/><path d="M700 151H808"/></g>
+    <rect x="800" y="90" width="186" height="110" rx="8" fill="#1f2226" stroke="#e4e4e4" stroke-width="1.5" stroke-dasharray="7 5"/>
+    <rect x="808" y="112" width="22" height="66" rx="3" fill="#0d0f12" stroke="#939393"/>
+    <text x="906" y="140" text-anchor="middle" font-size="14" font-weight="700" fill="#eaeaea">Next board</text>
+    <text x="906" y="160" text-anchor="middle" font-size="12" fill="#b3b3b3">sees what is passed on</text>
+  </svg>
   </div>
-  <figcaption>How the signals pass through this board.</figcaption>
+  <figcaption>Chaining: one port of the controller serves two boards. J1 feeds fixed rails and columns; J2 pin <i>n</i> is joined only to J3 hole <i>n</i>. A line reaches the next board only where you solder a wire from its J3 hole to the rail or column of the same J1 pin. The three lines stand for the ten pins; in this example 5&nbsp;V and ground are wired and GPIO&nbsp;1 is not. As made, no wire is fitted and nothing passes on. Two boards must never drive the same pin, and a pin that one board uses for a signal is not free for the next.</figcaption>
 </figure>
 {:/nomarkdown}
 
@@ -262,7 +294,7 @@ Touch a bare metal plate and an LED turns on; touch it again and it turns off. Y
 
 {::nomarkdown}
 <figure class="xb-fig">
-  <a href="https://assets.smoothieware.org/images/extensions/perma-proto-breadboard/projects/touch.webp"><img src="https://assets.smoothieware.org/images/extensions/perma-proto-breadboard/projects/touch.webp" alt="Perma-proto board populated with three transistors, resistors, a diode, a capacitor and an LED, with a screw terminal wired to a metal touch plate" style="display:block;width:100%;height:auto;margin:0 auto"></a>
+  <a href="/images/extensions/perma-proto-breadboard/projects/touch.webp"><img src="/images/extensions/perma-proto-breadboard/projects/touch.webp" alt="Perma-proto board populated with three transistors, resistors, a diode, a capacitor and an LED, with a screw terminal wired to a metal touch plate" style="display:block;width:100%;height:auto;margin:0 auto"></a>
   <figcaption>The touch switch. Yellow carries the signal to GPIO 1 (pin PB1); LED1 is driven by GPIO 3 (pin PA4). Select the drawing to open it full size.</figcaption>
 </figure>
 {:/nomarkdown}
@@ -330,13 +362,13 @@ lamp.input_off_command = M43
 
 ### Project 2: 555 solenoid tapper {#project-tapper}
 
-While a Gadgeteer signal is on, a solenoid taps about seven times a second without any further commands: shake a hopper, knock a sticking part loose or ring a small bell. The <a href="https://assets.smoothieware.org/datasheets/18595d6adcc30d45/tlc555.pdf">TLC555</a> runs as a repeating timer whose reset pin is the controller signal. Calculated timing: about 76 ms on and 69 ms off (the first pulse after switching on is longer).
+While a Gadgeteer signal is on, a solenoid taps about seven times a second without any further commands: shake a hopper, knock a sticking part loose or ring a small bell. The <a href="/images/extensions/perma-proto-breadboard/datasheets/tlc555.pdf">TLC555</a> runs as a repeating timer whose reset pin is the controller signal. Calculated timing: about 76 ms on and 69 ms off (the first pulse after switching on is longer).
 
 The TLC555 straddles the gap in the middle of the board: pins 1 to 4 sit in row G and pins 5 to 8 in row F, columns 21 to 24, with the notch towards the connectors. No track needs cutting and every wire goes on top.
 
 {::nomarkdown}
 <figure class="xb-fig">
-  <a href="https://assets.smoothieware.org/images/extensions/perma-proto-breadboard/projects/tapper.webp"><img src="https://assets.smoothieware.org/images/extensions/perma-proto-breadboard/projects/tapper.webp" alt="Perma-proto board populated with a TLC555 timer, a MOSFET, a flyback diode, passives and two screw terminals for a solenoid and its supply" style="display:block;width:100%;height:auto;margin:0 auto"></a>
+  <a href="/images/extensions/perma-proto-breadboard/projects/tapper.webp"><img src="/images/extensions/perma-proto-breadboard/projects/tapper.webp" alt="Perma-proto board populated with a TLC555 timer, a MOSFET, a flyback diode, passives and two screw terminals for a solenoid and its supply" style="display:block;width:100%;height:auto;margin:0 auto"></a>
   <figcaption>The tapper. Yellow brings the on/off signal from GPIO 2 (pin PJ4). The solenoid has its own supply. Select the drawing to open it full size.</figcaption>
 </figure>
 {:/nomarkdown}
@@ -347,7 +379,7 @@ The TLC555 straddles the gap in the middle of the board: pins 1 to 4 sit in row 
   <tbody>
     <tr><td>CN1</td><td>2-pin screw terminal, 2.54 mm pitch</td><td>pins in A3 and A5, wire entry towards the top edge</td><td>detachable solenoid connection</td></tr>
     <tr><td>CN2</td><td>2-pin screw terminal, 2.54 mm pitch</td><td>pins in A7 and A9, wire entry towards the top edge</td><td>detachable coil supply connection</td></tr>
-    <tr><td>U1</td><td><a href="https://assets.smoothieware.org/datasheets/18595d6adcc30d45/tlc555.pdf">TLC555</a> DIP-8 chip</td><td>pins 8, 7, 6, 5 in F21–F24; pins 1, 2, 3, 4 in G21–G24</td><td>timer in a repeating (astable) circuit</td></tr>
+    <tr><td>U1</td><td><a href="/images/extensions/perma-proto-breadboard/datasheets/tlc555.pdf">TLC555</a> DIP-8 chip</td><td>pins 8, 7, 6, 5 in F21–F24; pins 1, 2, 3, 4 in G21–G24</td><td>timer in a repeating (astable) circuit</td></tr>
     <tr><td>C3</td><td>100 nF ceramic capacitor</td><td>+5 V rail 20 to upper ground rail 20</td><td>supply decoupling</td></tr>
     <tr><td>R1</td><td>10 kΩ resistor, 1/4 W</td><td>+5 V rail 26 to B26</td><td>timing</td></tr>
     <tr><td>R2</td><td>100 kΩ resistor, 1/4 W</td><td>D26 to H26</td><td>timing</td></tr>
@@ -356,7 +388,7 @@ The TLC555 straddles the gap in the middle of the board: pins 1 to 4 sit in row 
     <tr><td>R5</td><td>100 kΩ resistor, 1/4 W</td><td>C15 to upper ground rail 15</td><td>keeps the timer stopped when the input is not driven</td></tr>
     <tr><td>R3</td><td>100 Ω resistor, 1/4 W</td><td>K2 to K8</td><td>gate series resistor</td></tr>
     <tr><td>R4</td><td>100 kΩ resistor, 1/4 W</td><td>L2 to lower ground rail 2</td><td>keeps the transistor off</td></tr>
-    <tr><td>Q1</td><td><a href="https://assets.smoothieware.org/datasheets/b4f1361a4486b8ec/irlz44n.pdf">IRLZ44N</a> logic-level N-channel MOSFET, TO-220</td><td>G in I2, D in I3, S in I4</td><td>switches the coil</td></tr>
+    <tr><td>Q1</td><td><a href="/images/extensions/perma-proto-breadboard/datasheets/irlz44n.pdf">IRLZ44N</a> logic-level N-channel MOSFET, TO-220</td><td>G in I2, D in I3, S in I4</td><td>switches the coil</td></tr>
     <tr><td>D1</td><td>1N4007 diode (band = cathode)</td><td>band end in D5, other end in D3</td><td>absorbs the coil&rsquo;s voltage spike</td></tr>
   </tbody>
 </table></div>
@@ -408,13 +440,13 @@ tapper.halt_set_to = false
 
 ### Project 3: a stepper motor as a handwheel {#project-wheel}
 
-Turn the shaft of a spare 4-wire stepper motor by hand and an axis moves, like the wheel on an MPG pendant. A turning stepper is a small generator: its two coils produce two alternating voltages a quarter cycle apart. The <a href="https://assets.smoothieware.org/datasheets/a1f63934820e27c1/lm393.pdf">LM393</a> turns each into a clean 0 / 3.3 V square wave, giving the A and B signals of an incremental encoder. R5 and R6 add about 70 mV of calculated hysteresis so that noise does not produce counts.
+Turn the shaft of a spare 4-wire stepper motor by hand and an axis moves, like the wheel on an MPG pendant. A turning stepper is a small generator: its two coils produce two alternating voltages a quarter cycle apart. The <a href="/images/extensions/perma-proto-breadboard/datasheets/lm393.pdf">LM393</a> turns each into a clean 0 / 3.3 V square wave, giving the A and B signals of an incremental encoder. R5 and R6 add about 70 mV of calculated hysteresis so that noise does not produce counts.
 
 The LM393 straddles the gap in the middle of the board: pins 1 to 4 sit in row G and pins 5 to 8 in row F, columns 21 to 24, with the notch towards the connectors. No track needs cutting and every wire goes on top.
 
 {::nomarkdown}
 <figure class="xb-fig">
-  <a href="https://assets.smoothieware.org/images/extensions/perma-proto-breadboard/projects/wheel.webp"><img src="https://assets.smoothieware.org/images/extensions/perma-proto-breadboard/projects/wheel.webp" alt="Perma-proto board populated with an LM393 comparator, four diodes, passives and a four-pin screw terminal wired to a stepper motor" style="display:block;width:100%;height:auto;margin:0 auto;max-width:640px"></a>
+  <a href="/images/extensions/perma-proto-breadboard/projects/wheel.webp"><img src="/images/extensions/perma-proto-breadboard/projects/wheel.webp" alt="Perma-proto board populated with an LM393 comparator, four diodes, passives and a four-pin screw terminal wired to a stepper motor" style="display:block;width:100%;height:auto;margin:0 auto;max-width:640px"></a>
   <figcaption>The handwheel interface. Encoder A goes to GPIO 5 (pin PJ3) and B to GPIO 7 (pin PJ2). Select the drawing to open it full size.</figcaption>
 </figure>
 {:/nomarkdown}
@@ -424,7 +456,7 @@ The LM393 straddles the gap in the middle of the board: pins 1 to 4 sit in row G
   <thead><tr><th>Part</th><th>What</th><th>Holes</th><th>Job</th></tr></thead>
   <tbody>
     <tr><td>CN1</td><td>4-pin screw terminal, 2.54 mm pitch</td><td>pins in B2, B4, B6 and B8, wire entry towards the top edge</td><td>detachable motor connection</td></tr>
-    <tr><td>U1</td><td><a href="https://assets.smoothieware.org/datasheets/a1f63934820e27c1/lm393.pdf">LM393</a> DIP-8 chip</td><td>pins 8, 7, 6, 5 in F21–F24; pins 1, 2, 3, 4 in G21–G24</td><td>two comparators, one per coil</td></tr>
+    <tr><td>U1</td><td><a href="/images/extensions/perma-proto-breadboard/datasheets/lm393.pdf">LM393</a> DIP-8 chip</td><td>pins 8, 7, 6, 5 in F21–F24; pins 1, 2, 3, 4 in G21–G24</td><td>two comparators, one per coil</td></tr>
     <tr><td>C2</td><td>100 nF ceramic capacitor</td><td>+5 V rail 20 to upper ground rail 20</td><td>supply decoupling</td></tr>
     <tr><td>R1</td><td>10 kΩ resistor, 1/4 W</td><td>+5 V rail 27 to B27</td><td>half of the 2.5 V reference</td></tr>
     <tr><td>R2</td><td>10 kΩ resistor, 1/4 W</td><td>C27 to C30</td><td>half of the 2.5 V reference</td></tr>
@@ -506,8 +538,8 @@ This circuit takes a STEP and a DIR signal from two Gadgeteer pins and passes th
 
 #### How it works {#delay-how}
 
-- **STEP** pulses are only a few microseconds long, shorter than most of these delays. A resistor and capacitor alone would swallow them, so the <a href="https://assets.smoothieware.org/datasheets/062aa4848f2f6eae/cd74hc123.pdf">CD74HC123</a> does it with two one-shot timers. The first starts when STEP rises and runs for the delay (R1 with C1). When it ends, it starts the second, which sends out a new pulse about 3.2 µs long (R2 with C2).
-- **DIR** stays at one level for much longer than the delay, so a resistor slowly charging a capacitor is enough. The <a href="https://assets.smoothieware.org/datasheets/24911ae018ad9bf6/sn74hc14.pdf">SN74HC14</a> inverter switches only when that voltage crosses its threshold. Two such stages in a row (R3 with C3, R4 with C4) invert the signal twice, and each edge passes one charging and one discharging stage, so turning on and turning off are delayed by the same calculated time.
+- **STEP** pulses are only a few microseconds long, shorter than most of these delays. A resistor and capacitor alone would swallow them, so the <a href="/images/extensions/perma-proto-breadboard/datasheets/cd74hc123.pdf">CD74HC123</a> does it with two one-shot timers. The first starts when STEP rises and runs for the delay (R1 with C1). When it ends, it starts the second, which sends out a new pulse about 3.2 µs long (R2 with C2).
+- **DIR** stays at one level for much longer than the delay, so a resistor slowly charging a capacitor is enough. The <a href="/images/extensions/perma-proto-breadboard/datasheets/sn74hc14.pdf">SN74HC14</a> inverter switches only when that voltage crosses its threshold. Two such stages in a row (R3 with C3, R4 with C4) invert the signal twice, and each edge passes one charging and one discharging stage, so turning on and turning off are delayed by the same calculated time.
 - **SW1** connects each screw of CN1 either to the controller pin or to the delayed signal.
 
 {::nomarkdown}
@@ -554,13 +586,13 @@ Version A uses one fixed capacitor per position. Version B adds a screwdriver-ad
 </table></div>
 {:/nomarkdown}
 
-All delays are calculated from typical datasheet figures at 3.3 V, with 5 pF assumed for the board and chip input where it matters; none has been measured. Chips differ: the DIR delay of a particular <a href="https://assets.smoothieware.org/datasheets/24911ae018ad9bf6/sn74hc14.pdf">SN74HC14</a> can be roughly half to one and a half times the figure shown, because its switching thresholds vary. The STEP delay varies less, but the formula used here underestimates it for small capacitors, most at 1 µs. If the delay matters, build version B and set it with an oscilloscope; if the trimmer cannot reach it, change the fixed capacitor beside it by one step.
+All delays are calculated from typical datasheet figures at 3.3 V, with 5 pF assumed for the board and chip input where it matters; none has been measured. Chips differ: the DIR delay of a particular <a href="/images/extensions/perma-proto-breadboard/datasheets/sn74hc14.pdf">SN74HC14</a> can be roughly half to one and a half times the figure shown, because its switching thresholds vary. The STEP delay varies less, but the formula used here underestimates it for small capacitors, most at 1 µs. If the delay matters, build version B and set it with an oscilloscope; if the trimmer cannot reach it, change the fixed capacitor beside it by one step.
 
 #### Version A: fixed capacitors {#delay-fixed}
 
 {::nomarkdown}
 <figure class="xb-fig">
-  <a href="https://assets.smoothieware.org/images/extensions/perma-proto-breadboard/projects/delay-fixed.webp"><img src="https://assets.smoothieware.org/images/extensions/perma-proto-breadboard/projects/delay-fixed.webp" alt="Perma-proto board with a 74HC123, a 74HC14, a four-position DIP switch, fixed capacitors, resistors and a three-pin screw terminal wired to a stepper driver" style="display:block;width:100%;height:auto;margin:0 auto"></a>
+  <a href="/images/extensions/perma-proto-breadboard/projects/delay-fixed.webp"><img src="/images/extensions/perma-proto-breadboard/projects/delay-fixed.webp" alt="Perma-proto board with a 74HC123, a 74HC14, a four-position DIP switch, fixed capacitors, resistors and a three-pin screw terminal wired to a stepper driver" style="display:block;width:100%;height:auto;margin:0 auto"></a>
   <figcaption>Version A. Green brings STEP from GPIO 1 (pin PB1); yellow brings DIR from GPIO 2 (pin PJ4). Select the drawing to open it full size.</figcaption>
 </figure>
 {:/nomarkdown}
@@ -569,7 +601,7 @@ All delays are calculated from typical datasheet figures at 3.3 V, with 5 pF ass
 
 {::nomarkdown}
 <figure class="xb-fig">
-  <a href="https://assets.smoothieware.org/images/extensions/perma-proto-breadboard/projects/delay-trim.webp"><img src="https://assets.smoothieware.org/images/extensions/perma-proto-breadboard/projects/delay-trim.webp" alt="The same delay circuit with three screwdriver trimmer capacitors VC1, VC2 and VC3 added" style="display:block;width:100%;height:auto;margin:0 auto"></a>
+  <a href="/images/extensions/perma-proto-breadboard/projects/delay-trim.webp"><img src="/images/extensions/perma-proto-breadboard/projects/delay-trim.webp" alt="The same delay circuit with three screwdriver trimmer capacitors VC1, VC2 and VC3 added" style="display:block;width:100%;height:auto;margin:0 auto"></a>
   <figcaption>Version B adds VC1 (STEP), VC2 and VC3 (DIR) and one wire from A20 to A23. Select the drawing to open it full size.</figcaption>
 </figure>
 {:/nomarkdown}
@@ -582,8 +614,8 @@ Both chips straddle the middle gap with the notch towards the connectors. No tra
 <div class="xb-tablewrap"><table>
   <thead><tr><th>Part</th><th>A: fixed capacitors</th><th>B: trimmers</th><th>Holes</th><th>Job</th></tr></thead>
   <tbody>
-    <tr><td>U1</td><td><a href="https://assets.smoothieware.org/datasheets/062aa4848f2f6eae/cd74hc123.pdf">CD74HC123</a> DIP-16 dual one-shot timer</td><td>same</td><td>pins 16 to 9 in F21–F28; pins 1 to 8 in G21–G28</td><td>delays STEP and rebuilds the pulse</td></tr>
-    <tr><td>U2</td><td><a href="https://assets.smoothieware.org/datasheets/24911ae018ad9bf6/sn74hc14.pdf">SN74HC14</a> DIP-14 Schmitt-trigger inverters</td><td>same</td><td>pins 14 to 8 in F1–F7; pins 1 to 7 in G1–G7</td><td>delays DIR</td></tr>
+    <tr><td>U1</td><td><a href="/images/extensions/perma-proto-breadboard/datasheets/cd74hc123.pdf">CD74HC123</a> DIP-16 dual one-shot timer</td><td>same</td><td>pins 16 to 9 in F21–F28; pins 1 to 8 in G21–G28</td><td>delays STEP and rebuilds the pulse</td></tr>
+    <tr><td>U2</td><td><a href="/images/extensions/perma-proto-breadboard/datasheets/sn74hc14.pdf">SN74HC14</a> DIP-14 Schmitt-trigger inverters</td><td>same</td><td>pins 14 to 8 in F1–F7; pins 1 to 7 in G1–G7</td><td>delays DIR</td></tr>
     <tr><td>SW1</td><td>4-position DIP switch</td><td>same</td><td>positions 1 to 4 across the gap: F9/G9, F10/G10, F11/G11, F12/G12, ON towards the top edge</td><td>picks delayed or direct for each signal</td></tr>
     <tr><td>CN1</td><td>3-pin screw terminal, 5.08 mm pitch</td><td>same</td><td>pins in B9 (STEP), B11 (DIR), B13 (GND), wire entry towards the top edge</td><td>lead to the stepper driver</td></tr>
     <tr><td>R1</td><td>10 kΩ</td><td>100 kΩ</td><td>D22 to D26</td><td>sets the STEP delay with C1</td></tr>
@@ -666,21 +698,21 @@ The controller&rsquo;s default STEP pulse (`step_pulse_us = 1` in the `[system]`
 
 {::nomarkdown}
 <div class="xb-tablewrap"><table>
-  <thead><tr><th>Symptom</th><th>Check</th></tr></thead>
+  <thead><tr><th>When you see</th><th>It means</th><th>Do this</th></tr></thead>
   <tbody>
-    <tr><td>Nothing responds</td><td>Check the pin in the table above, the cable numbering, and that the setting loaded without an error at start-up.</td></tr>
-    <tr><td>A signal is always active</td><td>Look for a solder bridge between neighbouring columns, or a wire in the wrong half of a column.</td></tr>
-    <tr><td>A power lamp is dark</td><td>Check the cable and controller power, then that the rail jumper and the lamp jumper are closed.</td></tr>
-    <tr><td>One strip hole stays dead</td><td>Check that the gold link beside it has not been cut or scratched through.</td></tr>
-    <tr><td>Nothing on the chain connector</td><td>J2 carries only what you wire to J3; check each wire and the pin numbering.</td></tr>
-    <tr><td>Controller resets or the supply drops</td><td>Unplug at once and check for a short between a rail and ground, then the load on the 5 V and 3.3 V rails.</td></tr>
-    <tr><td>Touch plate does nothing</td><td>Test the LED with M42; touch near mains-powered equipment; check the transistor E, B, C order against its datasheet.</td></tr>
-    <tr><td>Tapper silent</td><td>Measure chip pin 4 (near 3.3 V when on) and pin 8 (5 V); then check the coil supply, the chip&rsquo;s orientation and the wires.</td></tr>
-    <tr><td>Handwheel does not move the axis</td><td>Check both outputs switch, the coil pairs, and that the start-up log shows the MPG loaded.</td></tr>
-    <tr><td>Handwheel jitters back and forth</td><td>One channel is not switching: check its coil wires, feedback resistor and clamp diodes.</td></tr>
-    <tr><td>No delayed STEP pulses</td><td>Check switch 2 is on and switch 1 off, the violet wire J24 to E27, and 3.3 V on chip pins 3, 11 and 16 of U1.</td></tr>
-    <tr><td>Delayed axis loses steps</td><td>The step rate is too high for the delay: lower the speed or use a shorter delay.</td></tr>
-    <tr><td>DIR delay far from the table</td><td>Normal spread between chips: change C3 and C4 together, or build version B.</td></tr>
+    <tr><td>Nothing responds</td><td>The pin, the cable or the setting is wrong</td><td>Check the pin in the pinout table, the cable numbering, and that the setting loaded without an error at start-up.</td></tr>
+    <tr><td>A signal is always active</td><td>A solder bridge or a misplaced wire</td><td>Look for a bridge between neighbouring columns, or a wire in the wrong half of a column.</td></tr>
+    <tr><td>A power lamp is dark</td><td>No supply, or a jumper is cut</td><td>Check the cable and controller power, then that the rail jumper and the lamp jumper are closed.</td></tr>
+    <tr><td>One strip hole stays dead</td><td>Its gold link is cut or scratched through</td><td>Look at the link beside it; bridge it with a short wire if needed.</td></tr>
+    <tr><td>Nothing on the chain connector</td><td>J2 carries only what you wire to J3</td><td>Check each J3 wire and the pin numbering with a meter.</td></tr>
+    <tr><td>Controller resets or the supply drops</td><td>A short or too much load on a rail</td><td>Unplug at once, look for a short between a rail and ground, then add up the load on the 5 V and 3.3 V rails.</td></tr>
+    <tr><td>Touch plate does nothing</td><td>The LED, the transistor or the touch signal</td><td>Test the LED with M42; touch near mains-powered equipment; check the transistor E, B, C order against its datasheet.</td></tr>
+    <tr><td>Tapper silent</td><td>The timer is not running or the coil gets no supply</td><td>Measure chip pin 4 (near 3.3 V when on) and pin 8 (5 V); then check the coil supply, the chip&rsquo;s orientation and the wires.</td></tr>
+    <tr><td>Handwheel does not move the axis</td><td>No pulses, or the MPG module did not load</td><td>Check both outputs switch, the coil pairs, and that the start-up log shows the MPG loaded.</td></tr>
+    <tr><td>Handwheel jitters back and forth</td><td>One channel is not switching</td><td>Check its coil wires, feedback resistor and clamp diodes.</td></tr>
+    <tr><td>No delayed STEP pulses</td><td>The STEP timer is not enabled or not powered</td><td>Check switch 2 is on and switch 1 off, the violet wire J24 to E27, and 3.3 V on chip pins 3, 11 and 16 of U1.</td></tr>
+    <tr><td>Delayed axis loses steps</td><td>The step rate is too high for the delay</td><td>Lower the speed or use a shorter delay.</td></tr>
+    <tr><td>DIR delay far from the table</td><td>Normal spread between chips</td><td>Change C3 and C4 together, or build version B.</td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}
@@ -693,64 +725,67 @@ Still stuck? Read [how to ask for help](/help-guidelines) or see the general [tr
 <div class="xb-tablewrap"><table>
   <thead><tr><th>File</th><th>What it is</th></tr></thead>
   <tbody>
-    <tr><td><a href="https://assets.smoothieware.org/images/extensions/perma-proto-breadboard/v17/perma-proto-breadboard-schematic.pdf">Schematic (PDF)</a></td><td>The complete circuit diagram</td></tr>
-    <tr><td><a href="https://assets.smoothieware.org/images/extensions/perma-proto-breadboard/v17/perma-proto-breadboard-bom.csv">Parts list (CSV)</a></td><td>Every component with its value and footprint</td></tr>
-    <tr><td><a href="https://assets.smoothieware.org/images/extensions/perma-proto-breadboard/perma-proto-breadboard-diagram.webp">Board drawing (WebP)</a></td><td>The top view used on this page</td></tr>
-    <tr><td><a href="https://assets.smoothieware.org/assets/downloads/extensions/perma-proto-breadboard/perma-cad-study.zip">CAD files (ZIP)</a></td><td>KiCad 9 board, schematic, footprints and licence texts (CERN-OHL-S-2.0)</td></tr>
-    <tr><td><a href="https://assets.smoothieware.org/images/extensions/perma-proto-breadboard/projects/button.webp">Button drawing (WebP)</a></td><td>Populated board, full size</td></tr>
-    <tr><td><a href="https://assets.smoothieware.org/images/extensions/perma-proto-breadboard/projects/touch.webp">Touch switch drawing (WebP)</a></td><td>Populated board, full size</td></tr>
-    <tr><td><a href="https://assets.smoothieware.org/images/extensions/perma-proto-breadboard/projects/tapper.webp">Tapper drawing (WebP)</a></td><td>Populated board, full size</td></tr>
-    <tr><td><a href="https://assets.smoothieware.org/images/extensions/perma-proto-breadboard/projects/wheel.webp">Handwheel drawing (WebP)</a></td><td>Populated board, full size</td></tr>
-    <tr><td><a href="https://assets.smoothieware.org/images/extensions/perma-proto-breadboard/projects/delay-fixed.webp">Delay drawing, fixed capacitors (WebP)</a></td><td>Populated board, full size</td></tr>
-    <tr><td><a href="https://assets.smoothieware.org/images/extensions/perma-proto-breadboard/projects/delay-trim.webp">Delay drawing, trimmers (WebP)</a></td><td>Populated board, full size</td></tr>
+    <tr><td><a href="/images/extensions/perma-proto-breadboard/v18/perma-proto-breadboard-schematic.pdf">Schematic (PDF)</a></td><td>The complete circuit diagram</td></tr>
+    <tr><td><a href="/images/extensions/perma-proto-breadboard/v18/perma-proto-breadboard-bom.csv">Parts list (CSV)</a></td><td>Every fitted component with its value, part number and footprint</td></tr>
+    <tr><td><a href="/images/extensions/perma-proto-breadboard/v18/perma-proto-breadboard-gerbers.zip">Manufacturing files (ZIP)</a></td><td>Gerber and drill files for a board maker</td></tr>
+    <tr><td><a href="/images/extensions/perma-proto-breadboard/v18/perma-proto-breadboard-cad.zip">CAD files (ZIP)</a></td><td>KiCad 9 board, schematic, footprints, 3D model and licence texts (CERN-OHL-S-2.0)</td></tr>
+    <tr><td><a href="/images/extensions/perma-proto-breadboard/v18/perma-proto-breadboard-diagram.png">Top view (PNG)</a></td><td>The drawing at the top of this page</td></tr>
+    <tr><td><a href="/images/extensions/perma-proto-breadboard/v18/perma-proto-breadboard-back.png">Back view (PNG)</a></td><td>Render of the back</td></tr>
+    <tr><td><a href="/images/extensions/perma-proto-breadboard/v18/perma-proto-breadboard-isometric.png">Perspective view (PNG)</a></td><td>Render of the board with its connectors</td></tr>
+    <tr><td><a href="/images/extensions/perma-proto-breadboard/projects/button.webp">Button drawing (WebP)</a></td><td>Populated board, full size</td></tr>
+    <tr><td><a href="/images/extensions/perma-proto-breadboard/projects/touch.webp">Touch switch drawing (WebP)</a></td><td>Populated board, full size</td></tr>
+    <tr><td><a href="/images/extensions/perma-proto-breadboard/projects/tapper.webp">Tapper drawing (WebP)</a></td><td>Populated board, full size</td></tr>
+    <tr><td><a href="/images/extensions/perma-proto-breadboard/projects/wheel.webp">Handwheel drawing (WebP)</a></td><td>Populated board, full size</td></tr>
+    <tr><td><a href="/images/extensions/perma-proto-breadboard/projects/delay-fixed.webp">Delay drawing, fixed capacitors (WebP)</a></td><td>Populated board, full size</td></tr>
+    <tr><td><a href="/images/extensions/perma-proto-breadboard/projects/delay-trim.webp">Delay drawing, trimmers (WebP)</a></td><td>Populated board, full size</td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}
 
 ## Appendix: mounting dimensions {#mounting}
 
-For drilling a mounting plate or designing an enclosure. Positions are hole centres, in millimetres, measured from the top-left corner with the board seen from the component side.
+For drilling a mounting plate or designing an enclosure. Positions are hole centres, in millimetres, measured from the top-left corner with the board seen from the component side. The four holes sit on the 10&nbsp;mm grid shared by the board family, 90&nbsp;mm apart across and 50&nbsp;mm apart down. The small locating holes of the two connectors are not shown. The board has no cable-tie holes: it has no cable of its own besides the ribbon cable, and parts that live off the board connect through screw terminals that you solder into the strips.
 
 {::nomarkdown}
 <figure class="xb-fig">
   <div class="xb-fig-scroll" tabindex="0" role="region" aria-label="Mounting drawing">
-  <svg viewBox="0 0 1000 440" role="img" aria-labelledby="xb-pp-mount-t">
-  <title id="xb-pp-mount-t">Mounting drawing of the Perma-proto breadboard, component side: outline 110 by 60 millimetres with 4 mounting holes. Hole positions are listed in the table below.</title>
-  <text x="515" y="24" text-anchor="middle" font-size="13" font-weight="700" letter-spacing="1" fill="#b3b3b3">COMPONENT SIDE · millimetres</text>
-  <rect x="240" y="78" width="550" height="300" rx="15" fill="#1f2226" stroke="#eaeaea" stroke-width="1.5"/>
-  <g stroke="#b3b3b3" stroke-width="1.2" fill="none"><path d="M240 56H790"/><path d="M240 50V62"/><path d="M790 50V62"/><path d="M816 78V378"/><path d="M810 78h12"/><path d="M810 378h12"/></g>
-  <text x="515" y="48" text-anchor="middle" font-size="15" font-weight="700" fill="#eaeaea">110</text>
-  <text x="828" y="233" font-size="15" font-weight="700" fill="#eaeaea">60</text>
-  <circle cx="240" cy="78" r="4" fill="#ffcc33"/>
-  <text x="228" y="83" text-anchor="end" font-size="14" font-weight="700" fill="#ffcc33">0, 0</text>
-  <g stroke="#ffcc33" stroke-width="1.5" fill="#ffcc33"><path d="M182 104h30" fill="none"/><path d="M216 104l-8 -4v8z"/><path d="M182 104v30" fill="none"/><path d="M182 138l-4 -8h8z"/></g>
-  <text x="220" y="109" font-size="12" font-weight="700" fill="#ffcc33">X</text>
-  <text x="178" y="154" font-size="12" font-weight="700" fill="#ffcc33">Y</text>
-  <circle cx="265" cy="103" r="8" fill="#191919" stroke="#ffcc33" stroke-width="2"/>
-  <path d="M252 103h26M265 90v26" stroke="#ffcc33" stroke-width=".8" fill="none"/>
-  <text x="257" y="137" text-anchor="start" font-size="13" fill="#eaeaea"><tspan font-weight="700" fill="#ffcc33">1</tspan>  5.00, 5.00</text>
-  <circle cx="765" cy="103" r="8" fill="#191919" stroke="#ffcc33" stroke-width="2"/>
-  <path d="M752 103h26M765 90v26" stroke="#ffcc33" stroke-width=".8" fill="none"/>
-  <text x="773" y="137" text-anchor="end" font-size="13" fill="#eaeaea"><tspan font-weight="700" fill="#ffcc33">2</tspan>  105.00, 5.00</text>
-  <circle cx="265" cy="353" r="8" fill="#191919" stroke="#ffcc33" stroke-width="2"/>
-  <path d="M252 353h26M265 340v26" stroke="#ffcc33" stroke-width=".8" fill="none"/>
-  <text x="257" y="331" text-anchor="start" font-size="13" fill="#eaeaea"><tspan font-weight="700" fill="#ffcc33">3</tspan>  5.00, 55.00</text>
-  <circle cx="765" cy="353" r="8" fill="#191919" stroke="#ffcc33" stroke-width="2"/>
-  <path d="M752 353h26M765 340v26" stroke="#ffcc33" stroke-width=".8" fill="none"/>
-  <text x="773" y="331" text-anchor="end" font-size="13" fill="#eaeaea"><tspan font-weight="700" fill="#ffcc33">4</tspan>  105.00, 55.00</text>
-  <text x="515" y="414" text-anchor="middle" font-size="13" fill="#b3b3b3">Numbered rings are mounting holes. Positions are hole centres, X then Y, from the marked corner.</text>
+  <svg viewBox="0 0 1000 480" role="img" aria-labelledby="xb-pp-mount-t">
+  <title id="xb-pp-mount-t">Mounting drawing of the Perma-proto breadboard, component side: outline 100 by 60 millimetres with 4 mounting holes. Hole positions are listed in the table below.</title>
+  <text x="480.0" y="24" text-anchor="middle" font-size="13" font-weight="700" letter-spacing="1" fill="#a9b4c2">COMPONENT SIDE · millimetres</text>
+  <rect x="196.7" y="78.0" width="566.7" height="340.0" rx="17.0" fill="#1f2226" stroke="#e6ebf2" stroke-width="1.5"/>
+  <g stroke="#a9b4c2" stroke-width="1.2" fill="none"><path d="M196.7 56H763.3"/><path d="M196.7 50V62"/><path d="M763.3 50V62"/><path d="M789.3 78.0V418.0"/><path d="M783.3 78.0h12"/><path d="M783.3 418.0h12"/></g>
+  <text x="480.0" y="48" text-anchor="middle" font-size="15" font-weight="700" fill="#e6ebf2">100</text>
+  <text x="801.3" y="253.0" font-size="15" font-weight="700" fill="#e6ebf2">60</text>
+  <circle cx="196.7" cy="78.0" r="4" fill="#ffcc33"/>
+  <text x="184.7" y="83.0" text-anchor="end" font-size="14" font-weight="700" fill="#ffcc33">0, 0</text>
+  <g stroke="#ffcc33" stroke-width="1.5" fill="#ffcc33"><path d="M138.7 104.0h30" fill="none"/><path d="M172.7 104.0l-8 -4v8z"/><path d="M138.7 104.0v30" fill="none"/><path d="M138.7 138.0l-4 -8h8z"/></g>
+  <text x="176.7" y="109.0" font-size="12" font-weight="700" fill="#ffcc33">X</text>
+  <text x="134.7" y="154.0" font-size="12" font-weight="700" fill="#ffcc33">Y</text>
+  <circle cx="225.0" cy="106.3" r="9.1" fill="#141920" stroke="#ffcc33" stroke-width="2"/>
+  <path d="M211.9 106.3h26.1M225.0 93.3v26.1" stroke="#ffcc33" stroke-width=".8" fill="none"/>
+  <text x="215.9" y="135.4" text-anchor="start" font-size="13" fill="#e6ebf2"><tspan font-weight="700" fill="#ffcc33">1</tspan>  5.00, 5.00</text>
+  <circle cx="735.0" cy="106.3" r="9.1" fill="#141920" stroke="#ffcc33" stroke-width="2"/>
+  <path d="M721.9 106.3h26.1M735.0 93.3v26.1" stroke="#ffcc33" stroke-width=".8" fill="none"/>
+  <text x="744.1" y="135.4" text-anchor="end" font-size="13" fill="#e6ebf2"><tspan font-weight="700" fill="#ffcc33">2</tspan>  95.00, 5.00</text>
+  <circle cx="225.0" cy="389.7" r="9.1" fill="#141920" stroke="#ffcc33" stroke-width="2"/>
+  <path d="M211.9 389.7h26.1M225.0 376.6v26.1" stroke="#ffcc33" stroke-width=".8" fill="none"/>
+  <text x="215.9" y="370.6" text-anchor="start" font-size="13" fill="#e6ebf2"><tspan font-weight="700" fill="#ffcc33">3</tspan>  5.00, 55.00</text>
+  <circle cx="735.0" cy="389.7" r="9.1" fill="#141920" stroke="#ffcc33" stroke-width="2"/>
+  <path d="M721.9 389.7h26.1M735.0 376.6v26.1" stroke="#ffcc33" stroke-width=".8" fill="none"/>
+  <text x="744.1" y="370.6" text-anchor="end" font-size="13" fill="#e6ebf2"><tspan font-weight="700" fill="#ffcc33">4</tspan>  95.00, 55.00</text>
+  <text x="480.0" y="448.0" text-anchor="middle" font-size="13" fill="#a9b4c2">Numbered rings are mounting holes. Positions are hole centres, X then Y, from the marked corner.</text>
   </svg>
   </div>
-  <figcaption>Board outline 110 × 60&nbsp;mm, corners rounded to a 3&nbsp;mm radius, board thickness 1.6&nbsp;mm. Drawn from the design files, component side up, in the same orientation as the board tour.</figcaption>
+  <figcaption>Board outline 100 × 60&nbsp;mm, corners rounded to a 3&nbsp;mm radius, board thickness 1.6&nbsp;mm. Drawn from the design files, component side up, in the same orientation as the board tour.</figcaption>
 </figure>
 
 <div class="xb-tablewrap"><table>
   <thead><tr><th>Hole</th><th>X (mm)</th><th>Y (mm)</th><th>Diameter</th><th>Use</th></tr></thead>
   <tbody>
     <tr><td>1</td><td>5.00</td><td>5.00</td><td>3.2&nbsp;mm, not plated</td><td>Mounting, M3 screw</td></tr>
-    <tr><td>2</td><td>105.00</td><td>5.00</td><td>3.2&nbsp;mm, not plated</td><td>Mounting, M3 screw</td></tr>
+    <tr><td>2</td><td>95.00</td><td>5.00</td><td>3.2&nbsp;mm, not plated</td><td>Mounting, M3 screw</td></tr>
     <tr><td>3</td><td>5.00</td><td>55.00</td><td>3.2&nbsp;mm, not plated</td><td>Mounting, M3 screw</td></tr>
-    <tr><td>4</td><td>105.00</td><td>55.00</td><td>3.2&nbsp;mm, not plated</td><td>Mounting, M3 screw</td></tr>
+    <tr><td>4</td><td>95.00</td><td>55.00</td><td>3.2&nbsp;mm, not plated</td><td>Mounting, M3 screw</td></tr>
   </tbody>
 </table></div>
 {:/nomarkdown}
@@ -767,7 +802,8 @@ Limits of the bare board. A dash means &ldquo;does not apply&rdquo;; <b>Open</b>
     <tr><td>Supply voltage</td><td>+3.3 V rail</td><td>—</td><td>3.3 V</td><td>Open</td><td>From the controller</td></tr>
     <tr><td>Supply current</td><td>Each positive rail</td><td>—</td><td>—</td><td>100 mA</td><td>Design target; the controller and cable may allow less</td></tr>
     <tr><td>Signal voltage</td><td>Seven GPIO columns</td><td>0 V</td><td>—</td><td>3.3 V</td><td>Controller logic level</td></tr>
-    <tr><td>Lamp current</td><td>Red, orange</td><td>1.7 mA, 1.3 mA</td><td>—</td><td>2.0 mA, 1.9 mA</td><td>Calculated from 1.5 kΩ and 680 Ω resistors for an assumed 2.0–2.4 V lamp voltage; counts toward the rail load</td></tr>
+    <tr><td>Lamp current</td><td>Red (5 V), green (3.3 V)</td><td>1.55 mA, 1.16 mA</td><td>—</td><td>2.32 mA, 2.38 mA</td><td>Calculated from 1.5 kΩ and 680 Ω, rails at 4.75–5.25 V and 3.2–3.4 V, lamp voltage 1.8–2.4 V; counts toward the rail load</td></tr>
+    <tr><td>Rail resistance</td><td>One 30-hole rail, end to end</td><td>—</td><td>45 mΩ</td><td>—</td><td>Calculated for 35 µm copper; 4.5 mV drop at 100 mA</td></tr>
     <tr><td>Copper current</td><td>Strips and rails</td><td>—</td><td>—</td><td>Open</td><td>Not established</td></tr>
     <tr><td>Voltage between neighbouring holes</td><td>Whole board</td><td>—</td><td>—</td><td>Open</td><td>Low voltage only</td></tr>
   </tbody>
@@ -780,26 +816,45 @@ The first page of each important chip&rsquo;s datasheet. Click a page to open th
 
 {::nomarkdown}
 <figure class="xb-fig">
-  <a href="https://assets.smoothieware.org/datasheets/18595d6adcc30d45/tlc555.pdf"><img src="https://assets.smoothieware.org/images/extensions/perma-proto-breadboard/datasheets/tlc555-page1.png" alt="First page of the TLC555 datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
-  <figcaption><a href="https://assets.smoothieware.org/datasheets/18595d6adcc30d45/tlc555.pdf">TLC555 LinCMOS Timer</a> — Texas Instruments, 47 pages.</figcaption>
+  <a href="/images/extensions/perma-proto-breadboard/datasheets/tlc555.pdf"><img src="/images/extensions/perma-proto-breadboard/datasheets/tlc555-page1.png" alt="First page of the TLC555 datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
+  <figcaption><a href="/images/extensions/perma-proto-breadboard/datasheets/tlc555.pdf">TLC555 LinCMOS Timer</a> — Texas Instruments, 47 pages.</figcaption>
 </figure>
 <figure class="xb-fig">
-  <a href="https://assets.smoothieware.org/datasheets/a1f63934820e27c1/lm393.pdf"><img src="https://assets.smoothieware.org/images/extensions/perma-proto-breadboard/datasheets/lm393-page1.png" alt="First page of the LM393 datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
-  <figcaption><a href="https://assets.smoothieware.org/datasheets/a1f63934820e27c1/lm393.pdf">LM393B, LM2903B, LM193, LM293, LM393 and LM2903 Dual Comparators</a> — Texas Instruments, 56 pages.</figcaption>
+  <a href="/images/extensions/perma-proto-breadboard/datasheets/lm393.pdf"><img src="/images/extensions/perma-proto-breadboard/datasheets/lm393-page1.png" alt="First page of the LM393 datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
+  <figcaption><a href="/images/extensions/perma-proto-breadboard/datasheets/lm393.pdf">LM393B, LM2903B, LM193, LM293, LM393 and LM2903 Dual Comparators</a> — Texas Instruments, 56 pages.</figcaption>
 </figure>
 <figure class="xb-fig">
-  <a href="https://assets.smoothieware.org/datasheets/b4f1361a4486b8ec/irlz44n.pdf"><img src="https://assets.smoothieware.org/images/extensions/perma-proto-breadboard/datasheets/irlz44n-page1.png" alt="First page of the IRLZ44N datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
-  <figcaption><a href="https://assets.smoothieware.org/datasheets/b4f1361a4486b8ec/irlz44n.pdf">IRLZ44NPbF HEXFET Power MOSFET</a> — Infineon (International Rectifier), 10 pages.</figcaption>
+  <a href="/images/extensions/perma-proto-breadboard/datasheets/irlz44n.pdf"><img src="/images/extensions/perma-proto-breadboard/datasheets/irlz44n-page1.png" alt="First page of the IRLZ44N datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
+  <figcaption><a href="/images/extensions/perma-proto-breadboard/datasheets/irlz44n.pdf">IRLZ44NPbF HEXFET Power MOSFET</a> — Infineon (International Rectifier), 10 pages.</figcaption>
 </figure>
 <figure class="xb-fig">
-  <a href="https://assets.smoothieware.org/datasheets/062aa4848f2f6eae/cd74hc123.pdf"><img src="https://assets.smoothieware.org/images/extensions/perma-proto-breadboard/datasheets/cd74hc123-page1.png" alt="First page of the CD74HC123 datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
-  <figcaption><a href="https://assets.smoothieware.org/datasheets/062aa4848f2f6eae/cd74hc123.pdf">CD54/74HC123 Dual Retriggerable Monostable Multivibrators with Reset</a> — Texas Instruments, 24 pages.</figcaption>
+  <a href="/images/extensions/perma-proto-breadboard/datasheets/cd74hc123.pdf"><img src="/images/extensions/perma-proto-breadboard/datasheets/cd74hc123-page1.png" alt="First page of the CD74HC123 datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
+  <figcaption><a href="/images/extensions/perma-proto-breadboard/datasheets/cd74hc123.pdf">CD54/74HC123 Dual Retriggerable Monostable Multivibrators with Reset</a> — Texas Instruments, 24 pages.</figcaption>
 </figure>
 <figure class="xb-fig">
-  <a href="https://assets.smoothieware.org/datasheets/24911ae018ad9bf6/sn74hc14.pdf"><img src="https://assets.smoothieware.org/images/extensions/perma-proto-breadboard/datasheets/sn74hc14-page1.png" alt="First page of the SN74HC14 datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
-  <figcaption><a href="https://assets.smoothieware.org/datasheets/24911ae018ad9bf6/sn74hc14.pdf">SNx4HC14 Hex Inverters with Schmitt-Trigger Inputs</a> — Texas Instruments, 38 pages.</figcaption>
+  <a href="/images/extensions/perma-proto-breadboard/datasheets/sn74hc14.pdf"><img src="/images/extensions/perma-proto-breadboard/datasheets/sn74hc14-page1.png" alt="First page of the SN74HC14 datasheet" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto"></a>
+  <figcaption><a href="/images/extensions/perma-proto-breadboard/datasheets/sn74hc14.pdf">SNx4HC14 Hex Inverters with Schmitt-Trigger Inputs</a> — Texas Instruments, 38 pages.</figcaption>
 </figure>
 {:/nomarkdown}
 
+
+## Appendix: calculations {#simulation}
+
+The board is passive, so its figures were calculated by hand from the copper geometry and the part values rather than simulated in SPICE. They are not measurements. The project delay figures are calculated separately in their own section.
+
+{::nomarkdown}
+<div class="xb-tablewrap"><table>
+  <thead><tr><th>Check</th><th>Result</th><th>Accepted range</th></tr></thead>
+  <tbody>
+    <tr><td>Red 5 V lamp current, 1.5&nbsp;k&Omega;</td><td>1.55 to 2.32&nbsp;mA</td><td>1 to 5&nbsp;mA: clearly visible, low for a small indicator lamp (lamp data sheet not checked)</td></tr>
+    <tr><td>Green 3.3 V lamp current, 680&nbsp;&Omega;</td><td>1.16 to 2.38&nbsp;mA</td><td>1 to 5&nbsp;mA</td></tr>
+    <tr><td>Highest resistor dissipation</td><td>8&nbsp;mW (R1)</td><td>up to 125&nbsp;mW (0805 rating)</td></tr>
+    <tr><td>Resistance of one gold link between two holes</td><td>1.56&nbsp;m&Omega;</td><td>Reported only</td></tr>
+    <tr><td>Rail drop end to end at 100&nbsp;mA</td><td>4.5&nbsp;mV</td><td>under 50&nbsp;mV</td></tr>
+    <tr><td>Rail drop end to end at 300&nbsp;mA</td><td>13.6&nbsp;mV</td><td>Reported only: above the 100&nbsp;mA design target</td></tr>
+    <tr><td>Rail drop end to end at 500&nbsp;mA</td><td>22.6&nbsp;mV</td><td>Reported only: above the 100&nbsp;mA design target</td></tr>
+  </tbody>
+</table></div>
+{:/nomarkdown}
 
 See all boards on the [extension boards](/extension-boards) page.

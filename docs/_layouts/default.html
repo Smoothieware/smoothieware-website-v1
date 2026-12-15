@@ -56,6 +56,8 @@
     </script>
     <script type="module" src="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.20.1/cdn/shoelace-autoloader.js"></script>
 
+    <link rel="stylesheet" href="{{ '/assets/css/cookieconsent.css' | relative_url }}">
+
     <!-- Site-wide design system: last, so it governs the theme and the widgets -->
     <link rel="stylesheet" href="{{ '/assets/css/site.css?v=' | append: site.github.build_revision | relative_url }}">
 
@@ -77,6 +79,7 @@
     <script type="module" src="{{ '/assets/js/page-specific/debug-review.js' | relative_url }}"></script>
     <script type="module" src="{{ '/assets/js/lightbox.js' | relative_url }}"></script>
     <script type="module" src="{{ '/assets/js/page-tools.js' | relative_url }}"></script>
+    <script type="module" src="{{ '/assets/js/meta-pixel.js' | relative_url }}"></script>
     <!-- AUTO-GENERATED TYPESCRIPT SCRIPTS END -->
     {% if content contains 'class="extension-instruction-diagram"' %}
     <link rel="stylesheet" href="{{ '/assets/css/extension-instruction-diagram.css' | relative_url }}">
@@ -258,7 +261,7 @@
             <sl-alert variant="neutral" open>
               <sl-icon slot="icon" name="pencil-square"></sl-icon>
               <strong>This is a wiki!</strong> If you'd like to improve this page, you can
-              <a href="https://github.com/Smoothieware/smoothieware-website-v1/edit/main/docs/{{ page.path }}" target="_blank" rel="noopener">edit it on GitHub</a>.
+              <a href="https://github.com/Smoothieware/smoothieware-website-v1/edit/main/docs/{{ page.path }}" target="_blank" rel="noopener">edit it on GitHub</a>. <a href="{{ '/privacy' | relative_url }}">Privacy and cookies</a>.
             </sl-alert>
           </div>
 

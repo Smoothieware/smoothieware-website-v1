@@ -162,6 +162,13 @@ Check the fitted links and the [pinout](#pinout) before wiring the probe. The st
 
 ## Configuration {#configuration}
 
+{::nomarkdown}
+<sl-alert variant="primary" open>
+  <sl-icon slot="icon" name="info-circle"></sl-icon>
+  If your intended use for this board is not fully supported by Smoothieware, or the firmware support or instructions here are incomplete or unclear, email <a href="mailto:wolf.arthur@gmail.com">wolf.arthur@gmail.com</a>. Include the board name, firmware version and what you want to do.
+</sl-alert>
+{:/nomarkdown}
+
 <span id="smoothieware-use"></span>
 
 Look for a MAX31865 driver in the firmware you intend to use. Smoothieware V2 support for this board still needs to be verified. The MAX31855 setting in [Temperature control](/temperaturecontrol) is for a thermocouple converter.

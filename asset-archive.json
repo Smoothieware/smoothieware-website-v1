@@ -1,0 +1,1019 @@
+{
+  "commit": "04f6457e9e39f843dae155581ed2ee539e21cd09",
+  "files": [
+    {
+      "path": "docs/images/backup/2016 - 1.jpg",
+      "sha256": "46ca46d1f06abab6e80051c3f772b7d3f75c1556e5f8e07561e78184532c9403",
+      "bytes": 373033,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/2016-2.jpg",
+      "sha256": "0ebe026c0ab7ed2141c93b033675dd28067c00e8eaa8a1d3f881c361f05897c6",
+      "bytes": 40984,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/PSU.jpg",
+      "sha256": "741fc3edcd94147a7fc13006bdcd7e44217c4556673fd907b386998243c9130c",
+      "bytes": 43990,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/PWM-analog-wiring.png",
+      "sha256": "07f650b637426d12b95f643b91c2985b038c55aeca8dff247c97df655e4ca56b",
+      "bytes": 80148,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/PastedGraphic.tiff",
+      "sha256": "315ec82561db122357f1725ba71190fc5331a1f4daa37908a10dd1683a418d2b",
+      "bytes": 1179216,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/SmoothK40.png",
+      "sha256": "b8f938f8890508551147cffb42a1ec9aedbc770a952553e499d9033f019ed7d6",
+      "bytes": 249179,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/Smoothieattempt.jpg",
+      "sha256": "91a34da9aaa1465584a7c6463737cb9410fc472465481d106b7659be37326517",
+      "bytes": 29212,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/Spreadsheet.tiff",
+      "sha256": "1ba2cfa0ec6149cca1366bec02cb664e9bc614313c657810ecf3d8e6242a87ec",
+      "bytes": 79692,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/T1RRyXXzXkXXXXXXXX_!!0-item_pic.jpg_400x400.jpg_.webp",
+      "sha256": "95ff9a9845f38a44d1a2e5d958c1615e30ec0e015dafdfdf0ade14131d943ad6",
+      "bytes": 71912,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/VisicutSettings.jpg",
+      "sha256": "44140615f45bcea0dcae679fefb1c6511a6077a0eb27b739b100d60213863747",
+      "bytes": 64530,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/WELCOME2SMOOTHIE.tiff",
+      "sha256": "80c3f3a5c35852eed36b7ffbf8e4c94a46ba434cfa83680b843cfd2adf853c86",
+      "bytes": 212902,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/analog-vfd-board-pcb.png",
+      "sha256": "73675a6663c6790b5676669da3ee77246bbae9476f53267713896994678a571c",
+      "bytes": 19295,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/analog-vfd-board-schematic.png",
+      "sha256": "25c34921bb453d26c47b132e60126796796989aac1be723c515bdc499e7169bf",
+      "bytes": 10860,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/analogwiring.png",
+      "sha256": "07f650b637426d12b95f643b91c2985b038c55aeca8dff247c97df655e4ca56b",
+      "bytes": 80148,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/bacteria.png",
+      "sha256": "9ba028b9480a9c1f660618e51d103335a38b0663b217e9b0399d67e12ed4940d",
+      "bytes": 60008,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/bacteria_1_.png",
+      "sha256": "6dfc60f36cf193482fbd21372b44e6fce064f0276c853b4944bd7c674c4a0060",
+      "bytes": 36472,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/binary-code.png",
+      "sha256": "3622d64f4f40c56ad32c58ca032120ea8fc0aef1a62ca908b3e2d9a64c9e8e64",
+      "bytes": 22482,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/bitmap.png",
+      "sha256": "3b3710126794794a67349c668e72a3b786d21fd5c3359867057f4a241a2277c0",
+      "bytes": 106585,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/blueprint_1_.png",
+      "sha256": "1b7d85452fd1cda2a92efc562842ec874d6f993f5db07cceb8f41fd873fb0564",
+      "bytes": 25251,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/board.png",
+      "sha256": "8627ac2f7c0ac506d0ceee79f6795672737639fecd3ee81eb7d4297b2ca6b3bb",
+      "bytes": 29851,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/circuit.png",
+      "sha256": "d161a6c344974b950acd1f9bdd628e66e4d2ea0ef07172a511f407262d8453d6",
+      "bytes": 16912,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/circuit_1_.png",
+      "sha256": "aee8fbafde1a085b766086fe3135d18f69972b4aee254b6346b945a79d8e112d",
+      "bytes": 13242,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/circuit_1_old.png",
+      "sha256": "18c44099743d3fc523d9342b1a3d4c61a2333d95869266f8b58325f835f3bf86",
+      "bytes": 23162,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/coding.png",
+      "sha256": "e8c5e09a2ff8908a7714dc2ae33960b3b60c5e6ab740bad021e483cc199e5d2e",
+      "bytes": 25592,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/coffee-machine.png",
+      "sha256": "fa36efcce221cab5251b971c0c25423301d87121910944b4627c4313cde1e65c",
+      "bytes": 33298,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/delete-backup.png",
+      "sha256": "f83a1f204c39272f8ca4472d3264fc08f1d1ad9ac926d64fa80ce8b93e5217fc",
+      "bytes": 18001,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/download-icon.png",
+      "sha256": "ec2698582c28c1bcdc721752f1ec2957f5b435f3809bc9d474712976c863ff25",
+      "bytes": 443,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/facebook.png",
+      "sha256": "cd231f1ae303c657ebf7c356710af571597c03b6485e740cecc0f8aace95c872",
+      "bytes": 29327,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/facebook_1_.png",
+      "sha256": "e464534ab4d5e015ba129654c47b58e3653a52e559a872116241aad4a05a4c7e",
+      "bytes": 29019,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/favicon.ico",
+      "sha256": "6c98e3ce86c69c05ee3e16472812ffb6a78b26f76f8cd770e9c66ff8cef516f0",
+      "bytes": 15406,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/festa-junina.png",
+      "sha256": "b141063f0580669347051c79557c8737faa281766c3959232b0399432e2c1333",
+      "bytes": 31796,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/gallery-old.png",
+      "sha256": "34f8a96eb9a09913d749be9b6c239b738467d93efe0eae55101659fec3966186",
+      "bytes": 10028,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/gallery.png",
+      "sha256": "b66d9da148ddb99bb113c98436e86765b7637c70f71b6518396448b9a80ff7c6",
+      "bytes": 23654,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/gallery/1.jpg",
+      "sha256": "76cb743b71abca70391aefd236b3575e46332c9e4664442e267db82590fe12c1",
+      "bytes": 677691,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/gallery/16 - 1.jpg",
+      "sha256": "47cdec7e9483f3f5159c79b7fb86773c538cde73fd104de1135c42a219b234ee",
+      "bytes": 3843610,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/gallery/2.jpg",
+      "sha256": "67a8495ad0e1393ea3e32fa17010591346904f55fbb218f1de3e268af03b697c",
+      "bytes": 640909,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/gallery/3.jpg",
+      "sha256": "c1205e33ab2766201c9a07cf800f6ddc8c7c9bee55317dabccc69af6c5009964",
+      "bytes": 683365,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/gallery/CBr5vB7ODYKEXWCUnQZ7lXb-VpH8zNHD2Neevo_nsxg.png",
+      "sha256": "6b1e78f7ef80e9f2407625b2f5971464522c4f1d1e5990604d717e88abed7a39",
+      "bytes": 75188,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/gallery/IMG_0002.JPG",
+      "sha256": "90d0c18921865c2543755071780f4323259854895d81ffac59bc409c35170d69",
+      "bytes": 733774,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/gallery/IMG_0463.JPG",
+      "sha256": "71848448865417e6b804393a8df578e13ba851ea0dd9add42bd814e904a8e2f0",
+      "bytes": 2919382,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/gallery/ZDQB_USr8us.jpg",
+      "sha256": "8f2edb2bb245c3acffe369a74acd75d9a5bff31863f5e0e6ae73d80e4959c0bc",
+      "bytes": 176621,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/gallery/feeather.jpg",
+      "sha256": "0586c113ae50383e1359df489e73db0e4ccaabe01265ce5bb71ece8fa35565ca",
+      "bytes": 156845,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/gallery_old.png",
+      "sha256": "34f8a96eb9a09913d749be9b6c239b738467d93efe0eae55101659fec3966186",
+      "bytes": 10028,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/github-1.png",
+      "sha256": "5ee1c5d89783635785c30c4dcfc18de2d4eede946d43c90dce567b6c0f8e0537",
+      "bytes": 18613,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/github-2.png",
+      "sha256": "bd573e33e5debb727e2ced2c1d8484294d6f9a9660980d6486d9ff8579dcaf32",
+      "bytes": 18626,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/github-3.png",
+      "sha256": "e992e3b732ce7f40b7d20ccc68e60922fb9df08b5a1d2533e7a05fb4874d437a",
+      "bytes": 9629,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/github-4.png",
+      "sha256": "2f8f3178d6e592b467819686885e1bb0892f6cecd3c05e94ad8bdcf2d252e2cb",
+      "bytes": 15961,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/github-5.png",
+      "sha256": "5494fe02b8019676a07c2dbdccaded1599af41a21f4b24078a8523b4998836cb",
+      "bytes": 16480,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/give.png",
+      "sha256": "1706289e99f7b5627129d87ccd36c041279ce74b87601c90cf064219c2269f8a",
+      "bytes": 33272,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/glove.png",
+      "sha256": "d882f3491f5d6bfe69187df845f0bdabf2c09e1228ce12f45e02357c32d2aa4c",
+      "bytes": 49323,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/google-plus.png",
+      "sha256": "1b159c0a177c7fef2f2260943a7e33864c65d35127022081e9a74219258dc3f7",
+      "bytes": 18823,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/guide-3d-printer.png",
+      "sha256": "fe232f9041c81fc3aca169ef93099db49792e2c552862635fc3f85e27ee4bfa1",
+      "bytes": 559608,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/guide-cnc-mill.png",
+      "sha256": "8fe4f8d466e35e375d21a38571257ef01373ca400fafacba552f63bbfc592931",
+      "bytes": 550502,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/guide-laser.png",
+      "sha256": "b4313463d0be0d388487c93fa6547d70a2840d32350930587565b63e209d68c1",
+      "bytes": 444659,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/hashtag.png",
+      "sha256": "a11f1e6a174f20019a811bfd5d97d61e8dcdc059bdc50a974aacfe1377f88d3b",
+      "bytes": 24580,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/howitworks6249350092_9ddb8439d8_z.jpg",
+      "sha256": "fa768b71acab6ba4d2c41c68b1a35e7f0a520ece6762b7128297fd2c6ae26620",
+      "bytes": 85084,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/icon.3dprinter.big.round.png",
+      "sha256": "321ef0fa2d1a53deb8e048eef55359ca77edfa18679957d03938e4a70a304a25",
+      "bytes": 1269,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/icon.cnc.mill.round.big.png",
+      "sha256": "6a737e424a735dccae674517866519eb215803a5829a2d7dfff99e32981ce17f",
+      "bytes": 1269,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/icon.laser.big.round.png",
+      "sha256": "a1e11a80e8f2ce8e35689938c6e1b1b5e8b07289dd54788675198421b93ebeea",
+      "bytes": 1269,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/index.png",
+      "sha256": "7a529503806ce747d1c951ae2ae2e97c62d0fede5244557e9ed0faff4600785f",
+      "bytes": 2365,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/info_1_.png",
+      "sha256": "348921464082b5956de7cbfd66e1f2ce2041597096e0686704be41a5e74274b4",
+      "bytes": 22358,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/joystick_speed_map.png",
+      "sha256": "e3f271786f09705df2b578f28089f439d7fd36d3aec1dc0f5e49e3c20c833ccc",
+      "bytes": 105772,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/k40-wiring.png",
+      "sha256": "334c9dbbffb57aaabfd604f95be0f9959bb2b7ce79e1712356e550810056e84b",
+      "bytes": 232615,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/k40SmoothieWiring4.png",
+      "sha256": "334c9dbbffb57aaabfd604f95be0f9959bb2b7ce79e1712356e550810056e84b",
+      "bytes": 232615,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/linearity-check.png",
+      "sha256": "3bc524d2b71b45600759e387a7b0c0edc7e903913716bcd379be7ff17653de75",
+      "bytes": 148262,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/linkedin.png",
+      "sha256": "586fbd271deef6f58281b5cf57b91d883dd77bad57705bee807b8d21a8e74901",
+      "bytes": 17726,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/mail.png",
+      "sha256": "900e677428085c0a6cc68f9d7edce877788ad4db305b9c5100e27496b977871a",
+      "bytes": 20291,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/mail_1_.png",
+      "sha256": "37fb794d69da7c0b04d6ba3b1e4f01c6192a8d2d26850d7be4f2c6dfee88148c",
+      "bytes": 27928,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/mails.png",
+      "sha256": "f07167dd4909fb99a2aaa92d11f3794f0f86f18e6678b0dd05d7918542446c99",
+      "bytes": 34452,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/manual.png",
+      "sha256": "fe5f0678678711a5e7114c842b17a8fb73f0b3a9cae0c21e38f502e7dbe48694",
+      "bytes": 26770,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/modbus-vfd-board-pcb.png",
+      "sha256": "e4112d3499560e19b8310cea593f3c56c83d791c2211644424d238228b1c6153",
+      "bytes": 14319,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/modbus-vfd-board-schematic.png",
+      "sha256": "88d32ac8a31f2f5fb92fee8e6cad99057b7631fd0208ebea96385b7ec8ce5af0",
+      "bytes": 9360,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/nav_top/icon-blog-48.png",
+      "sha256": "58a3820e7c6aa6adcd35040e50d459b9e7f33911781593de97fdd68832e7ee26",
+      "bytes": 303,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/nav_top/icon-board-48.png",
+      "sha256": "39b13320ae5a0f5d660d77497b774d7cd0a0c7a850636b946b54816d449fbfc4",
+      "bytes": 391,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/nav_top/icon-community-48.png",
+      "sha256": "c5549073a64f0b8d52b9a0349b8fb3fd3d3f19d91d8d99ca775e7c2b29f31b1e",
+      "bytes": 329,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/nav_top/icon-firmware-48.png",
+      "sha256": "68a1228087f8087be26b9398fa0573ce2d35fac541f18b9c82f02e9a562cba31",
+      "bytes": 319,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/nav_top/icon-gallery-48.png",
+      "sha256": "287af8648182b1d23dcba33b933c94b6d85219bc00c92be4ea41e2ee89f0cc8e",
+      "bytes": 309,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/nav_top/icon-search-48.png",
+      "sha256": "8c95179c7eafabc83cfe37d9f0baa84a537e8193db364ed64338e8549a269cda",
+      "bytes": 385,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/oshw-logo.png",
+      "sha256": "574e49f49416e7dd1988a8765457a261546edf2e6adc3b76d47128691ba5a09b",
+      "bytes": 42590,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/page8.png",
+      "sha256": "c12c2e023504b79575f5462faeb223c5b84417e05acac043e85ee366371b766b",
+      "bytes": 146417,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/page8image31312.jpg",
+      "sha256": "0bb7bb75b5fd4f7513280e26ab1dbd1661da129876ea15ea1bcb4277dd59c206",
+      "bytes": 22714,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/page9.png",
+      "sha256": "3ff7dedca4dacedf9634f1185ea0c9281680e3074d3de79317e3163074c52705",
+      "bytes": 141127,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/page9image400.jpg",
+      "sha256": "fba2427a3f7c8371a1818b03c04f5ccb213d54ac57801faea2f34ea939c686c5",
+      "bytes": 21674,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/pasted.png",
+      "sha256": "57cf8288047db6178c1de8f6b0feff11c7e9b85edf547a922edec3442f4f4ee9",
+      "bytes": 1028495,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/pcb-board.png",
+      "sha256": "5a7fd011aab387eb6b05d528f42bb1a02c9c5dc0df416e8c980934f29619aa5f",
+      "bytes": 26465,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/pcb.png",
+      "sha256": "a7e8f9a68f763ea1e19c1786919aff345e2c468cbb2f89077d9e7aa3f2f744a2",
+      "bytes": 16376,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/psu.png",
+      "sha256": "96c60ebe85ab98bfd57fe2499521f4ae283e7d4528f468ceed7a6f7bffdb47ec",
+      "bytes": 270551,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/rain.png",
+      "sha256": "3159220021438babe9792816ea7e8cca51c1275ad38c6d49607d51fcf8b9c37a",
+      "bytes": 30199,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/reddit.png",
+      "sha256": "47cdf640dc50e8911f864b509ec2503fcbd19431ea0b2b2233a7713b8b6190de",
+      "bytes": 39442,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/reddit_1_.png",
+      "sha256": "d8e4a9236764c778de403e212867848bbf0aeb5c36320c6e8f02abe667022e8e",
+      "bytes": 36704,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/rrdglcdadapter/adapter.jpg",
+      "sha256": "d9b95e61ec33cead63fb0ea82f1f78249a2325da0a20c2dba4d15c36a2539348",
+      "bytes": 226946,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/rrdglcdadapter/gcldv1_03.jpg",
+      "sha256": "8d309fc6a2647a5ffadab659a281c286e083da9a93ca955825a79ce83baddcd6",
+      "bytes": 207637,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/rrdglcdadapter/gcldv1_04.jpg",
+      "sha256": "85f37e883fe43741976d898dadfbb5d81450248fc71f3c02d03ffd2cb7d4a09d",
+      "bytes": 285133,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/rrdglcdadapter/glcdav2.jpg",
+      "sha256": "923798e5e009fcf76701a343cf3397422c2647fb93b9a0d66bf1a12eb4530ae3",
+      "bytes": 115464,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/rrdglcdadapter/glcdav2_config1.jpg",
+      "sha256": "9a3aa616d5ff44587a73ad21761280d760e18ffa31a1b55ce49f88c1f816047c",
+      "bytes": 52550,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/rrdglcdadapter/glcdav2_config2.jpg",
+      "sha256": "e9d42e768fad2baf7c5c489efe0a6f8ae11512a14dfeb66cab0fab83ed5bacda",
+      "bytes": 44484,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/rrdglcdadapter/glcdav2_copy.jpg",
+      "sha256": "423b2eafee3f62762d3b961633a5ab9b32aca8724d8410d2edadaa696fe0344a",
+      "bytes": 33741,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/rrdglcdadapter/glcdav2_kit.jpg",
+      "sha256": "d02456025f79cae74a21a4fe8534763e56addfc3798461f5c1e1ffb855bb957f",
+      "bytes": 74517,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/rrdglcdadapter/glcdav2_orig.jpg",
+      "sha256": "55c39e43ba5ad95bff4f92c686022d62ddfb73481f7d474f8a3a7fbfee77e093",
+      "bytes": 35774,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/rrdglcdadapter/glcdav2_power1.jpg",
+      "sha256": "246a1c170e793dcd1f58a0b2d51a18341ca55971e0032926ce1cb1812d509941",
+      "bytes": 60584,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/rrdglcdadapter/glcdav2_power2.jpg",
+      "sha256": "62a76f649035ef6ae252d1cb137382d5abdbc8c19baa951a8e4abffbf7fe6be7",
+      "bytes": 74551,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/rrdglcdadapter/glcdav2_weld0.jpg",
+      "sha256": "1fff4989e73910d440fe0ed78855b51a34f355f2821fb98a6455b21ae9bb5e08",
+      "bytes": 51094,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/rrdglcdadapter/glcdav2_weld1.jpg",
+      "sha256": "3b4ac9222a5a3746f104064a86f4f0f76af9df18b64808176ed827a12f8e858d",
+      "bytes": 48211,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/rrdglcdadapter/glcdv2_smoothie.png",
+      "sha256": "c9e00c0cf9a2ccc5b10b198ad18ea4b18fe71b984b814f328bd34ef76aaa26e6",
+      "bytes": 813495,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/rrdglcdadapter/rrdglcdcopy.png",
+      "sha256": "3b299991aa091582a21188a0e113c65763a2c1f6db7313a9d73271b913f2f345",
+      "bytes": 84120,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/rrdglcdadapter/rrdglcdvo.png",
+      "sha256": "fc223995679a3f9b21eb478545a3ae9825f2270ab6d7d91bf920e88908db1724",
+      "bytes": 86107,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/rs485wiring.png",
+      "sha256": "6cf1edbdb87aa60399723435bdfad8855cd2a52854bf9e1dab34ff4ae3d86750",
+      "bytes": 63895,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/rzhn6hvvwxq41.jpg",
+      "sha256": "b00967d5e7a52d4224fcf3b1ed93c3cbd9b978bdfee1c28d7bf2d9c33122cdc7",
+      "bytes": 117046,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/screenshot_from_2020-04-06_23-50-41.png",
+      "sha256": "d97d977921e63c1f13eba59f2620d38902fa90ac49fb285d26d73cc850c2b64f",
+      "bytes": 173430,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/search.png",
+      "sha256": "7d4804528b05d216da6e7b0d1b7e11417b26184c5bd0c03e4d38a3404c3246af",
+      "bytes": 38256,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/slack.png",
+      "sha256": "a378a2da7d75ad9cf29ce4e9eface18f758b423fd73e647d929f1a048de2dc7a",
+      "bytes": 31529,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/smb-hybrid.png",
+      "sha256": "e60923ae8589472b5b6aa244d842aafa08b50235355de2f32e0b4564e5f842c7",
+      "bytes": 299679,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/smoothie-attempt.png",
+      "sha256": "2edf80fd846c5d250a6e6efd3bc2f167d17f06ee0727e65266587e82a6901d85",
+      "bytes": 185053,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/smoothieboard-fritzing.png",
+      "sha256": "ed6824be8dac64661f1e862b6fb160681a288668daaec52ac1f044ac2f79d43f",
+      "bytes": 703871,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/smoothieboard/IMG_3364-cropped.JPG",
+      "sha256": "5c58e7cd79ec8a6d6b16ab89533235f08fc40accaabecfa68fd6d257646c321d",
+      "bytes": 150517,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/smoothieboard/Smoothi-720x624.jpg",
+      "sha256": "c04a80d8f51c8d5d3ae7146a956bbf00a2e96b94842b876dcf8f878172506d87",
+      "bytes": 564149,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/smoothieboard/TomSeal.png",
+      "sha256": "2db7e87c6e66340b3088d4f7a35ed471cc32915b291af26ceb146dc777f52cf6",
+      "bytes": 198690,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/smoothieboard/cnc_eric_fixed.png",
+      "sha256": "c21c4d8badf3870352585ce12c0acf0a5c35ff0abb36219b6e8f183b681ea7c1",
+      "bytes": 1458829,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/smoothieboard/illustrations-3D-printer-setup-640.JPG",
+      "sha256": "5398a7727b7fac673c6a5ac4d58df6c29e95a38b6289e825b327fb9cdda56c53",
+      "bytes": 203341,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/smoothieboard/illustrations-host-side-640.JPG",
+      "sha256": "fca01011b4e70eacc0a4a8127b6ee9441142c04ec05eb207d37715c98dd69ba6",
+      "bytes": 153752,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/smoothieboard/illustrations-host-side.png",
+      "sha256": "96bf106e4423557d20cdd42a215970c87c242f7b371c4bb2ad3d00e9041f2fa1",
+      "bytes": 8456729,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/smoothieboard/smoothie_wiring_diagram.png",
+      "sha256": "46210ed104e50832ef134e2eaefce94cdf7bc804bb53784691d6c71ec94afce4",
+      "bytes": 50828,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/smoothieboard/smoothieboard-logic-inputs.png",
+      "sha256": "e57ff237841f961b7bd060d7286bb17c033fa4c80e9ff42235939e565995651e",
+      "bytes": 146773,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/spreadsheet.png",
+      "sha256": "f5e59bb7483a226050025ff58d54624981ba6ca30442bed0d3460e88932ed3d7",
+      "bytes": 46217,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/sprout.png",
+      "sha256": "412f957c8ce4e40f9bf53a8dda1990c0bcff2d4d5165603410193476435bb29b",
+      "bytes": 21207,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/style/bacteria.png",
+      "sha256": "9ba028b9480a9c1f660618e51d103335a38b0663b217e9b0399d67e12ed4940d",
+      "bytes": 60008,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/style/bacteria_1_.png",
+      "sha256": "6dfc60f36cf193482fbd21372b44e6fce064f0276c853b4944bd7c674c4a0060",
+      "bytes": 36472,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/style/coding.png",
+      "sha256": "e8c5e09a2ff8908a7714dc2ae33960b3b60c5e6ab740bad021e483cc199e5d2e",
+      "bytes": 25592,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/style/coffee-machine.png",
+      "sha256": "fa36efcce221cab5251b971c0c25423301d87121910944b4627c4313cde1e65c",
+      "bytes": 33298,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/style/facebook_1_.png",
+      "sha256": "e464534ab4d5e015ba129654c47b58e3653a52e559a872116241aad4a05a4c7e",
+      "bytes": 29019,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/style/gallery-old.png",
+      "sha256": "34f8a96eb9a09913d749be9b6c239b738467d93efe0eae55101659fec3966186",
+      "bytes": 10028,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/style/gallery.png",
+      "sha256": "b66d9da148ddb99bb113c98436e86765b7637c70f71b6518396448b9a80ff7c6",
+      "bytes": 23654,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/style/gallery_old.png",
+      "sha256": "34f8a96eb9a09913d749be9b6c239b738467d93efe0eae55101659fec3966186",
+      "bytes": 10028,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/style/give.png",
+      "sha256": "1706289e99f7b5627129d87ccd36c041279ce74b87601c90cf064219c2269f8a",
+      "bytes": 33272,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/style/glove.png",
+      "sha256": "d882f3491f5d6bfe69187df845f0bdabf2c09e1228ce12f45e02357c32d2aa4c",
+      "bytes": 49323,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/style/google-plus.png",
+      "sha256": "1b159c0a177c7fef2f2260943a7e33864c65d35127022081e9a74219258dc3f7",
+      "bytes": 18823,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/style/hashtag.png",
+      "sha256": "a11f1e6a174f20019a811bfd5d97d61e8dcdc059bdc50a974aacfe1377f88d3b",
+      "bytes": 24580,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/style/twitter.png",
+      "sha256": "fc68191921c5182bd1559e155f505d63a6efbcc11c3e8426bf9abf8d840fb4b9",
+      "bytes": 22765,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/style/volunteer.png",
+      "sha256": "caffdb4b80cdb4eb5e2efab4632a20748640ac7841e89bae1a6083ba72184577",
+      "bytes": 36315,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/style/worker.png",
+      "sha256": "9b6d9cf02c33f3be19321cd690aedde0c409aad8e86a0bab7b7732d1799ceea2",
+      "bytes": 37971,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/twitter.png",
+      "sha256": "fc68191921c5182bd1559e155f505d63a6efbcc11c3e8426bf9abf8d840fb4b9",
+      "bytes": 22765,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/unnamed.png",
+      "sha256": "2a1c35187086cfcd170dd87081d54ef3204b9b4daa12e9b090d9b27fc84ef82c",
+      "bytes": 232233,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/v2-mini-labels.svg.png",
+      "sha256": "e76a2d5adf12e9a295bb63d89b2f2684b387c4ec8e09a4ce6a69e65bb529afd3",
+      "bytes": 1418873,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/virus.png",
+      "sha256": "aaddfa2208a15acae8a6a11bab5bbad22a9bc8db65bd647cbe7d1d4790abca78",
+      "bytes": 27909,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/visicut-settings.png",
+      "sha256": "0628bf6bd10b52757dafb7cbee074715b30a0abb2e63667a6cae0b599eec2c90",
+      "bytes": 156171,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/volunteer-old.png",
+      "sha256": "0afbf696f712aff3022028ca73d374a1e685387eeb4f0a1c075a249580fde254",
+      "bytes": 30649,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/volunteer.png",
+      "sha256": "caffdb4b80cdb4eb5e2efab4632a20748640ac7841e89bae1a6083ba72184577",
+      "bytes": 36315,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/welcome-to-smoothie.png",
+      "sha256": "cfc609d7781cff3ae32e4fb3d1135cb35484763d3a90394bf71e37e646eba36e",
+      "bytes": 134086,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/backup/worker.png",
+      "sha256": "9b6d9cf02c33f3be19321cd690aedde0c409aad8e86a0bab7b7732d1799ceea2",
+      "bytes": 37971,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/temporary/3d-printer-probe-original.jpg",
+      "sha256": "7f710f8a5778f88391a7a13d6af8e83d619146c291671346387e542903e624bf",
+      "bytes": 10975687,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/temporary/cable-duct-generic-original.jpg",
+      "sha256": "793d2666ce6416000c0682fbcb76a17484af000d0a6fc8b1c6c55e7246b47d8a",
+      "bytes": 419601,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/temporary/circuit-board-generic-original.jpg",
+      "sha256": "f643882e5576c98eb4684fd71d63f0959f427588c8b586ac0059cb0c49048d1c",
+      "bytes": 1885036,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/temporary/cnc-spindle-generic-original.jpg",
+      "sha256": "75c53994aa5f4300d2ef1e16da8f158e97227aafe8372cf3896789de13dd5684",
+      "bytes": 2312977,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/temporary/delta-printer-generic-original.jpg",
+      "sha256": "3cd09e383e4f2b4b06f47834fc67f769db7014b322a3b06b34eeb7c9a14c9746",
+      "bytes": 2339828,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/temporary/emergency-stop-generic-original.jpg",
+      "sha256": "e508360e6db67beaf8f35524118150b2f31fa04c61f40d539a3d810bc8aadbca",
+      "bytes": 1532862,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/temporary/joystick-generic-original.jpg",
+      "sha256": "a1aea389b38bffb9dd1a7bf56b2150d6037ecfe1ac355e7d03aa42d437699566",
+      "bytes": 2700275,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/temporary/laser-cutter-generic-original.jpg",
+      "sha256": "80f694a4bc7af305f6a0491bcc72987eed65fd0f7e3d0856066df548f65e8f04",
+      "bytes": 8093696,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/temporary/laser-engraver-generic-original.jpg",
+      "sha256": "a0893878c26f090b0b601d532819500695693d45569d5c38af2e3f6a647e8395",
+      "bytes": 5012772,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/temporary/lcd-panel-generic-original.jpg",
+      "sha256": "abf1366b9db6d835b021ba5ac5175ea8ebd8a1afdf9fb367a9bca4b2c10bd52f",
+      "bytes": 13685655,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/temporary/led-indicator-generic-original.jpg",
+      "sha256": "557c9ab95536229efec20bd34c88660f82024920cdbcf5b528a24e51ff430303",
+      "bytes": 4122802,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/temporary/mosfet-generic-original.jpg",
+      "sha256": "fdc5b2911b996102e8c7d036188336a7373dd6d625d8ab031e51b27ced8b70be",
+      "bytes": 562882,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/temporary/motor-driver-generic-original.jpg",
+      "sha256": "e40f4bfe489dbe2b7da4ddfec18ec04b6b8f4535a309fe41d3c84c1d964809df",
+      "bytes": 1509687,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/temporary/pcb-generic-original.jpg",
+      "sha256": "f643882e5576c98eb4684fd71d63f0959f427588c8b586ac0059cb0c49048d1c",
+      "bytes": 1885036,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/temporary/pick-place-machine-generic-original.jpg",
+      "sha256": "a3dc96367472c152cbf25d205b16a9291bc566d9d5f374cc73e28be06d38f455",
+      "bytes": 168119,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/temporary/sd-card-slot-generic-original.jpg",
+      "sha256": "87c7b211416c5758823b08be02bb50a4e3ade54da5e62579dab224aa848299ea",
+      "bytes": 10026382,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/temporary/stepper-motor-generic-original.jpg",
+      "sha256": "6a23a21685dd9e0d1d7dfef8ba9978ccee85334c0464b1de8a96daadb48deb86",
+      "bytes": 2058885,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/temporary/terminal-connector-original.jpg",
+      "sha256": "89104a83f640382db75e6b01c320d9511d7fcf9dbde03c836e3355d54b97b6c2",
+      "bytes": 284308,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/temporary/voltage-regulator-generic-original.jpg",
+      "sha256": "7f147b111272c0b53a9cd3a37fea8e34be45ab51498510551ff087e7ef8378ea",
+      "bytes": 3224706,
+      "mode": 436
+    },
+    {
+      "path": "docs/images/temporary/wiring-diagram-original.svg",
+      "sha256": "e59088f7c11d9b48b03212e2d0409776a3b7e8ec20961f2dd256cf73b38ffda4",
+      "bytes": 23506,
+      "mode": 436
+    }
+  ]
+}

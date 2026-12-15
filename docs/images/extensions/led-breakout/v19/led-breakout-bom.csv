@@ -1,0 +1,9 @@
+References,Quantity,Value,Footprint,Manufacturer,MPN,Source
+D1,1,RED LED,LED_SMD:LED_0603_1608Metric,Kingbright,APT1608SURCK,https://www.kingbrightusa.com/images/catalog/SPEC/APT1608SURCK.pdf
+D2,1,GREEN LED,LED_SMD:LED_0603_1608Metric,Kingbright,APT1608CGCK,https://www.kingbrightusa.com/images/catalog/SPEC/APT1608CGCK.pdf
+D3 D4 D5 D6 D7 D8 D9,7,BLUE LED,LED_SMD:LED_0603_1608Metric,Kingbright,APT1608QBC/D,https://www.kingbrightusa.com/images/catalog/SPEC/APT1608QBC-D.pdf
+J1,1,Y IN,SmoothieBoardgen:Samtec_SHF105_TH_LC,Samtec,SHF-105-01-L-D-TH-LC,https://suddendocs.samtec.com/catalog_english/shf.pdf
+J2,1,Y CHAIN,SmoothieBoardgen:Samtec_SHF105_TH_LC,Samtec,SHF-105-01-L-D-TH-LC,https://suddendocs.samtec.com/catalog_english/shf.pdf
+R1,1,3.3k,Resistor_SMD:R_0603_1608Metric,,,
+R2,1,1k,Resistor_SMD:R_0603_1608Metric,,,
+R3 R4 R5 R6 R7 R8 R9,7,330R,Resistor_SMD:R_0603_1608Metric,,,

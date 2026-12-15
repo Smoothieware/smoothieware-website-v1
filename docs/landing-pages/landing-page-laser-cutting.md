@@ -3,6 +3,8 @@ permalink: /landing-page-laser-cutting
 title: "Laser cutting with Smoothie"
 ---
 
+{::nomarkdown}
+
 <span id="professional-laser-control-with-full-lightburn-support"></span>
 <span id="is-your-laser-controller-holding-you-back"></span>
 <span id="common-frustrations"></span>
@@ -41,193 +43,229 @@ title: "Laser cutting with Smoothie"
 <span id="where-to-buy"></span>
 <span id="upgrade-your-laser-cutter-to-professional-control"></span>
 
-If you are wiring a laser for the first time, start with the [laser cutter guide](/laser-cutter-guide). If you are replacing the controller in an existing machine, use the [controller checklist](/landing-page-laser-controller) to identify its connections before you disconnect anything.
+{:/nomarkdown}
 
-Smoothieboard V2 works with LightBurn, LaserGRBL and other common laser software. It gives smooth raster engraving, accurate power control and reliable operation, on CO2, diode and fiber lasers. In short: full LightBurn support, smooth raster engraving with grayscale control, any laser type, and a controller design that has been used on lasers for about 15 years. The price is $200 (as of 2025) from [Robosprout](https://www.robosprout.com).
+{::nomarkdown}
 
-The older version of this page said it is used by laser cutting professionals worldwide, and by thousands of them (not checked), and described the board as rock-solid for professional work.
+<p class="lp-lead">Cut and engrave with a machine you understand from end to end, and can change whenever you have a new idea.</p>
 
-## Check the first job
+{:/nomarkdown}
 
-Keep laser power disabled while you check axis direction, homing and the job's coordinates. Verify the enclosure and hardware interlocks before enabling the laser. See the [laser warnings](/laser-warning) and the [Laser module](/laser) for setup.
+{::nomarkdown}
 
-## Send the job
+<div class="lp-buy"><a href="#pick-your-board">Compare Prime and Core</a><a href="/community">Ask the community</a></div>
 
-Set the job's speed and power in your CAM software and check that its output matches your firmware. The [LaserWeb notes](/laserweb) cover one way to send jobs. If you are changing units or moving a job from a different controller, check those settings before you run it.
+{:/nomarkdown}
 
-## Why replace the controller
+{::nomarkdown}
 
-Common problems with stock laser controllers:
+<figure class="lp-f"><img src="https://assets.smoothieware.org/images/recovered/firebrick-laser-tube.jpg" alt="A laser tube firing in a lab" loading="lazy"><figcaption>A laser tube. Treat it with respect.</figcaption></figure>
 
-- They do not work with LightBurn, so you are stuck with the vendor's software.
-- Raster engraving looks pixelated and grayscale is poor.
-- The controller fails during long jobs.
-- You cannot add a rotary axis, a camera or other extras.
-- Only the vendor's software works, there are no alternatives.
-- The laser pauses or stutters on curves.
+{:/nomarkdown}
 
-Smoothie is an open hardware controller, so it can be repaired, and replacement parts are available.
+## From drawing to part
 
-### Software
+* Draw it
+* Set speed and power per layer in your laser software
+* Send it, or drop the file on the SD card
+* Watch it cut ( really, watch it )
 
-- Full LightBurn support, with all its features.
-- LaserGRBL, a free G-code sender, works.
-- Any software that outputs standard G-code works, you are not locked into vendor software.
-- Jobs can be sent over Ethernet, so there are no USB cable issues.
+## Clean corners
 
-### Reliability
+{::nomarkdown}
 
-- Smoothie has been used in laser cutting for about 15 years (battle-tested in laser cutting applications).
-- It is open hardware, so it can be repaired and replacement parts are available.
-- There is an active community forum and extensive documentation.
+<figure class="lp-f"><img src="https://assets.smoothieware.org/images/learning-diagrams/49-laser-control.svg" alt="Laser power during a move" loading="lazy"><figcaption>The laser fires during cutting moves, with the power you ask for.</figcaption></figure>
 
-### Quality
+{:/nomarkdown}
 
-- Smooth raster engraving: the 32-bit controller gives fine steps without banding.
-- Grayscale through proper PWM power control.
-- Accurate curves, through arc interpolation.
-- Consistent laser power.
+The laser power follows the actual speed of the head. Where the machine has to slow down, the beam backs off, and thin material thanks you for it.
 
-### Expandability
+## Quick engraving needs a quick board
+Engraving files are huge piles of tiny moves with changing power. A 480 MHz processor and an SD card on a fast interface are good things to have under that.
 
-- Rotary axis (4th axis) for cylindrical engraving.
-- Camera alignment and positioning.
-- Multiple laser heads.
-- Automated air assist based on the job, water cooling and exhaust fan control, through the [Switch module](/switch) (included in the firmware).
-- Camera integration for alignment and positioning.
-- Multi-head systems: control more than one laser head.
-- 63 GPIO for custom sensors and additions.
+## Your software
 
-## LightBurn
+{::nomarkdown}
 
-LightBurn is the most widely used software for laser cutting and engraving, and the standard if you do serious laser work. With Smoothie these LightBurn features work: camera, rotary, grayscale, job preview with time estimates, the material library (settings saved per material) and advanced toolpathing. Jobs can be sent over the network (wirelessly, through Ethernet). Smoothie handles complex toolpaths.
+<div class="lp-row">
+<figure class="lp-f"><img src="https://assets.smoothieware.org/images/software-screenshots/laserweb.png" alt="LaserWeb" loading="lazy"><figcaption>LaserWeb</figcaption></figure>
+<figure class="lp-f"><img src="https://assets.smoothieware.org/images/software-screenshots/visicut.png" alt="VisiCut" loading="lazy"><figcaption>VisiCut</figcaption></figure>
+</div>
 
-### Also works with
+{:/nomarkdown}
 
-- Visicut, a full laser control application with a direct Smoothieware interface.
-- LaserGRBL (free, open-source).
-- LaserWeb.
-- Inkscape with a G-code plugin.
-- Smoopi, a Raspberry Pi based touch interface created specifically for Smoothieboard ([GitHub](https://github.com/wolfmanjm/kivy-smoothie-host)).
-- Any G-code sender that outputs standard G-code.
+Use [LightBurn](https://docs.lightburnsoftware.com/2.0/Explainers/LaserTypes/), [LaserWeb](/laserweb), VisiCut or your own scripts. It's G-code, you can even read it.
 
-## Laser compatibility
+## Material after material
 
-### CO2 lasers
+Keep your power and speed notes with your jobs. Add a rotary for glasses and mugs, a motorized Z table for thick stock, or [work origins](/g54) for a jig that holds twenty keychains.
 
-- K40 (40W Chinese laser), see the [K40 upgrade guide](/landing-page-k40-laser-upgrade).
-- Blue box and red box Chinese lasers.
-- Full Spectrum.
-- Epilog and Trotec (aftermarket upgrade).
-- Custom builds, any wattage.
+{::nomarkdown}
 
-### Diode lasers
+<figure class="lp-f"><img src="https://assets.smoothieware.org/images/learning-diagrams/16-g54-work-offset.svg" alt="G54 work coordinate system" loading="lazy"><figcaption>Put a work origin on each of your fixtures, and switch between them with one G-code.</figcaption></figure>
 
-- Desktop engravers (Ortur, Atomstack, etc.).
-- High-power blue lasers.
-- Multi-diode arrays.
-- Custom diode builds.
+{:/nomarkdown}
 
-### Fiber lasers
+{::nomarkdown}
 
-- Marking machines.
-- Metal engraving.
-- Custom fiber setups.
+<figure class="lp-f"><img src="/images/laser-danger.png" alt="Laser danger" loading="lazy"><figcaption>Lasers will make you blind.</figcaption></figure>
 
-### Power levels
+{:/nomarkdown}
 
-- 5W to 150W and more.
-- PWM or analog control.
-- Configurable power ranges.
+{::nomarkdown}
 
-### Bed sizes
+<sl-alert variant="danger" open><sl-icon slot="icon" name="exclamation-octagon"></sl-icon>Fire can start in seconds. Never leave a cutting laser alone, keep an extinguisher next to it, and vent the fumes somewhere nobody breathes them.</sl-alert>
 
-- Small (K40, 12" x 8").
-- Medium (24" x 16").
-- Large (48" x 36" and more).
-- There is no size limit in the controller, the limits are in the machine.
+{:/nomarkdown}
 
-Smoothieboard has been used to refurbish many laser cutters (the older page said thousands, which we have not counted), from small desktop K40s to large industrial Chinese CO2 lasers. If your laser cutter needs a controller upgrade, Smoothieboard is meant for that.
+## Find focus without a test file
 
-## Engraving quality
+Fire the laser from the console at a low power for a short moment, move the bed, and repeat until the dot is small. The same trick helps when you align your mirrors. Wear the right glasses.
 
-Compared with a typical stock controller:
+## When a job goes sideways
 
-- Raster: stock controllers show pixelation, visible banding and poor grayscale. Smoothieboard gives smooth gradients and keeps fine detail.
-- Vector: stock controllers show stepped circles, faceted curves and inconsistent power. Smoothieboard gives round circles, smooth curves and consistent power.
+Scale the power while the job runs if it is cutting too deep or not deep enough. Pause with [feed hold](/feed-hold), which also gives you a moment to look at the part, and resume.
 
-## Rotary engraving
+## The accessories
 
-A rotary lets you engrave on:
+Turn air assist on with a G-code at the start of a cut, start the exhaust fan with the job, light up the bed, and have a temperature switch watch your coolant.
 
-- Tumblers, cups, mugs.
-- Bottles (wine, beer).
-- Pens, flashlights.
-- Other cylindrical parts. Rotary engraving lets you expand your product offerings.
+## Batches
 
-Smoothie has a native A axis (4th axis) and works with LightBurn's rotary mode. The configuration is simple and needs no hardware hacks. Chuck, roller and indexing rotaries all work, as do custom builds.
+Make a jig, store its position as a work origin, and run the same file on it all afternoon.
 
-## Production use
+## What people make
 
-For small businesses and Etsy sellers:
+Boxes with finger joints, front panels with engraved labels, stencils, gears for a clock, signs for the workshop, a hundred coasters for a wedding. A laser is the tool that gets used every week once it works well.
 
-- Jobs of 8 to 10 hours run without failures, and network control prevents USB disconnects. Smoothie is used in production environments.
-- LightBurn gives a complete workflow: material library for consistent results, job queuing and management, easy repeat jobs.
-- Power delivery is consistent, so results are repeatable from batch to batch, with no variation between batches.
-- You can add features as the business grows: multiple heads for faster throughput, automated material handling (through GPIO), a camera for precise alignment.
+## Test grids
 
-## Examples of laser upgrades
+Every new material wants a test. Cut a small grid of squares at different speeds and powers, write the winning pair on the offcut, and keep it on a shelf. You will thank yourself later.
 
-- K40 lasers with Smoothie, see the [K40 upgrade guide](/landing-page-k40-laser-upgrade).
-- Blue box Chinese lasers.
-- Full Spectrum laser upgrades.
-- DIY CO2 laser builds.
-- Diode laser upgrades.
-- Professional production machines.
+## Several heads of work
 
-Community feedback from laser users who upgraded can be found on r/lasercutting, the LightBurn forum, laser cutting Facebook groups, YouTube tutorial comments and the MakerForums laser discussions.
+Cut the outline, engrave the label and score the fold line in one job, each with its own speed and power, straight from your software layers.
 
-See also the [laser guides](/laser-guides).
+## Pick your board
 
-## Questions
+### v2 Prime, $230
 
-**Will this work with my laser (of brand X)?**
-If it is a CO2, diode or fiber laser controlled through G-code and PWM, yes. This includes K40, blue box, Full Spectrum and custom builds.
+Four motor drivers on the board, power outputs for heaters and fans, and expansion headers for everything you will think of later. This is the one most people want.
 
-**How hard is the installation?**
-It is like any controller replacement: wire the stepper motors, limit switches and laser PWM. Most laser owners report 2 to 4 hours with the guides.
+It comes in two versions : TMC2660 for motors from about 1.2 to 2.2 A, and TMC2590 for bigger motors, up to about 4.6 A ( those drivers may want a heatsink or a fan ).
 
-**Do I need to modify my laser permanently?**
-No, the installation is reversible, though you may not want to go back.
+{::nomarkdown}
 
-**Will LightBurn work?**
-Yes, with full feature support including rotary, camera, grayscale and networking.
+<div class="lp-row">
+<figure class="lp-f"><img src="https://assets.smoothieware.org/images/extensions/equipment/smoothieboard-v2-prime-2660.webp" alt="Smoothieboard v2 Prime seen from above" loading="lazy"><figcaption>Smoothieboard v2 Prime.</figcaption></figure>
+<figure class="lp-f"><img src="/images/landing-pages/prime-2590.png" alt="Top view of the TMC2590 version of the v2 Prime" loading="lazy"><figcaption>The TMC2590 version, with screw terminals for the motors.</figcaption></figure>
+</div>
 
-**What about air assist, water cooling and exhaust fan control?**
-Smoothie can control all of these through the [Switch module](/switch), which is included in the firmware.
+{:/nomarkdown}
 
-**Can I add a rotary axis later?**
-Yes, native 4th axis support is built in.
+{::nomarkdown}
 
-**What if I run a production shop?**
-Smoothie is used in production environments and is reliable enough for client work.
+<div class="lp-buy"><a href="https://www.robosprout.com/product/smoothieboard-v2-prime-2/">Buy the v2 Prime ( $230 )</a><a href="/community">Ask the community</a></div>
 
-**Is $200 worth it compared to a $50 Chinese controller?**
-That depends on how many controllers you have replaced and on what a failed job costs you. Better quality also means happier clients, which means more business, so the cost is recovered quickly.
+{:/nomarkdown}
 
-## Smoothieboard V2 Prime
+### v2 Core, $180
 
-Smoothieboard V2 Prime costs $200 (as of 2025) and comes with one of two stepper driver versions:
+The same processor, network, SD card and inputs as the Prime, without on-board motor drivers. If your machine has big external drivers or servos anyway, why pay for drivers you will not use ?
 
-- TMC2660 (1.2 to 2.2A): most lasers.
-- TMC2590 (2.5 to 4.6A): high-power steppers.
+Add the 6 axis breakout ( $50 ) and you have tidy connectors for six external drivers.
 
-Laser-specific resources (free): laser wiring diagrams, a LightBurn setup guide, power control configuration, a rotary axis setup guide, and community forum support.
+{::nomarkdown}
 
-Where to buy: [Robosprout (USA)](https://www.robosprout.com), ships worldwide.
+<div class="lp-row">
+<figure class="lp-f"><img src="/images/landing-pages/smoothieboard-v2-core-cutout.webp" alt="Photo of a Smoothieboard v2 Core" loading="lazy"><figcaption>Smoothieboard v2 Core : the same brain, for people who bring their own motor drivers.</figcaption></figure>
+<figure class="lp-f"><img src="/images/landing-pages/smoothieboard-v2-core-6-axis-breakout-cutout.webp" alt="A v2 Core connected to the 6 axis breakout with ribbon cables" loading="lazy"><figcaption>A v2 Core and the 6 axis breakout, for six external drivers.</figcaption></figure>
+</div>
 
-Smoothieboard V2 is OSHWA certified open hardware (FR000021). It has about 15 years of proven performance in laser cutting applications.
+{:/nomarkdown}
 
-Features in short: full LightBurn support, smooth raster engraving, works with any laser, rotary ready.
+{::nomarkdown}
 
-Found an error on this page? [Contact us](mailto:wolf.arthur@gmail.com), we would appreciate it.
+<div class="lp-buy"><a href="https://www.robosprout.com/product/smoothieboard-v2-core-2/">Buy the v2 Core ( $180 )</a><a href="/community">Ask the community</a></div>
+
+{:/nomarkdown}
+
+Prices are the ones listed by [RoboSprout](https://www.robosprout.com/product-category/smoothieboards/) in December 2026, check the shop for today's price and stock.
+
+## Why people like Smoothie
+
+### Your whole machine is a text file
+
+All of the configuration is in a file on the SD card. Open it in any text editor, change a number, save, and reset the board. No need to recompile or flash the board, no toolchain to install, no afternoon lost to a build error.
+
+Your machine's setup is also very easy to back up, to compare with last week's, or to send to a friend who asks how you did it.
+
+### A lot of processor for the job
+
+Smoothieboard v2 runs on an STM32H745, a 32 bit ARM chip running at 480 MHz, with 1 MB of RAM and 2 MB of flash. The firmware looks ahead through your moves and keeps the speed up through corners, so long files made of tiny segments run smoothly.
+
+### It runs your job by itself
+
+Put your G-code file on the SD card and the board plays it. You can follow the progress, suspend, resume or abort. No computer needs to stay awake next to the machine.
+
+### It is on your network
+
+There is an Ethernet port on the board. Send commands to your machine over the network, and move files to the SD card with FTP. USB works too, as a serial port, or to see the SD card from your computer.
+
+### Everything is open
+
+Firmware and hardware are open source ( the board is certified Open Source Hardware, FR000021 ). The schematics are public, so you can repair your board, understand it, or build on it. Nobody can switch your machine off from far away, or stop selling you the right to use it.
+
+### Made to be extended
+
+Nine 10-pin expansion headers give you pins for SPI, I2C, UART, PWM and analog inputs. Add a handwheel, a button box, more drivers, a display of your positions, or something of your own. And if the firmware does not do what you want, you can write the module yourself, it is C++ and the community is happy to help.
+
+## New in Smoothie v2
+
+Smoothie v2 keeps getting new things. Recently :
+
+* [Real-time feed hold and resume](/feed-hold), to pause a move in the middle
+* [Two motors on one axis](/actuator-slaving), for wide gantries, with independent alignment
+* [Handwheels ( MPG )](/mpg) to jog your axes
+* [Button boxes](/button-box) that run your own G-code macros
+* [Lathe threading](/lathe) with a spindle encoder ( still a work in progress )
+* [Subroutines in G-code](/subroutines) ( a limited set for now )
+
+See the [list of new features](/new-features).
+
+## Get one
+
+{::nomarkdown}
+
+<p class="lp-lead">Get a board, wire it up, and edit one text file.</p>
+
+{:/nomarkdown}
+
+{::nomarkdown}
+
+<div class="lp-buy"><a href="#pick-your-board">Compare Prime and Core</a><a href="/community">Ask the community</a></div>
+
+{:/nomarkdown}
+First time ? The [laser cutter guide](/laser-cutter-guide) goes from wiring to the first cut.
+
+Not sure it fits your machine ? [Ask the community](/community), and bring the details of your motors, drivers and power supplies.
+
+<!-- ext-boards -->
+
+## Extension boards : more than 150 of them
+
+From diode lasers to the interlocks around a CO2 tube, there are boards for your laser cutter.
+
+We have **more than 150 extension boards**, each with its own page which tells you what it does and how it connects. Some are new designs which haven't been built or tested yet, and some are older ones : read the board's page before you order or build it.
+
+{::nomarkdown}
+<figure class="lp-f lp-wired"><a href="/extensions/laser-diode-driver-breakout"><img src="/images/landing-pages/ext-wired-diode.webp" alt="Wiring drawing : a v2 Prime, the laser diode driver board, a laser head, a door switch and a 12 V supply" loading="lazy"></a><figcaption>The laser diode driver board wired to a v2 Prime : one ribbon cable, 12 V, the diode and a door switch.</figcaption></figure>
+<div class="lp-cards">
+<a class="lp-card" href="/extensions/laser-psu-adapter-board"><img src="https://assets.smoothieware.org/images/extensions/laser-psu-adapter-board/directory-top-3a707211.webp" alt="Laser PSU adapter board, top view drawing" loading="lazy"><strong>Laser PSU adapter board</strong><span>This control adapter combines a CO2 laser PSU PWM/TTL interface with four separately observable protection-loop inputs.</span></a>
+<a class="lp-card" href="/extensions/laser-barrier-board"><img src="https://assets.smoothieware.org/images/extensions/laser-barrier-board/directory-top-9c9f75ea.webp" alt="Laser barrier board, top view drawing" loading="lazy"><strong>Laser barrier board</strong><span>An infrared emitter and receiver pair that reports whether a modulated 38 kHz beam is unbroken, for tool-presence checks. It is not a light curtain.</span></a>
+<a class="lp-card" href="/extensions/laser-emitter-board"><img src="https://assets.smoothieware.org/images/extensions/laser-emitter-board/directory-top-47124bb8.webp" alt="Laser light emitter, top view drawing" loading="lazy"><strong>Laser light emitter</strong><span>Switches a small laser pointer module from one controller output.</span></a>
+<a class="lp-card" href="/extensions/water-flow-sensor-adapter"><img src="https://assets.smoothieware.org/images/extensions/water-flow-sensor-adapter/directory-top-3ef6affc.webp" alt="Water flow sensor adapter, top view drawing" loading="lazy"><strong>Water flow sensor adapter</strong><span>Conditions a three-wire pulse-output flow sensor and provides both pulse telemetry and a no-flow indication.</span></a>
+<a class="lp-card" href="/extensions/single-channel-solid-state-relay-output"><img src="https://assets.smoothieware.org/images/extensions/single-channel-solid-state-relay-output/directory-top-bd337e23.webp" alt="Single-channel solid state relay output, top view drawing" loading="lazy"><strong>Single-channel solid state relay output</strong><span>One optically isolated mains switch with a triac, controlled by a 4.5–6 V signal.</span></a>
+</div>
+<p class="lp-buy"><a href="/extension-boards">See the full list of extension boards</a></p>
+{:/nomarkdown}

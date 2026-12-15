@@ -1,0 +1,15 @@
+References,Quantity,Value,Footprint,Manufacturer,MPN,Source
+C1 C3,2,10uF 25V X5R,Smoothie_Filament_Sensor:C_0805_2012Metric_NoSilk,Murata,GRM21BR61E106KA73L,
+C2 C4 C6 C7,4,100nF 50V X7R,Smoothie_Filament_Sensor:C_0603_1608Metric_NoSilk,Murata,GRM188R71H104KA93D,
+C5,1,4.7uF 10V X5R,Smoothie_Filament_Sensor:C_0603_1608Metric_NoSilk,Murata,GRM188R61A475KE15D,
+D1,1,TPD4E1U06DCKR,Package_TO_SOT_SMD:SOT-363_SC-70-6,Texas Instruments,TPD4E1U06DCKR,https://www.ti.com/lit/ds/symlink/tpd4e1u06.pdf
+D2,1,GREEN LED,LED_SMD:LED_0603_1608Metric,,,
+D3 D4,2,BLUE LED,LED_SMD:LED_0603_1608Metric,,,
+J1,1,S IN,SmoothieBoardgen:Samtec_SHF105_TH_LC,Samtec,SHF-105-01-L-D-TH-LC,https://suddendocs.samtec.com/catalog_english/shf.pdf
+J2,1,CHAIN,SmoothieBoardgen:Samtec_SHF105_TH_LC,Samtec,SHF-105-01-L-D-TH-LC,https://suddendocs.samtec.com/catalog_english/shf.pdf
+R1,1,3.3k 1%,Smoothie_Filament_Sensor:R_0603_1608Metric_NoSilk,Yageo,RC0603FR-073K3L,
+R2,1,10k 1%,Smoothie_Filament_Sensor:R_0603_1608Metric_NoSilk,Yageo,RC0603FR-0710KL,
+R3 R4 R5,3,1k 1%,Resistor_SMD:R_0603_1608Metric,Yageo,RC0603FR-071KL,
+U1,1,PAT9125EL-TKMT,Smoothie_Filament_Sensor:PixArt_PAT9125EL_LGA-8_3.5x3.2mm,PixArt,PAT9125EL-TKMT,https://www.pixart.com/_getfs.php?tb=product&id=72&fs=ck2_fs_en
+U2,1,SN74LVC1G125DBVR,Smoothie_Filament_Sensor:SOT-23-5_NoSilk,Texas Instruments,SN74LVC1G125DBVR,https://www.ti.com/lit/ds/symlink/sn74lvc1g125.pdf
+U3,1,74LVC3G17DP,Package_SO:TSSOP-8_3x3mm_P0.65mm,Nexperia,"74LVC3G17DP,125",https://assets.nexperia.com/documents/data-sheet/74LVC3G17.pdf

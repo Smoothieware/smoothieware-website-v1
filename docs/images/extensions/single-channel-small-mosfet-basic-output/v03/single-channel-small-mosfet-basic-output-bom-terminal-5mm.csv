@@ -1,0 +1,13 @@
+References,Quantity,Value,Footprint,Manufacturer,MPN,Source
+D1,1,B560C,Diode_SMD:D_SMC,Diodes Incorporated,B560C-13-F,https://www.diodes.com/assets/Datasheets/ds13004.pdf
+D2,1,YELLOW POWER,LED_SMD:LED_0603_1608Metric,Lite-On,LTST-C190KSKT,https://optoelectronics.liteon.com/upload/download/DS22-2000-109/LTST-C190KRKT.pdf
+D3,1,BLUE OUTPUT ON,LED_SMD:LED_0603_1608Metric,Lite-On,LTST-C190TBKT,https://optoelectronics.liteon.com/upload/download/DS22-2000-109/LTST-C190KRKT.pdf
+J1,1,Y IN,SmoothieBoardgen:Samtec_SHF105_TH_LC,Samtec,SHF-105-01-L-D-TH-LC,https://suddendocs.samtec.com/catalog_english/shf.pdf
+J2,1,Y CHAIN,SmoothieBoardgen:Samtec_SHF105_TH_LC,Samtec,SHF-105-01-L-D-TH-LC,https://suddendocs.samtec.com/catalog_english/shf.pdf
+J3,1,CTRL IN,Connector_Molex:Molex_KK-254_AE-6410-03A_1x03_P2.54mm_Vertical,Molex,22-27-2031,https://www.molex.com/en-us/products/part-detail/22272031
+J6,1,SUPPLY 5MM,"TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2_1x02_P5.00mm_Horizontal",Phoenix Contact,1715022,https://www.phoenixcontact.com/en-pc/products/pcb-terminal-block-mkds-15-2-1715022
+J7,1,LOAD 5MM,"TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2_1x02_P5.00mm_Horizontal",Phoenix Contact,1715022,https://www.phoenixcontact.com/en-pc/products/pcb-terminal-block-mkds-15-2-1715022
+Q1,1,AO3400A,Package_TO_SOT_SMD:SOT-23,Alpha & Omega Semiconductor,AO3400A,https://www.aosmd.com/sites/default/files/res/datasheets/AO3400A.pdf
+R1,1,100R 1%,Resistor_SMD:R_0603_1608Metric,Yageo,RC0603FR-07100RL,
+R2,1,47k 1%,Resistor_SMD:R_0603_1608Metric,Yageo,RC0603FR-0747KL,
+R3 R4,2,6.8k 1%,Resistor_SMD:R_0603_1608Metric,Yageo,RC0603FR-076K8L,

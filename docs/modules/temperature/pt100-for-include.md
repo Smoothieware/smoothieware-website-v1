@@ -9,9 +9,27 @@ A [PT100](https://en.wikipedia.org/wiki/Resistance_thermometer) measures tempera
 
 PTC means positive temperature coefficient. A PT100's resistance goes up as it gets hotter. The resistance of a typical [hotend thermistor](/temperaturecontrol-thermistor-choice) goes down.
 
+## Choosing between PT100 and PT1000
+
+A PT100 measures 100 Ω at 0 °C. A PT1000 measures 1,000 Ω at 0 °C. Smoothieware V1 supports both. Use the exact capitalization shown for each `sensor` value.
+
+| Probe | V1 `sensor` value | Where to connect it |
+| --- | --- | --- |
+| PT100 | `pt100_e3d` | Connect the probe to the E3D analog PT100 amplifier. Connect the amplifier output to a spare analog input without a pull-up and select that pin with `e3d_amplifier_pin`. |
+| PT1000 | `PT1000` | Connect the probe directly to a thermistor input with a 4.7 kΩ pull-up to 3.3 V. Select that input with `PT1000_pin`. |
+
+For example, if your Smoothieboard V1 hotend input is on pin `0.23`, set these two lines in your existing hotend configuration.
+
+```text
+temperature_control.hotend.sensor       PT1000
+temperature_control.hotend.PT1000_pin   0.23
+```
+
+Smoothieware V2 has neither of these sensor modes. Check that the reported temperature is plausible with the heater off before using either probe to control a heater.
+
 ## Supported Amplifiers
 
-Smoothie V1 can read the E3D analog PT100 amplifier. Smoothie V2 supports thermistors and MAX31855 thermocouples for this job. Currently Smoothie V1 only supports E3D's PT100 amplifier board; other PT100 amplifiers (for example MAX31865 over SPI) may be supported later. Use a [sensor supported by your firmware](/temperaturecontrol) before setting up the heater.
+Smoothie V1 can read the E3D analog PT100 amplifier. Smoothie V2 supports thermistors and MAX31855 thermocouples for this job. The MAX31865 is a separate SPI interface for PT100 and PT1000 probes. Smoothieware V2's temperature-control module has no MAX31865 driver. Use a [sensor supported by your firmware](/temperaturecontrol) before setting up the heater.
 
 {::nomarkdown}
 <sl-alert variant="danger" open>

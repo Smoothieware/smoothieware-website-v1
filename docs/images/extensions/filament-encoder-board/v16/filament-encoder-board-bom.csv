@@ -1,0 +1,13 @@
+References,Quantity,Value,Footprint,Manufacturer,MPN,Source
+C1 C3 C4,3,100nF 50V X7R,Capacitor_SMD:C_0603_1608Metric,Murata,GRM188R71H104KA93D,
+C2,1,1uF 16V X7R,Capacitor_SMD:C_0603_1608Metric,Murata,GRM188R71C105KA12D,
+D1,1,GREEN LED,LED_SMD:LED_0603_1608Metric,,,
+D2 D3 D4,3,BLUE LED,LED_SMD:LED_0603_1608Metric,,,
+J1,1,S IN,SmoothieBoardgen:Samtec_SHF105_TH_LC,Samtec,SHF-105-01-L-D-TH-LC,https://suddendocs.samtec.com/catalog_english/shf.pdf
+J2,1,CHAIN,SmoothieBoardgen:Samtec_SHF105_TH_LC,Samtec,SHF-105-01-L-D-TH-LC,https://suddendocs.samtec.com/catalog_english/shf.pdf
+R1 R2 R3,3,10k 1%,Resistor_SMD:R_0603_1608Metric,Yageo,RC0603FR-0710KL,
+R11 R12 R13 R14,4,1k 1%,Resistor_SMD:R_0603_1608Metric,Yageo,RC0603FR-071KL,
+R4 R5 R6 R7 R8 R9 R10,7,100R 1%,Resistor_SMD:R_0603_1608Metric,Yageo,RC0603FR-07100RL,
+U1,1,AS5047P-ATSM,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,ams-OSRAM,AS5047P-ATSM,https://look.ams-osram.com/m/7ee70c0c8ba5ad48/original/AS5047P-DS000324.pdf
+U2 U6,2,74LVC3G17DP,Package_SO:TSSOP-8_3x3mm_P0.65mm,Nexperia,"74LVC3G17DP,125",https://assets.nexperia.com/documents/data-sheet/74LVC3G17.pdf
+U3 U4 U5,3,TPD4E1U06DCKR,Package_TO_SOT_SMD:SOT-363_SC-70-6,Texas Instruments,TPD4E1U06DCKR,https://www.ti.com/lit/ds/symlink/tpd4e1u06.pdf

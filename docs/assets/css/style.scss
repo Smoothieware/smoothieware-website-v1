@@ -646,7 +646,9 @@ section {
 /* One shared column grid for every extension-board category. */
 .markdown-body .extension-board-directory { max-width: 100%; margin: 1.2em 0; }
 .markdown-body .extension-board-directory table { min-width: 0 !important; width: 100%; table-layout: fixed !important; margin: 0 !important; }
-.markdown-body .extension-board-directory .extension-board-preview { width: 32%; }
+.markdown-body .extension-board-directory .extension-board-preview { width: 27%; }
+.markdown-body .extension-board-directory thead th { text-align: left; }
+.markdown-body .extension-board-directory .extension-board-none { text-align: center; opacity: .7; font-size: .9em; }
 .markdown-body .extension-board-directory th,
 .markdown-body .extension-board-directory td {
   word-break: normal !important;
@@ -663,12 +665,20 @@ section {
   font-weight: 700;
   margin-bottom: .35em;
 }
-.markdown-body .extension-board-directory td:first-child img {
+.markdown-body .extension-board-directory .extension-board-picture img {
   display: block;
   width: 100%;
   height: auto;
-  max-height: 160px;
+  max-height: 180px;
   object-fit: contain;
+}
+/* Phones: the two pictures stay side by side, the description goes under them. */
+@media (max-width: 640px) {
+  .markdown-body .extension-board-directory :is(table, tbody, .extension-board-category, .extension-board-category th) { display: block !important; width: 100%; }
+  .markdown-body .extension-board-directory thead { display: none; }
+  .markdown-body .extension-board-directory tr:not(.extension-board-category) { display: grid; grid-template-columns: 1fr 1fr; }
+  .markdown-body .extension-board-directory td:last-child { grid-column: 1 / -1; }
+  .markdown-body .extension-board-directory .extension-board-picture { border-bottom: 0 !important; }
 }
 
 /* Heading links added by the script at the end of the default layout */

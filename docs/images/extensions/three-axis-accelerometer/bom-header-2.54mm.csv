@@ -1,0 +1,14 @@
+References,Quantity,Value,Footprint,Manufacturer,MPN,Source
+C2,1,10uF 10V X5R,Capacitor_SMD:C_0603_1608Metric,,,
+C3 C1,2,100nF 16V X7R,Capacitor_SMD:C_0603_1608Metric,,,
+D1,1,GREEN LED,LED_SMD:LED_0603_1608Metric,,,
+D2 D3,2,BLUE LED,LED_SMD:LED_0603_1608Metric,,,
+J1,1,I IN,SmoothieBoardgen:Samtec_SHF105_TH_LC,Samtec,SHF-105-01-L-D-TH-LC,https://suddendocs.samtec.com/catalog_english/shf.pdf
+J2,1,I CHAIN,SmoothieBoardgen:Samtec_SHF105_TH_LC,Samtec,SHF-105-01-L-D-TH-LC,https://suddendocs.samtec.com/catalog_english/shf.pdf
+J4,1,I2C 2.54 mm,Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical,generic,1x4 2.54 mm pin header,
+Q1 Q2,2,2N7002,Package_TO_SOT_SMD:SOT-23,onsemi,2N7002LT1G,https://www.onsemi.com/pdf/datasheet/2n7002l-d.pdf
+R1 R2,2,3k3,Resistor_SMD:R_0603_1608Metric,,,
+R3,1,4k7,Resistor_SMD:R_0603_1608Metric,,,
+R4,1,1k,Resistor_SMD:R_0603_1608Metric,,,
+R5 R6,2,100R,Resistor_SMD:R_0603_1608Metric,,,
+U1,1,LIS3DH,Package_LGA:LGA-16_3x3mm_P0.5mm_LayoutBorder3x5y,STMicroelectronics,LIS3DHTR,https://cdn-shop.adafruit.com/datasheets/LIS3DH.pdf

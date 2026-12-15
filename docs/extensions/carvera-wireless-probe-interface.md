@@ -73,6 +73,13 @@ Never apply 5 V to 3.3 V logic. The approximately 3 A host 5 V budget is shared 
 
 ## Configuration {#configuration}
 
+{::nomarkdown}
+<sl-alert variant="primary" open>
+  <sl-icon slot="icon" name="info-circle"></sl-icon>
+  If your intended use for this board is not fully supported by Smoothieware, or the firmware support or instructions here are incomplete or unclear, email <a href="mailto:wolf.arthur@gmail.com">wolf.arthur@gmail.com</a>. Include the board name, firmware version and what you want to do.
+</sl-alert>
+{:/nomarkdown}
+
 Smoothieware has no receiver driver, contact or fault input integration, probing configuration or command for this interface, and a generic probe setting cannot supply those functions. It cannot use this receiver yet. If you want to set up a wired probe, use the [Z probe guide](/zprobe).
 
 ## How it works {#how-it-works}

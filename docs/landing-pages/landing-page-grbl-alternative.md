@@ -3,6 +3,8 @@ permalink: /landing-page-grbl-alternative
 title: "Switching from GRBL to Smoothie"
 ---
 
+{::nomarkdown}
+
 <span id="32-bit-motion-control-everything-grbl-does-plus-what-it-cant"></span>
 <span id="youve-pushed-grbl-as-far-as-it-can-go"></span>
 <span id="youre-hitting-these-walls"></span>
@@ -35,228 +37,230 @@ title: "Switching from GRBL to Smoothie"
 <span id="where-to-buy"></span>
 <span id="upgrade-from-grbl-to-professional-32-bit-control"></span>
 
-Smoothieboard v2 is a 32-bit board with 1MB of RAM, six axes and a text-file configuration. If you are hitting GRBL's limits on memory, axes or processing power, it keeps the open-source values and drops the 8-bit limitations. It is used by CNC operators who outgrew GRBL (older page claim, not counted).
+{:/nomarkdown}
 
-Smoothieboard v2 Prime costs $200 (price as listed by the reseller, check the shop for the current one). It is sold by [Robosprout](https://www.robosprout.com), who ship worldwide.
+{::nomarkdown}
 
-- 1MB RAM, against the limited memory of an 8-bit board
-- Native 6-axis support, against GRBL's focus on 3 axes
-- Text-file configuration, no firmware recompilation
-- Open-source firmware and OSHWA certified hardware
+<p class="lp-lead">GRBL is a fine firmware. When your machine outgrows it, Smoothie gives you the room, and lets you keep your sender.</p>
 
-## You've pushed GRBL as far as it can go
+{:/nomarkdown}
 
-### You're hitting these walls
+{::nomarkdown}
 
-- Out of memory: you can't load large G-code files from your CAM software
-- Processor maxed out: complex curves cause stuttering or faceting
-- 3-axis limit: you need a rotary or 5-axis machine and GRBL wasn't designed for it
-- Firmware recompile: every configuration change needs a recompile and a reflash
-- Arc tolerance issues: circles look like octagons
-- No expansion: the Arduino is out of pins and you can't add features
+<div class="lp-buy"><a href="#pick-your-board">Compare Prime and Core</a><a href="/community">Ask the community</a></div>
 
-**Sound familiar?** You have probably tried splitting G-code files manually, lowering the CAM resolution to fit in memory, hacking multi-axis support into GRBL, or living with sub-optimal results. There's a better way.
+{:/nomarkdown}
 
-## Everything GRBL does, without the limitations
+{::nomarkdown}
 
-### Technical comparison
+<figure class="lp-f"><img src="/images/landing-pages/smoothieboard-v2-prime-6-axis-breakout-cutout.webp" alt="A v2 Prime connected to the 6 axis breakout with ribbon cables" loading="lazy"><figcaption>A v2 Prime with the 6 axis breakout plugged into its expansion headers.</figcaption></figure>
 
-| Capability | GRBL (8-bit) | Smoothieboard v2 (32-bit) |
-|------------|--------------|---------------------------|
-| **Processor** | ATmega328 @ 16MHz | STM32H745 dual-core @ 400MHz |
-| **Memory** | Limited 8-bit memory (2KB-32KB range) | 1MB Flash + 1MB RAM |
-| **File Size** | ~1MB G-code max | 30MB+ G-code files |
-| **Axes** | 3-axis (X,Y,Z) native | 6-axis (X,Y,Z,A,B,C) native |
-| **Arc Quality** | Tolerance issues | Smooth, accurate arcs |
-| **Configuration** | Recompile firmware | Text-file editing |
-| **Connectivity** | USB only | Ethernet + USB |
-| **Expansion GPIO** | Few pins left | 63 GPIO via 8 headers |
-| **Lookahead** | Limited | Advanced planning |
-| **Open Source** | Firmware only | OSHWA HW+FW (FR000021) |
+{:/nomarkdown}
 
-### What this means in practice
+## Signs you have outgrown your board
 
-- Run complex 3D surfacing that chokes GRBL
-- Load huge CAM files without splitting
-- Add 4th/5th rotary axes natively
-- Change the configuration in seconds, not hours
-- Network your machine, no USB cable limits
-- Expand with sensors and tools using the abundant GPIO
+* You change a feature and have to recompile and flash
+* You want one more motor, output or input, and there is no pin left
+* You want the machine on the network
+* You would like to run a job without the computer
+* Your motors want more current than your shield gives
 
-## Easy transition for GRBL users
+## What changes
 
-### You already know most of this
+{::nomarkdown}
 
-- Same G-code: standard RS274/NGC G-code
-- Familiar commands: {::nomarkdown}<gcode>G0</gcode>{:/nomarkdown}, {::nomarkdown}<gcode>G1</gcode>{:/nomarkdown}, {::nomarkdown}<gcode>G2</gcode>{:/nomarkdown}, {::nomarkdown}<gcode>G3</gcode>{:/nomarkdown}, {::nomarkdown}<mcode>M3</mcode>{:/nomarkdown}, {::nomarkdown}<mcode>M5</mcode>{:/nomarkdown} and so on all work
-- Compatible software: bCNC, CNCjs, Universal G-Code Sender
-- Similar workflow: the same CAM, controller, machine process
+<figure class="lp-f"><img src="/images/landing-pages/prime-2660-labeled.png" alt="Labeled top view of a Smoothieboard v2 Prime" loading="lazy"><figcaption>Everything on a v2 Prime ( TMC2660 version ). Go through your machine, and find a connector for each part of it.</figcaption></figure>
 
-### What's different
+{:/nomarkdown}
 
-- Configuration is in a text file: open `config.txt`, edit, save, reboot. No compiling.
-- More options: more axes, more features, more expansion
-- Networking: you can use Ethernet (optional, USB still works)
-- Better documentation: 250+ pages, against the GRBL wiki
+Smoothieboard v2 brings a 480 MHz 32 bit processor, four on-board drivers down to 1/256 microstepping, Ethernet, an SD card the board can run jobs from, six endstop inputs, a probe input, power outputs, and nine expansion headers.
 
-### Migration time
+The configuration is a readable text file with names, instead of numbered settings baked into the controller and options baked into the build.
 
-- Wiring: 2-4 hours (similar to GRBL Arduino wiring)
-- Configuration: 30-60 minutes (guided by the documentation)
-- Learning curve: minimal if you know GRBL
+## What stays
 
-### GRBL to Smoothie config translator
+{::nomarkdown}
 
-We provide a tool/guide to convert your GRBL `$$` settings to Smoothie config. [Migrating from GRBL](/from-grbl) shows which Smoothie setting corresponds to each GRBL `$$` setting.
+<div class="lp-row">
+<figure class="lp-f"><img src="https://assets.smoothieware.org/images/software-screenshots/ugs-platform-1-of-7.png" alt="Universal G-code Sender" loading="lazy"><figcaption>Universal G-code Sender</figcaption></figure>
+<figure class="lp-f"><img src="https://assets.smoothieware.org/images/software-screenshots/candle.png" alt="Candle sender" loading="lazy"><figcaption>Candle</figcaption></figure>
+</div>
 
-## Need more than 3 axes
+{:/nomarkdown}
 
-### Native 6-axis support
+{::nomarkdown}
 
-- X, Y, Z: the primary linear axes (like GRBL)
-- **A**: rotary around X (4th axis)
-- **B**: rotary around Y (5th axis)
-- **C**: rotary around Z (6th axis)
+<figure class="lp-f"><img src="https://assets.smoothieware.org/images/software-screenshots/bCNC.png" alt="bCNC showing a PCB toolpath" loading="lazy"><figcaption>bCNC, with a PCB loaded</figcaption></figure>
 
-### Use cases
+{:/nomarkdown}
 
-- 4-axis rotary engraving
-- 5-axis milling
-- Custom kinematics (6DOF robots, etc.)
-- Dual Y or dual Z setups (easy to configure)
+In [GRBL mode](/grbl-mode), Smoothie reads G-code the way GRBL does and answers GRBL style commands, so bCNC, Candle and Universal G-code Sender should carry on. G54 to G59, arcs, probing and the real-time [feed hold](/feed-hold) are there.
 
-### In GRBL world
+## Moving over is a short list
 
-Adding a 4th axis requires custom firmware builds, hacking existing pins, has limited support and a wonky configuration.
+Write down your GRBL settings, copy steps per millimeter, speeds, accelerations and travel into the configuration file, wire, and test. [Migrating from GRBL](/from-grbl) shows where each setting goes. Careful with [G28](/g28) in old jobs, it depends on the mode.
 
-### In Smoothie world
+## Beyond routers
 
-Adding a 4th axis is two lines of configuration (see [6 axis](/6axis)):
+The same board drives a laser, a 3D printer with heaters and extruders, a pick and place machine or a delta robot. If your workshop has several machines, you learn one system.
 
-```
-delta_steps_per_mm     50      # Add A axis config
-delta_max_rate         30000   # Set A axis speed
-```
+{::nomarkdown}
 
-Done. Seriously.
+<div class="lp-row">
+<figure class="lp-f"><img src="https://assets.smoothieware.org/images/learning-diagrams/49-laser-control.svg" alt="Laser power during a move" loading="lazy"><figcaption>The laser fires during cutting moves, with the power you ask for.</figcaption></figure>
+<figure class="lp-f"><img src="/images/landing-pages/delta-geometry.png" alt="Delta printer geometry" loading="lazy"><figcaption>Linear deltas are built in.</figcaption></figure>
+</div>
 
-## Use your existing CNC software
+{:/nomarkdown}
 
-### Works with popular GRBL senders
+## Settings you can read
 
-- **bCNC**: full support, popular choice
-- **CNCjs**: web-based control
-- **Universal G-Code Sender (UGS)**: Java-based sender
-- **Easel**: limited (web-based, GRBL-focused)
-- **Any G-code sender**: standard G-code over USB or network
-- **Smoopi**: a Raspberry Pi based touch interface created specifically for Smoothieboard ([GitHub](https://github.com/wolfmanjm/kivy-smoothie-host))
+Instead of remembering what a numbered setting does, you read a line with a name on it, and write a comment next to it about why you chose that value.
 
-### CAM software integration
+## Add things without running out
 
-- **Fusion 360**: post-processor available
-- **Vectric (VCarve, Aspire)**: standard G-code output works
-- **Estlcam**: compatible
-- **FreeCAD Path**: works great
-- **FlatCAM**: PCB milling support
+A [handwheel](/mpg), a [button box](/button-box), coolant, dust extraction, a probe and a tool setter can live on the same board. Two motors on one axis can align themselves.
 
-### You don't need to change your workflow
+## The network
 
-Same CAM, same sender, better controller.
+Open a network shell to your machine, or drop files on it with FTP. A machine in a dusty shed doesn't need a computer next to it any more.
 
-## Still open-source, just more powerful
+## Go back if you like
 
-### OSHWA certified open hardware
+Nothing locks you in. Your G-code is still G-code.
 
-- Certification: FR000021
-- License: GPLv3 (firmware) and CERN-OHL (hardware)
-- Design files: all on GitHub
-- You can build it, modify it, sell it and fix it
-- Community: 15 years of development, active contributors
+## What Smoothie can do that you may be missing
 
-### Unlike closed-source alternatives
+* Run linear deltas, rotary deltas, SCARA and CoreXY, chosen in the configuration
+* Control heaters with PID, if your machine ever grows an extruder or a heated chamber
+* Probe grids to follow an uneven surface
+* Run canned drilling cycles
+* Tie any spare output to a G-code of your choice
 
-- No vendor lock-in
-- No proprietary formats
-- No license fees
-- Community-driven development
-- Repairable hardware
+## One evening to find out
 
-### For GRBL users who value open-source
+Keep your old board in a drawer. Wire the Smoothieboard, copy your numbers across, home the machine and run an air cut of a job you know well.
 
-You get the same open ethos, with hardware that matches the ambition of your projects.
+## Pick your board
 
-## Common questions from GRBL users
+### v2 Prime, $230
 
-**Is Smoothie compatible with GRBL G-code?**
-Yes. Standard G-code (RS274/NGC) works on both. If your CAM outputs GRBL G-code, it will work on Smoothie.
+Four motor drivers on the board, power outputs for heaters and fans, and expansion headers for everything you will think of later. This is the one most people want.
 
-**Will my GRBL sender (bCNC, UGS) work with Smoothie?**
-Yes. Most GRBL senders work fine with Smoothie. Some GRBL-specific features won't work, but the core functionality is there. See [GRBL mode](/grbl-mode).
+It comes in two versions : TMC2660 for motors from about 1.2 to 2.2 A, and TMC2590 for bigger motors, up to about 4.6 A ( those drivers may want a heatsink or a fan ).
 
-**Can I use Fusion 360 / VCarve / etc. with Smoothie?**
-Absolutely. Any CAM that outputs G-code works. Fusion 360 even has Smoothie post-processors.
+{::nomarkdown}
 
-**Do I need to relearn everything?**
-No. If you know GRBL, you know most of Smoothie (the older page said 90%). The main difference is the text-file configuration instead of `$$` commands.
+<div class="lp-row">
+<figure class="lp-f"><img src="https://assets.smoothieware.org/images/extensions/equipment/smoothieboard-v2-prime-2660.webp" alt="Smoothieboard v2 Prime seen from above" loading="lazy"><figcaption>Smoothieboard v2 Prime.</figcaption></figure>
+<figure class="lp-f"><img src="/images/landing-pages/prime-2590.png" alt="Top view of the TMC2590 version of the v2 Prime" loading="lazy"><figcaption>The TMC2590 version, with screw terminals for the motors.</figcaption></figure>
+</div>
 
-**What about `$$` settings from GRBL?**
-Smoothie uses `config.txt` instead. [Migrating from GRBL](/from-grbl) shows the GRBL `$$` settings and their Smoothie equivalents.
+{:/nomarkdown}
 
-**Is Smoothie harder to set up than GRBL?**
-No. Wiring is similar. Configuration is arguably easier (a text file instead of recompiling). The documentation is more extensive.
+{::nomarkdown}
 
-**Why not just use GRBL-32?**
-GRBL-32 exists but is less mature and less supported. Smoothie has 15 years of development, a larger community and more documentation.
+<div class="lp-buy"><a href="https://www.robosprout.com/product/smoothieboard-v2-prime-2/">Buy the v2 Prime ( $230 )</a><a href="/community">Ask the community</a></div>
 
-**Can I go back to GRBL if I don't like it?**
-Technically yes, since the wiring is similar, but the older page claimed that GRBL users who switch to Smoothie don't go back, because you won't want to give up the extra power.
+{:/nomarkdown}
 
-## Ready to leave GRBL's limits behind
+### v2 Core, $180
 
-### Smoothieboard v2 Prime, $200
+The same processor, network, SD card and inputs as the Prime, without on-board motor drivers. If your machine has big external drivers or servos anyway, why pay for drivers you will not use ?
 
-#### What you get
+Add the 6 axis breakout ( $50 ) and you have tidy connectors for six external drivers.
 
-- STM32H745 dual-core 32-bit controller
-- 1MB Flash + 1MB RAM (30x more than GRBL)
-- Native 6-axis support
-- Ethernet + USB connectivity
-- 63 GPIO for expansion
-- Pre-flashed firmware
-- Comprehensive documentation
+{::nomarkdown}
 
-#### Resources for GRBL migrants
+<div class="lp-row">
+<figure class="lp-f"><img src="/images/landing-pages/smoothieboard-v2-core-cutout.webp" alt="Photo of a Smoothieboard v2 Core" loading="lazy"><figcaption>Smoothieboard v2 Core : the same brain, for people who bring their own motor drivers.</figcaption></figure>
+<figure class="lp-f"><img src="/images/landing-pages/smoothieboard-v2-core-6-axis-breakout-cutout.webp" alt="A v2 Core connected to the 6 axis breakout with ribbon cables" loading="lazy"><figcaption>A v2 Core and the 6 axis breakout, for six external drivers.</figcaption></figure>
+</div>
 
-- [Migrating from GRBL](/from-grbl): GRBL `$$` settings and their Smoothie equivalents
-- [bCNC setup](/bcnc)
-- Universal G-Code Sender (UGS) setup guide (not written yet, as on the older page; senders in general are covered in [connecting to Smoothie](/connecting-smoothie))
-- [6 axis](/6axis): multi-axis configuration examples
-- Forum support for ex-GRBL users
+{:/nomarkdown}
 
-#### Where to buy
+{::nomarkdown}
 
-- [Robosprout (USA)](https://www.robosprout.com), ships worldwide
+<div class="lp-buy"><a href="https://www.robosprout.com/product/smoothieboard-v2-core-2/">Buy the v2 Core ( $180 )</a><a href="/community">Ask the community</a></div>
 
-### Summary
+{:/nomarkdown}
 
-- OSHWA certified open hardware (FR000021)
-- 1MB RAM against the limited memory of an 8-bit board
-- Native 6-axis support
-- Text-file configuration
-- Auto-updates over the Internet (can be disabled)
+Prices are the ones listed by [RoboSprout](https://www.robosprout.com/product-category/smoothieboards/) in December 2026, check the shop for today's price and stock.
 
-Smoothieboard v2 is OSHWA certified open hardware (FR000021). 15 years of proven performance. The logical upgrade path for GRBL users who need more power, axes and flexibility.
+## Why people like Smoothie
 
-Found an error on this page? [Contact us](mailto:wolf.arthur@gmail.com), we'd appreciate it.
+### Your whole machine is a text file
 
-## Before you change controllers
+All of the configuration is in a file on the SD card. Open it in any text editor, change a number, save, and reset the board. No need to recompile or flash the board, no toolchain to install, no afternoon lost to a build error.
 
-Before you change controllers, make a copy of the GRBL settings and note the steps per millimeter, travel, homing direction, and speed limits for each axis. Use [migrating from GRBL](/from-grbl) to translate them into a Smoothie configuration file.
+Your machine's setup is also very easy to back up, to compare with last week's, or to send to a friend who asks how you did it.
 
-## Keep the sender and firmware in agreement
+### A lot of processor for the job
 
-Use [GRBL mode](/grbl-mode) if the sender expects GRBL commands or status replies. Check [G28](/g28) before running an old job. Depending on the mode, it can home the axes or move to a stored point. Test the sender before relying on its hold or resume controls.
+Smoothieboard v2 runs on an STM32H745, a 32 bit ARM chip running at 480 MHz, with 1 MB of RAM and 2 MB of flash. The firmware looks ahead through your moves and keeps the speed up through corners, so long files made of tiny segments run smoothly.
 
-## Check the hardware
+### It runs your job by itself
 
-If you need extra axes, compare the motors and drives with the drivers and connectors on the [board you are considering](/smoothieboards). Use the [CNC mill guide](/cnc-mill-guide) for motor direction, endstop wiring, and spindle checks.
+Put your G-code file on the SD card and the board plays it. You can follow the progress, suspend, resume or abort. No computer needs to stay awake next to the machine.
+
+### It is on your network
+
+There is an Ethernet port on the board. Send commands to your machine over the network, and move files to the SD card with FTP. USB works too, as a serial port, or to see the SD card from your computer.
+
+### Everything is open
+
+Firmware and hardware are open source ( the board is certified Open Source Hardware, FR000021 ). The schematics are public, so you can repair your board, understand it, or build on it. Nobody can switch your machine off from far away, or stop selling you the right to use it.
+
+### Made to be extended
+
+Nine 10-pin expansion headers give you pins for SPI, I2C, UART, PWM and analog inputs. Add a handwheel, a button box, more drivers, a display of your positions, or something of your own. And if the firmware does not do what you want, you can write the module yourself, it is C++ and the community is happy to help.
+
+## New in Smoothie v2
+
+Smoothie v2 keeps getting new things. Recently :
+
+* [Real-time feed hold and resume](/feed-hold), to pause a move in the middle
+* [Two motors on one axis](/actuator-slaving), for wide gantries, with independent alignment
+* [Handwheels ( MPG )](/mpg) to jog your axes
+* [Button boxes](/button-box) that run your own G-code macros
+* [Lathe threading](/lathe) with a spindle encoder ( still a work in progress )
+* [Subroutines in G-code](/subroutines) ( a limited set for now )
+
+See the [list of new features](/new-features).
+
+## Get one
+
+{::nomarkdown}
+
+<p class="lp-lead">Get a board, wire it up, and edit one text file.</p>
+
+{:/nomarkdown}
+
+{::nomarkdown}
+
+<div class="lp-buy"><a href="#pick-your-board">Compare Prime and Core</a><a href="/community">Ask the community</a></div>
+
+{:/nomarkdown}
+Start with [migrating from GRBL](/from-grbl).
+
+Not sure it fits your machine ? [Ask the community](/community), and bring the details of your motors, drivers and power supplies.
+
+<!-- ext-boards -->
+
+## Extension boards : more than 150 of them
+
+When your machine outgrows its first controller, you add a board instead of starting over.
+
+We have **more than 150 extension boards**, each with its own page which tells you what it does and how it connects. Some are new designs which haven't been built or tested yet, and some are older ones : read the board's page before you order or build it.
+
+{::nomarkdown}
+<figure class="lp-f lp-wired"><a href="/extensions/external-step-dir-signal-breakout"><img src="/images/landing-pages/ext-wired-stepdir.webp" alt="Wiring drawing : a v2 Prime connected to the external step and direction breakout with one cable" loading="lazy"></a><figcaption>The external step/direction breakout on a v2 Prime : one cable, and you have three axes for your big external drivers.</figcaption></figure>
+<div class="lp-cards">
+<a class="lp-card" href="/extensions/laser-psu-adapter-board"><img src="https://assets.smoothieware.org/images/extensions/laser-psu-adapter-board/directory-top-3a707211.webp" alt="Laser PSU adapter board, top view drawing" loading="lazy"><strong>Laser PSU adapter board</strong><span>This control adapter combines a CO2 laser PSU PWM/TTL interface with four separately observable protection-loop inputs.</span></a>
+<a class="lp-card" href="/extensions/analog-spindle-control-breakout"><img src="https://assets.smoothieware.org/images/extensions/analog-spindle-control-breakout/directory-top-47012d31.webp" alt="Analog spindle control breakout (Bouni), top view drawing" loading="lazy"><strong>Analog spindle control breakout (Bouni)</strong><span>Converts a controller PWM signal into an analog speed command and provides separate run control.</span></a>
+<a class="lp-card" href="/extensions/single-channel-large-mosfet-output"><img src="https://assets.smoothieware.org/images/extensions/single-channel-large-mosfet-output/directory-top-4b64cf35.webp" alt="Single-Channel Large Mosfet output, top view drawing" loading="lazy"><strong>Single-Channel Large Mosfet output</strong><span>A low-side DC switch that drives one separately powered load such as a heater or fan bank.</span></a>
+<a class="lp-card" href="/extensions/endstop-inputs-basic"><img src="https://assets.smoothieware.org/images/extensions/endstop-inputs-basic/directory-top-7741ae4d.webp" alt="Endstop inputs (basic), top view drawing" loading="lazy"><strong>Endstop inputs (basic)</strong><span>Connects seven switches to one controller cable, each with its own light and filter.</span></a>
+<a class="lp-card" href="/extensions/rotary-encoder-handwheel-interface"><img src="https://assets.smoothieware.org/images/extensions/rotary-encoder-handwheel-interface/directory-top-643cbac8.webp" alt="Handwheel encoder interface, top view drawing" loading="lazy"><strong>Handwheel encoder interface</strong><span>Connects a 5 V jogging handwheel or encoder to the controller.</span></a>
+</div>
+<p class="lp-buy"><a href="/extension-boards">See the full list of extension boards</a></p>
+{:/nomarkdown}

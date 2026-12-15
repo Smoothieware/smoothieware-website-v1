@@ -19,8 +19,8 @@ Only basic ideas, actual logo would need to be much more refined, but schematica
 
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
-  <a href="https://assets.smoothieware.org/images/recovered/smoothieboard-fritzing-logo.png">
-    <img src="https://assets.smoothieware.org/images/recovered/smoothieboard-fritzing-logo.png" alt="Smoothieboard Fritzing Logo" style="width: 400px; max-width: 100%; height: auto;"/>
+  <a href="/images/smoothieboard-v1/smoothieboard-v1-fritzing-logo.svg">
+    <img src="/images/smoothieboard-v1/smoothieboard-v1-fritzing-logo.svg" alt="Smoothieboard Fritzing Logo" style="width: 400px; max-width: 100%; height: auto;"/>
   </a>
 </div>
 {:/nomarkdown}

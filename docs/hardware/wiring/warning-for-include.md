@@ -22,9 +22,9 @@ Before you power up, go through the checks below. See [how to wire](/how-to-wire
   <strong>Power Polarity Warning</strong>
 
   <div style="text-align: center; margin: 1rem 0;">
-    <a href="/images/smoothieboard-v1-power-polarity.png">
-  <img src="/images/smoothieboard-v1-power-polarity.png" alt="Power connections" loading="lazy" style="display: block; width: 100%; max-width: 900px; height: auto; margin: 1rem auto;"/>
-</a>
+    <a href="/images/smoothieboard-v1/smoothieboard-v1-power-polarity.svg">
+      <img src="/images/smoothieboard-v1/smoothieboard-v1-power-polarity.svg" alt="Power connections" style="max-width: 100%; height: auto;"/>
+    </a>
     <p style="font-style: italic; margin-top: 0.5rem;">Note the inversion between the 5mm and 3.5mm connectors</p>
   </div>
 
@@ -139,7 +139,7 @@ Before you power up, go through the checks below. See [how to wire](/how-to-wire
   <ul>
     <li>Plugging 12-24v (motor power) into anything you are not supposed to. Like the 5V line, or an end-stop or thermistor input for example. Problems with the 5V or 3.3V power are not as much of a problem, as the board is 5V-tolerant, so wrong connections and shorts should be okay as long as they do not last too long. A short on a logic supply can still damage the board. Check the <a href="/pinout">pinout</a> before connecting a 5 V signal, especially to an analog input.</li>
     <li>Shorting 12-24v to anything else, which is essentially the same as plugging it into a place you are not supposed to (see above). This can happen by dropping a metal object onto the board, bad soldering, loose wires, un-protected wires, etc ...</li>
-    <li>Using an inductive load (like a motor, fan or solenoid) on a MOSFET, without a diode across (see Fan documentation).</li>
+    <li>Switching an inductive load without the protection required for that output. For a fan, check the <a href="/printer-fans#fan-output-protection">board revision and diode orientation</a>.</li>
   </ul>
 
   <p><strong>The general idea here is:</strong> always make sure everything is clean, and double-check everything <strong>before</strong> turning the power on. You can not learn by making mistakes here, as mistakes will likely cost you your board.</p>

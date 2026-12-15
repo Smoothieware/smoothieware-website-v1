@@ -3,6 +3,8 @@ permalink: /landing-page-3d-printing
 title: "3D printing with Smoothie"
 ---
 
+{::nomarkdown}
+
 <span id="32-bit-3d-printing-fast-prints-smooth-motion"></span>
 <span id="is-your-8-bit-board-holding-your-printer-back"></span>
 <span id="32-bit-power-with-reprap-simplicity"></span>
@@ -39,395 +41,232 @@ title: "3D printing with Smoothie"
 <span id="where-to-buy"></span>
 <span id="upgrade-your-3d-printer-to-32-bit-1"></span>
 
-Smoothieboard V2 is a 32-bit controller that you configure by editing a text file, so changing a setting does not mean recompiling firmware. Fast prints, smooth motion and plenty of room to expand. It works with Cartesian, delta, CoreXY and other printers. The open source upgrade for your printer. Smoothieboard V2 Prime costs $200 at [Robosprout](https://www.robosprout.com).
+{:/nomarkdown}
 
-- Used in RepRap builds for many years (the older page said thousands of builds, which we have not counted).
-- Configuration in a text file, no firmware recompilation.
-- 63 GPIO, enough for multiple materials and extra sensors.
-- Works with your existing slicer and host software.
+{::nomarkdown}
 
-If you are building or rebuilding a printer, use the [3D printer guide](/3d-printer-guide) to get the board wired and moving. If you are choosing between controllers, see [Smoothie on a 3D printer](/landing-page-3d-printer) for the board and firmware checks.
+<p class="lp-lead">Smoothieboard v2 runs your printer from one open board, and you set it up in a text file.</p>
 
-## Set up the printer
+{:/nomarkdown}
 
-Select the machine's kinematics, check [motor direction and wiring](/stepper-motors), and set up [homing](/guide-endstops) before you try a print. Calibrate the [extruder](/extruder-guide) and check that each sensor reads the right temperature before tuning the [hotend or bed](/temperaturecontrol).
+{::nomarkdown}
 
-## Run a print
-
-Slice your model to G-code for the machine you configured. See [connecting to Smoothie](/connecting-smoothie) to send files from a computer. If you want more than one tool, see [multiple extruders](/multiple-extruders) before you plan the wiring.
-
-## Limits of 8-bit boards
-
-Common frustrations with 8-bit boards running Marlin:
-
-- Recompiling Marlin for every change: change the PID values, recompile. New stepper driver, recompile. Different hotend, recompile.
-- Memory limits: large, detailed models may not print.
-- Speed: the board stutters above a certain speed.
-- Pins: you want multi-material but ran out of pins.
-- Motion quality: ringing and artifacts at high acceleration.
-- Configuration: Marlin configuration files are cryptic.
-
-If you have spent hours fighting PlatformIO errors, searching for the right Marlin configuration, recompiling firmware for tiny changes, or wondering why "just changing a number" requires compilation, there is another way.
-
-## What Smoothie changes
-
-### Configuration
-
-- Text-file editing: open `config.txt`, edit, save, reboot.
-- No compilation: change PID values, speeds and steps per millimeter directly.
-- Easy experimentation: try settings and revert if needed.
-- Well documented: 250+ pages of configuration documentation.
-
-### Performance
-
-- Fast prints: the 32-bit processor handles high speeds smoothly.
-- Better motion: advanced trajectory planning.
-- No stuttering: the 400MHz processor is not a bottleneck.
-- Large files: 1MB of RAM loads detailed models.
-
-### Expandability
-
-- Multi-material: 5+ extruders possible (63 GPIO).
-- Chamber heaters: multiple heater control.
-- Filament sensors: runout and encoder-based monitoring.
-- Chamber temperature: additional thermistor inputs.
-- Custom features: the module system lets you add your own.
-
-## Compatible printers
-
-Smoothieboard can be used with virtually any 3D printer, from vintage RepRap models to the latest CoreXY designs. If your printer needs a controller upgrade, Smoothieboard is a candidate.
-
-### Cartesian (Prusa-style): 100+ models
-
-**Prusa i3 Family:**
-- Prusa i3 MK2, MK2S, MK2.5, MK3, MK3S
-- Prusa i3 clones (MakerFarm Pheobus, Wanhao Duplicator i3)
-- Original Prusa i3, Prusa i3 steel
-- Prusa i3 variants (bear upgrades, etc.)
-
-**Creality Ender Series:**
-- Ender 2, Ender 3, Ender 3 Pro, Ender 3 V2
-- Ender 3 Max, Ender 5, Ender 5 Pro
-- Ender 5 Plus, Ender 6 (CoreXY)
-- CR-10, CR-10S, CR-10S4, CR-10S5
-- CR-20, CR-20 Pro, CR-30 (3-in-1 out)
-- CR-X, CR-X Pro (dual extruder)
-
-**Anycubic Series:**
-- Anycubic i3 Mega, i3 Mega S, i3 Mega X
-- Anycubic i3 Mega Pro, Predator (Delta)
-- Anycubic Chiron, Kossel, 4Max Pro
-- Anycubic Kobra, Kobra Plus
-
-**Other Popular Cartesian Models:**
-- Artillery Sidewinder X1, X2
-- Qidi X-Max, X-Carbon, X-Plus
-- Tronxy X5SA, X5SA Pro, X5SA Pro 2
-- TEVO Tornado, Black Widow, Tarantula
-- Monoprice Select Mini, Mini Pro
-- Wanhao Duplicator i3 Plus, i3 Mini
-- JGAurora A5, A5S, A6
-- Zonestar Z8, Z8S2, Z9
-- Creality LD-002, LD-002H (Resin)
-- Elegoo Mars, Mars 2, Mars 3 (Resin)
-- Anycubic Photon, Photon S, Photon Mono (Resin)
-- Tenlog D3, D3 Pro (dual extruder)
-
-### CoreXY: 50+ models
-
-**Voron Series:**
-- Voron 2.1, 2.2, 2.3, 2.4, 2.4 R2
-- Voron Switchwire, Legacy Mini
-- Voron Trident, V0, V0.2, V0.2 R1
-- Voron V1.8, V2.1 Legacy
-- Custom Voron builds and variants
-
-**RatRig Series:**
-- RatRig V-Core 3, V-Core 3.1, V-Core 3.2
-- RatRig V-Minion, V-Cast
-- Custom RatRig builds
-
-**Other CoreXY Models:**
-- HevORT AB, AB+ (standard, large format)
-- Jubilee (multi-tool)
-- HyperCube, HyperCube Evolution
-- D-bot, E-dbot (DIY designs)
-- CoreXY 300, CoreXY 500 (custom sizes)
-- Flying Bear Ghost, Ghost 5
-- Micromake C1, C1 Pro
-- FT-5 R2, FT-6
-- Custom CoreXY printers
-
-### Delta: 30+ models
-
-**Rostock Series:**
-- Rostock Max v2, v3
-- Rostock v1, v2
-- Mini Kossel, Kossel Clear, Kossel XL
-- Kossel 250, 300, 800
-
-**Other Delta Models:**
-- Anycubic Predator, Kossel
-- FLSUN Super FDM, QQ, delta
-- FLSUN Q5, Speeder, T3
-- Deltaprintr (various sizes)
-- SeeMeCNC Rostock MAX v2, v3
-- Delta Tower 3D (custom)
-- Various open-source delta designs
-
-### SCARA and other kinematics: 20+ models
-
-**SCARA Printers:**
-- Morgan SCARA
-- Thor SCARA
-- SCARA (various DIY designs)
-- Arm-based printers
-
-**Specialty Kinematics:**
-- H-Bot (various implementations)
-- Markforged-style kinematics
-- Belt printers (fast printing)
-- Polar printers (rare)
-- Custom kinematics experiments
-
-### Legacy and discontinued models (refurbishment target)
-
-**RepRap Era:**
-- Prusa Mendel (i1, i2)
-- Prusa i3 (original versions)
-- Huxley, Mendel Max
-- RepRap Wallace, Wilson
-- Rostock (original delta)
-
-**Early Commercial:**
-- Solidoodle 3, 4
-- Type A Machines Series 1
-- CubeX, Cube 3D printers
-- 3D Systems Cube
-- Leapfrog Creatr
-- Bukobot, Bukito
-- Portabee, 3D Touch
-
-**Chinese Early Models:**
-- Wanhao Duplicator 4, 4S, 5, 5S
-- JGAurora A1, A2, A3
-- Sunhokey Y-Frame
-- Rostock mini (early versions)
-- Printrbot Simple, Plus, Play
-- Robo 3D R1, R1+
-
-**Industrial and Professional:**
-- Various industrial FDM printers
-- Professional-grade machines needing controller upgrades
-- Educational institution printers
-- Small business production printers
-
-**Total: 200+ 3D printer models**
-Smoothieboard can be used with virtually any 3D printer, from vintage RepRap models to the latest CoreXY designs. If your 3D printer needs a controller upgrade, Smoothieboard is the solution.
-
-**Kinematics handled by the firmware:**
-- Linear delta math
-- CoreXY transformations
-- SCARA calculations
-- Custom arm solutions
-
-## Smoothie compared to Marlin
-
-| Feature | Marlin (8-bit) | Smoothieboard V2 |
-|---------|----------------|------------------|
-| **Processor** | ATmega2560 @ 16MHz | STM32H745 @ 400MHz |
-| **Memory** | 8-16KB RAM | 1MB RAM |
-| **Configuration** | Recompile firmware | Edit text file |
-| **Setup change time** | Requires significant time | 30 seconds |
-| **PID tuning** | Recompile | Change 3 numbers |
-| **Steps/mm change** | Recompile | Edit text file |
-| **Speed limit** | ~150mm/s smooth | 300mm/s+ possible |
-| **Expansion** | Few pins left | 63 GPIO |
-| **Learning curve** | High (firmware dev) | Low (text editing) |
-| **Open source** | Firmware only | OSHWA hardware and firmware |
-
-### Example: changing steps/mm
-
-**Marlin:**
-1. Edit `Configuration.h`.
-2. Install PlatformIO or the Arduino IDE.
-3. Set up the build environment.
-4. Compile the firmware (this takes significant time).
-5. Upload it via USB.
-6. Hope you did not break something.
-7. Test.
-8. Repeat if wrong.
-
-Total time: significant time and effort.
-
-**Smoothie:**
-1. Open `config.txt`.
-2. Change the `steps_per_mm` values.
-3. Save the file.
-4. Reboot the board.
-
-This takes about 30 seconds.
-
-## Compared to Klipper
-
-Smoothie is a standalone controller, neither Klipper nor Marlin.
-
-- No Raspberry Pi required: one device, not two.
-- Simpler setup: no SD card images, SSH or separate configuration.
-- Lower cost: no Pi needed ($35-75 saved).
-
-### When to choose Smoothie
-
-- You want simplicity (standalone).
-- You do not want to manage a Pi.
-- You value OSHWA open hardware.
-- You do not need the newest features.
-
-### When to choose Klipper
-
-- You want specific Klipper-only features.
-- You already have a Pi.
-- You are comfortable with Linux.
-- You want the absolute fastest speeds.
-
-## Expand your printer
-
-### Multi-material printing
-
-- Support for 2-10 extruders.
-- Independent heater control per extruder.
-- Tool change scripting.
-- Plenty of GPIO for solenoids, servos, etc.
-
-### Chamber control
-
-- Heated chamber support.
-- Chamber temperature monitoring.
-- Exhaust fan control based on temperature.
-- Safety interlocks.
-
-### Filament management
-
-- Filament runout sensors.
-- Encoder-based filament monitoring (detects jams).
-- Auto-pause on runout.
-- Resume after filament change.
-
-### Advanced sensors
-
-- Inductive and capacitive bed probing.
-- BLTouch support.
-- Strain gauge bed leveling.
-- Custom sensor integration.
-
-## Configuration example
-
-A V1-style `config.txt` excerpt for a hotend and a heated bed:
-
-```
-# Extruder
-extruder.hotend.enable              true
-extruder.hotend.steps_per_mm        140
-extruder.hotend.max_speed           50
-
-# Hotend Temperature
-temperature_control.hotend.enable   true
-temperature_control.hotend.thermistor_pin  0.23
-temperature_control.hotend.heater_pin      2.7
-temperature_control.hotend.thermistor      EPCOS100K
-temperature_control.hotend.set_m_code      104
-temperature_control.hotend.set_and_wait_m_code  109
+<div class="lp-buy"><a href="#pick-your-board">Compare Prime and Core</a><a href="/community">Ask the community</a></div>
 
-# Bed Temperature
-temperature_control.bed.enable      true
-temperature_control.bed.thermistor_pin  0.24
-temperature_control.bed.heater_pin  2.5
-temperature_control.bed.thermistor  Honeywell100K
-temperature_control.bed.set_m_code  140
-temperature_control.bed.set_and_wait_m_code  190
-```
+{:/nomarkdown}
 
-It is human-readable. To change the PID values, edit 3 numbers, save and reboot.
+{::nomarkdown}
 
-## In the RepRap community
+<figure class="lp-f"><img src="/images/landing-pages/prime-2590.png" alt="Top view of the TMC2590 version of the v2 Prime" loading="lazy"><figcaption>The TMC2590 version, with screw terminals for the motors.</figcaption></figure>
 
-### Community builds
+{:/nomarkdown}
 
-- Prusa i3 upgrades
-- Voron 2.4 builds
-- Custom CoreXY builds
-- Delta printers
-- Multi-material systems (Prusa MMU alternative)
+## From idea to object
 
-### Testimonials
+On a typical printer with a Smoothieboard, a print goes like this :
 
-> "Switched from Marlin on my Voron. Text-file config is SO much better than recompiling for every tweak."
-> -- Voron builder
+* Slice your model with the slicer you already like
+* Put the file on the board, over the network, USB or on the SD card
+* Start it
+* Watch your machine print, and be happy
 
-> "Built a triple-extruder mixing hotend printer. Smoothie's GPIO made it possible."
-> -- Multi-material enthusiast
+## Smooth motion
+Curved models turn into thousands of tiny moves. The 480 MHz processor reads ahead through them and plans speed through the corners, and the drivers can microstep down to 1/256, so your motors move in very fine increments.
 
-## Slicers and host software
+Acceleration, maximum speeds and how hard to take corners are all in your configuration, and many of them can be changed with a G-code while you experiment. Print too fast ? Slow the whole job down on the fly with a speed override.
 
-### Slicers
+## A first layer that sticks
 
-- PrusaSlicer / SuperSlicer: standard G-code.
-- Cura: works great.
-- Simplify3D: full support.
-- IdeaMaker: compatible.
-- Slic3r: original and variants.
+{::nomarkdown}
 
-### Host software
+<div class="lp-row">
+<figure class="lp-f"><img src="https://assets.smoothieware.org/images/learning-diagrams/32-delta-grid.svg" alt="Delta bed grid probing" loading="lazy"><figcaption>Grid leveling on a delta : probe the bed, and Smoothie follows its shape.</figcaption></figure>
+<figure class="lp-f"><img src="https://assets.smoothieware.org/images/learning-diagrams/15-g30-probe-cycle.svg" alt="Probe cycle" loading="lazy"><figcaption>Let the machine find the surface for you.</figcaption></figure>
+</div>
 
-- OctoPrint: popular choice (via Raspberry Pi).
-- Pronterface: direct USB control.
-- Repetier-Host: full support.
-- Web interface: Smoothie's built-in HTTP server.
+{:/nomarkdown}
 
-## Questions
+Probe the bed before a print, and let Smoothie adjust Z as the head moves. It saves a lot of paper-under-the-nozzle sessions.
 
-**Q: Will this work with my Ender 3 / CR-10 / Prusa?**
-A: Yes, if it is a standard 3D printer architecture. Wiring is similar to any control board swap.
+## Stable temperatures
 
-**Q: Is it easier than Marlin to set up?**
-A: Initial wiring is similar. Configuration is much easier (text file instead of firmware compilation).
+{::nomarkdown}
 
-**Q: Can I use OctoPrint?**
-A: Yes. OctoPrint connects via USB or network (Smoothie has built-in Ethernet).
+<figure class="lp-f"><img src="/images/landing-pages/smoothieboard-v2-thermistor-inputs.png" alt="Thermistors on a v2 Prime" loading="lazy"><figcaption>Thermistors plug into their own inputs.</figcaption></figure>
 
-**Q: What about bed leveling (ABL)?**
-A: Supported. BLTouch, inductive probes and capacitive probes all work.
+{:/nomarkdown}
 
-**Q: Will my sliced G-code work?**
-A: Yes. Standard G-code from PrusaSlicer, Cura, etc. works.
+Run PID autotune once for your hotend and bed, at the temperature you print at. Many common thermistors are already known to the firmware, you just name yours.
 
-**Q: Can I add more extruders later?**
-A: Yes. Add more extruder modules in the configuration and wire up the hardware.
 
-**Q: Is it faster than my current 8-bit board?**
-A: The processor is faster, and motion is smoother at high speeds. Whether you can print faster depends on your mechanical setup.
+{::nomarkdown}
 
-**Q: What advanced features does it have?**
-A: Smoothie has advanced motion control, excellent print quality and a comprehensive feature set. Different firmware options emphasize different capabilities.
+<sl-alert variant="danger" open><sl-icon slot="icon" name="exclamation-octagon"></sl-icon>Heaters can start fires, and fires will kill you. Never leave a new setup heating unattended.</sl-alert>
 
-## Getting a board
+{:/nomarkdown}
 
-Smoothieboard V2 Prime costs $200.
+## Experiment
 
-### 3D printing resources
+{::nomarkdown}
 
-- 3D printer wiring guide
-- Sample configurations (Cartesian, delta, CoreXY)
-- OctoPrint setup
-- Slicer configuration
-- Forum support for printer builders
+<div class="lp-row">
+<figure class="lp-f"><img src="https://assets.smoothieware.org/images/learning-diagrams/46-extruder-path.svg" alt="Filament path of an extruder" loading="lazy"><figcaption>From the spool to the nozzle.</figcaption></figure>
+<figure class="lp-f"><img src="https://assets.smoothieware.org/images/learning-diagrams/48-extruder-options.svg" alt="Extruder arrangements" loading="lazy"><figcaption>Direct, Bowden, one or several : Smoothie drives them.</figcaption></figure>
+</div>
 
-### Where to buy
+{:/nomarkdown}
 
-- [Robosprout (USA)](https://www.robosprout.com), ships worldwide.
+Pellet extruder, two colors, a printer arm of your own design ? People do this sort of thing with Smoothie. Wiring a new output is a few lines in a text file, and custom behaviour can be as simple as a G-code macro on a button.
 
-Smoothieboard V2 is OSHWA certified open hardware (FR000021). Smoothie has been used in the RepRap community for about 15 years, by what the older page called thousands of 3D printing enthusiasts worldwide.
+## Your files, your machine
 
-In short: no more Marlin recompilation, 32-bit performance, multi-material ready, text-file configuration.
+There is no account to create and no cloud to depend on. The machine works the same on the day your internet doesn't.
 
-**Found an error on this page? [Contact us](mailto:wolf.arthur@gmail.com), we would appreciate it.**
+## When something goes wrong
+
+Prints fail. What matters is how much it costs you. Suspend a print to clear a blob, then resume. Abort it cleanly. Put a [kill button](/killbutton) on the frame, and let a [filament detector](/filament-detector) keep an eye on the spool.
+
+If a switch or a temperature misbehaves, you can ask the board what it sees from the console, which is a lot quicker than guessing.
+
+## Settings that stay with the machine
+
+Because steps per millimeter, acceleration, bed size and thermistor types live on the printer, your slicer only has to care about the plastic. Change computers, and the printer doesn't notice.
+
+Keep a copy of your configuration file somewhere safe. If you ever break your setup, copy it back, reset, and you are where you were.
+
+## Little comforts
+
+Jog the head from your computer, or with a [handwheel](/mpg). Bind your filament change or bed leveling routine to a [button](/button-box). Turn the lights on with a G-code at the start of a print and off at the end.
+
+## Materials
+
+PLA on a cold afternoon, PETG on a warm bed, or something that wants a very hot nozzle : temperatures are set from your slicer, and the board holds them. Define the maximum temperature of each heater in the configuration, and Smoothie stops if it goes past it.
+
+## Speed against quality
+
+Slower for the model you will show people, faster for the bracket nobody will see. You can override the speed of a running print, change acceleration with a G-code, and find where your printer starts to ring. Then write down the numbers you like.
+
+## Pick your board
+
+### v2 Prime, $230
+
+Four motor drivers on the board, power outputs for heaters and fans, and expansion headers for everything you will think of later. This is the one most people want.
+
+It comes in two versions : TMC2660 for motors from about 1.2 to 2.2 A, and TMC2590 for bigger motors, up to about 4.6 A ( those drivers may want a heatsink or a fan ).
+
+{::nomarkdown}
+
+<div class="lp-row">
+<figure class="lp-f"><img src="https://assets.smoothieware.org/images/extensions/equipment/smoothieboard-v2-prime-2660.webp" alt="Smoothieboard v2 Prime seen from above" loading="lazy"><figcaption>Smoothieboard v2 Prime.</figcaption></figure>
+
+</div>
+
+{:/nomarkdown}
+
+{::nomarkdown}
+
+<div class="lp-buy"><a href="https://www.robosprout.com/product/smoothieboard-v2-prime-2/">Buy the v2 Prime ( $230 )</a><a href="/community">Ask the community</a></div>
+
+{:/nomarkdown}
+
+### v2 Core, $180
+
+The same processor, network, SD card and inputs as the Prime, without on-board motor drivers. If your machine has big external drivers or servos anyway, why pay for drivers you will not use ?
+
+Add the 6 axis breakout ( $50 ) and you have tidy connectors for six external drivers.
+
+{::nomarkdown}
+
+<div class="lp-row">
+<figure class="lp-f"><img src="/images/landing-pages/smoothieboard-v2-core-cutout.webp" alt="Photo of a Smoothieboard v2 Core" loading="lazy"><figcaption>Smoothieboard v2 Core : the same brain, for people who bring their own motor drivers.</figcaption></figure>
+<figure class="lp-f"><img src="/images/landing-pages/smoothieboard-v2-core-6-axis-breakout-cutout.webp" alt="A v2 Core connected to the 6 axis breakout with ribbon cables" loading="lazy"><figcaption>A v2 Core and the 6 axis breakout, for six external drivers.</figcaption></figure>
+</div>
+
+{:/nomarkdown}
+
+{::nomarkdown}
+
+<div class="lp-buy"><a href="https://www.robosprout.com/product/smoothieboard-v2-core-2/">Buy the v2 Core ( $180 )</a><a href="/community">Ask the community</a></div>
+
+{:/nomarkdown}
+
+Prices are the ones listed by [RoboSprout](https://www.robosprout.com/product-category/smoothieboards/) in December 2026, check the shop for today's price and stock.
+
+## Why people like Smoothie
+
+### Your whole machine is a text file
+
+All of the configuration is in a file on the SD card. Open it in any text editor, change a number, save, and reset the board. No need to recompile or flash the board, no toolchain to install, no afternoon lost to a build error.
+
+Your machine's setup is also very easy to back up, to compare with last week's, or to send to a friend who asks how you did it.
+
+### A lot of processor for the job
+
+Smoothieboard v2 runs on an STM32H745, a 32 bit ARM chip running at 480 MHz, with 1 MB of RAM and 2 MB of flash. The firmware looks ahead through your moves and keeps the speed up through corners, so long files made of tiny segments run smoothly.
+
+### It runs your job by itself
+
+Put your G-code file on the SD card and the board plays it. You can follow the progress, suspend, resume or abort. No computer needs to stay awake next to the machine.
+
+### It is on your network
+
+There is an Ethernet port on the board. Send commands to your machine over the network, and move files to the SD card with FTP. USB works too, as a serial port, or to see the SD card from your computer.
+
+### Everything is open
+
+Firmware and hardware are open source ( the board is certified Open Source Hardware, FR000021 ). The schematics are public, so you can repair your board, understand it, or build on it. Nobody can switch your machine off from far away, or stop selling you the right to use it.
+
+### Made to be extended
+
+Nine 10-pin expansion headers give you pins for SPI, I2C, UART, PWM and analog inputs. Add a handwheel, a button box, more drivers, a display of your positions, or something of your own. And if the firmware does not do what you want, you can write the module yourself, it is C++ and the community is happy to help.
+
+## New in Smoothie v2
+
+Smoothie v2 keeps getting new things. Recently :
+
+* [Real-time feed hold and resume](/feed-hold), to pause a move in the middle
+* [Two motors on one axis](/actuator-slaving), for wide gantries, with independent alignment
+* [Handwheels ( MPG )](/mpg) to jog your axes
+* [Button boxes](/button-box) that run your own G-code macros
+* [Lathe threading](/lathe) with a spindle encoder ( still a work in progress )
+* [Subroutines in G-code](/subroutines) ( a limited set for now )
+
+See the [list of new features](/new-features).
+
+## Get one
+
+{::nomarkdown}
+
+<p class="lp-lead">Get a board, wire it up, and edit one text file.</p>
+
+{:/nomarkdown}
+
+{::nomarkdown}
+
+<div class="lp-buy"><a href="#pick-your-board">Compare Prime and Core</a><a href="/community">Ask the community</a></div>
+
+{:/nomarkdown}
+Already have the board on your bench ? The [3D printer guide](/3d-printer-guide) covers every step to a first print.
+
+Not sure it fits your machine ? [Ask the community](/community), and bring the details of your motors, drivers and power supplies.
+
+<!-- ext-boards -->
+
+## Extension boards : more than 150 of them
+
+Print hotter materials, watch your filament, switch your enclosure : there are boards for that.
+
+We have **more than 150 extension boards**, each with its own page which tells you what it does and how it connects. Some are new designs which haven't been built or tested yet, and some are older ones : read the board's page before you order or build it.
+
+{::nomarkdown}
+<figure class="lp-f lp-wired"><a href="/extensions/spi-thermocouple-breakout"><img src="/images/landing-pages/ext-wired-thermocouple.webp" alt="Wiring drawing : a v2 Prime, the thermocouple board and a type K thermocouple, pin by pin" loading="lazy"></a><figcaption>The thermocouple board wired to a v2 Prime, pin by pin.</figcaption></figure>
+<div class="lp-cards">
+<a class="lp-card" href="/extensions/spi-pt100-amplifier-board"><img src="https://assets.smoothieware.org/images/extensions/spi-pt100-amplifier-board/directory-top-d22212ae.webp" alt="SPI PT100 amplifier board, top view drawing" loading="lazy"><strong>SPI PT100 amplifier board</strong><span>This board reads one PT100 resistance with a MAX31865 SPI converter.</span></a>
+<a class="lp-card" href="/extensions/filament-encoder-board"><img src="https://assets.smoothieware.org/images/extensions/filament-encoder-board/directory-top-e7a474bf.webp" alt="Filament encoder board, top view drawing" loading="lazy"><strong>Filament encoder board</strong><span>A magnetic-encoder interface for monitoring filament motion.</span></a>
+<a class="lp-card" href="/extensions/single-channel-large-mosfet-output"><img src="https://assets.smoothieware.org/images/extensions/single-channel-large-mosfet-output/directory-top-4b64cf35.webp" alt="Single-Channel Large Mosfet output, top view drawing" loading="lazy"><strong>Single-Channel Large Mosfet output</strong><span>A low-side DC switch that drives one separately powered load such as a heater or fan bank.</span></a>
+<a class="lp-card" href="/extensions/single-channel-solid-state-relay-output"><img src="https://assets.smoothieware.org/images/extensions/single-channel-solid-state-relay-output/directory-top-bd337e23.webp" alt="Single-channel solid state relay output, top view drawing" loading="lazy"><strong>Single-channel solid state relay output</strong><span>One optically isolated mains switch with a triac, controlled by a 4.5–6 V signal.</span></a>
+<a class="lp-card" href="/extensions/general-purpose-output-servo-board"><img src="https://assets.smoothieware.org/images/extensions/general-purpose-output-servo-board/directory-top-3d371596.webp" alt="Additional general purpose outputs breakout / Servo board, top view drawing" loading="lazy"><strong>Additional general purpose outputs breakout / Servo board</strong><span>Seven UCC27524A-driven output channels present Ground/Power/Signal connectors for compatible external logic loads or servos.</span></a>
+<a class="lp-card" href="/extensions/three-channel-a5984-stepper-driver"><img src="https://assets.smoothieware.org/images/extensions/three-channel-a5984-stepper-driver/directory-top-06ebfe50.webp" alt="Three-channel A5984 stepper driver board, top view drawing" loading="lazy"><strong>Three-channel A5984 stepper driver board</strong><span>Drives three bipolar stepper motors from STEP and DIR, with individual current adjustment and a separate DC motor supply.</span></a>
+</div>
+<p class="lp-buy"><a href="/extension-boards">See the full list of extension boards</a></p>
+{:/nomarkdown}

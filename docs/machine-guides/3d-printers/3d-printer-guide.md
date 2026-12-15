@@ -22,8 +22,8 @@ This guide is a [community](/irc) effort, and this page is a Wiki. Please don't 
 On a typical 3D printer setup, installing a Smoothieboard will mean you do the following things: 
 
 {::nomarkdown}
-<a href="/images/smoothieboard-fritzing.png">
-  <img src="/images/smoothieboard-fritzing.png" alt="Smoothieboard Fritzing" style="float: right; margin-left: 1rem; width: 500px;"/>
+<a href="/images/smoothieboard-v1/smoothieboard-v1.svg">
+  <img src="/images/smoothieboard-v1/smoothieboard-v1.svg" alt="Smoothieboard V1.0a component-side view" style="float: right; margin-left: 1rem; width: 500px;"/>
 </a>
 {:/nomarkdown}
 
@@ -130,21 +130,12 @@ By reading that resistance, we can determine the temperature of a hot-end or a h
 This allows Smoothie to turn the heater on or off depending on the temperature it reads, to achieve the desired temperature.
 
 {::nomarkdown}
-<versioned orientation="vertical">
-<v1>
-<p>There are 4 thermistor inputs, close to the SD card slot.</p>
-<a href="/images/smoothieboard-v1-thermistor-inputs.png">
-  <img src="/images/smoothieboard-v1-thermistor-inputs.png" alt="Thermistor inputs" loading="lazy" style="display: block; width: 100%; max-width: 900px; height: auto; margin: 1rem auto;"/>
+<a href="/images/smoothieboard-v1/smoothieboard-v1-thermistor-inputs.svg">
+  <img src="/images/smoothieboard-v1/smoothieboard-v1-thermistor-inputs.svg" alt="Thermistor inputs" style="width: 300px; height: 200px; float: right; margin-left: 1rem;"/>
 </a>
-</v1>
-<v2>
-<p>There are 3 thermistor inputs, marked T1 to T3.</p>
-<a href="/images/smoothieboard-v2-thermistor-inputs.png">
-  <img src="/images/smoothieboard-v2-thermistor-inputs.png" alt="Thermistor inputs" loading="lazy" style="display: block; width: 100%; max-width: 900px; height: auto; margin: 1rem auto;"/>
-</a>
-</v2>
-</versioned>
 {:/nomarkdown}
+
+There are 4 thermistor inputs, close to the SD card slot.
 
 To wire the thermistor, take the two wires from the thermistor on your hot-end or heated bed, and connect them to one of the pairs of thermistor inputs on the Smoothieboard. Each input is two pins, one for each thermistor wire. There is no polarity to respect.
 
@@ -176,8 +167,8 @@ temperature_control.bed.thermistor_pin       0.24             # Pin for the heat
 You can, however, use any thermistor pin you want for any temperature control module you want.
 
 {::nomarkdown}
-<a href="/images/thermistor-forms.png">
-  <img src="/images/thermistor-forms.png" alt="A thermistor" loading="lazy" style="display: block; width: 100%; max-width: 900px; height: auto; margin: 1rem auto;"/>
+<a href="/images/thermistor.png">
+  <img src="/images/thermistor.png" alt="A thermistor" style="width: 300px; height: 225px; float: right; margin-left: 1rem;"/>
 </a>
 {:/nomarkdown}
 
@@ -318,18 +309,9 @@ This means we will make 4 connections:
 
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
-  <versioned orientation="vertical">
-<v1>
-<a href="/images/smoothieboard-v1-heating-example.png">
-  <img src="/images/smoothieboard-v1-heating-example.png" alt="Example wiring with a hotend and a heated bed" loading="lazy" style="display: block; width: 100%; max-width: 900px; height: auto; margin: 1rem auto;"/>
-</a>
-</v1>
-<v2>
-<a href="/images/smoothieboard-v2-heating-example.png">
-  <img src="/images/smoothieboard-v2-heating-example.png" alt="Example wiring with a hotend and a heated bed" loading="lazy" style="display: block; width: 100%; max-width: 900px; height: auto; margin: 1rem auto;"/>
-</a>
-</v2>
-</versioned>
+  <a href="/images/smoothieboard-v1/smoothieboard-v1-heating-example.svg">
+    <img src="/images/smoothieboard-v1/smoothieboard-v1-heating-example.svg" alt="Example wiring with a hotend and a heated bed" style="min-width: 640px; height: auto;"/>
+  </a>
   <p><em>Note how the mosfets need power provided to their power inputs</em></p>
 </div>
 {:/nomarkdown}
@@ -338,7 +320,7 @@ This means we will make 4 connections:
 
 ## Fans
 
-Fans are important: they help you cool things down.
+For the two fan connections on your board, including a temperature-controlled heatsink fan, see [printer fans](/printer-fans). The jumper, pin numbers and diode drawing below apply to Smoothieboard V1.
 
 On a 3D printer there are two main things you need to cool:
 
@@ -378,18 +360,9 @@ Now wire the fan to the output for that MOSFET (here it is the first small MOSFE
 
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
-  <versioned orientation="vertical">
-<v1>
-<a href="/images/smoothieboard-v1-fan-wiring.png">
-  <img src="/images/smoothieboard-v1-fan-wiring.png" alt="Wiring a fan to a small mosfet" loading="lazy" style="display: block; width: 100%; max-width: 900px; height: auto; margin: 1rem auto;"/>
-</a>
-</v1>
-<v2>
-<a href="/images/smoothieboard-v2-fan-wiring.png">
-  <img src="/images/smoothieboard-v2-fan-wiring.png" alt="Wiring a fan" loading="lazy" style="display: block; width: 100%; max-width: 900px; height: auto; margin: 1rem auto;"/>
-</a>
-</v2>
-</versioned>
+  <a href="/images/smoothieboard-v1/smoothieboard-v1-fan-wiring.svg">
+    <img src="/images/smoothieboard-v1/smoothieboard-v1-fan-wiring.svg" alt="Wiring a fan to a small mosfet" style="min-width: 640px; height: auto;"/>
+  </a>
   <p><em>The fan is wired to the output for the first small mosfet (watch the polarity, and make sure you always add a diode when wiring a fan), and the small mosfets are getting power via their power input. (NB Note - newer revisions of the Smoothieboard now come with the Diodes installed on the Small Mosfets - do a visual check to confirm)</em></p>
 </div>
 {:/nomarkdown}
@@ -401,16 +374,14 @@ You can now control your fan digitally: issue the {::nomarkdown}<mcode>M106</mco
   <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
   <strong>Diode Protection Required:</strong> Fans (and other active loads like solenoids, mechanical relays, motors, anything with a coil) can feed power back into the MOSFET and destroy it.
   <br><br>
-  You likely will be fine for fans with current ratings below 0.25Amps (most common types), however, while it is common practice to omit the diode under that rating, we still require you install one for safety. (Understand: if you do not install a diode and burn your MOSFET because of it, it will be considered user error.) Above this, you need to install a diode across the MOSFET's power output as you are pretty much guaranteed to burn the MOSFET without one.
-  <br><br>
-  <strong>Note:</strong> Newer revisions of the Smoothieboard now come with the Diodes installed on the Small Mosfets - do a visual check to confirm.
+  An early board needs protection even with a small fan. Check which small output you are wiring and whether its flyback diode is fitted. The banded end of an external diode goes to the positive terminal.
 </sl-alert>
 {:/nomarkdown}
 
 <!-- LED 
 ![Version 1.1 and up: Diodes added on a Smoothieboard](images/o8f1o1d.png)
 -->
-Note starting with Smoothieboard version 1.1, **you do not need to do this anymore** on the first two small mosfets, as the diodes are there by default.
+Revision 1.1 added D7 and D8 to the first two small outputs, and D9 for the third on boards with that output fitted.
 
 {::nomarkdown}
 <div style="text-align: center; margin: 2rem 0;">
@@ -423,7 +394,7 @@ Note starting with Smoothieboard version 1.1, **you do not need to do this anymo
 
 The diode should be installed with the white band (negative side of the diode) soldered to the + (positive side) of the power output, and the other side to the - (negative side) of the power output.
 
-Good diodes to use are: 1N5819 or SS14.
+The original examples are 1N5819 and SS14. Check the diode rating against your load. See [fan output protection by board revision](/printer-fans#fan-output-protection).
 
 {% include _includes/chapter.md file="modules/endstops-probes/z-probe-guide-for-include.md" title="Z-Probe Guide" anchor="z-probe-guide" %}
 

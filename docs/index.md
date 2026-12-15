@@ -17,22 +17,12 @@ description: "Set up Smoothieboard with Smoothieware for laser cutters, CNC mill
 {:/nomarkdown}
 
 {::nomarkdown}
-<div id="v2-announcement-container" style="position: relative;">
+<div id="v2-announcement-container">
   <sl-alert id="v2-announcement" variant="primary" open>
     <sl-icon slot="icon" name="rocket-takeoff"></sl-icon>
-    <div style="display:flex;align-items:center;gap:15px;">
-      <a href="https://www.robosprout.com/product-category/smoothieboards" style = "font-size:clamp(28px,8vw,48px);font-weight:bold;">SmoothieBoard v2 is HERE!</a>
-      <a href="/images/fiesta-junina.png">
-        <img src="/images/fiesta-junina.png" alt="Party" style="width:50px;height:50px;"/>
-      </a>
-    </div>
+    <a href="/getting-smoothieboard#choose-a-v2-board" style="font-size:clamp(28px,8vw,48px);font-weight:bold;">Choose your Smoothieboard v2</a>
   </sl-alert>
-  <canvas id="fireworks-canvas" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 10;"></canvas>
 </div>
-{:/nomarkdown}
-
-{::nomarkdown}
-<script src="https://cdn.jsdelivr.net/npm/fireworks-js@2.10.8/dist/index.umd.min.js"></script>
 {:/nomarkdown}
 
 The Smoothie project is always looking for help. Whatever your skills are, there are things you can do to improve the project with the other volunteers. If you feel that you could give us some of your free time, please [contact us](mailto:wolf.arthur@gmail.com), **help and working together** is what has made this project so neat, advanced and precious over the years, and is **very welcome**.
@@ -217,8 +207,8 @@ Note, Smoothieboards come completely pre-flashed, you do not need to compile or 
 More: [Windows Drivers](windows-drivers), [Linux Drivers](linux-drivers), [Mac Drivers](mac-drivers), [New Features](new-features), [Gallery](gallery)
 
 {::nomarkdown}
-<a id="board-image-link" href="/images/smoothieboard-fritzing-blue.png">
-  <img id="board-image" src="/images/smoothieboard-fritzing-blue.png" alt="Smoothieboard Fritzing" style="float: right; margin-left: 1rem; min-width:300px; max-width: 400px"/>
+<a id="board-image-link" href="/images/smoothieboard-v1/smoothieboard-v1.svg">
+  <img id="board-image" src="/images/smoothieboard-v1/smoothieboard-v1.svg" alt="Smoothieboard V1.0a component-side view" style="float: right; margin-left: 1rem; min-width:300px; max-width: 400px"/>
 </a>
 {:/nomarkdown}
 
@@ -266,9 +256,9 @@ More: [Windows Drivers](windows-drivers), [Linux Drivers](linux-drivers), [Mac D
 
 {::nomarkdown}
 <div style="clear: both; text-align: center; margin: 2rem 0;">
-  <sl-button variant="primary" size="large" href="getting-smoothieboard">
+  <sl-button variant="primary" size="large" href="/getting-smoothieboard">
     <sl-icon slot="prefix" name="cart-fill"></sl-icon>
-    Get a Smoothieboard here
+    See boards and where to buy
   </sl-button>
 </div>
 {:/nomarkdown}
@@ -356,11 +346,14 @@ If you need to add something to your machine, start with the [extension-board li
 #### Motor and motion control
 
 - [Advanced H-bridge encoder board](/extensions/advanced-h-bridge-encoder-board)
-- [ANALOG SPINDLE CONTROL BREAKOUT (bouni)](/extensions/analog-spindle-control-breakout)
+- [Basic H-bridge board](/extensions/basic-h-bridge-board) (CAD-checked prototype)
+- [Analog spindle control breakout (Bouni)](/extensions/analog-spindle-control-breakout)
+- [External STEP/DIR breakout with indicators](/extensions/external-step-dir-signal-breakout)
 - [External STEP/DIR signal breakout](/extensions/historical-external-stepper-signal-breakout)¹
 - [Six-axis interface board](/extensions/historical-six-axis-breakout)¹
 - [Leadshine-like external servo drivers](/extensions/leadshine-like-external-servo-drivers)
 - [Leadshine-like external stepper drivers](/extensions/leadshine-like-external-stepper-drivers)
+- [Multi-motor single-axis splitter](/extensions/multi-motor-single-axis-splitter)
 - [Multi-motor single-axis command splitter](/extensions/historical-multi-motor-single-axis-splitter)¹
 - [Pololu driver breakout board](/extensions/pololu-driver-breakout-board)
 - [Servo control](/extensions/servo-control)
@@ -385,6 +378,7 @@ If you need to add something to your machine, start with the [extension-board li
 - [ACS712 current sensor](/extensions/acs712-current-sensor)
 - [Endstop and probe inputs (advanced)](/extensions/endstop-and-probe-inputs-advanced)
 - [BLTouch-like probe](/extensions/bltouch-like-probe)
+- [Bounce Stop debouncer](/extensions/bounce-stop-debouncer)
 - [BounceStop hardware debounce](/extensions/historical-bounce-stop)¹
 - [Filament encoder board](/extensions/filament-encoder-board)
 - [Filament progress sensor](/extensions/filament-progress-sensor)
@@ -553,6 +547,7 @@ If you need to add something to your machine, start with the [extension-board li
 - [Papilio adapter](/extensions/papilio-adapter)
 - [Parallel port breakout](/extensions/parallel-port-breakout)
 - [Perma-proto breadboard](/extensions/perma-proto-breadboard)
+- [TM1638 spindle panel](/extensions/tm1638-spindle-panel)
 - [Raspberry Pi 40-pin expansion HAT](/extensions/raspberry-pi-expansion-hat)
 - [Raspberry Pi Zero breakout](/extensions/raspberry-pi-zero-breakout)
 - [Raw pins breakout](/extensions/raw-pins-breakout)

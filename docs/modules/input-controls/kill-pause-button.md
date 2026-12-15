@@ -21,8 +21,8 @@ Use the [kill button guide](/killbutton) for the tactile button and a separately
 Solder an [LED Tactile Button](https://www.sparkfun.com/products/10442) on the Smoothieboard.
 
 {::nomarkdown}
-<a href="/images/smoothieboard-v1-led-tactile-button.png">
-  <img src="/images/smoothieboard-v1-led-tactile-button.png" alt="Led Tactile Button" loading="lazy" style="display: block; width: 100%; max-width: 900px; height: auto; margin: 1rem auto;"/>
+<a href="/images/smoothieboard-v1/smoothieboard-v1-led-tactile-button.svg">
+  <img src="/images/smoothieboard-v1/smoothieboard-v1-led-tactile-button.svg" alt="Led Tactile Button" style="display:block;margin:20px auto;min-width:640px;max-width:100%;height:auto;"/>
 </a>
 {:/nomarkdown}
 
@@ -31,8 +31,8 @@ Solder an [LED Tactile Button](https://www.sparkfun.com/products/10442) on the S
 Wire a simple button on two pins.
 
 {::nomarkdown}
-<a href="/images/smoothieboard-v1-simple-button.png">
-  <img src="/images/smoothieboard-v1-simple-button.png" alt="Simple Button" loading="lazy" style="display: block; width: 100%; max-width: 900px; height: auto; margin: 1rem auto;"/>
+<a href="/images/smoothieboard-v1/smoothieboard-v1-simple-button.svg">
+  <img src="/images/smoothieboard-v1/smoothieboard-v1-simple-button.svg" alt="Simple Button" style="display:block;margin:20px auto;min-width:640px;max-width:100%;height:auto;"/>
 </a>
 {:/nomarkdown}
 

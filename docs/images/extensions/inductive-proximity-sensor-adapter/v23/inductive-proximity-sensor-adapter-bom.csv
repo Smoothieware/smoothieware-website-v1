@@ -1,0 +1,41 @@
+References,Quantity,Value,Footprint,Manufacturer,MPN,Source
+C1,1,10nF 50V X7R,Capacitor_SMD:C_0603_1608Metric,Murata,GRM188R71H103KA01D,
+C2,1,100nF 100V X7R,Capacitor_SMD:C_0603_1608Metric,Murata,GRM188R72A104KA35D,
+C3,1,1uF 50V X7R,Capacitor_SMD:C_0805_2012Metric,Murata,GRM21BR71H105KA12L,
+C4,1,22nF 50V X7R,Capacitor_SMD:C_0603_1608Metric,Murata,GRM188R71H223KA01D,
+D1,1,PESD5V0S1BA,Diode_SMD:D_SOD-323,Nexperia,"PESD5V0S1BA,115",https://assets.nexperia.com/documents/data-sheet/PESD5V0S1BA_PESD5V0S1BB.pdf
+D10,1,BAT54WS,Diode_SMD:D_SOD-323,Diodes Incorporated,BAT54WS-7-F,https://www.diodes.com/assets/Datasheets/ds30407.pdf
+D11,1,RED BLINK LED,LED_SMD:LED_0805_2012Metric,Xinglight,XL-2012SURC-DS,https://www.lcsc.com/product-detail/C3646926.html
+D12,1,BZT52C3V9S,Diode_SMD:D_SOD-323,Diodes Incorporated,BZT52C3V9S-7-F,https://www.diodes.com/assets/Datasheets/ds30298.pdf
+D2,1,SMAJ36A,Diode_SMD:D_SMA,Littelfuse,SMAJ36A,https://www.littelfuse.com/assetdocs/littelfuse-tvs-diode-smaj-datasheet?assetguid=6ac8c5e8-4d0b-4c3b-8b11-2c3e5bd7a0b9
+D20 D21 D7 D9 D13,5,1N4148WS,Diode_SMD:D_SOD-323,Diodes Incorporated,1N4148WS-7-F,https://www.diodes.com/assets/Datasheets/ds30098.pdf
+D3 D6 D8,3,RED LED,LED_SMD:LED_0603_1608Metric,Wurth Elektronik,150060RS75000,https://www.we-online.com/components/products/datasheet/150060RS75000.pdf
+D4,1,BLUE LED,LED_SMD:LED_0603_1608Metric,Wurth Elektronik,150060BS75000,https://www.we-online.com/components/products/datasheet/150060RS75000.pdf
+D5,1,YELLOW LED,LED_SMD:LED_0603_1608Metric,Wurth Elektronik,150060YS75000,https://www.we-online.com/components/products/datasheet/150060RS75000.pdf
+J1,1,Y IN,SmoothieBoardgen:Samtec_SHF105_TH_LC,Samtec,SHF-105-01-L-D-TH-LC,https://suddendocs.samtec.com/catalog_english/shf.pdf
+J2,1,Y CHAIN,SmoothieBoardgen:Samtec_SHF105_TH_LC,Samtec,SHF-105-01-L-D-TH-LC,https://suddendocs.samtec.com/catalog_english/shf.pdf
+J3,1,POWER +V 0V,"TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2_1x02_P5.00mm_Horizontal",Phoenix Contact,1715721,https://www.phoenixcontact.com/en-pc/products/pcb-terminal-block-mkds-15-2-1715721
+J4,1,SENSOR +V NPN PNP 0V,"TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-4_1x04_P5.00mm_Horizontal",Phoenix Contact,1715747,https://www.phoenixcontact.com/en-pc/products/pcb-terminal-block-mkds-15-4-1715747
+J5,1,ENDSTOP S G 5V,Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical,Samtec,TSW-103-07-G-S,https://www.samtec.com/products/tsw
+Q2 Q1,2,BSS138BK,Package_TO_SOT_SMD:SOT-23,Nexperia,"BSS138BK,215",https://assets.nexperia.com/documents/data-sheet/BSS138BK.pdf
+Q20 Q21 Q22 Q23,4,BC846B,Package_TO_SOT_SMD:SOT-23,Nexperia,"BC846B,215",https://assets.nexperia.com/documents/data-sheet/BC846_SER.pdf
+Q3,1,BSS84,Package_TO_SOT_SMD:SOT-23,Diodes Incorporated,BSS84-7-F,https://www.diodes.com/assets/Datasheets/ds30149.pdf
+R1 R4 R5,3,1M 1%,Resistor_SMD:R_0603_1608Metric,Yageo,RC0603FR-071ML,
+R11,1,60.4k 1%,Resistor_SMD:R_0603_1608Metric,Yageo,RC0603FR-0760K4L,
+R12 R13,2,1k 1%,Resistor_SMD:R_0603_1608Metric,Yageo,RC0603FR-071KL,
+R14,1,15k 1% 0.125W,Resistor_SMD:R_0805_2012Metric,Yageo,RC0805FR-0715KL,
+R17,1,133k 0.1%,Resistor_SMD:R_0603_1608Metric,Yageo,RT0603BRD07133KL,
+R18,1,10k 0.1%,Resistor_SMD:R_0603_1608Metric,Yageo,RT0603BRD0710KL,
+R19 R27,2,1.2k 1% 0.25W,Resistor_SMD:R_1206_3216Metric,Yageo,RC1206FR-071K2L,
+R2 R3,2,100k 1%,Resistor_SMD:R_0603_1608Metric,Yageo,RC0603FR-07100KL,
+R20 R23,2,47k 1%,Resistor_SMD:R_0603_1608Metric,Yageo,RC0603FR-0747KL,
+R21 R24,2,150R 1%,Resistor_SMD:R_0603_1608Metric,Yageo,RC0603FR-07150RL,
+R22 R25,2,680R 1%,Resistor_SMD:R_0603_1608Metric,Yageo,RC0603FR-07680RL,
+R26 R15 R16,3,10k 1% 0.25W,Resistor_SMD:R_1206_3216Metric,Yageo,RC1206FR-0710KL,
+R6,1,100R 1% 0.25W,Resistor_SMD:R_1206_3216Metric,Yageo,RC1206FR-07100RL,
+R7,1,37.4k 1%,Resistor_SMD:R_0603_1608Metric,Yageo,RC0603FR-0737K4L,
+R8 R10,2,10k 1%,Resistor_SMD:R_0603_1608Metric,Yageo,RC0603FR-0710KL,
+R9,1,287k 1%,Resistor_SMD:R_0603_1608Metric,Yageo,RC0603FR-07287KL,
+U1 U2 U3,3,TLP291(GB),Package_SO:SOIC-4_4.55x2.6mm_P1.27mm,Toshiba,"TLP291(GB-TP,SE",https://toshiba.semicon-storage.com/info/docget.jsp?did=12884&prodName=TLP291
+U4,1,TPS26600PWPR,Package_SO:HTSSOP-16-1EP_4.4x5mm_P0.65mm_EP3.4x5mm_Mask2.66x2.46mm,Texas Instruments,TPS26600PWPR,https://www.ti.com/lit/ds/symlink/tps2660.pdf
+U5,1,TL431BIDBZR,Package_TO_SOT_SMD:SOT-23,Texas Instruments,TL431BIDBZR,https://www.ti.com/lit/ds/symlink/tl431.pdf

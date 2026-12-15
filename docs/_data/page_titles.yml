@@ -27,7 +27,7 @@ from-grbl: From GRBL
 hbot: H-bot
 howitworks: How it works
 killbutton: Kill button
-landing-pages: Landing pages
+landing-pages: What are you building ?
 laserweb: LaserWeb
 lcjbdz-guide: LCJBDZ guide
 listofevents: List of events
@@ -239,3 +239,5 @@ water-flow-sensor-adapter: "Water flow sensor adapter"
 wii-nunchuck-adapter: "Wii Nunchuck adapter"
 wireless-expansion-extender: "Wireless expansion extender"
 wireless-series-master: "Wireless series master"
+multi-motor-single-axis-splitter: "Multi-motor single-axis splitter"
+privacy: Privacy and cookies

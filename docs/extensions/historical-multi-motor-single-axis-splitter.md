@@ -36,6 +36,8 @@ permalink: /extensions/historical-multi-motor-single-axis-splitter
 
 {:/nomarkdown}
 
+This is the original design. A [redesigned multi-motor splitter](/extensions/multi-motor-single-axis-splitter) with a different input pin order succeeds it; it has not yet been built or tested.
+
 <sl-alert variant="warning" open>
   <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
   <b>Check the logic levels before connecting drives.</b> The outputs are TTL gates whose guaranteed high level may be too low for a 5 V drive input. This splits signals only, never motor power. This is a design by Chris Cecil, not a current Smoothieware board.

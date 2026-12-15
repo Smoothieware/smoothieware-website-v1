@@ -36,6 +36,8 @@ permalink: /extensions/historical-bounce-stop
 
 {:/nomarkdown}
 
+This is the original design. A [redesigned Bounce Stop debouncer](/extensions/bounce-stop-debouncer) with a corrected socket pinout, eight input lights and a chain socket succeeds it; it has not yet been built or tested.
+
 <sl-alert variant="warning" open>
   <sl-icon slot="icon" name="exclamation-triangle"></sl-icon>
   <b>Do not plug this board straight into a Smoothieboard.</b> Its author states that its Gadgeteer header pinouts are wrong: wire it through an adapter or single leads that you have checked against the tables below. This is a design by Chris Cecil, not a current Smoothieware board.
@@ -223,6 +225,13 @@ Start with one switch and one output. Use the [pinout](#pinout) to match the con
 {:/nomarkdown}
 
 ## Configuration {#configuration}
+
+{::nomarkdown}
+<sl-alert variant="primary" open>
+  <sl-icon slot="icon" name="info-circle"></sl-icon>
+  If your intended use for this board is not fully supported by Smoothieware, or the firmware support or instructions here are incomplete or unclear, email <a href="mailto:wolf.arthur@gmail.com">wolf.arthur@gmail.com</a>. Include the board name, firmware version and what you want to do.
+</sl-alert>
+{:/nomarkdown}
 
 <span id="smoothieware-use"></span>
 

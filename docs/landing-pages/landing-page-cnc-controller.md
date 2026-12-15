@@ -3,6 +3,8 @@ permalink: /landing-page-cnc-controller
 title: "Choosing a CNC controller"
 ---
 
+{::nomarkdown}
+
 <span id="cnc-board-failed-again-upgrade-to-reliable-32-bit-control"></span>
 <span id="frustrated-with-your-current-cnc-controller"></span>
 <span id="common-controller-limitations"></span>
@@ -16,170 +18,217 @@ title: "Choosing a CNC controller"
 <span id="oshwa-certified-open-hardware"></span>
 <span id="frequently-asked-questions"></span>
 
-Tired of cheap controllers failing mid-project? Smoothieboard v2 is a 32-bit controller backed by 15 years of community support. One board handles CNC milling, laser cutting and 3D printing. It is OSHWA certified open hardware, and the maker count we quote is 350+ makers worldwide (unverified figure).
+{:/nomarkdown}
 
-Smoothieboard v2 Prime costs $200 at [Robosprout](https://www.robosprout.com/product-category/smoothieboards). They list it as in stock and shipping in 2-3 days (check the shop for the current state). The older page also said "In stock - ships today", "15 years proven" and "used by 350+ makers" next to the shop button.
+{::nomarkdown}
 
-## Frustrated with your current CNC controller
+<p class="lp-lead">A CNC controller with drivers, network and standalone operation on one board, or a bare brain for your big external drives. No parallel port, no old PC in the corner of the workshop.</p>
 
-### Common controller limitations
+{:/nomarkdown}
 
-- **8-bit processing limits**: GRBL's 2KB RAM limits the motion planning buffer, and users report "out of program storage space" with complex toolpaths
-- **Configuration complexity**: GRBL and Marlin require firmware recompilation (5-30 min) for many configuration changes
-- **Limited multi-axis support**: budget 8-bit controllers are designed for 3 axes, adding 4th/5th/6th axes requires custom builds
-- **Spotty documentation**: cheap controllers often have minimal or poorly translated documentation
-- **No network control**: most budget controllers are USB-only, and cable disconnections can interrupt jobs
-- **Limited expandability**: 8-bit Arduino boards have limited GPIO for adding features
+{::nomarkdown}
 
-### With Smoothieboard v2
+<div class="lp-buy"><a href="#pick-your-board">Compare Prime and Core</a><a href="/community">Ask the community</a></div>
 
-- **32-bit dual-core power**: STM32H745 @ 400MHz with 1MB RAM (500x more than GRBL's 2KB)
-- **Handles complex toolpaths**: a deep motion planning buffer handles large CAM files from Fusion 360, VCarve, etc.
-- **Text-file configuration**: edit `config.txt`, save, reboot (30 seconds), no firmware recompilation needed
-- **Drag-and-drop firmware updates**: copy `firmware.bin` to the SD card, it flashes automatically, no compilation tools needed
-- **Native 6-axis support**: X, Y, Z, A, B, C built in, no custom builds or pin remapping required
-- **Network control**: built-in Ethernet with HTTP web interface, Telnet console, Simple FTP
-- **GRBL compatibility mode**: can parse GRBL-style G-code for easy migration (see [GRBL mode](/grbl-mode))
-- **250+ pages of documentation**: organized and community-supported
-- **63 GPIO expansion**: 8 Gadgeteer headers for adding rotary axes, probes, sensors and custom features
+{:/nomarkdown}
 
-## 32-bit power under the hood
+{::nomarkdown}
 
-### Technical specifications
+<figure class="lp-f"><img src="/images/landing-pages/smoothieboard-v2-prime-6-axis-breakout-cutout.webp" alt="A v2 Prime connected to the 6 axis breakout with ribbon cables" loading="lazy"><figcaption>A v2 Prime with the 6 axis breakout plugged into its expansion headers.</figcaption></figure>
 
-**Processor**
+{:/nomarkdown}
 
-- STM32H745 dual-core (Cortex-M7 400MHz + M4 240MHz)
-- 1MB Flash, 1MB RAM
-- Handles calculations 8-bit boards can't
+## Retire the parallel port PC
 
-**Stepper drivers**
+Smoothieboard reads G-code and generates the step pulses itself. Your computer is only there to send the job, over USB or Ethernet, or not at all. Run the job from the SD card, and a Windows update will not ruin your part halfway through.
 
-- TMC2660 (1.2-2.2A) or TMC2590 (2.5-4.6A) options
-- SPI-controlled, quiet operation
-- Microstepping up to 256
+## Small machine or big iron
 
-**Connectivity**
+{::nomarkdown}
 
-- Ethernet (HTTP, Telnet, Simple FTP)
-- USB host + device
-- SDIO for fast SD card access
-- 8 expansion headers (63 GPIO total)
+<figure class="lp-f"><img src="/images/landing-pages/smoothieboard-v2-core-6-axis-breakout-cutout.webp" alt="A v2 Core connected to the 6 axis breakout with ribbon cables" loading="lazy"><figcaption>A v2 Core and the 6 axis breakout, for six external drivers.</figcaption></figure>
 
-**Applications**
+{:/nomarkdown}
 
-- CNC mills (3-5 axis)
-- Laser cutters (CO2, diode, fiber)
-- 3D printers (Cartesian, Delta, CoreXY)
-- Pick-and-place machines
-- Custom automation
+For a desktop mill or a small router, plug your motors straight into the v2 Prime.
 
-## Built by makers, for makers
+For a big machine, take the v2 Core and the 6 axis breakout, and drive the external drivers or servo drives your motors need, with step, direction and enable signals.
 
-Smoothieboard has been the controller of choice for the maker community for over 15 years. Open-source hardware and firmware means you own it, you can fix it, you can improve it.
+## Built for a noisy workshop
 
-What users say (anonymous quotes, not verified):
+{::nomarkdown}
 
-> "Upgraded from GRBL to Smoothieboard - night and day difference. Actually handles my 3D surfacing toolpaths now."
-> r/hobbycnc community member
+<figure class="lp-f"><img src="/images/landing-pages/prime-2660-labeled.png" alt="Labeled top view of a Smoothieboard v2 Prime" loading="lazy"><figcaption>Everything on a v2 Prime ( TMC2660 version ). Go through your machine, and find a connector for each part of it.</figcaption></figure>
 
-> "Been running Smoothie on my laser cutter for 3 years. Rock solid, never fails. Best upgrade I ever made."
-> MakerForums user
+{:/nomarkdown}
 
-## How Smoothieboard stacks up
+Six endstop inputs, buffered and protected against static. A separate probe input with a comparator, which takes probe voltages from 3 to 45 V. An e-stop and kill button support. Spindles and VFDs make a lot of electrical noise, and these inputs were designed with that in mind.
 
-| Feature | 8-Bit GRBL Controllers | Smoothieboard v2 |
-|---------|------------------------|------------------|
-| **Processor** | ATmega328 @ 16MHz | STM32H745 dual-core @ 400MHz |
-| **RAM** | 2KB (documented limit) | 1MB (500x more) |
-| **Flash Storage** | 32KB | 1MB |
-| **Configuration** | Recompile for many changes | Text-file config (30 sec) |
-| **Firmware Updates** | Compile + flash (5-10 min) | Drag-and-drop .bin (1 min) |
-| **Multi-Axis** | 3-axis (4+ requires mods) | Native 6-axis (X,Y,Z,A,B,C) |
-| **Networking** | USB only | Ethernet + USB + Web Interface |
-| **Console** | Limited $$ commands | Full Telnet/USB console |
-| **GRBL Mode** | N/A (native) | Compatibility mode available |
-| **Applications** | CNC primarily | CNC + Laser + 3D Print |
-| **Expansion** | Limited Arduino GPIO | 63 GPIO via 8 Gadgeteer headers |
-| **Stepper Drivers** | A4988/DRV8825 (basic) | TMC2660/TMC2590 (silent) |
-| **Documentation** | Wiki, scattered | 250+ pages organized |
-| **Open Source** | Firmware only | OSHWA certified HW+FW (FR000021) |
+## Real machinist habits
 
-## Never feel stuck
+{::nomarkdown}
 
-- Comprehensive documentation, 250+ pages: [browse the full documentation](/)
-- Step-by-step guides: [3D printer guide](/3d-printer-guide), [laser cutter guide](/laser-cutter-guide), [CNC mill guide](/cnc-mill-guide)
-- Active community forums, with an average response time of 24 hours (unverified figure)
-- Configuration examples for every common machine type
-- Regular firmware updates, 15 years of continuous development
+<div class="lp-row">
+<figure class="lp-f"><img src="https://assets.smoothieware.org/images/learning-diagrams/16-g54-work-offset.svg" alt="G54 work coordinate system" loading="lazy"><figcaption>Put a work origin on each of your fixtures, and switch between them with one G-code.</figcaption></figure>
+<figure class="lp-f"><img src="https://assets.smoothieware.org/images/learning-diagrams/15-g30-probe-cycle.svg" alt="Probe cycle" loading="lazy"><figcaption>Let the machine find the surface for you.</figcaption></figure>
+</div>
 
-Key resources: [full documentation](/), [configuration guide](/configuring-smoothie), [supported G-codes](/supported-g-codes), [GitHub repository](https://github.com/Smoothieware/Smoothieware).
+{:/nomarkdown}
 
-## Ready to upgrade
+Work coordinate systems G54 to G59, probing, arcs, inch and metric, canned drilling cycles, speed override. Your spindle starts and stops with M3 and M5 through a configurable switch output, with PWM if your setup takes it ( a 0-10 V input needs a small extra circuit ).
 
-### Smoothieboard v2 Prime, $200
+## Hands on the machine
 
-What is included:
+Add a [handwheel](/mpg) to jog the axes, and a [button box](/button-box) with your own macros : go to tool change position, probe the stock, whatever you do fifty times a day. Pause a cut with [feed hold](/feed-hold), and resume it.
 
-- Smoothieboard v2 Prime board
-- Choice of TMC2660 or TMC2590 stepper drivers
-- Pre-flashed with the latest firmware
-- Quick start guide
-- Access to the full documentation
+## Wide gantry ?
 
-Where to buy: [Robosprout (USA)](https://www.robosprout.com/product-category/smoothieboards), official reseller, in stock, ships internationally (stock and price as of the older page).
+Run [two motors on one axis](/actuator-slaving) from the Prime's own drivers, and let them align each against its own switch.
 
-![OSHWA certified](/images/oshw-logo.png) OSHWA FR000021
+## One controller, several kinds of axes
 
-## OSHWA certified open hardware
+Rotary axis on the table ? Dust shoe that moves on its own motor ? Smoothie handles more than three axes, and each one gets its own steps per millimeter, speed and acceleration.
 
-Smoothieboard v2 is certified by the Open Source Hardware Association (OSHWA) under certification FR000021. This means:
+## Outputs for the whole machine
 
-- You own it: no vendor lock-in
-- You can fix it: design files available
-- You can modify it: improve it for your needs
-- You can build it: make your own if you want
-- Community-driven: 15 years of collaborative development
+Coolant pump, mist valve, dust collector, work light, tool setter air blast : give each an output and a G-code with the [Switch module](/switch), and let your CAM post processor call them. Decide per output what it should do when the machine halts.
 
-This is more than open-source firmware running on proprietary hardware. Smoothieboard v2 is fully open: hardware, firmware and documentation.
+## A configuration you can hand over
 
-## Frequently asked questions
+If you build machines for other people, this matters a lot. The whole setup of a machine is one file. You can keep one per customer, send a fix by email, and ask them to read you a line of it over the phone.
 
-**Will this work with my existing CNC/laser/3D printer?**
-If your machine currently uses a motion controller (GRBL, Marlin, etc.), Smoothieboard can replace it. Wiring is straightforward: connect stepper motors, endstops, and any heaters or laser controls.
+## No license to buy
 
-**Is it difficult to set up?**
-If you built or wired your current machine, you can handle Smoothieboard. Configuration is done via a text file (no firmware compilation needed). The documentation walks you through every step.
+There is no seat, no key and no paid tier. Build one machine or fifty, with the same open firmware.
 
-**What software can I use with Smoothieboard?**
-Any software that sends G-code works. For CNC: bCNC, CNCjs, Universal G-Code Sender. For lasers: LightBurn, LaserGRBL, LaserWeb. For 3D printing: OctoPrint, Pronterface, Repetier-Host.
+## Probing, set up your way
 
-**Can I add more features later?**
-Yes. With 63 GPIO pins available via expansion headers, you can add rotary axes, tool changers, probes, sensors, and more.
+The probe input takes the touch plate you made from a scrap of PCB as well as a proper powered probe. Probe down to find the surface of your stock, store the result as a work offset, and start cutting from a known height.
 
-**How is this different from GRBL?**
-Smoothieboard is a complete hardware and firmware solution with a 32-bit processor (against GRBL's 8-bit). Key differences: 1MB RAM against 32KB, text-file configuration against recompiling firmware, built-in Ethernet, native 6-axis support, and extensive documentation. See the [GRBL alternative](/landing-page-grbl-alternative) page.
+## When you want to stop
 
-**Do you offer support?**
-There is extensive documentation (250+ pages), active community forums and IRC channels. Average response time is under 24 hours (unverified figure). For commercial support inquiries, [contact us](/contact).
+A halt puts the machine in a known stopped state : moves stop, and outputs go to the state you chose for them. An emergency stop that cuts power still belongs in your wiring, and the firmware gives you a kill button and fault inputs on top of that.
 
-## Guides for your machine
+## Pick your board
 
-Building or upgrading a machine? See the guides for your application:
+### v2 Prime, $230
 
-- [3D printer installation guide](/3d-printer-guide)
-- [Laser cutter installation guide](/laser-cutter-guide)
-- [CNC mill installation guide](/cnc-mill-guide)
-- [K40 laser upgrade guide](/landing-page-k40-laser-upgrade)
+Four motor drivers on the board, power outputs for heaters and fans, and expansion headers for everything you will think of later. This is the one most people want.
 
-## Choosing a board for a mill or router
+It comes in two versions : TMC2660 for motors from about 1.2 to 2.2 A, and TMC2590 for bigger motors, up to about 4.6 A ( those drivers may want a heatsink or a fan ).
 
-If you are choosing a board for a mill or router, start with the motors and drives you have. Count the axes, check the signals the drives accept, and write down what the spindle, switches, probe, and accessories need. See the [V2 Prime board guide](/smoothieboard-v2-prime) for the available connections.
+{::nomarkdown}
 
-## Check the drive inputs
+<div class="lp-row">
+<figure class="lp-f"><img src="https://assets.smoothieware.org/images/extensions/equipment/smoothieboard-v2-prime-2660.webp" alt="Smoothieboard v2 Prime seen from above" loading="lazy"><figcaption>Smoothieboard v2 Prime.</figcaption></figure>
+<figure class="lp-f"><img src="/images/landing-pages/prime-2590.png" alt="Top view of the TMC2590 version of the v2 Prime" loading="lazy"><figcaption>The TMC2590 version, with screw terminals for the motors.</figcaption></figure>
+</div>
 
-Use the [stepper wiring guide](/stepper-motors) to check step, direction, and enable signals on external drives. See [spindle setup](/spindle-module) for a drive that takes a run contact and a speed command. The [analog spindle breakout](/extensions/analog-spindle-control-breakout) is an option if the drive takes a 0–10 V speed input. Check the drive manual for the command input and the run circuit before you connect it.
+{:/nomarkdown}
 
-## Set up the machine
+{::nomarkdown}
 
-The [CNC mill guide](/cnc-mill-guide) walks through power, motor direction, homing, spindle control, and testing. If you are moving from GRBL, see [migrating from GRBL](/from-grbl) before you reuse a sender or a job.
+<div class="lp-buy"><a href="https://www.robosprout.com/product/smoothieboard-v2-prime-2/">Buy the v2 Prime ( $230 )</a><a href="/community">Ask the community</a></div>
+
+{:/nomarkdown}
+
+### v2 Core, $180
+
+The same processor, network, SD card and inputs as the Prime, without on-board motor drivers. If your machine has big external drivers or servos anyway, why pay for drivers you will not use ?
+
+Add the 6 axis breakout ( $50 ) and you have tidy connectors for six external drivers.
+
+{::nomarkdown}
+
+<div class="lp-row">
+<figure class="lp-f"><img src="/images/landing-pages/smoothieboard-v2-core-cutout.webp" alt="Photo of a Smoothieboard v2 Core" loading="lazy"><figcaption>Smoothieboard v2 Core : the same brain, for people who bring their own motor drivers.</figcaption></figure>
+
+</div>
+
+{:/nomarkdown}
+
+{::nomarkdown}
+
+<div class="lp-buy"><a href="https://www.robosprout.com/product/smoothieboard-v2-core-2/">Buy the v2 Core ( $180 )</a><a href="/community">Ask the community</a></div>
+
+{:/nomarkdown}
+
+Prices are the ones listed by [RoboSprout](https://www.robosprout.com/product-category/smoothieboards/) in December 2026, check the shop for today's price and stock.
+
+## Why people like Smoothie
+
+### Your whole machine is a text file
+
+All of the configuration is in a file on the SD card. Open it in any text editor, change a number, save, and reset the board. No need to recompile or flash the board, no toolchain to install, no afternoon lost to a build error.
+
+Your machine's setup is also very easy to back up, to compare with last week's, or to send to a friend who asks how you did it.
+
+### A lot of processor for the job
+
+Smoothieboard v2 runs on an STM32H745, a 32 bit ARM chip running at 480 MHz, with 1 MB of RAM and 2 MB of flash. The firmware looks ahead through your moves and keeps the speed up through corners, so long files made of tiny segments run smoothly.
+
+### It runs your job by itself
+
+Put your G-code file on the SD card and the board plays it. You can follow the progress, suspend, resume or abort. No computer needs to stay awake next to the machine.
+
+### It is on your network
+
+There is an Ethernet port on the board. Send commands to your machine over the network, and move files to the SD card with FTP. USB works too, as a serial port, or to see the SD card from your computer.
+
+### Everything is open
+
+Firmware and hardware are open source ( the board is certified Open Source Hardware, FR000021 ). The schematics are public, so you can repair your board, understand it, or build on it. Nobody can switch your machine off from far away, or stop selling you the right to use it.
+
+### Made to be extended
+
+Nine 10-pin expansion headers give you pins for SPI, I2C, UART, PWM and analog inputs. Add a handwheel, a button box, more drivers, a display of your positions, or something of your own. And if the firmware does not do what you want, you can write the module yourself, it is C++ and the community is happy to help.
+
+## New in Smoothie v2
+
+Smoothie v2 keeps getting new things. Recently :
+
+* [Real-time feed hold and resume](/feed-hold), to pause a move in the middle
+* [Two motors on one axis](/actuator-slaving), for wide gantries, with independent alignment
+* [Handwheels ( MPG )](/mpg) to jog your axes
+* [Button boxes](/button-box) that run your own G-code macros
+* [Lathe threading](/lathe) with a spindle encoder ( still a work in progress )
+* [Subroutines in G-code](/subroutines) ( a limited set for now )
+
+See the [list of new features](/new-features).
+
+## Get one
+
+{::nomarkdown}
+
+<p class="lp-lead">Get a board, wire it up, and edit one text file.</p>
+
+{:/nomarkdown}
+
+{::nomarkdown}
+
+<div class="lp-buy"><a href="#pick-your-board">Compare Prime and Core</a><a href="/community">Ask the community</a></div>
+
+{:/nomarkdown}
+Converting a machine ? Read the [CNC mill guide](/cnc-mill-guide), or [migrating from GRBL](/from-grbl).
+
+Not sure it fits your machine ? [Ask the community](/community), and bring the details of your motors, drivers and power supplies.
+
+<!-- ext-boards -->
+
+## Extension boards : more than 150 of them
+
+Big drivers, a VFD, a handwheel, coolant : connect them with the board made for it.
+
+We have **more than 150 extension boards**, each with its own page which tells you what it does and how it connects. Some are new designs which haven't been built or tested yet, and some are older ones : read the board's page before you order or build it.
+
+{::nomarkdown}
+<figure class="lp-f lp-wired"><a href="/extensions/external-step-dir-signal-breakout"><img src="/images/landing-pages/ext-wired-stepdir.webp" alt="Wiring drawing : a v2 Prime connected to the external step and direction breakout with one cable" loading="lazy"></a><figcaption>The external step/direction breakout on a v2 Prime : one cable, and you have three axes for your big external drivers.</figcaption></figure>
+<div class="lp-cards">
+<a class="lp-card" href="/extensions/analog-spindle-control-breakout"><img src="https://assets.smoothieware.org/images/extensions/analog-spindle-control-breakout/directory-top-47012d31.webp" alt="Analog spindle control breakout (Bouni), top view drawing" loading="lazy"><strong>Analog spindle control breakout (Bouni)</strong><span>Converts a controller PWM signal into an analog speed command and provides separate run control.</span></a>
+<a class="lp-card" href="/extensions/rs485-spindle-control-breakout"><img src="/images/extensions/rs485-spindle-control-breakout/directory-top-8bcf2f80.webp" alt="RS485/SPINDLE CONTROL BREAKOUT (bouni), top view drawing" loading="lazy"><strong>RS485/SPINDLE CONTROL BREAKOUT (bouni)</strong><span>Provides an isolated RS-485 connection between a controller and a compatible drive.</span></a>
+<a class="lp-card" href="/extensions/endstop-and-probe-inputs-advanced"><img src="https://assets.smoothieware.org/images/extensions/endstop-and-probe-inputs-advanced/directory-top-de7669f4.webp" alt="Endstop and probe inputs (advanced), top view drawing" loading="lazy"><strong>Endstop and probe inputs (advanced)</strong><span>This board brings six ordinary endstop inputs and a separate positive-voltage probe input to one Gadgeteer connector.</span></a>
+<a class="lp-card" href="/extensions/rotary-encoder-handwheel-interface"><img src="https://assets.smoothieware.org/images/extensions/rotary-encoder-handwheel-interface/directory-top-643cbac8.webp" alt="Handwheel encoder interface, top view drawing" loading="lazy"><strong>Handwheel encoder interface</strong><span>Connects a 5 V jogging handwheel or encoder to the controller.</span></a>
+<a class="lp-card" href="/extensions/seven-channel-ac-mechanical-relay"><img src="https://assets.smoothieware.org/images/extensions/seven-channel-ac-mechanical-relay/directory-top-6ac4d38e.webp" alt="Seven-channel AC mechanical relay, top view drawing" loading="lazy"><strong>Seven-channel AC mechanical relay</strong><span>Seven SPDT relay channels with optocoupler inputs and a shared coil driver.</span></a>
+</div>
+<p class="lp-buy"><a href="/extension-boards">See the full list of extension boards</a></p>
+{:/nomarkdown}

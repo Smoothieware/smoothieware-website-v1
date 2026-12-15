@@ -64,7 +64,7 @@ hotend.thermistor_pin = ADC1_1
 # etc ...
 
 bed.enable = true
-bed.thermistor_pin = ADC1_2
+bed.thermistor_pin = ADC1_3
 # etc ...
 ```
 
@@ -87,18 +87,20 @@ To reach a desired temperature, you must be able to know what the current temper
 
 #### Thermistor
 
-A given controller board only has a given number of [ADCs](http://en.wikipedia.org/wiki/Analog-to-digital_converter) (analog (temperature) to digital (Smoothie) converter) capable pins.
+##### Wire the thermistor harness {#thermistor-harness}
 
-On the [Smoothieboard](smoothieboards) for example, there are 4 thermistor inputs, labelled from **T0** (or th1) to **T3** (or th4), and corresponding in the same order to the pins {::nomarkdown}<pin>0.23</pin>{:/nomarkdown} to {::nomarkdown}<pin>0.26</pin>{:/nomarkdown}. T0 is usually used for the hotend, and T1 for the bed.
+A bare thermistor has two wires. Run both from the sensor to the two contacts of its input socket. Either wire can go to either contact. If you fit a plug halfway along the hotend cable, give the thermistor two contacts there too.
 
-Thermistor inputs are not polarized, the direction you connect them in on your board is not important.
+Keep the sensor return separate from the heater and fan returns. A shared wire carries their current, and the voltage drop along it changes as the outputs switch. The board can then report a temperature change even though the block is at the same temperature.
 
 {::nomarkdown}
 <versioned orientation="vertical">
 <v1>
 {:/nomarkdown}
 
-**V1 Configuration:**
+The four sockets beside the SD card are T0 through T3. The usual pair is T0 for the hotend and T1 for the bed. The second contact on each socket is the analog return (AGND).
+
+[![Four thermistor sockets beside the SD card](/images/smoothieboard-v1/smoothieboard-v1-thermistor-inputs.svg)](/images/smoothieboard-v1/smoothieboard-v1-thermistor-inputs.svg)
 
 ```markdown
 temperature_control.hotend.thermistor_pin        0.23
@@ -109,11 +111,12 @@ temperature_control.hotend.thermistor_pin        0.23
 <v2>
 {:/nomarkdown}
 
-**V2 Configuration:**
+The Prime printer sample uses T1 for the hotend and T3 for the bed.
 
 ```ini
 [temperature control]
 hotend.thermistor_pin = ADC1_1
+bed.thermistor_pin = ADC1_3
 ```
 
 {::nomarkdown}
@@ -226,7 +229,7 @@ The V1 RRD GLCD and MAX31855 examples need separate SPI buses. On V2 Prime, use 
 | {::nomarkdown}<pin>PA5</pin>{:/nomarkdown} SPI1 SCK | CLK |
 | {::nomarkdown}<pin>PA6</pin>{:/nomarkdown} SPI1 MISO | DO  |
 
-See [Prime header GE](/stm32h7-pin-usage#header-ge-j36---timer--pwm) for the connector contacts. The MAX31856 board needs a different driver and cannot use these settings.
+See [Prime header GE](/stm32h7-pin-usage#header-ge-j36---timer--pwm) for the connector contacts. The [SPI thermocouple breakout](/extensions/spi-thermocouple-breakout) uses a MAX31855K and these settings: one ribbon cable to header G_E, chip select PD15, and up to four boards chained on the same header.
 
 {::nomarkdown}
 </v2>
@@ -356,20 +359,9 @@ In the case of mosfets, on a [Smoothieboard](smoothieboards), a given pin is con
 
 See this schematic below or on the [Smoothieboard](smoothieboards) page to see what mosfet corresponds to what pin.
 
-{::nomarkdown}
-<versioned orientation="vertical">
-<v1>
-<a href="/images/smoothieboard-v1-mosfet-map.png">
-  <img src="/images/smoothieboard-v1-mosfet-map.png" alt="Mosfet inputs and outputs" loading="lazy" style="display: block; width: 100%; max-width: 900px; height: auto; margin: 1rem auto;"/>
+<a href="/images/smoothieboard-v1/smoothieboard-v1-mosfet-map.svg">
+  <img src="/images/smoothieboard-v1/smoothieboard-v1-mosfet-map.svg" alt="Mosfet inputs and outputs"/>
 </a>
-</v1>
-<v2>
-<a href="/images/smoothieboard-v2-mosfet-map.png">
-  <img src="/images/smoothieboard-v2-mosfet-map.png" alt="Mosfet inputs and outputs" loading="lazy" style="display: block; width: 100%; max-width: 900px; height: auto; margin: 1rem auto;"/>
-</a>
-</v2>
-</versioned>
-{:/nomarkdown}
 
 Read more about the mosfets [here](/mosfets)
 

@@ -3,6 +3,8 @@ permalink: /landing-page-cnc-mill
 title: "Smoothie on a CNC mill"
 ---
 
+{::nomarkdown}
+
 <span id="cnc-mill-controller-that-handles-your-complex-cam-files"></span>
 <span id="upgrading-or-building-a-cnc-mill"></span>
 <span id="common-controller-problems"></span>
@@ -24,291 +26,236 @@ title: "Smoothie on a CNC mill"
 <span id="ready-to-upgrade-your-mill"></span>
 <span id="smoothieboard-v2-prime---200"></span>
 
-If you are converting a mill, keep the manuals for its drives and spindle nearby. Before you select a board, check which motors and drives you can reuse and how they were wired. The [CNC mill guide](/cnc-mill-guide) takes you through the setup.
+{:/nomarkdown}
 
-**Convert your manual mill to CNC or upgrade your existing controller** with Smoothieboard v2. A 32-bit controller handles complex 3D toolpaths, multi-axis operations and production work. It is used in everything from desktop mills to Bridgeport conversions. The board costs $200, against $1000 and more for commercial controllers.
+{::nomarkdown}
 
-[Smoothieboard v2 Prime at Robosprout - $200](https://www.robosprout.com/product-category/smoothieboards)
+<p class="lp-lead">That old mill with the dead controller, or the new router you are building : give it a modern brain, keep the iron.</p>
 
-- 4-axis and 5-axis ready
-- Handles complex CAM files
-- Production reliable
-- $200 vs $1000+ commercial controllers
-- Touch probe support
+{:/nomarkdown}
 
-## Upgrading or building a CNC mill
+{::nomarkdown}
 
-### Common controller problems
+<div class="lp-buy"><a href="#pick-your-board">Compare Prime and Core</a><a href="/community">Ask the community</a></div>
 
-- **GRBL memory constraints**: 2KB of RAM limits the motion planning buffer depth, and "out of program storage space" errors are documented with complex toolpaths.
-- **Limited to 3 axes**: many budget controllers lack native 4-axis or 5-axis support.
-- **Expensive commercial options**: LinuxCNC setups cost $800+ (PC plus cards), commercial controllers $1000-3000.
-- **Parallel port complexity**: LinuxCNC requires a dedicated PC, HAL configuration files and driver troubleshooting.
-- **Configuration difficulty**: GRBL requires firmware recompilation for many changes, and commercial controllers have proprietary interfaces.
+{:/nomarkdown}
 
-### What a hobby or small shop mill needs
+{::nomarkdown}
 
-You need:
+<figure class="lp-f"><img src="/images/landing-pages/smoothieboard-v2-core-6-axis-breakout-cutout.webp" alt="A v2 Core connected to the 6 axis breakout with ribbon cables" loading="lazy"><figcaption>A v2 Core and the 6 axis breakout, for six external drivers.</figcaption></figure>
 
-- Sufficient processing power (to handle complex toolpaths)
-- Reliability (it can't crash mid-aluminum cut)
-- Expandability (probes, tool changers, multi-axis)
-- Affordability (not $1000+)
+{:/nomarkdown}
 
-Smoothieboard v2 aims to deliver all of this at $200.
+## Keep what is good
 
-## Professional CNC mill control at hobbyist price
+Although not as common as the Smoothiefied 3D printer, the CNC mill is fairly simple to Smoothiefy.
 
-### Technical capabilities
+Lead screws, ball screws, a heavy frame, a good spindle : those age very well. The electronics usually don't. Replace them, and keep your motors and drives when they are still healthy.
 
-**Processing power:**
+## One board, tidy cabinet
 
-- 32-bit STM32H745 dual-core @ 400MHz
-- 1MB RAM: loads massive CAM files from Fusion 360, HSMWorks, etc.
-- Advanced lookahead planning for smooth motion
-- Smooth acceleration profiles
-- Jerk control for clean surface finishes
+{::nomarkdown}
 
-**Multi-axis support:**
+<figure class="lp-f"><img src="https://assets.smoothieware.org/images/extensions/equipment/smoothieboard-v2-prime-2660.webp" alt="Smoothieboard v2 Prime seen from above" loading="lazy"><figcaption>Smoothieboard v2 Prime.</figcaption></figure>
 
-- 3-axis: X, Y, Z (standard milling)
-- 4-axis: add an A-axis for rotary indexing or wrapped engraving
-- 5-axis: A+B or A+C for full 5-axis simultaneous machining
-- Native support, no firmware hacks or modifications needed
+{:/nomarkdown}
 
-**CNC milling features:**
+With a v2 Prime the motor drivers, the power outputs, the endstop inputs, the 5 V supply and the network port are all on one small board. That means fewer little modules, and fewer wires that can come loose.
 
-- Full RS274/NGC G-code interpreter
-- [GRBL compatibility mode](/grbl-mode): can parse GRBL-style G-code, works with bCNC, UGS, Candle
-- Work coordinate systems ({::nomarkdown}<gcode>G54</gcode>{:/nomarkdown}-{::nomarkdown}<gcode>G59</gcode>{:/nomarkdown} for multiple setups)
-- Tool length offsets (G43/G49)
-- Canned drilling cycles (G81-G89)
-- Touch probe support (G38.x for part setup and tool measurement)
-- Console commands: telnet/USB access for real-time control and debugging
-- Web interface: HTTP server for file upload, job monitoring and control
-- Spindle control (PWM or relay for VFD)
-- Coolant control (M7/M8/{::nomarkdown}<mcode>M9</mcode>{:/nomarkdown})
+With a v2 Core, you keep your big external drivers and get the same brain in front of them.
 
-**Motion quality:**
+## Setup you can understand
 
-- Advanced trajectory planning
-- Smooth cornering at speed
-- Minimal tool marks
-- Consistent surface finish across the entire job
+Steps per millimeter, travel, speeds, accelerations, which pin does what : it's all in the configuration file, in words. Six months from now you will still be able to read it.
 
-## Proven retrofit applications
+Invert an axis by changing one line. Move your coolant output to another pin by changing another.
 
-### Desktop mills
+## Work like a machinist
 
-- Sherline mills (5400 series)
-- Taig micro mills
-- Sieg X1/X2/X3 mills
-- Proxxon MF70
-- Custom desktop builds
+{::nomarkdown}
 
-### Benchtop mills
+<div class="lp-row">
+<figure class="lp-f"><img src="https://assets.smoothieware.org/images/learning-diagrams/16-g54-work-offset.svg" alt="G54 work coordinate system" loading="lazy"><figcaption>Put a work origin on each of your fixtures, and switch between them with one G-code.</figcaption></figure>
+<figure class="lp-f"><img src="https://assets.smoothieware.org/images/learning-diagrams/15-g30-probe-cycle.svg" alt="Probe cycle" loading="lazy"><figcaption>Let the machine find the surface for you.</figcaption></figure>
+</div>
 
-- Grizzly G0704 (very popular conversion)
-- Sieg X2/SX2
-- Harbor Freight 44991
-- Bolton Tools mills
-- PM-25 / PM-30 mills
+{:/nomarkdown}
 
-### Industrial conversions
+Home the machine, touch off your stock, store it in G54, and put a second vise in G55. Probe for the surface instead of squinting at a piece of paper.
 
-- Bridgeport Series 1 (classic retrofit)
-- Lagun mills
-- Webb mills
-- Generic knee mills
-- Custom industrial retrofits
+## From PCBs to plywood
 
-### Specialty applications
+{::nomarkdown}
 
-- PCB milling machines
-- Engraving machines
-- Jewelry mills
-- Dental milling
+<figure class="lp-f"><img src="https://assets.smoothieware.org/images/software-screenshots/bCNC.png" alt="bCNC showing a PCB toolpath" loading="lazy"><figcaption>bCNC, with a PCB loaded</figcaption></figure>
 
-## CAM software integration
+{:/nomarkdown}
 
-**Fusion 360 / HSMWorks:**
+Engrave and route PCBs with height probing, cut wood and aluminium on a router, or drill a row of holes with canned cycles. Same board, different configuration file.
 
-- Smoothie post-processor available (or use generic G-code), see the [Fusion 360 notes](/fusion360)
-- Adaptive clearing toolpaths work perfectly
-- 3D contour and surfacing operations supported
-- Multi-axis toolpaths (4-axis, 5-axis)
-- Large, complex files load without issue
+## And a lathe ?
 
-**Vectric (VCarve Pro, Aspire):**
+Smoothie v2 has [spindle synchronized threading](/lathe) and an [electronic leadscrew](/els) in the works. They are still young, so try them with care, but they are fun.
 
-- Standard G-code output fully compatible
-- 3D carving toolpaths
-- V-carving for signage
-- Rotary (4-axis) operations
 
-**Other CAM software:**
+{::nomarkdown}
 
-- SolidCAM, Mastercam (G-code export)
-- FreeCAD Path workbench
-- PyCAM
-- EstlCAM
-- FlatCAM (PCB milling)
+<sl-alert variant="danger" open><sl-icon slot="icon" name="exclamation-octagon"></sl-icon>A spinning cutter does not care about your fingers. Wire an emergency stop that cuts power in hardware, keep it within reach, and wear eye protection.</sl-alert>
 
-**G-code senders:**
+{:/nomarkdown}
 
-- **bCNC**: popular choice for mills, excellent Smoothie support
-- **CNCjs**: modern web-based control
-- **Universal G-Code Sender (UGS)**: Java-based, cross-platform
-- Any standard G-code sender
+## Bring your old motors
 
-## Multi-axis milling
+Steppers that are small enough run straight from the Prime. Big steppers and closed loop drives take step, direction and enable signals, so there is a good chance the expensive parts of your old cabinet can stay.
 
-### 4-axis rotary milling
+## Home it properly
 
-**Applications:**
+Min and max inputs for X, Y and Z are on the board. Home every morning, store your fixture positions, save them with M500, and they come back after a power cut and a new homing.
 
-- Indexing operations (drill hole patterns around cylinders)
-- Wrapped engraving (text/logos around parts)
-- Cam lobe machining
-- Rotary fixtures for complex parts
+## Squaring a gantry
 
-**Setup:** a simple addition to the config file, see [6-axis setup](/6axis):
+On a router with two motors on one axis, each side can find its own switch, which squares the gantry for you instead of you pushing it against two blocks of wood.
 
-```
-delta_steps_per_mm     50      # A-axis steps per degree
-delta_max_rate         30000   # A-axis rotary speed
-```
+## A pendant in your hand
 
-### 5-axis milling
+Setting up a part is a hands on job. A [handwheel](/mpg) lets you creep up on an edge while looking at the tool, not at a screen.
 
-**Applications:**
+## A weekend plan
 
-- Complex sculpted surfaces (aerospace, medical)
-- Undercuts and overhangs without repositioning
-- Single-setup complete parts
-- Impeller and turbine machining
-- Die and mold work
+A typical conversion goes like this :
 
-**Smoothie supports:**
+* Take photos of the old cabinet, and label every wire
+* Mount the board, and wire power
+* Connect one motor, test it, then the others
+* Add endstops and home the machine
+* Add the spindle, coolant and probe, one at a time
+* Cut something in foam or wood
+* Be happy
 
-- A+B axis configuration (tilt+rotate kinematics)
-- A+C axis configuration (rotate+swivel)
-- Native 5-axis trajectory calculation
-- Works with 5-axis CAM post-processors
+## Share what you did
 
-## Production features for small shops
+When it works, your configuration file describes the whole conversion. Post it, and the next person with the same mill saves a few evenings.
 
-**Reliability:**
+## Pick your board
 
-- Run 8-10 hour roughing operations on aluminum
-- No crashes during deep cutting operations
-- Proven in small production environments
-- Repairable hardware (open-source, parts available)
+### v2 Prime, $230
 
-**Workflow efficiency:**
+Four motor drivers on the board, power outputs for heaters and fans, and expansion headers for everything you will think of later. This is the one most people want.
 
-- Network control: queue jobs remotely via Ethernet
-- Automatic tool length sensing (with touch probe)
-- Multiple work coordinate systems: handle multiple part setups
-- Repeat jobs easily from saved G-code
+It comes in two versions : TMC2660 for motors from about 1.2 to 2.2 A, and TMC2590 for bigger motors, up to about 4.6 A ( those drivers may want a heatsink or a fan ).
 
-**Quality consistency:**
+{::nomarkdown}
 
-- Smooth motion = better surface finish
-- Consistent feedrates across the entire job
-- Advanced acceleration control prevents jerking
-- Minimal tool marks on finished parts
+<div class="lp-row">
 
-## Compared to other controllers
+<figure class="lp-f"><img src="/images/landing-pages/prime-2590.png" alt="Top view of the TMC2590 version of the v2 Prime" loading="lazy"><figcaption>The TMC2590 version, with screw terminals for the motors.</figcaption></figure>
+</div>
 
-| Feature | Parallel Port (LinuxCNC) | GRBL Controllers | Commercial ($1000+) | Smoothieboard v2 |
-|---------|--------------------------|------------------|---------------------|------------------|
-| **Cost** | $800+ (PC + cards) | $50-150 | $1000-3000 | $200 |
-| **Processor** | PC-based | 8-bit (16MHz, 2KB RAM) | Varies | 32-bit (400MHz, 1MB RAM) |
-| **Complexity** | High (PC, drivers) | Low | Medium | Low (standalone) |
-| **Setup Time** | 20+ hours | 2-4 hours | 10-15 hours | 4-8 hours |
-| **Configuration** | HAL files (complex) | Recompile for changes | Varies | Text file (simple) |
-| **Multi-Axis** | Yes (up to 9) | 3-axis (4 with mods) | Varies | 6-axis native |
-| **GRBL Mode** | No | Yes (native) | Varies | Yes (compatibility) |
-| **Network Control** | Depends on setup | No | Varies | Built-in Ethernet |
-| **Expandability** | Limited by PC | Limited GPIO | Varies | 63 GPIO |
-| **Documentation** | Scattered | Good | Vendor-specific | 250+ pages |
-| **Open Source** | Yes (software) | Yes (firmware) | No | Yes (HW + FW) |
+{:/nomarkdown}
 
-## Touch probing and tool management
+{::nomarkdown}
 
-**Touch probe support:**
+<div class="lp-buy"><a href="https://www.robosprout.com/product/smoothieboard-v2-prime-2/">Buy the v2 Prime ( $230 )</a><a href="/community">Ask the community</a></div>
 
-- {::nomarkdown}<gcode>G38.2</gcode>{:/nomarkdown}/{::nomarkdown}<gcode>G38.3</gcode>{:/nomarkdown} probing G-codes for part alignment
-- Part edge finding and zero-setting
-- Surface mapping for uneven stock
-- Tool length measurement
+{:/nomarkdown}
 
-**Tool change:**
+### v2 Core, $180
 
-- Manual tool change prompts (M6 with pause)
-- Automatic tool changer support (via GPIO and custom scripts)
-- Tool length offset tables (store multiple tools)
-- Tool wear compensation
+The same processor, network, SD card and inputs as the Prime, without on-board motor drivers. If your machine has big external drivers or servos anyway, why pay for drivers you will not use ?
 
-**Work coordinate systems:**
+Add the 6 axis breakout ( $50 ) and you have tidy connectors for six external drivers.
 
-- {::nomarkdown}<gcode>G54</gcode>{:/nomarkdown}-{::nomarkdown}<gcode>G59</gcode>{:/nomarkdown} (six work coordinate offsets)
-- {::nomarkdown}<gcode>G92</gcode>{:/nomarkdown} temporary coordinate offsets
-- Multiple part setups on one fixture
-- Fixture offset management
+{::nomarkdown}
 
-## Frequently asked questions
+<div class="lp-row">
+<figure class="lp-f"><img src="/images/landing-pages/smoothieboard-v2-core-cutout.webp" alt="Photo of a Smoothieboard v2 Core" loading="lazy"><figcaption>Smoothieboard v2 Core : the same brain, for people who bring their own motor drivers.</figcaption></figure>
 
-**Can Smoothie handle rigid tapping?**
+</div>
 
-No, not natively. Smoothie is excellent for general milling but doesn't support synchronized rigid tapping. Use floating tap holders instead.
+{:/nomarkdown}
 
-**Will it work with my VFD spindle?**
+{::nomarkdown}
 
-Yes. Smoothie provides PWM output or relay control that can interface with most VFDs via their analog or digital inputs.
+<div class="lp-buy"><a href="https://www.robosprout.com/product/smoothieboard-v2-core-2/">Buy the v2 Core ( $180 )</a><a href="/community">Ask the community</a></div>
 
-**Is it powerful enough for aluminum milling?**
+{:/nomarkdown}
 
-Yes. The 32-bit processor is more than capable. Motion is smooth and reliable, and it is used in aluminum production work by small shops.
+Prices are the ones listed by [RoboSprout](https://www.robosprout.com/product-category/smoothieboards/) in December 2026, check the shop for today's price and stock.
 
-**Can I add a 4th axis later?**
+## Why people like Smoothie
 
-Yes. Just add the configuration for the A-axis when you're ready. No firmware recompilation needed.
+### Your whole machine is a text file
 
-**How does it compare to Mach3/Mach4?**
+All of the configuration is in a file on the SD card. Open it in any text editor, change a number, save, and reset the board. No need to recompile or flash the board, no toolchain to install, no afternoon lost to a build error.
 
-Smoothie is open-source and standalone (no PC needed). Mach3/4 require a Windows PC and specific motion controllers. For hobby and small shop use, Smoothie offers better value and simpler setup.
+Your machine's setup is also very easy to back up, to compare with last week's, or to send to a friend who asks how you did it.
 
-## Smoothieboard v2 Prime - $200
+### A lot of processor for the job
 
-**What's included:**
+Smoothieboard v2 runs on an STM32H745, a 32 bit ARM chip running at 480 MHz, with 1 MB of RAM and 2 MB of flash. The firmware looks ahead through your moves and keeps the speed up through corners, so long files made of tiny segments run smoothly.
 
-- Smoothieboard v2 Prime board
-- Choice of TMC2660 or TMC2590 stepper drivers
-- Pre-flashed firmware
-- Quick start guide
+### It runs your job by itself
 
-**Free CNC mill resources:**
+Put your G-code file on the SD card and the board plays it. You can follow the progress, suspend, resume or abort. No computer needs to stay awake next to the machine.
 
-- CNC mill wiring diagrams
-- Configuration examples (3/4/5-axis)
-- Fusion 360 post-processor
-- bCNC setup guide
-- Touch probe configuration examples
+### It is on your network
 
-**Where to buy:** [Robosprout (USA)](https://www.robosprout.com/product-category/smoothieboards), in stock, ships internationally.
+There is an Ethernet port on the board. Send commands to your machine over the network, and move files to the SD card with FTP. USB works too, as a serial port, or to see the SD card from your computer.
 
-**Related pages:**
+### Everything is open
 
-- [CNC mill installation guide](/cnc-mill-guide)
-- [General CNC configuration](/configuring-smoothie)
-- [Multi-axis setup (6-axis)](/6axis)
+Firmware and hardware are open source ( the board is certified Open Source Hardware, FR000021 ). The schematics are public, so you can repair your board, understand it, or build on it. Nobody can switch your machine off from far away, or stop selling you the right to use it.
 
-## Bring up one part at a time
+### Made to be extended
 
-Start with [motor wiring](/stepper-motors), then check [endstops and homing](/guide-endstops). Home the machine before setting a work origin with [G54 and the other work coordinate systems](/g54). If you are fitting a touch plate, see [Z probe setup](/zprobe) for wiring and limits. Check each extra axis against the available drivers and the firmware configuration before you buy hardware.
+Nine 10-pin expansion headers give you pins for SPI, I2C, UART, PWM and analog inputs. Add a handwheel, a button box, more drivers, a display of your positions, or something of your own. And if the firmware does not do what you want, you can write the module yourself, it is C++ and the community is happy to help.
 
-## Run a job from CAM
+## New in Smoothie v2
 
-Use a post-processor that emits commands your firmware supports. Check [GRBL mode](/grbl-mode) if your sender expects it. Run the first path clear of the work and with the tool off. Then check [spindle setup](/spindle-module) and the machine's separate [emergency stop](/emergencystop) before cutting.
+Smoothie v2 keeps getting new things. Recently :
+
+* [Real-time feed hold and resume](/feed-hold), to pause a move in the middle
+* [Two motors on one axis](/actuator-slaving), for wide gantries, with independent alignment
+* [Handwheels ( MPG )](/mpg) to jog your axes
+* [Button boxes](/button-box) that run your own G-code macros
+* [Lathe threading](/lathe) with a spindle encoder ( still a work in progress )
+* [Subroutines in G-code](/subroutines) ( a limited set for now )
+
+See the [list of new features](/new-features).
+
+## Get one
+
+{::nomarkdown}
+
+<p class="lp-lead">Get a board, wire it up, and edit one text file.</p>
+
+{:/nomarkdown}
+
+{::nomarkdown}
+
+<div class="lp-buy"><a href="#pick-your-board">Compare Prime and Core</a><a href="/community">Ask the community</a></div>
+
+{:/nomarkdown}
+The [CNC mill guide](/cnc-mill-guide) walks you through power, motors, endstops, spindle and testing.
+
+Not sure it fits your machine ? [Ask the community](/community), and bring the details of your motors, drivers and power supplies.
+
+<!-- ext-boards -->
+
+## Extension boards : more than 150 of them
+
+Your mill has a spindle, switches, drivers and pumps. There are boards for each of them.
+
+We have **more than 150 extension boards**, each with its own page which tells you what it does and how it connects. Some are new designs which haven't been built or tested yet, and some are older ones : read the board's page before you order or build it.
+
+{::nomarkdown}
+<figure class="lp-f lp-wired"><a href="/extensions/analog-spindle-control-breakout"><img src="/images/landing-pages/ext-wired-spindle.webp" alt="Wiring drawing : a v2 Prime and the analog spindle breakout on the bench with a supply and a voltmeter" loading="lazy"></a><figcaption>The analog spindle breakout wired to a v2 Prime for a bench test, before you connect your VFD.</figcaption></figure>
+<div class="lp-cards">
+<a class="lp-card" href="/extensions/external-step-dir-signal-breakout"><img src="https://assets.smoothieware.org/images/extensions/external-step-dir-signal-breakout/directory-top-4449b172.webp" alt="External STEP/DIR breakout with indicators, top view drawing" loading="lazy"><strong>External STEP/DIR breakout with indicators</strong><span>Routes three sets of external drive signals and shows both host supplies and the shared enable level.</span></a>
+<a class="lp-card" href="/extensions/endstop-inputs-basic"><img src="https://assets.smoothieware.org/images/extensions/endstop-inputs-basic/directory-top-7741ae4d.webp" alt="Endstop inputs (basic), top view drawing" loading="lazy"><strong>Endstop inputs (basic)</strong><span>Connects seven switches to one controller cable, each with its own light and filter.</span></a>
+<a class="lp-card" href="/extensions/rotary-encoder-handwheel-interface"><img src="https://assets.smoothieware.org/images/extensions/rotary-encoder-handwheel-interface/directory-top-643cbac8.webp" alt="Handwheel encoder interface, top view drawing" loading="lazy"><strong>Handwheel encoder interface</strong><span>Connects a 5 V jogging handwheel or encoder to the controller.</span></a>
+<a class="lp-card" href="/extensions/tm1638-spindle-panel"><img src="https://assets.smoothieware.org/images/extensions/tm1638-spindle-panel/directory-top-67d720c4.webp" alt="TM1638 spindle panel, top view drawing" loading="lazy"><strong>TM1638 spindle panel</strong><span>An eight-digit display and eight-key Gadgeteer operator panel for the Smoothieware V2 electronic leadscrew.</span></a>
+<a class="lp-card" href="/extensions/seven-channel-ac-mechanical-relay"><img src="https://assets.smoothieware.org/images/extensions/seven-channel-ac-mechanical-relay/directory-top-6ac4d38e.webp" alt="Seven-channel AC mechanical relay, top view drawing" loading="lazy"><strong>Seven-channel AC mechanical relay</strong><span>Seven SPDT relay channels with optocoupler inputs and a shared coil driver.</span></a>
+</div>
+<p class="lp-buy"><a href="/extension-boards">See the full list of extension boards</a></p>
+{:/nomarkdown}

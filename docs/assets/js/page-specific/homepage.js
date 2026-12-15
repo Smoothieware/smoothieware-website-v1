@@ -11,7 +11,7 @@
 import $ from 'jquery';
 import { get_display_version } from '../lib/config.js';
 // Image paths for v1 and v2 boards
-const V1_IMAGE = '/images/smoothieboard-fritzing-blue.png';
+const V1_IMAGE = '/images/smoothieboard-v1/smoothieboard-v1.svg';
 const V2_IMAGE = 'https://assets.smoothieware.org/images/v2-prime-render.png';
 /**
  * Checks if we're on the homepage

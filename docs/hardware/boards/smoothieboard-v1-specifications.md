@@ -171,7 +171,7 @@ The 3X has no large MOSFETs, the 4X has 2, and the 5X has 3.
 ### MOSFET Control and Protection
 All MOSFETs are PWM-capable for precise temperature control. The PWM frequency is configurable in the firmware. Most heaters work well with the default frequency, but some SSRs may need adjustment. Smoothie can also switch the outputs fully on and off. Match the switching method to the load.
 
-Each MOSFET output has a flyback diode for protection against inductive loads. These diodes protect the MOSFET from voltage spikes when switching inductive loads like fans or relays.
+Revision 1.1 added flyback diodes to the small MOSFET outputs. Earlier boards need an external diode when switching a fan on those outputs. Check the diode fitted to the output you plan to use. [Fan wiring and diode orientation](/printer-fans#fan-output-protection)
 
 The firmware includes thermal runaway protection - if a temperature sensor reads too high, too low, or doesn't change when it should, the firmware will shut off the heater and sound an alarm. This is a critical safety feature that can prevent fires.
 

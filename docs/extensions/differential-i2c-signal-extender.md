@@ -356,6 +356,13 @@ Chain a second remote when sensors sit in two places, for example one on the gan
 
 ## Configuration {#configuration}
 
+{::nomarkdown}
+<sl-alert variant="primary" open>
+  <sl-icon slot="icon" name="info-circle"></sl-icon>
+  If your intended use for this board is not fully supported by Smoothieware, or the firmware support or instructions here are incomplete or unclear, email <a href="mailto:wolf.arthur@gmail.com">wolf.arthur@gmail.com</a>. Include the board name, firmware version and what you want to do.
+</sl-alert>
+{:/nomarkdown}
+
 The extender carries SDA and SCL. Leave contact 3 free if you move enable to it with JP7. There is no Smoothieware config entry for the extender. To read a device on the far end, you need software that knows how to talk to that device.
 
 {::nomarkdown}

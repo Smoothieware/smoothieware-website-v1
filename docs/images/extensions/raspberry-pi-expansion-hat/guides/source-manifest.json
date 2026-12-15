@@ -3445,91 +3445,91 @@
     "board-reference.svg": {
       "archived_svg": "smoothie-diagrams/data/website-extension-svg/raspberry-pi-to-gadgeteer-hat/guides/board-reference.svg",
       "archived_svg_sha256": "6643342b8f4f8d664da6940169eb9da75cf0f3fcebec79db136d0fe674f74fc7",
-      "url": "/images/extensions/raspberry-pi-to-gadgeteer-hat/guides/board-reference.webp",
+      "url": "/images/extensions/raspberry-pi-expansion-hat/guides/board-reference.webp",
       "sha256": "6ea77bec45f423166cf30fc17b12c9652a87a6ae55aeaa0e6e93bedd737f2d9f"
     },
     "buzzer-electrical-paths.svg": {
       "archived_svg": "smoothie-diagrams/data/website-extension-svg/raspberry-pi-to-gadgeteer-hat/guides/buzzer-electrical-paths.svg",
       "archived_svg_sha256": "1cd76aa78efdbd2fec521e5373f28138679e6f4f3c43d4800d12ec7287cd16c0",
-      "url": "/images/extensions/raspberry-pi-to-gadgeteer-hat/guides/buzzer-electrical-paths.webp",
+      "url": "/images/extensions/raspberry-pi-expansion-hat/guides/buzzer-electrical-paths.webp",
       "sha256": "1ff9ad5c5d8f6303396e5b04ed309481549533384eb27ce4bcc25f23a973fb8a"
     },
     "cable-contact-key.svg": {
       "archived_svg": "smoothie-diagrams/data/website-extension-svg/raspberry-pi-to-gadgeteer-hat/guides/cable-contact-key.svg",
       "archived_svg_sha256": "38259b84ec596fc54d983255668746feb8dde642fc9bcda58aff476e2bb577de",
-      "url": "/images/extensions/raspberry-pi-to-gadgeteer-hat/guides/cable-contact-key.webp",
+      "url": "/images/extensions/raspberry-pi-expansion-hat/guides/cable-contact-key.webp",
       "sha256": "b7b2ec43cc605d3279e3173fc772737a07604f5f6947001c6d1e2f73bcf1aa77"
     },
     "contacts-j1.svg": {
       "archived_svg": "smoothie-diagrams/data/website-extension-svg/raspberry-pi-to-gadgeteer-hat/guides/contacts-j1.svg",
       "archived_svg_sha256": "a61b26ba4da4b87b132a5f86ec2850b1243092e7083abb2a0b85712b516c2ad0",
-      "url": "/images/extensions/raspberry-pi-to-gadgeteer-hat/guides/contacts-j1.webp",
+      "url": "/images/extensions/raspberry-pi-expansion-hat/guides/contacts-j1.webp",
       "sha256": "1760f247eeb0fffaeb8734a34f393599ae2b887211d7f3deacbcc86eb29619f5"
     },
     "contacts-j2.svg": {
       "archived_svg": "smoothie-diagrams/data/website-extension-svg/raspberry-pi-to-gadgeteer-hat/guides/contacts-j2.svg",
       "archived_svg_sha256": "3f71b10094abdcdbd595eca1d33a198da7f343af4bd3202ed928d51e658c331a",
-      "url": "/images/extensions/raspberry-pi-to-gadgeteer-hat/guides/contacts-j2.webp",
+      "url": "/images/extensions/raspberry-pi-expansion-hat/guides/contacts-j2.webp",
       "sha256": "c67c4495b91076b06ebc3d2c56884355154f9b3177f57687bde2b3333dcc038a"
     },
     "contacts-j3.svg": {
       "archived_svg": "smoothie-diagrams/data/website-extension-svg/raspberry-pi-to-gadgeteer-hat/guides/contacts-j3.svg",
       "archived_svg_sha256": "7eb638d20cadd300069c1f41dd6130bba47b40c905a19a480a3b35d8cb97855d",
-      "url": "/images/extensions/raspberry-pi-to-gadgeteer-hat/guides/contacts-j3.webp",
+      "url": "/images/extensions/raspberry-pi-expansion-hat/guides/contacts-j3.webp",
       "sha256": "fd3920f83729a3da0cdbdda7298fc92d60055ad3d9e63b58025248a4ded2b816"
     },
     "contacts-j4.svg": {
       "archived_svg": "smoothie-diagrams/data/website-extension-svg/raspberry-pi-to-gadgeteer-hat/guides/contacts-j4.svg",
       "archived_svg_sha256": "51a1d5ba0de4982876118ca72e87bc462109104366c7e30616e578c0fe2c70c1",
-      "url": "/images/extensions/raspberry-pi-to-gadgeteer-hat/guides/contacts-j4.webp",
+      "url": "/images/extensions/raspberry-pi-expansion-hat/guides/contacts-j4.webp",
       "sha256": "41eb9a82efc485a68c3b9f404ef1b6cb3c82d3766d285d01dacbbab68335f032"
     },
     "contacts-j5.svg": {
       "archived_svg": "smoothie-diagrams/data/website-extension-svg/raspberry-pi-to-gadgeteer-hat/guides/contacts-j5.svg",
       "archived_svg_sha256": "92aecc14b50bc9621cbd3ba78242cf70ad09dd78b9cdca613cf0eb3684646a9b",
-      "url": "/images/extensions/raspberry-pi-to-gadgeteer-hat/guides/contacts-j5.webp",
+      "url": "/images/extensions/raspberry-pi-expansion-hat/guides/contacts-j5.webp",
       "sha256": "bde62a5cfa91151fbdd70e344ad327340ff52085b1f258aa3f4512b68a9d05b6"
     },
     "contacts-j6.svg": {
       "archived_svg": "smoothie-diagrams/data/website-extension-svg/raspberry-pi-to-gadgeteer-hat/guides/contacts-j6.svg",
       "archived_svg_sha256": "a3b00783030401f6c52ca5d101b0aaa897c52a2505dd5b5fe7065f216b203abe",
-      "url": "/images/extensions/raspberry-pi-to-gadgeteer-hat/guides/contacts-j6.webp",
+      "url": "/images/extensions/raspberry-pi-expansion-hat/guides/contacts-j6.webp",
       "sha256": "5bc428028019f22f84fa4f4d64440ede1d0859c66f9e153fa74438bb2e11798f"
     },
     "contacts-j7.svg": {
       "archived_svg": "smoothie-diagrams/data/website-extension-svg/raspberry-pi-to-gadgeteer-hat/guides/contacts-j7.svg",
       "archived_svg_sha256": "ae7f8135519470da978b7499b788ffe051329c3f145cf387ad617a7a9ec878f8",
-      "url": "/images/extensions/raspberry-pi-to-gadgeteer-hat/guides/contacts-j7.webp",
+      "url": "/images/extensions/raspberry-pi-expansion-hat/guides/contacts-j7.webp",
       "sha256": "b5f5e6c800e8e9d35cc05c3fdd1f41daa28255c9fb41f46dd41f8e993c0aff9a"
     },
     "pi-header-1.svg": {
       "archived_svg": "smoothie-diagrams/data/website-extension-svg/raspberry-pi-to-gadgeteer-hat/guides/pi-header-1.svg",
       "archived_svg_sha256": "e47ee5f3754ff0a10af9376fe26c07b6520da893615f68478097e9b7f8e91b9b",
-      "url": "/images/extensions/raspberry-pi-to-gadgeteer-hat/guides/pi-header-1.webp",
+      "url": "/images/extensions/raspberry-pi-expansion-hat/guides/pi-header-1.webp",
       "sha256": "28972efacecff60574038854fc1c34234378831f9126f0382bd23adda05766af"
     },
     "pi-header-2.svg": {
       "archived_svg": "smoothie-diagrams/data/website-extension-svg/raspberry-pi-to-gadgeteer-hat/guides/pi-header-2.svg",
       "archived_svg_sha256": "30eb021a7fb3255324f3db480dc00c761547f8512eb1b7235ee803d88e930436",
-      "url": "/images/extensions/raspberry-pi-to-gadgeteer-hat/guides/pi-header-2.webp",
+      "url": "/images/extensions/raspberry-pi-expansion-hat/guides/pi-header-2.webp",
       "sha256": "8b58eeeb30db26fe93ca8be054b6a2aef2289286654494f9daddf585f764af93"
     },
     "power-controls.svg": {
       "archived_svg": "smoothie-diagrams/data/website-extension-svg/raspberry-pi-to-gadgeteer-hat/guides/power-controls.svg",
       "archived_svg_sha256": "4bf1dc314263299ba296f00367f476a8fae0c132fc978d15d82cca832b7f6c72",
-      "url": "/images/extensions/raspberry-pi-to-gadgeteer-hat/guides/power-controls.webp",
+      "url": "/images/extensions/raspberry-pi-expansion-hat/guides/power-controls.webp",
       "sha256": "723809372187d3433225f52c86e817f0d66ee6972829fa435c6d8a7757894d89"
     },
     "raspberry-pi-hat-abstract.svg": {
       "archived_svg": "smoothie-diagrams/data/website-extension-svg/raspberry-pi-to-gadgeteer-hat/guides/raspberry-pi-hat-abstract.svg",
       "archived_svg_sha256": "7e7cb8c0bde224586516332fc26fd1cd866dce93a46378e8fc5dbcd8b201b831",
-      "url": "/images/extensions/raspberry-pi-to-gadgeteer-hat/guides/raspberry-pi-hat-abstract.webp",
+      "url": "/images/extensions/raspberry-pi-expansion-hat/guides/raspberry-pi-hat-abstract.webp",
       "sha256": "21bd44ef2938a0b6665ae39222a7887bd0423cc3d8b074f99dec79227e8c8e9e"
     },
     "full-wiring.svg": {
       "archived_svg": "smoothie-diagrams/data/website-extension-svg/raspberry-pi-to-gadgeteer-hat/guides/full-wiring.svg",
       "archived_svg_sha256": "7a568df4fc04420ba43efd6121e58b0f7627a98c97711c7f03a6447fde5f12b2",
-      "url": "/images/extensions/raspberry-pi-to-gadgeteer-hat/guides/full-wiring.webp",
+      "url": "/images/extensions/raspberry-pi-expansion-hat/guides/full-wiring.webp",
       "sha256": "cce5f5fa2942cdbc7b73621bce18936dbce84517ba0a74f9e99febfc41d8227d"
     }
   }

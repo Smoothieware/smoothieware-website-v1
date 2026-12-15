@@ -198,6 +198,13 @@ Check the [pinout](#pinout) for the supply and signals on each side. Leave the p
 
 ## Configuration {#configuration}
 
+{::nomarkdown}
+<sl-alert variant="primary" open>
+  <sl-icon slot="icon" name="info-circle"></sl-icon>
+  If your intended use for this board is not fully supported by Smoothieware, or the firmware support or instructions here are incomplete or unclear, email <a href="mailto:wolf.arthur@gmail.com">wolf.arthur@gmail.com</a>. Include the board name, firmware version and what you want to do.
+</sl-alert>
+{:/nomarkdown}
+
 <span id="smoothieware-use"></span>
 
 For a standard SPI device, restore the original polarity of each signal before it reaches its destination. A Smoothieware setup for this revision still needs to be verified.

@@ -3,6 +3,8 @@ permalink: /landing-page-vinyl-cutter
 title: "Retrofitting a vinyl cutter"
 ---
 
+{::nomarkdown}
+
 <span id="vinyl-cutter-controller-failed-upgrade-to-modern-control"></span>
 <span id="why-vinyl-cutters-become-useless"></span>
 <span id="common-problems"></span>
@@ -41,97 +43,226 @@ title: "Retrofitting a vinyl cutter"
 <span id="where-to-buy"></span>
 <span id="upgrade-your-vinyl-cutter-to-modern-control"></span>
 
-Before you replace a vinyl cutter's controller, find out which motors and drives it uses and how the blade is raised and lowered. Keep a note of each connector and check the supply voltage. This lets you work out which parts you can reuse.
+{:/nomarkdown}
 
-## Wire and test one part at a time
+{::nomarkdown}
 
-See [stepper motor wiring](/stepper-motors) for the motion axes and [endstop setup](/guide-endstops) for any home switches. Check what the blade actuator needs before selecting an output. If it can be driven by a digital output, the [Switch module](/switch) lets you assign an on and off command. Check the load against the [output ratings](/mosfets-table).
+<p class="lp-lead">A vinyl cutter with a dead or locked down controller often still has very good mechanics. Give it a board that you control.</p>
 
-## Check your cutting software
+{:/nomarkdown}
 
-Make sure your software can produce G-code for the machine. Check the units, blade commands and where the job starts. Try the movement with the blade raised before cutting a small test shape. See [connecting to Smoothie](/connecting-smoothie) for how to send the test file.
+{::nomarkdown}
 
+<div class="lp-buy"><a href="#pick-your-board">Compare Prime and Core</a><a href="/community">Ask the community</a></div>
 
-## Why replace the controller
+{:/nomarkdown}
 
-Many vinyl cutters and plotters (thousands, according to the older version of this page) are thrown away when their controller fails and no replacement can be found. Other reasons to replace one are poor cutting of detailed designs, software that no longer works with the machine, inaccurate large format cutting, and missing features such as weeding lines and registration marks. A Smoothieboard V2 can drive the motors of most of these machines, and costs a lot less than a new cutter. The older version of this page said it works with virtually any vinyl cutter, from desktop units to large format plotters, and listed over 200 supported cutter models. That model count has not been checked, and the list of machine families below is the only list we have.
+{::nomarkdown}
 
-The board costs about $200 (as of the older version of this page), sold by Robosprout (see below).
+<figure class="lp-f"><img src="https://assets.smoothieware.org/images/extensions/equipment/smoothieboard-v2-prime-2660.webp" alt="Smoothieboard v2 Prime seen from above" loading="lazy"><figcaption>Smoothieboard v2 Prime.</figcaption></figure>
 
-Compared with the old controllers it replaces, the points that were listed are: it works with most cutters, the cutting quality is good, it works with current software, it controls large machines precisely, and it has advanced features and can be expanded with extra features.
+{:/nomarkdown}
 
-The older page also listed these as headline points: professional cutting quality, a business-smart investment (a cost-effective upgrade solution compared with replacing equipment), and future-proof open hardware.
+## Save a good machine from the skip
 
-## Machines it can be used on
+Rollers, rails, carriage and motors can last for decades. The controller, the drivers on the old computer and the cutting software that came with it often don't. A new board, and the machine works again.
 
-These are the families of machines people have asked about. The list is not a guarantee, what matters is that the motors and the blade actuator can be driven by the board (see the specifications below).
+## What Smoothie brings
 
-- Large format professional cutters: Roland (Camm-1, GX, CX), Graphtec (CE, FC), Mimaki (CG), Summa (D, S, F), US Cutter (LaserPoint, MH, Titan).
-- Chinese import cutters: Refine, Redsail, Rabbit, and the 28", 34" and 48" cutters from various makers, plus large format imports from multiple manufacturers, and DIY and custom large format cutters.
-- Desktop and hobby cutters: older Cricut models, Silhouette, older Brother ScanNCut, USCutter MH, Vinyl Express desktop models, all with the controller replaced.
-- Industrial and specialty machines: textile cutters for fabric and garments, print-and-cut machines, sign plotters of any age, custom built cutting machines.
+* Standard G-code over USB or Ethernet, no proprietary driver to hunt for
+* Jobs on the SD card
+* Speed, acceleration and cornering set in a text file, to suit your blade and material
+* Open firmware and hardware, so this controller will not be abandoned on you
 
-## What it can do
+## Motors
 
-- Precision: high step resolution for detailed cutting, smooth acceleration for clean curves, consistent pressure control, accurate tool positioning on large machines, and path planning for complex designs.
-- Software: any software that produces G-code for the machine, including output from vector software such as Illustrator and CorelDRAW through a G-code export, and sign making software. The board can be controlled over the network. The older page also listed compatibility with modern design software and with production workflows.
-- Production: several tool heads (cutting, plotting, perforating), registration mark systems for print-and-cut, weeding lines, and batch cutting. Most of these depend on your software and configuration, not on the board alone.
-- The older page also listed production optimization features and a production workflow compatibility (not checked).
+{::nomarkdown}
 
-## Large machines
+<figure class="lp-f"><img src="/images/landing-pages/smoothieboard-v2-stepper-wiring.png" alt="Stepper motor wired to a v2 Prime" loading="lazy"><figcaption>Plug a motor in, and the on-board driver does the rest.</figcaption></figure>
 
-- High torque stepper drivers for heavy cutting heads, and external drivers for very large machines.
-- Network connectivity, so the machine can be on the shop floor and the computer elsewhere.
-- Real-time monitoring and status feedback, and an emergency stop and other safety features.
+{:/nomarkdown}
 
-Typical uses are vehicle graphics and wraps, large signage, architectural graphics, textile pattern cutting, industrial pattern making and wallpaper production.
+If your cutter uses stepper motors, the Prime's own drivers will most probably run them. For servo motors with their own step and direction drives, use the v2 Core.
 
-## Upgrade or replace
+{::nomarkdown}
 
-- A new large format cutter costs $5,000 to $20,000 or more. The Smoothieboard is about $200 plus the time to install it (check the seller for the current price).
-- Downtime is the time of the upgrade (minimal), instead of weeks of waiting for new equipment.
-- The cost of the upgrade is often earned back within the first few jobs (older page claim, not measured).
-- You keep the mechanics and the investment you already made, and replace an aging controller with an open hardware one that you can maintain yourself.
-- The new features extend the life of the equipment, and the documentation and support are there for long-term maintenance.
-- Comprehensive documentation, video tutorials for common setups, a community forum for user-to-user help, email support for technical questions, and regular firmware updates.
+<figure class="lp-f"><img src="/images/landing-pages/smoothieboard-v2-core-6-axis-breakout-cutout.webp" alt="A v2 Core connected to the 6 axis breakout with ribbon cables" loading="lazy"><figcaption>A v2 Core and the 6 axis breakout, for six external drivers.</figcaption></figure>
 
-## Installing it
+{:/nomarkdown}
 
-You can do it yourself with the guides on this site, which are step by step for technical users. The older page also listed a network of qualified installers for a professional installation, and phone support from the seller during the installation (not verified, ask the seller). The community can help with troubleshooting: ask on the community forum, or by email for technical questions. Firmware updates are released regularly. The board is sold by [Robosprout](https://www.robosprout.com) in the USA, who ship worldwide. Pick the stepper driver for your machine:
+## The blade
 
-- TMC2660 (1.2 to 2.2A): standard vinyl cutters.
-- TMC2590 (2.5 to 4.6A): large format and heavy cutting.
+{::nomarkdown}
 
-Use the wiring pages linked above, the configuration pages, and the troubleshooting pages for the rest of the setup.
+<figure class="lp-f"><img src="/images/landing-pages/smoothieboard-v2-mosfet-map.png" alt="The power outputs of a v2 Prime" loading="lazy"><figcaption>The power outputs of a v2 Prime, for blades, solenoids, fans, heaters and so on.</figcaption></figure>
 
-The older page described a vinyl cutter upgrade kit. As described there, the kit was:
+{:/nomarkdown}
 
-- A Smoothieboard V2 Prime controller.
-- Pre-configured firmware for vinyl cutting.
-- An installation guide specific to your cutter type.
-- Configuration files for popular cutter models.
-- Wiring diagrams and pinouts, and software setup guides.
-- Access to technical support and to the community forum.
+Solenoid, servo or a small Z motor : drive it from a power output, a PWM signal or a motor driver, and map it to G-codes with the [Switch module](/switch).
 
-Free resources: step-by-step installation guides, wiring diagrams for common cutters, software setup tutorials, troubleshooting guides, a video tutorial for common setups, and the community knowledge base. Whether a given seller ships the kit contents above has not been checked.
+Smoothie does not do drag knife offset compensation by itself, so look for it in the software that makes your G-code, and test on a small shape first.
 
-Examples of who uses cutters like these:
+## Make it do more
 
-- Vehicle wrap shops: large format precision cutting.
-- Sign making businesses: consistent quality production.
-- Textile manufacturers: pattern cutting automation.
-- Educational institutions: student project equipment (also graphics professionals using refurbished cutters).
-- Print shops: in-house cutting.
+{::nomarkdown}
 
-## Board specifications
+<div class="lp-row">
+<figure class="lp-f"><img src="https://assets.smoothieware.org/images/recovered/20161206_smoothie_wiring.jpg" alt="Crimping tool and connectors" loading="lazy"><figcaption>Retrofitting is mostly this, and it is pretty relaxing.</figcaption></figure>
+<figure class="lp-f"><img src="https://assets.smoothieware.org/images/learning-diagrams/16-g54-work-offset.svg" alt="G54 work coordinate system" loading="lazy"><figcaption>Put a work origin on each of your fixtures, and switch between them with one G-code.</figcaption></figure>
+</div>
 
-- Processor: STM32H745, dual core 32-bit, with 1MB of flash and 1MB of RAM (enough for complex designs).
-- Stepper drivers: TMC2660 or TMC2590, several motor driver configurations, 63 GPIO for expansion.
-- Connectivity: Ethernet, USB device and host, and other communication interfaces, with real-time status and network control.
-- Power: input voltage 12V to 48V, several power input options, high current motor drivers, integrated power management, and external driver support for very large machines.
+{:/nomarkdown}
 
-Smoothieboard V2 is certified open hardware by OSHWA (FR000021).
+Once it moves, it is a plotter too. Put a pen in the holder, draw with it, make a jig for labels. Nine expansion headers are there for the camera light, the buttons or the sensor you will want later.
 
-The older version of this page said the board has been used in thousands of vinyl cutting applications worldwide (this has not been checked), and that upgrading saves thousands compared with new equipment.
+## Is your cutter a good candidate ?
 
-Found an error on this page? [Contact us](mailto:wolf.arthur@gmail.com), we would appreciate it.
+It most probably is if the rollers still grip, the carriage slides freely, and you can find out what kind of motors it has. Stepper motors are the easy case. Plain DC motors with encoders need drives that accept step and direction signals, or new motors.
+
+## Registration and jigs
+
+Work origins let you put a sheet in a jig and start from the same corner each time. Jog to a printed mark with your host software, set the origin there, and cut around your print.
+
+## Standalone in the shop
+
+Drop the file on the SD card over the network, walk to the cutter, load the vinyl and start.
+
+## What it costs to try
+
+One board, a few connectors and an evening or two. If you later turn the frame into a small laser engraver or a plotter, the same board does that too.
+
+## Where your G-code comes from
+
+Cutting software made for vinyl often only talks to its own controller. With Smoothie you want a program that writes G-code from vector drawings, and there are several routes through CAM software and drawing tool plugins. Pick one, and set the commands it uses for blade up and blade down to match your configuration.
+
+## Tune the feel
+
+Blade work is about speed in corners, acceleration and how fast the blade drops. Each of these is a value you can change and try again, until small letters come out crisp.
+
+## Machines like yours
+
+Plotters, drawing robots, foam cutters and pen machines are all close cousins. Smoothie has driven stranger things.
+
+## Pick your board
+
+### v2 Prime, $230
+
+Four motor drivers on the board, power outputs for heaters and fans, and expansion headers for everything you will think of later. This is the one most people want.
+
+It comes in two versions : TMC2660 for motors from about 1.2 to 2.2 A, and TMC2590 for bigger motors, up to about 4.6 A ( those drivers may want a heatsink or a fan ).
+
+{::nomarkdown}
+
+<div class="lp-row">
+
+<figure class="lp-f"><img src="/images/landing-pages/prime-2590.png" alt="Top view of the TMC2590 version of the v2 Prime" loading="lazy"><figcaption>The TMC2590 version, with screw terminals for the motors.</figcaption></figure>
+</div>
+
+{:/nomarkdown}
+
+{::nomarkdown}
+
+<div class="lp-buy"><a href="https://www.robosprout.com/product/smoothieboard-v2-prime-2/">Buy the v2 Prime ( $230 )</a><a href="/community">Ask the community</a></div>
+
+{:/nomarkdown}
+
+### v2 Core, $180
+
+The same processor, network, SD card and inputs as the Prime, without on-board motor drivers. If your machine has big external drivers or servos anyway, why pay for drivers you will not use ?
+
+Add the 6 axis breakout ( $50 ) and you have tidy connectors for six external drivers.
+
+{::nomarkdown}
+
+<div class="lp-row">
+<figure class="lp-f"><img src="/images/landing-pages/smoothieboard-v2-core-cutout.webp" alt="Photo of a Smoothieboard v2 Core" loading="lazy"><figcaption>Smoothieboard v2 Core : the same brain, for people who bring their own motor drivers.</figcaption></figure>
+
+</div>
+
+{:/nomarkdown}
+
+{::nomarkdown}
+
+<div class="lp-buy"><a href="https://www.robosprout.com/product/smoothieboard-v2-core-2/">Buy the v2 Core ( $180 )</a><a href="/community">Ask the community</a></div>
+
+{:/nomarkdown}
+
+Prices are the ones listed by [RoboSprout](https://www.robosprout.com/product-category/smoothieboards/) in December 2026, check the shop for today's price and stock.
+
+## Why people like Smoothie
+
+### Your whole machine is a text file
+
+All of the configuration is in a file on the SD card. Open it in any text editor, change a number, save, and reset the board. No need to recompile or flash the board, no toolchain to install, no afternoon lost to a build error.
+
+Your machine's setup is also very easy to back up, to compare with last week's, or to send to a friend who asks how you did it.
+
+### A lot of processor for the job
+
+Smoothieboard v2 runs on an STM32H745, a 32 bit ARM chip running at 480 MHz, with 1 MB of RAM and 2 MB of flash. The firmware looks ahead through your moves and keeps the speed up through corners, so long files made of tiny segments run smoothly.
+
+### It runs your job by itself
+
+Put your G-code file on the SD card and the board plays it. You can follow the progress, suspend, resume or abort. No computer needs to stay awake next to the machine.
+
+### It is on your network
+
+There is an Ethernet port on the board. Send commands to your machine over the network, and move files to the SD card with FTP. USB works too, as a serial port, or to see the SD card from your computer.
+
+### Everything is open
+
+Firmware and hardware are open source ( the board is certified Open Source Hardware, FR000021 ). The schematics are public, so you can repair your board, understand it, or build on it. Nobody can switch your machine off from far away, or stop selling you the right to use it.
+
+### Made to be extended
+
+Nine 10-pin expansion headers give you pins for SPI, I2C, UART, PWM and analog inputs. Add a handwheel, a button box, more drivers, a display of your positions, or something of your own. And if the firmware does not do what you want, you can write the module yourself, it is C++ and the community is happy to help.
+
+## New in Smoothie v2
+
+Smoothie v2 keeps getting new things. Recently :
+
+* [Real-time feed hold and resume](/feed-hold), to pause a move in the middle
+* [Two motors on one axis](/actuator-slaving), for wide gantries, with independent alignment
+* [Handwheels ( MPG )](/mpg) to jog your axes
+* [Button boxes](/button-box) that run your own G-code macros
+* [Lathe threading](/lathe) with a spindle encoder ( still a work in progress )
+* [Subroutines in G-code](/subroutines) ( a limited set for now )
+
+See the [list of new features](/new-features).
+
+## Get one
+
+{::nomarkdown}
+
+<p class="lp-lead">Get a board, wire it up, and edit one text file.</p>
+
+{:/nomarkdown}
+
+{::nomarkdown}
+
+<div class="lp-buy"><a href="#pick-your-board">Compare Prime and Core</a><a href="/community">Ask the community</a></div>
+
+{:/nomarkdown}
+Useful pages : [stepper motors](/stepper-motors), [endstops](/guide-endstops) and the [Switch module](/switch).
+
+Not sure it fits your machine ? [Ask the community](/community), and bring the details of your motors, drivers and power supplies.
+
+<!-- ext-boards -->
+
+## Extension boards : more than 150 of them
+
+A solenoid or a servo for the blade, external drivers for a big gantry : here are boards which help.
+
+We have **more than 150 extension boards**, each with its own page which tells you what it does and how it connects. Some are new designs which haven't been built or tested yet, and some are older ones : read the board's page before you order or build it.
+
+{::nomarkdown}
+<figure class="lp-f lp-wired"><a href="/extensions/external-step-dir-signal-breakout"><img src="/images/landing-pages/ext-wired-stepdir.webp" alt="Wiring drawing : a v2 Prime connected to the external step and direction breakout with one cable" loading="lazy"></a><figcaption>The external step/direction breakout on a v2 Prime : one cable, and you have three axes for your big external drivers.</figcaption></figure>
+<div class="lp-cards">
+<a class="lp-card" href="/extensions/general-purpose-output-servo-board"><img src="https://assets.smoothieware.org/images/extensions/general-purpose-output-servo-board/directory-top-3d371596.webp" alt="Additional general purpose outputs breakout / Servo board, top view drawing" loading="lazy"><strong>Additional general purpose outputs breakout / Servo board</strong><span>Seven UCC27524A-driven output channels present Ground/Power/Signal connectors for compatible external logic loads or servos.</span></a>
+<a class="lp-card" href="/extensions/single-channel-small-mosfet-advanced-output"><img src="https://assets.smoothieware.org/images/extensions/single-channel-small-mosfet-advanced-output/directory-top-938368aa.webp" alt="Single-Channel Small MOSFET advanced output, top view drawing" loading="lazy"><strong>Single-Channel Small MOSFET advanced output</strong><span>A low-side DC load switch.</span></a>
+<a class="lp-card" href="/extensions/endstop-inputs-basic"><img src="https://assets.smoothieware.org/images/extensions/endstop-inputs-basic/directory-top-7741ae4d.webp" alt="Endstop inputs (basic), top view drawing" loading="lazy"><strong>Endstop inputs (basic)</strong><span>Connects seven switches to one controller cable, each with its own light and filter.</span></a>
+<a class="lp-card" href="/extensions/hall-endstop-breakout"><img src="https://assets.smoothieware.org/images/extensions/hall-endstop-breakout/directory-top-239582b2.webp" alt="Hall endstop breakout, top view drawing" loading="lazy"><strong>Hall endstop breakout</strong><span>A magnetic endstop using a DRV5033AJ omnipolar Hall sensor and transistor interface for a host-biased digital output.</span></a>
+<a class="lp-card" href="/extensions/rotary-encoder-handwheel-interface"><img src="https://assets.smoothieware.org/images/extensions/rotary-encoder-handwheel-interface/directory-top-643cbac8.webp" alt="Handwheel encoder interface, top view drawing" loading="lazy"><strong>Handwheel encoder interface</strong><span>Connects a 5 V jogging handwheel or encoder to the controller.</span></a>
+</div>
+<p class="lp-buy"><a href="/extension-boards">See the full list of extension boards</a></p>
+{:/nomarkdown}

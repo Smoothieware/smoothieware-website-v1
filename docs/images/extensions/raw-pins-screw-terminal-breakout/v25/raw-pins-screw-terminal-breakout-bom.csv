@@ -1,0 +1,12 @@
+References,Quantity,Value,Footprint,Manufacturer,MPN,Source
+C1 C2 C3,3,100nF 16V X7R,Capacitor_SMD:C_0603_1608Metric,,C0603C104K4RACTU,
+D1,1,GREEN LED,LED_SMD:LED_0603_1608Metric,Kingbright,APT1608SGC,
+D11 D12 D13 D14 D15 D16 D17,7,LESD8D3.3CAT5G,Diode_SMD:D_SOD-882,LRC,LESD8D3.3CAT5G,https://www.lrc.cn/Upload/PDF/LESD8D3.3CAT5G.pdf
+D2,1,RED LED,LED_SMD:LED_0603_1608Metric,Wurth Elektronik,150060RS75000,
+D3 D4 D5 D6 D7 D8 D9,7,BLUE LED,LED_SMD:LED_0603_1608Metric,Wurth Elektronik,150060BS75000,
+J1,1,Y IN,SmoothieBoardgen:Samtec_SHF105_TH_LC,Samtec,SHF-105-01-L-D-TH-LC,https://suddendocs.samtec.com/catalog_english/shf.pdf
+J2,1,Y CHAIN,SmoothieBoardgen:Samtec_SHF105_TH_LC,Samtec,SHF-105-01-L-D-TH-LC,https://suddendocs.samtec.com/catalog_english/shf.pdf
+J3,1,Y PINS,"TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-10_1x10_P5.00mm_Horizontal",Phoenix Contact,1715093,https://www.phoenixcontact.com/en-pc/products/pcb-terminal-block-mkds-15-10-1715093
+J4,1,QWIIC 3V3,Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal,JST,SM04B-SRSS-TB(LF)(SN),https://www.jst-mfg.com/product/pdf/eng/eSH.pdf
+R1 R2 R3 R4 R5 R6 R7 R8 R9,9,1k,Resistor_SMD:R_0603_1608Metric,,,
+U1 U2 U3,3,SN74LVC3G14DCUR,Package_SO:VSSOP-8_2.3x2mm_P0.5mm,Texas Instruments,SN74LVC3G14DCUR,https://www.ti.com/lit/ds/symlink/sn74lvc3g14.pdf
